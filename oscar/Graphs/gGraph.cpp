@@ -170,7 +170,7 @@ gGraph::gGraph(QString name, gGraphView *graphview, QString title, QString units
       m_visible(true)
 {
     if (height == 0) {
-        height = AppSetting->graphHeight();
+        height = graphview ? graphview->defaultGraphHeight() : DefaultGraphHeight;
         Q_UNUSED(height)
     }
 
@@ -750,7 +750,9 @@ void gGraph::dynamicScaling(EventDataType &miny, EventDataType &maxy) {
 // YAxis Autoscaling code
 void gGraph::roundY(EventDataType &miny, EventDataType &maxy)
 {
-    if (dynamicScalingOn) {
+    // Dynamic is a saved setting (#202), so it can be on in a graph while the "Allow YAxis
+    // Scaling" preference is off: it then has no effect, and the graph keeps its scaling mode.
+    if (dynamicScalingOn && isDynamicScalingEnabled()) {
         dynamicScaling(miny, maxy) ;
         if (maxy > miny) return;
     };
@@ -765,6 +767,12 @@ void gGraph::roundY(EventDataType &miny, EventDataType &maxy)
         maxy = physMaxY();
         if (maxy > miny) return; // Not Autoscaling
     }
+    autoFitRange(miny, maxy);
+}
+
+// The Auto-Fit range: the data's range, rounded outward
+void gGraph::autoFitRange(EventDataType &miny, EventDataType &maxy)
+{
     miny = MinY();
     maxy = MaxY();
     int m, t;

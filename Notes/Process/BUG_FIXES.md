@@ -9715,3 +9715,317 @@ starting value is known on every SQLite build.
 - Checked: ChannelStorageTests 24 passed on Windows (MSVC, Qt 6.12). The reporter checked
   the same change on macOS with Homebrew Qt 6.12, and that the test fails when the guard's
   restore is taken out. Not checked: Linux.
+
+## 2026-11-27 - Daily graphs: the Dynamic Y-axis scale was not remembered (GitLab #202)
+
+**Files:** `oscar/Graphs/gGraphView.cpp` (`serializeSettings()`, `deserializeSettings()`,
+`gVversion`), `oscar/Graphs/gGraph.cpp` (`roundY()`), `oscar/Graphs/gLineChart.cpp`
+(`paint()`)
+
+**Symptom:** A graph's scaling mode (Auto-Fit, Defaults, Override and its min/max) came back
+after a restart, but Dynamic scale had to be switched on again in every graph, every time.
+
+**Root cause:** Dynamic is a flag on the graph (`gGraph::dynamicScalingOn`) that was never
+written to the saved graph layout. Nothing in the code suggests it was left out on purpose.
+
+**Fix:** The layout format goes to version 6: after the graph records it holds the names of
+the graphs with Dynamic on. Loading sets the flag after `setZoomY()`, which clears it. Saved
+named layouts use the same code and carry the flag too.
+
+**Non-obvious:**
+- The layout header counted every graph, clones included, although clones are not written.
+  With a clone open at save time the reader took more records than there were. It now counts
+  only the graphs written, which the block that follows them depends on.
+- An older 2.x build reads the graph records and ignores what follows, so it still loads a
+  version 6 layout (read from the code, not tried with an older build). Its own save drops
+  the Dynamic block.
+- Dynamic takes its range from the previous paint of the line chart. The first paint after
+  start-up has none and used the graph's scaling mode. In the test the next paint came 8
+  seconds later, with the screenshot. The line chart now asks for one more paint when its
+  range changed while Dynamic is in effect. That also covers a new day and a zoom without
+  mouse movement. The repeat paint finds the same range, so it does not loop.
+- `roundY()` now applies Dynamic only while "Allow YAxis Scaling" is on. Before, Dynamic
+  stayed in effect after the preference was turned off, with its menu item hidden. The saved
+  flag is kept, so Dynamic returns when the preference is turned on again.
+- A graph whose visible data is all zero or negative never updates the Dynamic range
+  (`actual_max_y > 0` in `gLineChart::paint()`). Not changed.
+- Follow-up, same day: the Modern graph menu ticked both the scaling mode ("Default scale")
+  and "Dynamic scale", which read as two modes at once. While Dynamic is in effect only
+  Dynamic is ticked now; the mode's tick returns when Dynamic is switched off
+  (`gGraphView.cpp`, where the menu is filled).
+- Checked on Windows 11 with a test instance: a layout with Dynamic on for Flow Rate and
+  Pressure came up with both graphs on their Dynamic range (screenshot and log), one repeat
+  paint and no more; the flag was still in the layout after exit; with the preference off
+  both graphs used their scaling mode and the flag was kept; a version 5 layout loaded with
+  its scaling modes unchanged. Not checked: switching Dynamic on by hand and restarting, a
+  day change, a saved named layout, a clone open at exit, Linux and macOS.
+
+## 2026-11-27 - Modern graph menu: "Override scale..." asked for Override a second time
+
+**Files:** `oscar/Graphs/gGraphView.cpp`, `oscar/Graphs/gGraphView.h` (`MinMaxWidget`,
+`gGraphView::updateScaleTicks()`, `populateMenu()`, `arrangeCardMenu()`),
+`oscar/Graphs/gGraph.cpp` (`autoFitRange()`)
+
+**Symptom:** In the Modern graph menu, "Override scale..." opened a panel whose Min and Max
+were greyed until "Override" was picked again from a "Scaling Mode" list. That list also
+repeated Auto-Fit and Defaults, which are items of the menu itself.
+
+**Root cause:** The Modern menu reused the Classic menu's Y-axis panel unchanged. In Classic
+the mode list is the only way to choose a mode, so it belongs there.
+
+**Fix:** In the card look the panel has Min, Max and reset only, always enabled. A click in
+Min or Max, a change to either, or reset switches the graph to Override with the values
+shown. "Override scale..." is ticked while the graph is on Override. Classic is unchanged.
+
+**Non-obvious:**
+- Opening the panel does not select Override: a sub-menu opens on hover, and that would
+  change a graph's scale by passing the mouse over the item.
+- With no Override range set yet, the panel shows the Auto-Fit range to start from. It is
+  only displayed; it becomes the graph's range when Override is selected.
+- `gGraph::autoFitRange()` is the Auto-Fit part of `roundY()` moved into its own function.
+  The panel needs that range without the old trick of switching the graph to Auto-Fit and
+  back, which also switches Dynamic off.
+- Selecting Override switches Dynamic off, as picking any mode does.
+- Compiled on Windows (MSVC, Qt 6.12). The menu needs a mouse, so the behaviour was left to
+  the developer to check by hand.
+
+---
+
+## 2026-11-27 - Calculated respiratory values: Ti and Te of implausible breaths, unused list entries (MR !87 follow-up)
+
+**Files:** `oscar/SleepLib/calcs.cpp` (`FlowParser::calc()`), `oscar/tests/flowparsertests.cpp/.h` (new),
+`oscar/oscar.pro`
+
+**Symptom:** After MR !87 a breath with an inspiration longer than 10 s got no tidal volume, but its
+inspiratory and expiratory times were still written. On a 5 Hz Weinmann device the nightly maximum Ti
+was 10.4 s (median of 39 sessions), up to 31.4 s. The respiratory rate and tidal volume lists also
+kept unused entries after their last value.
+
+**Root cause:**
+1. The 10 s test came after the Ti and Te calculation.
+2. Both lists are sized to the number of breaths before the loop, and MR !87 made it possible to
+   write fewer values than that.
+
+**Fix:** The test now comes first: such breaths get no Ti, Te, tidal volume or minute ventilation, and
+stay out of the smoothing of the values that follow. At the end of `calc()` the respiratory rate and
+tidal volume lists are resized to the values written.
+
+**Non-obvious:**
+- Te is skipped for the same breaths only. Long expirations remain: during an apnea the flow stays
+  just below the zero line, so the "breath" around it has an expiration of 10-30 s. On the test device
+  the nightly maximum Te stayed at about 10 s (up to 15.9 s). Whether such pauses belong in Te is left
+  open.
+- A smoothed Ti of up to 8.6 s remains on the test device, from inspirations of 5-10 s.
+- The unused entries were stored as well: the database writes the whole list
+  (`EventDataRepository::serializeEventList()`), not `count()` values, so nights imported between
+  MR !87 and this change have respiratory rate and tidal volume data that ends in unused zeros. Loading
+  reads only `count()` values, so those nights are read correctly. (Corrected after the merge: this
+  entry first said the unused entries were only in memory.)
+- As with MR !87 the values are calculated at import; nights imported earlier keep their values until
+  they are imported again.
+- Checked: on Linux (Qt 6) the new FlowParserTests (synthetic breathing at 5 Hz and 25 Hz) pass, and
+  fail with `calcs.cpp` as it was before this change and as it was before MR !87; all 61 test suites
+  pass (654 passed, 8 skipped). 31 daily cards of one Weinmann SOMNObalance e (5 Hz, 39 sessions with
+  flow data) imported with and without the change: 171 of 287,661 breaths lose Ti and Te, the median
+  nightly maximum Ti goes from 10.4 to 6.1 s (largest 31.4 to 8.6 s), the maximum Te stays at 10.1 s
+  (largest 15.9 s), and respiratory rate, tidal volume and minute ventilation are the same in every
+  session. Not checked: real data from a 25 Hz device, Windows, macOS.
+
+---
+
+## 2026-11-27 - ResMed: a session recorded with the SD card out was dropped (GitLab #425)
+
+**Files:** `oscar/SleepLib/loader_plugins/resmed_loader.cpp/.h` (`ResDayTask::run()`,
+`ResDayTask::saveSummaryOnlySession()` new, `ResmedLoader::maskPairsWithoutData()` new,
+`ResmedLoader::checkSummaryDay()`), `oscar/SleepLib/day.cpp/.h` (`Day::summaryOnly()`),
+`oscar/tests/resmedtests.cpp/.h`, `oscar/tests/daytests.cpp/.h` (new), `oscar/oscar.pro`
+
+**Symptom:** A night with several sessions, one of them recorded while the SD card was out of the
+device, showed only the sessions that had DATALOG files. The card-out session's usage was missing.
+Reproduced with a three-session night whose middle session's files were removed: 6.77 hours and two
+sessions, where the untouched card gives 7.15 hours and three.
+
+**Root cause:** `ResDayTask::run()` built sessions only from groups of files. A mask-on/off pair in
+STR.edf that got no files was skipped (`if (ovr.filemap.size() == 0) continue;`). Summary-only
+sessions were created from STR.edf only when the day had no files at all.
+
+**Fix:**
+1. After the sessions with files, each STR pair that has no data is imported as a summary-only
+   session, built the same way as on a day with no files (settings from STR, event counts = the
+   day's index x the session's hours).
+2. `maskPairsWithoutData()` decides which pairs those are: a pair has data when its midpoint lies
+   inside a group of files or inside a session already stored for the day.
+3. `Day::summaryOnly()` is now true only when a kind of device has sessions on the day and none has
+   detail. Before, one summary-only session made the whole day summary-only.
+4. `checkSummaryDay()` passes the sessions it keeps to the task, and re-imports a day when the
+   files of a stored summary-only session turn up.
+
+**Non-obvious:**
+- Without 3, fix 1 would have made things worse: the night would be drawn grey in the Overview
+  usage chart, lose its median and upper pressure in the pressure chart, be left out of range
+  percentiles (`Profile::calcPercentile()`), and be purged and re-imported at every import
+  (`checkSummaryDay()`'s first branch).
+- 3 is shared code. Philips nights that mix sessions with and without detail
+  (`prs1_loader.cpp` marks sessions one by one) are no longer treated as summary-only days either.
+  `Insights::qualityFlags()` has its own any-session test and is unchanged.
+- The stored-session test in 2 is for swapped SD cards (#376): the second card's STR.edf lists the
+  first card's session, whose files are not on it. Without the test that session would be imported
+  again as a summary-only session with the same session id, over the stored one.
+- The midpoint is used, not any overlap, because STR times are whole minutes: a neighbouring
+  session's files can run a few seconds into the pair.
+- The event counts of the card-out session are an estimate (the day's index applied to its hours),
+  as they are for every summary-only session.
+- No loader version change. Only new imports change; a night already imported without its card-out
+  session gets it after a purge and re-import, or a rebuild.
+- Checked: new unit tests fail before the change and pass after (the card-swap test was shown
+  to fail with the stored-session check taken out); all 62 suites pass (663 passed, 9 skipped) on Windows, MSVC,
+  Qt 6.12. Batch imports of one series 11 card: untouched card, identical sessions before and after
+  the change; middle session's files removed, three sessions with the middle one summary-only, and
+  7.15 hours for the night; the same card imported again, no new sessions; night split over two
+  cards, imported in either order, three detailed sessions and no duplicate. The night with the
+  removed files was then looked at in the GUI on Windows: Daily looks right, and the card-out
+  session shows in Overview's session times graph. Not checked: S9 and series 10 cards, a real
+  card-out night, Linux, macOS.
+
+## 2026-11-27 - Statistics: measurement rows with nothing recorded showed as rows of zeros (GitLab #436)
+
+**Files:** `oscar/statistics.cpp` (`Statistics::GenerateCPAPUsage()`, `isMeasurementRow()` new),
+`oscar/SleepLib/session.cpp/.h` (`Session::channelHasRecordedData()` new),
+`oscar/SleepLib/day.cpp/.h` (`Day::channelHasRecordedData()` new),
+`oscar/SleepLib/profiles.cpp/.h` (`Profile::channelHasRecordedData()` new),
+`oscar/tests/daytests.cpp/.h`
+
+**Symptom:** The Statistics page showed pressure rows that were 0.00 in every column, e.g. both
+Pressure and Pressure Set in a profile that has had devices of two makes, one of them all zeros.
+
+**Root cause:** A row was left out only when no device of the profile had ever had the channel
+(`Profile::channelAvailable()`). Whether anything was recorded in the dates the page covers was
+never looked at, and a period without data prints as 0.00.
+
+**Fix:**
+1. A CPAP measurement row (average, minimum, maximum, percentile, time over a threshold) is left
+   out when nothing was recorded on its channel on any day the columns cover between them.
+2. "Recorded" is decided per session by `Session::channelHasRecordedData()`: a count above zero,
+   a filled event list, or a summary that is not all zero.
+3. A subheading is written only when a row follows it, so a group whose rows are all left out
+   (e.g. Leak Statistics) does not leave its subheading behind.
+
+**Non-obvious:**
+- The test is not "the values are zero". A channel with samples that are all zero is a recording
+  (a night with no leak, no flow limitation) and its rows stay.
+- `Day::channelHasData()` could not be used: it is true for any channel stored with the session,
+  and some loaders store a channel they created and never filled (count 0, all summaries 0).
+- Event rows (per-hour indices) are unchanged: zero events in a period is a result.
+- The Oximeter section is not changed by this fix; it had a fault of its own, see the #439
+  entry below.
+- The decision is per row, over all columns together. A row that stays can still show 0.00 in a
+  column whose period has no data for it.
+- Not fixed here, seen while testing (GitLab #438): over a period that mixes days with and without a channel,
+  `Profile::calcWavg()` divides by the hours of all days and `Profile::calcMin()` takes 0 from the
+  days without it, so the average is too low and the minimum is 0.00.
+- Checked: three new unit tests; all 62 suites pass (669 passed, 9 skipped) on Windows, MSVC,
+  Qt 6.12. In the GUI on Windows with a test profile whose older nights have empty pressure and
+  leak channels: with real data in the last year the page is as before; with only the empty nights
+  in range the Leak and Pressure groups are gone, subheadings included, and the event rows remain.
+  Not checked: a profile with two makes of device, Monthly, 90 Days and Date Range modes with a
+  hidden row, the printed report, Linux, macOS.
+
+---
+
+## 2026-11-27 - Statistics: Oximeter section showed CPAP day counts and zeros (GitLab #439)
+
+**Files:** `oscar/statistics.cpp` (`Statistics::GenerateCPAPUsage`,
+`StatisticsRow::oximetryValue`), `oscar/statistics.h`, `oscar/SleepLib/day.cpp`
+(`Day::hasRecordedOximetry`, `Day::oximetryHours`), `oscar/SleepLib/profiles.cpp`
+(`Profile::oximetryDays`), `oscar/tests/daytests.cpp`
+
+**Symptom:** The Oximeter Statistics section appeared for a report with no oximetry in it.
+"Database has N days of Oximetry Data" gave the number of CPAP days, the usage rows repeated
+the CPAP counts, and every SpO2 and pulse row showed 0.00.
+
+**Root cause:** The section picked one device type to work from. With no oximeter-device day
+in the report range, and SpO2 or Pulse available anywhere in the profile, it used CPAP days
+instead (the fallback added for CPAP devices that record their own oximetry, #98) without
+checking that those days held any oximetry. Two ways to get there: a range that holds none of
+the oximeter's nights, and a profile whose only oximetry is filed under a device that is
+neither an oximeter nor a CPAP device. Present since 2.0.0.
+
+**Fix:**
+1. The section works from the days on which an enabled session recorded SpO2 or pulse,
+   whichever device the session belongs to (`Profile::oximetryDays()`).
+2. The "Database has N days" line, the usage rows and the section's presence all count those
+   days; the section is left out when the report range has none.
+3. `StatisticsRow::oximetryValue()` makes the same sums as the `Profile::calc...()` functions,
+   over those days. `StatisticsRow::value()` lost its device-type override.
+4. An SpO2 or pulse row is left out when the nights shown have only the other one (the #436
+   rule), and a column shows "-" for the one a night does not have.
+
+**Non-obvious:**
+- Oximetry hours for the per-hour indices are the hours of the device types that recorded it
+  that night (`Day::oximetryHours()`), which keeps the figures for an oximeter, and for a CPAP
+  device with its own oximetry, what they were.
+- For a CPAP device that recorded oximetry on some nights only, the old fallback counted and
+  averaged over every CPAP night. Those figures change; the new ones are over the nights with
+  oximetry.
+- `Machine::type()` reads the device's info, not the type its constructor sets, so a device
+  made directly in a test is of type 0 until `setType()` is called. A Day refuses a second
+  device of one type, so the oximeter session of `testOximeterDoesNotCountAsDetail` was never
+  added and the test passed without testing anything. It sets the types now.
+- The Classic Welcome page has a similar CPAP fallback for its "most recent oximetry" line
+  (`Welcome::GenerateOxiHTML`). Not looked into here.
+- Checked: two new unit tests; all 62 suites pass (671 passed, 9 skipped) on Windows, MSVC,
+  Qt 6.12. In the GUI on Windows, with a temporary log line comparing the old device-type
+  figures with the new ones on a profile with two oximeters (48 nights): all 253 cells the same
+  in Standard, Monthly and Date Range modes, and the header's 48 days agrees with a count made
+  in SQL. On a profile whose two nights of oximetry are filed under a position device: 90 Days
+  report, no section; Standard and Monthly, "2 days" with figures in the columns that hold
+  them and "-" elsewhere.
+  Not checked: a CPAP device with its own oximetry (no such data to hand), the printed report,
+  Linux, macOS.
+
+---
+
+## 2026-11-27 - 1.7.1 profile import: sessions of a device without a serial number stored under another device (GitLab #440)
+
+**Files:** `oscar/profileimporter.cpp` (`ProfileImporter::matchMachineFolder`,
+`ProfileImporter::findMachineByFolderName`), `oscar/profileimporter.h`,
+`oscar/tests/profileimporttests.cpp`
+
+**Symptom:** After a profile was imported from OSCAR 1.7.1, an oximeter without a serial
+number had no sessions, and its nights were stored under the profile's position sensor, which
+has no serial number either. Everything that goes by device type then treated the profile as
+having no oximeter nights (this is how #439 was found).
+
+**Root cause:** `findMachineByFolderName()` matches each device folder of the old profile to a
+device of the new one. 1.7.1 names the folder `<loader>_<serial>`, or `<loader>_<id in hex>`
+for a device without a serial number (`Machine::getDataPath()`). For the second form:
+1. the serial test compared the hex id from the folder name with the serials: no match;
+2. the hex id test compared the device's hex id with the whole folder name, loader prefix
+   included: never a match;
+3. the last test, "the folder name contains the device's serial or hex id", is true for every
+   folder when the serial is empty, so the first device without a serial took the folder.
+Devices are loaded in brand order (`MachineRepository::findByProfile()`), so every such folder
+went to the device without a serial whose brand sorts first.
+
+**Fix:** The matching moved to the static `ProfileImporter::matchMachineFolder()`. It first
+tries the exact name 1.7.1 would have given each device's folder. The looser tests that follow
+compare the hex id with the part after the underscore as well, and leave a device without a
+serial number out of the serial tests.
+
+**Non-obvious:**
+- Any 1.7.1 profile with two or more devices without a serial number was affected: oximeters,
+  position sensors and sleep-stage devices imported from files usually have none. With one such
+  device the old test happened to give the right answer.
+- Profiles already imported are not repaired. The sessions are complete, only filed under the
+  wrong device; importing the 1.7.1 profile again puts them right.
+- The importer already logs "Machine ID does not match" for each session whose file names a
+  different device from the one it is being stored under. That line appears for the misfiled
+  sessions, and is the thing to look for in a log from an affected import.
+- Not changed: the last resort (a folder nothing matches goes to the profile's only CPAP
+  device) and the second, process-of-elimination pass in `loadSessionsFromFiles()`.
+- Checked: four new unit tests, three of which fail with the old rules; all 63 suites pass
+  (677 passed, 9 skipped) on Windows, MSVC, Qt 6.12. A trimmed copy of the affected 1.7.1
+  profile (journal, oximeter and position folders) imported into an empty data folder through
+  `ProfileImporter::importProfile()`: with the old rules the oximeter got 0 sessions and the
+  position sensor 3; with the fix 2 and 1, and no "Machine ID does not match" lines.
+  Not checked: an import through the GUI, a full-size profile, Linux, macOS.

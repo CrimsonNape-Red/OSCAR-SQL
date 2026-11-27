@@ -1048,6 +1048,7 @@ test {
         tests/welcomecardstests.cpp \
         tests/imagetrimtests.cpp \
         tests/profilepagetests.cpp \
+        tests/profileimporttests.cpp \
         tests/statisticsstyletests.cpp \
         tests/sidebarstyletests.cpp \
         tests/overviewbarstests.cpp \
@@ -1062,7 +1063,9 @@ test {
         tests/bmcg3xpressuretests.cpp \
         tests/bmcnightreplacementtests.cpp \
         tests/bmcg3xleaktests.cpp \
-        tests/minutesatpressuretests.cpp
+        tests/minutesatpressuretests.cpp \
+        tests/flowparsertests.cpp \
+        tests/daytests.cpp
 
     HEADERS += \
         tests/AutoTest.h \
@@ -1112,6 +1115,7 @@ test {
         tests/welcomecardstests.h \
         tests/imagetrimtests.h \
         tests/profilepagetests.h \
+        tests/profileimporttests.h \
         tests/statisticsstyletests.h \
         tests/sidebarstyletests.h \
         tests/overviewbarstests.h \
@@ -1126,7 +1130,9 @@ test {
         tests/bmcg3xpressuretests.h \
         tests/bmcnightreplacementtests.h \
         tests/bmcg3xleaktests.h \
-        tests/minutesatpressuretests.h
+        tests/minutesatpressuretests.h \
+        tests/flowparsertests.h \
+        tests/daytests.h
 }
 
 macx {
