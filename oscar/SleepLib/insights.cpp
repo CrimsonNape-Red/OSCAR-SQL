@@ -7,7 +7,6 @@
  * for more details. */
 
 #include <QDateTime>
-#include <QRandomGenerator>
 
 #include <algorithm>
 
@@ -33,16 +32,20 @@ double pooledAhi(const QVector<NightCount> &nights)
     return hours > 0 ? events / hours : 0;
 }
 
-//! \brief Pooled AHI of a same-size resample of \a nights, drawn with replacement.
-double resampledAhi(const QVector<NightCount> &nights, QRandomGenerator &rng)
+//! \brief Standard error of the pooled AHI \a ahi of \a nights, with the nights as the sample.
+double pooledAhiError(const QVector<NightCount> &nights, double ahi)
 {
-    double events = 0, hours = 0;
-    for (int i = 0; i < nights.size(); ++i) {
-        const NightCount &n = nights[rng.bounded(int(nights.size()))];
-        events += n.events;
+    // A night's residual is its events minus what the period's AHI gives for its hours.
+    // The residuals sum to 0, and their spread says how far the pooled AHI could be off.
+    const int count = nights.size();
+    double hours = 0, squares = 0;
+    for (const NightCount &n : nights) {
+        const double residual = n.events - ahi * n.hours;
+        squares += residual * residual;
         hours += n.hours;
     }
-    return hours > 0 ? events / hours : 0;
+    if (count < 2 || hours <= 0) { return 0; }
+    return std::sqrt(squares * count / (count - 1)) / hours;
 }
 
 //! \brief Pressure channels for an auto mode; all 0 for fixed-pressure modes.
@@ -264,31 +267,46 @@ QList<int> topPressureBins(const EventsAtPressure &eap, int n)
     return keys.mid(0, n);
 }
 
+double tCritical95(double df)
+{
+    // Cornish-Fisher series: the normal value plus corrections in 1/df
+    const double z = 1.959964, z3 = z * z * z, z5 = z3 * z * z, z7 = z5 * z * z;
+    return z + (z3 + z) / (4 * df) + (5 * z5 + 16 * z3 + 3 * z) / (96 * df * df)
+           + (3 * z7 + 19 * z5 + 17 * z3 - 15 * z) / (384 * df * df * df);
+}
+
 RxComparison compareRxPeriods(const QVector<NightCount> &before,
-                              const QVector<NightCount> &after, int minNights, quint32 seed)
+                              const QVector<NightCount> &after, int minNights)
 {
     RxComparison r;
+    minNights = qMax(minNights, 2);     // one night has no spread to measure
     if (before.size() < minNights || after.size() < minNights) { return r; }
     r.ahiBefore = pooledAhi(before);
     r.ahiAfter = pooledAhi(after);
+    const double change = r.ahiAfter - r.ahiBefore;
 
-    // The AHIs above use every night. To tell a real change from ordinary night-to-night ups
-    // and downs, rebuild each period 1,000 times from randomly drawn nights (a night can be
-    // drawn more than once) and take the middle 95% of the differences as the interval.
-    // Nightly AHI isn't bell-shaped, so this is safer than a textbook formula. The fixed seed
-    // keeps the report the same on every run.
-    const int reps = 1000;
-    QRandomGenerator rng(seed);
-    QVector<double> diffs(reps);
-    for (double &d : diffs) { d = resampledAhi(after, rng) - resampledAhi(before, rng); }
-    std::sort(diffs.begin(), diffs.end());
-    r.ciLow = diffs[reps * 25 / 1000];
-    r.ciHigh = diffs[reps * 975 / 1000 - 1];
+    // How far the change could be off, from the night-to-night spread in each period. With
+    // few nights the spread itself is uncertain, so the t value widens the interval: the
+    // degrees of freedom are Welch's, which suits periods of unequal length and spread.
+    // (Up to 2026-11 this was a bootstrap; its interval was too narrow for short periods.)
+    const double errBefore = pooledAhiError(before, r.ahiBefore);
+    const double errAfter = pooledAhiError(after, r.ahiAfter);
+    const double err = std::hypot(errBefore, errAfter);
+    double half = 0;
+    if (err > 0) {
+        const double df = std::pow(err, 4) / (std::pow(errBefore, 4) / (before.size() - 1)
+                                              + std::pow(errAfter, 4) / (after.size() - 1));
+        half = tCritical95(df) * err;
+    }
+    r.ciLow = change - half;
+    r.ciHigh = change + half;
 
     r.valid = true;
-    const double change = r.ahiAfter - r.ahiBefore;
+    const bool includesZero = r.ciLow <= 0 && r.ciHigh >= 0;
     r.label = (r.ciHigh < 0 && change <= -kMinAhiChange) ? ChangeLabel::Lower
             : (r.ciLow > 0 && change >= kMinAhiChange)   ? ChangeLabel::Higher
+            : (includesZero && (r.ciLow <= -kMinAhiChange || r.ciHigh >= kMinAhiChange))
+                                                         ? ChangeLabel::Unclear
                                                          : ChangeLabel::Within;
     return r;
 }

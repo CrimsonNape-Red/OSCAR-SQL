@@ -2,7 +2,7 @@
  "format_version": 1,
  "id": "f1_no_change",
  "feature": "F1",
- "description": "30 + 30 nights, AHI ~3 then ~3 after a PressureMin change. Bootstrap seeds differ between Python and C++, so only the label and pooled AHIs must match; the oracle interval is a guide.",
+ "description": "30 + 30 nights, AHI ~3 then ~3 after a PressureMin change.",
  "devices": [
   {
    "id": "cpap1",
@@ -7306,8 +7306,8 @@
   "ahi_after": 3.0333,
   "label": "within",
   "oracle_ci95_of_difference": [
-   -0.233,
-   0.433
+   -0.2386,
+   0.4481
   ]
  }
 }

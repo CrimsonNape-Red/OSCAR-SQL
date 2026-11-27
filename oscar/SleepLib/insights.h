@@ -27,10 +27,11 @@ struct NightCount {
     double hours;
 };
 
-//! \brief Outcome of comparing a prescription period with the one before it.
-enum class ChangeLabel { NoComparison, Within, Lower, Higher };
+//! \brief Outcome of comparing a prescription period with an earlier one.
+//! Unclear: no change was found, but the interval is too wide to rule one out.
+enum class ChangeLabel { NoComparison, Within, Lower, Higher, Unclear };
 
-//! \brief Pooled AHI before and after a settings change, with a bootstrap interval.
+//! \brief Pooled AHI before and after a settings change, with a 95 % interval.
 struct RxComparison {
     bool valid = false;         //!< false when either period is too short
     double ahiBefore = 0;       //!< pooled: total events / total hours
@@ -51,14 +52,22 @@ const double kMinAhiChange = 1.0;
 
 //! \brief Compares the pooled AHI of \a after with \a before.
 //!
-//! The interval comes from 1,000 bootstrap resamples of nights with a fixed \a seed, so
-//! output is deterministic and nights noisier than a Poisson count are handled. The label
-//! is Lower or Higher only when the interval excludes 0 and the change is at least
-//! kMinAhiChange; otherwise Within. No comparison when either period has fewer than
-//! \a minNights nights.
+//! The interval treats the nights of each period as a sample: the standard error of a
+//! pooled AHI comes from how far each night's events are from that AHI times its hours (a
+//! ratio estimator), and the two periods are combined as in Welch's t-test. Nights noisier
+//! than a Poisson count are handled, and short periods get the wider interval they need.
+//!
+//! The label is Lower or Higher only when the interval excludes 0 and the change is at
+//! least kMinAhiChange. Otherwise it is Unclear when the interval includes 0 and reaches
+//! kMinAhiChange on either side (a change that size can't be ruled out), and Within in all
+//! other cases. No comparison when either period has fewer than \a minNights nights.
 RxComparison compareRxPeriods(const QVector<NightCount> &before,
                               const QVector<NightCount> &after,
-                              int minNights = kRxMinNights, quint32 seed = 1);
+                              int minNights = kRxMinNights);
+
+//! \brief The two-sided 95 % point of Student's t with \a df degrees of freedom (df >= 2).
+//! A series around the normal value; within 0.01 of the tables from df = 4 up.
+double tCritical95(double df);
 
 // Covers device pressure quantization when comparing with the max setting. A fixed value
 // for now; could become a preference if a device needs a different tolerance.

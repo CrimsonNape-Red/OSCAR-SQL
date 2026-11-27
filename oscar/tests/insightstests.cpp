@@ -267,7 +267,8 @@ QString labelName(Insights::ChangeLabel label)
         {Insights::ChangeLabel::NoComparison, "no comparison"},
         {Insights::ChangeLabel::Within, "within"},
         {Insights::ChangeLabel::Lower, "lower"},
-        {Insights::ChangeLabel::Higher, "higher"}};
+        {Insights::ChangeLabel::Higher, "higher"},
+        {Insights::ChangeLabel::Unclear, "unclear"}};
     return names[label];
 }
 
@@ -283,7 +284,10 @@ void checkF1(const Scenario &sc)
     if (!c.valid) { return; }
     checkValue(sc, "ahi_before", c.ahiBefore);
     checkValue(sc, "ahi_after", c.ahiAfter);
-    QVERIFY(c.ciLow <= c.ahiAfter - c.ahiBefore && c.ahiAfter - c.ahiBefore <= c.ciHigh);
+    // The generator works the interval out with the same formula
+    const QJsonArray ci = sc.json["expected"]["oracle_ci95_of_difference"].toArray();
+    checkNear(sc, "ci95 low", c.ciLow, ci[0].toDouble(), "oracle_ci95_of_difference");
+    checkNear(sc, "ci95 high", c.ciHigh, ci[1].toDouble(), "oracle_ci95_of_difference");
 }
 
 //! \brief F2: APAP pressure-range hints.
@@ -543,6 +547,43 @@ void InsightsTests::testScenario()
 // and compares one YAML file per night with testdata/insights/output/. A missing file is
 // written instead: review those nights against the Daily view before trusting them. Delete
 // output/ to re-baseline after an intended change.
+//! \brief The settings-change interval on numbers small enough to check by hand.
+void InsightsTests::testIntervalByHand()
+{
+    // Student's t tables, two-sided 95 %
+    QVERIFY(qAbs(Insights::tCritical95(4) - 2.776) < 0.01);
+    QVERIFY(qAbs(Insights::tCritical95(10) - 2.228) < 0.001);
+    QVERIFY(qAbs(Insights::tCritical95(30) - 2.042) < 0.001);
+    QVERIFY(qAbs(Insights::tCritical95(1e9) - 1.960) < 0.001);
+
+    // Before: 2, 4, 6, 4, 4 events in 1 h nights: AHI 4, residuals -2, 0, 2, 0, 0, so the
+    // standard error is sqrt(8 / 4 / 5) = 0.632. After: always 1 event, so no error and
+    // Welch's degrees of freedom are the 4 of the first period. Interval: -3 +/- 2.776 x 0.632.
+    const QVector<Insights::NightCount> before = {{2, 1}, {4, 1}, {6, 1}, {4, 1}, {4, 1}};
+    const QVector<Insights::NightCount> flat(5, {1, 1});
+    Insights::RxComparison c = Insights::compareRxPeriods(before, flat);
+    QVERIFY(c.valid);
+    QCOMPARE(c.ahiBefore, 4.0);
+    QCOMPARE(c.ahiAfter, 1.0);
+    QVERIFY(qAbs(c.ciLow - -4.756) < 0.01);
+    QVERIFY(qAbs(c.ciHigh - -1.244) < 0.01);
+    QCOMPARE(c.label, Insights::ChangeLabel::Lower);
+
+    // Same spread, change of -0.5: the interval -2.26 to 1.26 includes 0 and passes
+    // +/- kMinAhiChange, so a change can't be ruled out
+    c = Insights::compareRxPeriods(before, QVector<Insights::NightCount>(5, {3.5, 1}));
+    QCOMPARE(c.label, Insights::ChangeLabel::Unclear);
+
+    // No spread at all: the interval is the change itself
+    c = Insights::compareRxPeriods(flat, flat);
+    QCOMPARE(c.ciLow, 0.0);
+    QCOMPARE(c.ciHigh, 0.0);
+    QCOMPARE(c.label, Insights::ChangeLabel::Within);
+
+    // One night has no spread to measure, whatever minimum is asked for
+    QVERIFY(!Insights::compareRxPeriods({{1, 1}}, flat, 1).valid);
+}
+
 void InsightsTests::testRealDataSnapshot()
 {
     const QString realDir = TESTDATA_PATH "insights/real/";

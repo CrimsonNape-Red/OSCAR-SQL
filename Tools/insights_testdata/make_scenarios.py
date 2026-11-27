@@ -113,44 +113,63 @@ def pooled(nights, kinds):
     return events, hours
 
 
-def bootstrap_diff(a, b, kinds, seed=1, reps=1000):
-    """95 % interval of pooled-AHI(b) - pooled-AHI(a), resampling nights."""
-    rng = random.Random(seed)
-    diffs = []
-    for _ in range(reps):
-        ra = [rng.choice(a) for _ in a]
-        rb = [rng.choice(b) for _ in b]
-        ea, ha = pooled(ra, kinds)
-        eb, hb = pooled(rb, kinds)
-        diffs.append(eb / hb - ea / ha)
-    diffs.sort()
-    return diffs[int(0.025 * reps)], diffs[int(0.975 * reps) - 1]
+def t_critical_95(df):
+    """Two-sided 95 % point of Student's t; the same series as Insights::tCritical95."""
+    z = 1.959964
+    return (z + (z**3 + z) / (4 * df) + (5 * z**5 + 16 * z**3 + 3 * z) / (96 * df**2)
+            + (3 * z**7 + 19 * z**5 + 17 * z**3 - 15 * z) / (384 * df**3))
+
+
+def pooled_error(nights, kinds):
+    """Standard error of the pooled AHI, with the nights as the sample (ratio estimator)."""
+    events, hours = pooled(nights, kinds)
+    squares = sum((e - events / hours * h) ** 2 for e, h in (pooled([n], kinds) for n in nights))
+    return (squares * len(nights) / (len(nights) - 1)) ** 0.5 / hours
+
+
+def interval_diff(a, b, kinds):
+    """95 % interval of pooled-AHI(b) - pooled-AHI(a): Welch's t on the two standard errors.
+    The same calculation as Insights::compareRxPeriods."""
+    ea, ha = pooled(a, kinds)
+    eb, hb = pooled(b, kinds)
+    sa, sb = pooled_error(a, kinds), pooled_error(b, kinds)
+    err = (sa * sa + sb * sb) ** 0.5
+    half = 0.0
+    if err > 0:
+        df = err**4 / (sa**4 / (len(a) - 1) + sb**4 / (len(b) - 1))
+        half = t_critical_95(df) * err
+    change = eb / hb - ea / ha
+    return change - half, change + half
 
 
 MIN_AHI_CHANGE = 1.0
 
 
 def robust_series(label, mean_a, mean_b, kinds, n_a=30, n_b=30, hours=7):
-    """Find the first seed whose bootstrap result sits well inside the wanted label."""
+    """Find the first seed whose interval sits well inside the wanted label."""
     for seed in range(1, 200):
         rng = random.Random(seed)
         a = series(rng, 0, n_a, hours, mean_a, kinds, APAP)
         b = series(rng, n_a, n_b, hours, mean_b, kinds, {**APAP, "PressureMin": 8})
-        lo, hi = bootstrap_diff(a, b, kinds)
+        lo, hi = interval_diff(a, b, kinds)
         ea, ha = pooled(a, kinds)
         eb, hb = pooled(b, kinds)
         point, margin = eb / hb - ea / ha, 0.25 * (hi - lo)
         # MIN_AHI_CHANGE mirrors Insights::kMinAhiChange: Lower/Higher also need a change
         # of at least that much. "small" is an interval clear of 0 with a change well under it.
-        ok = {"within": lo + margin < 0 < hi - margin and abs(point) < margin,
+        # "within" needs the whole interval inside +/- MIN_AHI_CHANGE; "unclear" is an interval
+        # around 0 that reaches well past it.
+        ok = {"within": lo + margin < 0 < hi - margin and abs(point) < margin
+                        and max(-lo, hi) < 0.8 * MIN_AHI_CHANGE,
+              "unclear": lo + margin < 0 < hi - margin and min(-lo, hi) > 1.2 * MIN_AHI_CHANGE,
               "small": (lo > margin or hi < -margin) and abs(point) < 0.8 * MIN_AHI_CHANGE,
               "lower": hi < -margin and point <= -1.2 * MIN_AHI_CHANGE,
               "higher": lo > margin and point >= 1.2 * MIN_AHI_CHANGE}[label]
         if ok:
             return a, b, {"ahi_before": round(ea / ha, 4), "ahi_after": round(eb / hb, 4),
                           "label": "within" if label == "small" else label,
-                          "oracle_ci95_of_difference": [round(lo, 3),
-                                                                        round(hi, 3)]}
+                          "oracle_ci95_of_difference": [round(lo, 4),
+                                                                        round(hi, 4)]}
     raise RuntimeError(f"no robust seed for {label}")
 
 
@@ -164,13 +183,15 @@ def f1():
                                ("f1_no_change", "within", 3, 3)):
         a, b, exp = robust_series(label, ma, mb, ["Obstructive", "Hypopnea"])
         out.append(scenario(sid, "F1", f"30 + 30 nights, AHI ~{ma} then ~{mb} after a "
-                            "PressureMin change. Bootstrap seeds differ between Python and C++, "
-                            "so only the label and pooled AHIs must match; the oracle interval "
-                            "is a guide.", [RESMED], a + b, exp))
+                            "PressureMin change.", [RESMED], a + b, exp))
     a, b, exp = robust_series("small", 2.0, 2.6, ["Obstructive", "Hypopnea"], n_a=60, n_b=60)
     out.append(scenario("f1_small_but_real", "F1", "60 + 60 nights, AHI ~2.0 then ~2.6: the "
                         "interval excludes 0, but the change is below the minimum AHI change, "
                         "so the label is within.", [RESMED], a + b, exp))
+    a, b, exp = robust_series("unclear", 6, 6, ["Obstructive", "Hypopnea"], n_a=5, n_b=5, hours=4)
+    out.append(scenario("f1_unclear", "F1", "5 + 5 short nights, AHI ~6 both: no change is "
+                        "found, but the interval reaches past the minimum AHI change on both "
+                        "sides, so the label is unclear, not within.", [RESMED], a + b, exp))
     rng = random.Random(7)
     a = series(rng, 0, 30, 7, 3, ["Obstructive"], APAP)
     b = series(rng, 30, 3, 7, 3, ["Obstructive"], {**APAP, "PressureMin": 8})

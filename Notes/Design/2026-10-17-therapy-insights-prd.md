@@ -203,14 +203,22 @@ are suggestions; the data-driven test in §8.1 replaces most of them.
   - Periods are the prescription periods `Statistics::updateRXChanges()` already builds
     (`RXItem`). Read them; don't modify `updateRXChanges`.
   - For each period and the one before it, the pooled AHI is total events ÷ total hours.
-  - The 95 % interval of the difference comes from a **bootstrap over nights**: 1,000
-    resamples with a fixed seed, so output is deterministic. A bootstrap handles nights being
-    noisier than a plain Poisson count (overdispersion).
+  - The 95 % interval of the difference treats the nights of each period as a sample. The
+    standard error of a pooled AHI comes from each night's residual (its events minus the
+    period's AHI × its hours), as for a ratio estimator, and the two periods are combined
+    with Welch's t. This handles nights being noisier than a plain Poisson count
+    (overdispersion) and widens the interval for short periods. It replaced a bootstrap over
+    nights (2026-11): in a simulation on real and synthetic nights the bootstrap's interval
+    held the true change 87–88 % of the time with 5 nights per period, and this one 95–96 %.
+    Nights that depend on each other still make any such interval too narrow.
   - Label: "lower" or "higher" only when the interval excludes 0 **and** the change is at
     least `Insights::kMinAhiChange` (1 event/h; added after review on !85, since long periods
-    make the interval narrow enough to flag a tiny difference). Otherwise "within" (the page
-    tags it "Small change", "a change of less than 1 events/h", when the interval
-    excludes 0), or "no comparison".
+    make the interval narrow enough to flag a tiny difference). "unclear" when the interval
+    includes 0 but reaches 1 event/h on either side: no change was found, but one that size
+    can't be ruled out (the page tags it "Can't tell"). Otherwise "within" (the page tags it
+    "Small change", "a change of less than 1 events/h", when the interval excludes 0), or
+    "no comparison". The 1 event/h limit is fixed: a limit of 20 % of the AHI was tried in
+    the simulation and confirmed "within" no more often, and 30 % only from about 90 nights.
   - A period that starts on a different device is not compared: the page marks "Device
     changed", since devices score events differently.
   - No comparison when either period has fewer days than the minimum-days pref in §6. The
@@ -218,9 +226,11 @@ are suggestions; the data-driven test in §8.1 replaces most of them.
     days, so one short period doesn't leave the next one without a verdict.
 - **Gate:** CPAP days with event data.
 - **Surface:** Insights page, "Settings changes": one row per "Changes to Device Settings"
-  period, newest first, with the changed setting marked, a verdict and the interval.
+  period, newest first, with the settings that differ from the compared period marked, a
+  verdict and the interval.
 - **Accept:** synthetic data with identical distributions → label is "within variation".
   Halving the rate across 30 + 30 nights → "lower". A period of 3 nights → no comparison.
+  5 + 5 short nights at the same rate → "unclear".
 - **Test:** `InsightsTests::testRxComparisonNoise`, `testRxComparisonRealDrop`,
   `testRxComparisonTooFewNights`.
 
@@ -271,8 +281,8 @@ are suggestions; the data-driven test in §8.1 replaces most of them.
   - (b) Median mask-off clock time and its spread.
   - (c) Median sessions per night.
 - **Gate:** CPAP. (a) appears only when first use falls inside the profile's data.
-- **Surface:** Insights page, "Usage pattern": (b) and (c). (a) is calculated and tested but
-  not shown: compliance dates are a matter of contract, not machine data (forum, 2026-11-26).
+- **Surface:** Insights page, "Usage pattern": (b) and (c). (a) stays in the code with its
+  tests, but the app neither calls nor shows it: compliance dates are a matter of contract, not machine data (forum, 2026-11-26).
 - **Accept:** `f4_medicare_just_met` (21 good nights, one exactly 4.0 h) and
   `f4_medicare_just_missed` (20).
 - **Test:** `testMedicareWindowMet`, `testMedicareWindowNotMet`.
@@ -394,7 +404,7 @@ data.
 
   Loop over the files with one data-driven QTest (`_data()` rows keyed by scenario `id`), so
   adding a scenario needs no new C++.
-- **One small test per definition branch** (listed per feature). Use fixed bootstrap seeds so
+- **One small test per definition branch** (listed per feature). Nothing in the calculations is random, so
   results are deterministic.
 - **Scenarios that real data rarely covers, so synthetic tests must:**
 
@@ -469,8 +479,8 @@ of the 7 pre-existing failures.
 
 1. ~~Should insights live in a new "Therapy Insights" section on Statistics?~~ Settled on !53
    (2026-11-24): on their own Insights page, opened from the Welcome page.
-2. Is the Medicare criterion (F4-lite a) acceptable in an international app, if it is labelled
-   as US-specific?
+2. ~~Is the Medicare criterion (F4-lite a) acceptable in an international app, if it is
+   labelled as US-specific?~~ Settled on the forum (2026-11-26): not shown at all.
 3. Would they prefer insight thresholds become preferences now, rather than in a follow-up?
 4. Is a separate "first 90 days" view wanted? This PRD deliberately doesn't build one.
 5. The scenario files encode several assumptions; see the decision table in

@@ -170,7 +170,7 @@ QWidget *settingsCard(const QList<Period> &periods, const QString &ahiText)
 {
     QVBoxLayout *col;
     Panel *c = card(InsightsPage::tr("Settings changes"), &col);
-    col->addWidget(body(InsightsPage::tr("Each row is a period on the same settings, newest first. Its %1 "
+    col->addWidget(body(InsightsPage::tr("Each row is a period with the same settings, newest first. Its %1 "
                                          "is compared with the nearest earlier period of at least %2 "
                                          "nights, allowing for normal night-to-night variation.")
                         .arg(ahiText).arg(Insights::kRxMinNights), c, Role::Ink2));
@@ -191,6 +191,15 @@ QWidget *settingsCard(const QList<Period> &periods, const QString &ahiText)
     for (int i = periods.size() - 1; i >= 0; --i) {
         const Period &p = periods[i];
         const Period *before = i > 0 ? &periods[i - 1] : nullptr;
+        // What this row is compared with: the nearest earlier period on the same device that
+        // is long enough. A short period can't be compared, so the search looks past it.
+        const Period *base = nullptr;
+        for (int j = i - 1; j >= 0 && !base && p.nights.size() >= Insights::kRxMinNights
+                            && sameDevice(periods[j].rx.machine, p.rx.machine); --j) {
+            if (periods[j].nights.size() >= Insights::kRxMinNights) base = &periods[j];
+        }
+        // The settings are marked against the same period as the verdict
+        const Period *ref = base ? base : before;
 
         auto *line = new QFrame(table);
         line->setFixedHeight(1);
@@ -200,13 +209,17 @@ QWidget *settingsCard(const QList<Period> &periods, const QString &ahiText)
         g->addWidget(bold(date(p.rx.start) + " – " + date(p.rx.end), table), r, 0);
         g->addWidget(body(QString::number(p.nights.size()), table, Role::Ink, false), r, 1);
         const QStringList now = { p.rx.mode, p.rx.pressure, p.rx.relief };
-        const QStringList then = before ? QStringList{ before->rx.mode, before->rx.pressure,
-                                                       before->rx.relief } : now;
+        const QStringList then = ref ? QStringList{ ref->rx.mode, ref->rx.pressure,
+                                                    ref->rx.relief } : now;
         for (int s = 0; s < now.size(); ++s) {
             QLabel *l = now[s] != then[s]
                         ? makeChip(now[s], Role::AccentInk, Role::AccentSoft, table)
                         : body(now[s], table, Role::Ink, false);
-            if (now[s] != then[s]) l->setToolTip(InsightsPage::tr("Changed at the start of this period"));
+            if (now[s] != then[s]) {
+                l->setToolTip(ref == before ? InsightsPage::tr("Changed at the start of this period")
+                                            : InsightsPage::tr("Different from the period this row is "
+                                                               "compared with"));
+            }
             g->addWidget(l, r, 2 + s, Qt::AlignLeft | Qt::AlignVCenter);
         }
         g->addWidget(bold(num(p.ahi, 2), table), r, 5);
@@ -229,15 +242,9 @@ QWidget *settingsCard(const QList<Period> &periods, const QString &ahiText)
             text = InsightsPage::tr("This period has %1. A comparison needs at least %2.")
                    .arg(nights(p.nights.size())).arg(Insights::kRxMinNights);
         } else {
-            // A short period can't be compared, so look past it to the nearest earlier period
-            // on the same device that is long enough
-            const Period *base = nullptr;
-            for (int j = i - 1; j >= 0 && !base && sameDevice(periods[j].rx.machine, p.rx.machine); --j) {
-                if (periods[j].nights.size() >= Insights::kRxMinNights) base = &periods[j];
-            }
             if (!base) {
-                text = InsightsPage::tr("No earlier period of at least %1 nights to compare with.")
-                       .arg(Insights::kRxMinNights);
+                text = InsightsPage::tr("No earlier period of at least %1 nights on this device to "
+                                        "compare with.").arg(Insights::kRxMinNights);
             }
             const Insights::RxComparison cmp = base ? Insights::compareRxPeriods(base->nights, p.nights)
                                                     : Insights::RxComparison();
@@ -270,6 +277,14 @@ QWidget *settingsCard(const QList<Period> &periods, const QString &ahiText)
                            .arg(ahiText, from, to);
                 }
                 break;
+            case Insights::ChangeLabel::Unclear:
+                // Nothing found, but the nights vary too much to say nothing changed
+                tag = InsightsPage::tr("Can't tell");
+                fg = Role::Warn; bg = Role::WarnSoft;
+                text = InsightsPage::tr("%1 %2 then %3: the nights vary too much to tell a change of "
+                                        "%4 events/h from normal variation.")
+                       .arg(ahiText, from, to, num(Insights::kMinAhiChange));
+                break;
             }
             if (cmp.valid) {
                 detail = InsightsPage::tr("Change %1 events/h; 95% range %2 to %3")
@@ -292,9 +307,9 @@ QWidget *settingsCard(const QList<Period> &periods, const QString &ahiText)
         texts->addWidget(body(text, v, tag.isEmpty() ? Role::Ink3 : Role::Ink));
         if (!detail.isEmpty()) {
             QLabel *d = makeLabel(detail, Theme::font(0.95), Role::Ink3, v, true);
-            d->setToolTip(InsightsPage::tr("The range comes from redrawing the nights of both periods "
-                                           "1,000 times. If it includes 0, the change is within normal "
-                                           "variation."));
+            d->setToolTip(InsightsPage::tr("The range allows for how much the nights in both periods "
+                                           "differ from each other. If it includes 0, the change "
+                                           "could be normal variation."));
             texts->addWidget(d);
         }
         vr->addLayout(texts, 1);
@@ -411,25 +426,23 @@ QWidget *usageCard(const QList<Day *> &days)
 
     QVBoxLayout *col;
     Panel *c = card(InsightsPage::tr("Usage pattern"), &col);
-    {
-        auto *g = new QGridLayout();
-        g->setVerticalSpacing(3);
-        const QList<QStringList> rows = {
-            { InsightsPage::tr("Mask usually comes off"),
-              QLocale().toString(usage.medianMaskOff, QLocale::ShortFormat) },
-            { InsightsPage::tr("Spread, middle half of nights"),
-              InsightsPage::tr("%1 min").arg(usage.maskOffSpreadMinutes) },
-            { InsightsPage::tr("Sessions a night"), QLocale().toString(usage.medianSessions) },
-        };
-        for (int r = 0; r < rows.size(); ++r) {
-            g->addWidget(body(rows[r][0], c, Role::Ink, false), r, 0);
-            QLabel *v = bold(rows[r][1], c);
-            v->setAlignment(Qt::AlignRight);
-            g->addWidget(v, r, 1);
-        }
-        g->setColumnStretch(0, 1);
-        col->addLayout(g);
+    auto *g = new QGridLayout();
+    g->setVerticalSpacing(3);
+    const QList<QStringList> rows = {
+        { InsightsPage::tr("Mask usually comes off"),
+          QLocale().toString(usage.medianMaskOff, QLocale::ShortFormat) },
+        { InsightsPage::tr("Spread, middle half of nights"),
+          InsightsPage::tr("%1 min").arg(usage.maskOffSpreadMinutes) },
+        { InsightsPage::tr("Sessions a night"), QLocale().toString(usage.medianSessions) },
+    };
+    for (int r = 0; r < rows.size(); ++r) {
+        g->addWidget(body(rows[r][0], c, Role::Ink, false), r, 0);
+        QLabel *v = bold(rows[r][1], c);
+        v->setAlignment(Qt::AlignRight);
+        g->addWidget(v, r, 1);
     }
+    g->setColumnStretch(0, 1);
+    col->addLayout(g);
     col->addStretch(1);
     return c;
 }
