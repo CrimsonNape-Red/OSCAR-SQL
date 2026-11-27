@@ -279,35 +279,36 @@ RxComparison compareRxPeriods(const QVector<NightCount> &before,
                               const QVector<NightCount> &after, int minNights)
 {
     RxComparison r;
-    minNights = qMax(minNights, 2);     // one night has no spread to measure
+    minNights = qMax(minNights, 3);     // the spread of fewer nights is too uncertain to use
     if (before.size() < minNights || after.size() < minNights) { return r; }
     r.ahiBefore = pooledAhi(before);
     r.ahiAfter = pooledAhi(after);
     const double change = r.ahiAfter - r.ahiBefore;
 
-    // How far the change could be off, from the night-to-night spread in each period. With
-    // few nights the spread itself is uncertain, so the t value widens the interval: the
-    // degrees of freedom are Welch's, which suits periods of unequal length and spread.
-    // (Up to 2026-11 this was a bootstrap; its interval was too narrow for short periods.)
-    const double errBefore = pooledAhiError(before, r.ahiBefore);
-    const double errAfter = pooledAhiError(after, r.ahiAfter);
-    const double err = std::hypot(errBefore, errAfter);
-    double half = 0;
-    if (err > 0) {
-        const double df = std::pow(err, 4) / (std::pow(errBefore, 4) / (before.size() - 1)
-                                              + std::pow(errAfter, 4) / (after.size() - 1));
-        half = tCritical95(df) * err;
-    }
-    r.ciLow = change - half;
-    r.ciHigh = change + half;
+    // 95 % limits of each period's AHI from its night-to-night spread, worked out on the log
+    // scale: an AHI can't go below 0 and its error grows with its size, so the limits reach
+    // further up than down. With few nights the spread itself is uncertain, so the t value
+    // widens them. An AHI of 0 has no spread to measure and keeps limits of 0.
+    // (Up to 2026-11 this was a bootstrap, then Welch's t on the difference; both intervals
+    // were too narrow when a short period met a long one.)
+    auto limits = [](const QVector<NightCount> &nights, double ahi, double &low, double &high) {
+        const double factor = ahi > 0 ? std::exp(tCritical95(nights.size() - 1)
+                                                 * pooledAhiError(nights, ahi) / ahi) : 1;
+        low = ahi / factor;
+        high = ahi * factor;
+    };
+    double lowBefore, highBefore, lowAfter, highAfter;
+    limits(before, r.ahiBefore, lowBefore, highBefore);
+    limits(after, r.ahiAfter, lowAfter, highAfter);
+    // The two sets of limits combine into limits of the difference (Zou and Donner's MOVER)
+    r.ciLow = change - std::hypot(r.ahiAfter - lowAfter, highBefore - r.ahiBefore);
+    r.ciHigh = change + std::hypot(highAfter - r.ahiAfter, r.ahiBefore - lowBefore);
 
     r.valid = true;
-    const bool includesZero = r.ciLow <= 0 && r.ciHigh >= 0;
-    r.label = (r.ciHigh < 0 && change <= -kMinAhiChange) ? ChangeLabel::Lower
-            : (r.ciLow > 0 && change >= kMinAhiChange)   ? ChangeLabel::Higher
-            : (includesZero && (r.ciLow <= -kMinAhiChange || r.ciHigh >= kMinAhiChange))
-                                                         ? ChangeLabel::Unclear
-                                                         : ChangeLabel::Within;
+    r.label = (r.ciLow > -kMinAhiChange && r.ciHigh < kMinAhiChange) ? ChangeLabel::Within
+            : r.ciHigh < 0 ? ChangeLabel::Lower
+            : r.ciLow > 0  ? ChangeLabel::Higher
+                           : ChangeLabel::Unclear;
     return r;
 }
 

@@ -27,8 +27,9 @@ struct NightCount {
     double hours;
 };
 
-//! \brief Outcome of comparing a prescription period with an earlier one.
-//! Unclear: no change was found, but the interval is too wide to rule one out.
+//! \brief Outcome of comparing a prescription period with an earlier one, from the 95 %
+//! interval of the difference. Within: the whole interval is inside +/- kMinAhiChange.
+//! Lower, Higher: the interval is clear of 0. Unclear: it includes 0 and reaches kMinAhiChange.
 enum class ChangeLabel { NoComparison, Within, Lower, Higher, Unclear };
 
 //! \brief Pooled AHI before and after a settings change, with a 95 % interval.
@@ -45,22 +46,20 @@ struct RxComparison {
 // (statistics.cpp has only the commented-out rxthresh = 5). Could become one.
 const int kRxMinNights = 5;
 
-// Smallest change in AHI (events/h) labelled Lower or Higher. With long periods the interval
-// is narrow enough to call a tiny difference real; this keeps such rows "Within". A fixed
-// value for now; could become a preference.
+// A difference in AHI (events/h) smaller than this either way is reported as little or no
+// change, however sure it is. A fixed value for now; could become a preference.
 const double kMinAhiChange = 1.0;
 
 //! \brief Compares the pooled AHI of \a after with \a before.
 //!
 //! The interval treats the nights of each period as a sample: the standard error of a
 //! pooled AHI comes from how far each night's events are from that AHI times its hours (a
-//! ratio estimator), and the two periods are combined as in Welch's t-test. Nights noisier
-//! than a Poisson count are handled, and short periods get the wider interval they need.
+//! ratio estimator). Each period's AHI gets t limits on the log scale, and the two are
+//! combined into limits of the difference (MOVER). Nights noisier than a Poisson count are
+//! handled, and short periods get the wider interval they need. It assumes the nights are
+//! independent and says nothing about why the AHI changed.
 //!
-//! The label is Lower or Higher only when the interval excludes 0 and the change is at
-//! least kMinAhiChange. Otherwise it is Unclear when the interval includes 0 and reaches
-//! kMinAhiChange on either side (a change that size can't be ruled out), and Within in all
-//! other cases. No comparison when either period has fewer than \a minNights nights.
+//! No comparison when either period has fewer than \a minNights nights (at least 3).
 RxComparison compareRxPeriods(const QVector<NightCount> &before,
                               const QVector<NightCount> &after,
                               int minNights = kRxMinNights);

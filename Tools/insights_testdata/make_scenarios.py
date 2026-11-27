@@ -16,6 +16,7 @@ Usage:  python3 -I make_scenarios.py [--out oscar/tests/insights_scenarios]
 
 import argparse
 import json
+import math
 import random
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -128,18 +129,17 @@ def pooled_error(nights, kinds):
 
 
 def interval_diff(a, b, kinds):
-    """95 % interval of pooled-AHI(b) - pooled-AHI(a): Welch's t on the two standard errors.
-    The same calculation as Insights::compareRxPeriods."""
-    ea, ha = pooled(a, kinds)
-    eb, hb = pooled(b, kinds)
-    sa, sb = pooled_error(a, kinds), pooled_error(b, kinds)
-    err = (sa * sa + sb * sb) ** 0.5
-    half = 0.0
-    if err > 0:
-        df = err**4 / (sa**4 / (len(a) - 1) + sb**4 / (len(b) - 1))
-        half = t_critical_95(df) * err
-    change = eb / hb - ea / ha
-    return change - half, change + half
+    """95 % interval of pooled-AHI(b) - pooled-AHI(a): t limits of each AHI on the log scale,
+    combined by MOVER. The same calculation as Insights::compareRxPeriods."""
+    def limits(nights):
+        events, hours = pooled(nights, kinds)
+        ahi = events / hours
+        factor = math.exp(t_critical_95(len(nights) - 1) * pooled_error(nights, kinds) / ahi) if ahi > 0 else 1
+        return ahi, ahi / factor, ahi * factor
+    ra, la, ua = limits(a)
+    rb, lb, ub = limits(b)
+    change = rb - ra
+    return change - math.hypot(rb - lb, ua - ra), change + math.hypot(ub - rb, ra - la)
 
 
 MIN_AHI_CHANGE = 1.0
@@ -155,14 +155,14 @@ def robust_series(label, mean_a, mean_b, kinds, n_a=30, n_b=30, hours=7):
         ea, ha = pooled(a, kinds)
         eb, hb = pooled(b, kinds)
         point, margin = eb / hb - ea / ha, 0.25 * (hi - lo)
-        # MIN_AHI_CHANGE mirrors Insights::kMinAhiChange: Lower/Higher also need a change
-        # of at least that much. "small" is an interval clear of 0 with a change well under it.
+        # MIN_AHI_CHANGE mirrors Insights::kMinAhiChange: an interval wholly inside it either
+        # way is "within". "small" is such an interval that is also clear of 0.
         # "within" needs the whole interval inside +/- MIN_AHI_CHANGE; "unclear" is an interval
         # around 0 that reaches well past it.
         ok = {"within": lo + margin < 0 < hi - margin and abs(point) < margin
                         and max(-lo, hi) < 0.8 * MIN_AHI_CHANGE,
               "unclear": lo + margin < 0 < hi - margin and min(-lo, hi) > 1.2 * MIN_AHI_CHANGE,
-              "small": (lo > margin or hi < -margin) and abs(point) < 0.8 * MIN_AHI_CHANGE,
+              "small": (lo > margin or hi < -margin) and max(-lo, hi) < 0.8 * MIN_AHI_CHANGE,
               "lower": hi < -margin and point <= -1.2 * MIN_AHI_CHANGE,
               "higher": lo > margin and point >= 1.2 * MIN_AHI_CHANGE}[label]
         if ok:

@@ -557,27 +557,36 @@ void InsightsTests::testIntervalByHand()
     QVERIFY(qAbs(Insights::tCritical95(1e9) - 1.960) < 0.001);
 
     // Before: 2, 4, 6, 4, 4 events in 1 h nights: AHI 4, residuals -2, 0, 2, 0, 0, so the
-    // standard error is sqrt(8 / 4 / 5) = 0.632. After: always 1 event, so no error and
-    // Welch's degrees of freedom are the 4 of the first period. Interval: -3 +/- 2.776 x 0.632.
+    // standard error is sqrt(8 / 4 / 5) = 0.632 and the limits are 4 / f and 4 x f with
+    // f = exp(2.776 x 0.632 / 4) = 1.551: 2.579 and 6.204. After: always 1 event, so limits
+    // of 1 and 1. Interval of the difference: -3 - (6.204 - 4) to -3 + (4 - 2.579).
     const QVector<Insights::NightCount> before = {{2, 1}, {4, 1}, {6, 1}, {4, 1}, {4, 1}};
     const QVector<Insights::NightCount> flat(5, {1, 1});
     Insights::RxComparison c = Insights::compareRxPeriods(before, flat);
     QVERIFY(c.valid);
     QCOMPARE(c.ahiBefore, 4.0);
     QCOMPARE(c.ahiAfter, 1.0);
-    QVERIFY(qAbs(c.ciLow - -4.756) < 0.01);
-    QVERIFY(qAbs(c.ciHigh - -1.244) < 0.01);
+    QVERIFY(qAbs(c.ciLow - -5.204) < 0.01);
+    QVERIFY(qAbs(c.ciHigh - -1.579) < 0.01);
     QCOMPARE(c.label, Insights::ChangeLabel::Lower);
 
-    // Same spread, change of -0.5: the interval -2.26 to 1.26 includes 0 and passes
-    // +/- kMinAhiChange, so a change can't be ruled out
+    // Same spread, change of -0.5: the interval -2.70 to 0.92 includes 0 and passes
+    // -kMinAhiChange, so a change can't be ruled out
     c = Insights::compareRxPeriods(before, QVector<Insights::NightCount>(5, {3.5, 1}));
+    QVERIFY(qAbs(c.ciLow - -2.704) < 0.01);
+    QVERIFY(qAbs(c.ciHigh - 0.921) < 0.01);
     QCOMPARE(c.label, Insights::ChangeLabel::Unclear);
 
-    // No spread at all: the interval is the change itself
+    // The other way round: the interval 1.58 to 5.20 is clear of 0
+    QCOMPARE(Insights::compareRxPeriods(flat, before).label, Insights::ChangeLabel::Higher);
+
+    // No spread at all: the interval is the change itself. A sure change of 0.5 is still
+    // inside +/- kMinAhiChange.
     c = Insights::compareRxPeriods(flat, flat);
     QCOMPARE(c.ciLow, 0.0);
     QCOMPARE(c.ciHigh, 0.0);
+    QCOMPARE(c.label, Insights::ChangeLabel::Within);
+    c = Insights::compareRxPeriods(flat, QVector<Insights::NightCount>(5, {1.5, 1}));
     QCOMPARE(c.label, Insights::ChangeLabel::Within);
 
     // One night has no spread to measure, whatever minimum is asked for
