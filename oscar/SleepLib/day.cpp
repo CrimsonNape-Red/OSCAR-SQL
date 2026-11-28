@@ -124,10 +124,15 @@ void Day::addSession(Session *s)
     auto mi = machines.find(s->type());
     if (mi != machines.end()) {
         if (mi.value() != s->machine()) {
+            // A device without a serial number is named by its folder, <loader>_<id in hex>,
+            // so the message says which device each is even then.
+            auto name = [](Machine *m) {
+                return m->serial().isEmpty() ? (m->loaderName() + "_" + m->hexid()) : m->serial();
+            };
             qDebug() << "OSCAR can't add session" << s->session()
                      << "["+QDateTime::fromSecsSinceEpoch(s->session()).toString("MMM dd, yyyy hh:mm:ss")+"]"
-                     << "from machine" << mi.value()->serial() << "to machine" << s->machine()->serial()
-                     << "to this day record, as it already contains a different machine of the same MachineType" << s->type();
+                     << "of machine" << name(s->machine()) << "to this day record, as it already contains"
+                     << "machine" << name(mi.value()) << "of the same MachineType" << s->type();
             return;
         }
     } else {
