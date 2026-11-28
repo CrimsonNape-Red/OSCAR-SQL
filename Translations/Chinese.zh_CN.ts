@@ -9115,7 +9115,7 @@ Intended for support staff and developers.</source>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2487"/>
         <source>Show the Insights page: its tab, its Welcome tile and its View menu entry. Untick to hide Insights.</source>
-        <translation type="unfinished">显示“洞察”页面：其选项卡、“欢迎使用”磁贴及“查看”菜单项。取消勾选可隐藏“洞察”。</translation>
+        <translation type="unfinished">显示“洞察”页面：其选项卡、“欢迎使用”卡片及“查看”菜单项。取消勾选可隐藏“洞察”。</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2490"/>
@@ -17100,14 +17100,14 @@ Dreem 数据必须格式化为分号分隔的 CSV 文件。请确保您的数据
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1910"/>
         <source>%n night(s) are not in OSCAR&apos;s backup of this device (%1) and will be missing after rebuilding.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>有 %n 晚不在 OSCAR 对此设备的备份（%1）中，重建后将会缺失。</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1914"/>
         <source>%n night(s) with detailed data are only in the summary data of the backup (%1). After rebuilding they will have no flow waveform, and pressure, leak and events only at low resolution.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>有 %n 晚的详细数据仅存在于备份（%1）的摘要数据中。重建后，这些夜晚将没有流量波形，压力、漏气和事件也只有低分辨率数据。</numerusform>
         </translation>
     </message>
     <message>
