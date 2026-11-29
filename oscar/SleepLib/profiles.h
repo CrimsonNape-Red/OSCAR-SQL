@@ -119,10 +119,19 @@ class Profile : public Preferences
     //! \return true once the repair is committed; false to retry on the next load
     bool repairBmcSessionEnds(qint64 profileId, ProgressDialog *progress);
 
+    //! \brief Move a legacy ClockDrift preference into one open-ended offset row in
+    //!        device_time_corrections, and save ClockDrift = 0 at once (#441)
+    void migrateLegacyClockDrift();
+
     //! \brief Rewrite the leak and percentile columns of session_summaries and daily_summaries
     //!        stored before the two tables were made consistent (#212)
     //! \return true once the repair is committed; false to retry on the next load
     bool repairSummaryStatistics(qint64 profileId, ProgressDialog *progress);
+
+    //! \brief Rewrite session_channels.count of summary-only sessions, stored as whole
+    //!        numbers before fractional counts were kept, and recalculate their days
+    //! \return true once the repair is committed; false to retry on the next load
+    bool repairSessionChannelCounts(qint64 profileId, ProgressDialog *progress);
 
     //! \brief Recalculate the SpO2 drop and pulse change flags of every session with oximetry,
     //!        using the current oximetry settings. A recording cut at the day split time is
@@ -498,6 +507,8 @@ const QString STR_IS_SplitNonCPAPSessions = "SplitNonCPAPSessions";
 const QString STR_PREF_RespiratoryEventsRepaired = "RespiratoryEventsRepaired";  ///< #335
 const QString STR_PREF_BmcSessionEndsRepaired = "BmcSessionEndsRepaired";  ///< #342
 const QString STR_PREF_SummaryStatisticsRepaired = "SummaryStatisticsRepaired";  ///< #212
+/// session_channels.count of summary-only sessions rewritten from index x hours
+const QString STR_PREF_SessionChannelCountsRepaired = "SessionChannelCountsRepaired";
 const QString STR_PREF_SpO2BaselineMigrated = "SpO2BaselineMigrated";  ///< switched to the rolling baseline
 /// Serial numbers, comma separated, of ResMed devices whose oximetry was imported with missing
 /// readings filled in and still needs rebuilding; absent until the profile has been checked

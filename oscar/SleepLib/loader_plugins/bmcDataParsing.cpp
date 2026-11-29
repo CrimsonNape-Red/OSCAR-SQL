@@ -45,6 +45,98 @@ qint16 BmcG2sPressureWaveToHundredths(qint16 raw)
 }
 
 
+QList<BmcSession*> BmcBuildTrendSessions(const BmcUsrSession& usr, bool singleLevel)
+{
+    QList<BmcSession*> sessions;
+    const QDateTime& noon = usr.StartTimestamp;
+    if (!noon.isValid())
+        return sessions;
+
+    // Stretches of use: consecutive non-zero pressure runs, as [first, end) in minutes.
+    struct Span
+    {
+        int first = 0;
+        int end = 0;
+        QList<BmcTrendRun> runs;
+    };
+    QList<Span> spans;
+    bool inUse = false;
+    for (const BmcTrendRun& run : usr.PressureTrend) {
+        // A corrupt record must not stretch a session across days (see
+        // kBmcMaxSessionDurationMinutes); the trend never runs past the next noon.
+        if (run.StartMinute + run.Minutes > kBmcMaxSessionDurationMinutes)
+            break;
+        if (run.Minutes <= 0)
+            continue;
+        if (run.Value == 0) {
+            inUse = false;
+            continue;
+        }
+        if (!inUse) {
+            Span span;
+            span.first = run.StartMinute;
+            spans.append(span);
+            inUse = true;
+        }
+        spans.last().end = run.StartMinute + run.Minutes;
+        spans.last().runs.append(run);
+    }
+
+    for (const Span& span : spans) {
+        auto* session = new BmcSession();
+        session->StartTimestamp = noon.addSecs(static_cast<qint64>(span.first) * 60);
+        session->EndTimestamp = noon.addSecs(static_cast<qint64>(span.end) * 60);
+
+        // One reading per minute, so count-based and time-weighted statistics agree.
+        for (const BmcTrendRun& run : span.runs) {
+            const int hundredths = run.Value * 50;     // half cmH2O to hundredths
+            for (int m = 0; m < run.Minutes; ++m) {
+                BmcPressureSnapshot snap;
+                snap.Timestamp = noon.addSecs(static_cast<qint64>(run.StartMinute + m) * 60);
+                snap.EpapHundredths = hundredths;
+                snap.IpapHundredths = singleLevel ? hundredths : 0;
+                session->PressureSnapshots.append(snap);
+            }
+        }
+        BmcPressureSnapshot lastPressure = session->PressureSnapshots.last();
+        lastPressure.Timestamp = session->EndTimestamp.addSecs(-1);
+        session->PressureSnapshots.append(lastPressure);
+
+        sessions.append(session);
+    }
+
+    // Each event goes to the session holding its start, or else the nearest one, which is
+    // widened so that the event lies inside it.
+    for (const BmcRespiratoryEvent& evt : usr.RespiratoryEvents) {
+        BmcSession* best = nullptr;
+        qint64 bestDistance = std::numeric_limits<qint64>::max();
+        for (BmcSession* session : sessions) {
+            qint64 distance = 0;
+            if (evt.StartTime < session->StartTimestamp)
+                distance = evt.StartTime.secsTo(session->StartTimestamp);
+            else if (evt.StartTime > session->EndTimestamp)
+                distance = session->EndTimestamp.secsTo(evt.StartTime);
+            if (distance < bestDistance) {
+                best = session;
+                bestDistance = distance;
+            }
+        }
+        if (best == nullptr)
+            break;
+        if (evt.StartTime < best->StartTimestamp)
+            best->StartTimestamp = evt.StartTime;
+        // The loader stores an event at its end and the session's last second is one
+        // before EndTimestamp.
+        const QDateTime needEnd = evt.EndTime.addSecs(1);
+        if (best->EndTimestamp < needEnd)
+            best->EndTimestamp = needEnd;
+        best->RespiratoryEvents.append(evt);
+    }
+
+    return sessions;
+}
+
+
 QDateTime BmcEncodedDate::DecodeDate(quint16 encodedDate)
 {
     int year = (encodedDate >> 9);
@@ -254,6 +346,31 @@ void BmcUsrSession::ReadHistoricSession(QDataStream* strm)
         this->RespiratoryEvents.append(evt);
     }
 
+    // Trend arrays (GitLab #445).  0x81 items are byte pairs (value, minutes) read here as
+    // little-endian uint16, so the value is the low byte; each run follows the last, from
+    // noon.  0x86 items are uint16 start minute, uint8 value, uint8 minutes.
+    int minute = 0;
+    for (const auto &msg : this->DataMessages16)
+    {
+        if (msg.MessageType != 0x81)
+            continue;
+        BmcTrendRun run;
+        run.StartMinute = minute;
+        run.Value = msg.Data & 0xFF;
+        run.Minutes = msg.Data >> 8;
+        minute += run.Minutes;
+        this->PressureTrend.append(run);
+    }
+    for (const auto &msg : this->DataMessages32)
+    {
+        if (msg.MessageType != 0x86)
+            continue;
+        BmcTrendRun run;
+        run.StartMinute = msg.Data & 0xFFFF;
+        run.Value = (msg.Data >> 16) & 0xFF;
+        run.Minutes = msg.Data >> 24;
+        this->LeakTrend.append(run);
+    }
 }
 
 
@@ -710,9 +827,17 @@ BmcDateSession BmcData::ReadDateSession(QDate aDate)
         }
     }
 
-    // If no waveform data is available, create an EVT-only session from the USR summary.
-    // This preserves respiratory event data for nights where the circular waveform buffer
-    // has been overwritten.
+    // If no waveform data is available, build the night from the USR record: nights older
+    // than the circular waveform buffer, and nights the device wrote no waveform for.  The
+    // record's pressure trend gives the mask-on times and a pressure graph (GitLab #445).
+    if (dateSession.Sessions.isEmpty() && usrDurationMinutes > 0) {
+        const bool singleLevel = foundSettings.Mode == BmcMode::CPAP ||
+                                 foundSettings.Mode == BmcMode::AutoCPAP;
+        dateSession.Sessions.append(BmcBuildTrendSessions(foundLink->UsrSession, singleLevel));
+    }
+
+    // Without a trend (none recorded, or no use in it), fall back to a session that runs from
+    // the first event, or from noon, for the USR duration.
     if (dateSession.Sessions.isEmpty() && usrDurationMinutes > 0) {
         BmcSession* evtOnly = new BmcSession();
         if (!dateSession.RespiratoryEvents.isEmpty()) {

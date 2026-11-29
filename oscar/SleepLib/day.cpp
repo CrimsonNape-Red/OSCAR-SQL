@@ -124,10 +124,15 @@ void Day::addSession(Session *s)
     auto mi = machines.find(s->type());
     if (mi != machines.end()) {
         if (mi.value() != s->machine()) {
+            // A device without a serial number is named by its folder, <loader>_<id in hex>,
+            // so the message says which device each is even then.
+            auto name = [](Machine *m) {
+                return m->serial().isEmpty() ? (m->loaderName() + "_" + m->hexid()) : m->serial();
+            };
             qDebug() << "OSCAR can't add session" << s->session()
                      << "["+QDateTime::fromSecsSinceEpoch(s->session()).toString("MMM dd, yyyy hh:mm:ss")+"]"
-                     << "from machine" << mi.value()->serial() << "to machine" << s->machine()->serial()
-                     << "to this day record, as it already contains a different machine of the same MachineType" << s->type();
+                     << "of machine" << name(s->machine()) << "to this day record, as it already contains"
+                     << "machine" << name(mi.value()) << "of the same MachineType" << s->type();
             return;
         }
     } else {
@@ -651,8 +656,11 @@ EventDataType Day::wavg(ChannelID code)
     double s0 = 0, s1 = 0, s2 = 0;
     qint64 d;
 
+    // A session that recorded nothing on the channel (none, or one a loader created and
+    // never filled, stored with all-zero summaries) is no part of the average: its 0
+    // would pull it down (GitLab #438).
     for (auto & sess : sessions) {
-        if (sess->enabled() && sess->m_wavg.contains(code)) {
+        if (sess->enabled() && sess->m_wavg.contains(code) && sess->channelHasRecordedData(code)) {
             d = sess->length();
             s0 = double(d) / 3600000.0;
 
@@ -933,7 +941,8 @@ EventDataType Day::Min(ChannelID code)
     bool first = true;
 
     for (auto & sess : sessions) {
-        if (sess->enabled() && sess->m_min.contains(code)) {
+        // A session that recorded nothing on the channel would give 0 (GitLab #438).
+        if (sess->enabled() && sess->m_min.contains(code) && sess->channelHasRecordedData(code)) {
 
             tmp = sess->Min(code);
 
@@ -1044,7 +1053,8 @@ EventDataType Day::Max(ChannelID code)
     bool first = true;
 
     for (auto & sess : sessions) {
-        if (sess->enabled() && sess->m_max.contains(code)) {
+        // A session that recorded nothing on the channel would give 0 (GitLab #438).
+        if (sess->enabled() && sess->m_max.contains(code) && sess->channelHasRecordedData(code)) {
 
             tmp = sess->Max(code);
 
@@ -1126,7 +1136,8 @@ EventDataType Day::count(ChannelID code)
             const EventDataType cnt = sess->count(code);
             total += cnt;
             // Summary-only sessions carry estimated counts (index x hours, e.g. ResMed STR),
-            // which are fractional by design and are rounded where they are stored. A
+            // which are fractional by design; session_channels keeps them fractional, while the
+            // count columns of session_summaries and daily_summaries hold them rounded. A
             // fractional count from a session with detail data is unexpected (GitLab #236).
             if (!sess->summaryOnly() && cnt != static_cast<int>(cnt)) {
                 qWarning() << "Day::count for code" << code << "session" << sess->session()

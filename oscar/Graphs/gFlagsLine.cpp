@@ -19,19 +19,29 @@
 #include "gYAxis.h"
 #include "graphtheme.h"
 
-gLabelArea::gLabelArea(Layer * layer)
+gLabelArea::gLabelArea(Layer * layer, bool unitsTooltip)
     : gSpacer(20)
 {
     m_layertype = LT_Spacer;
     m_mainlayer = layer;
+    m_unitsTooltip = unitsTooltip;
 }
 bool gLabelArea::mouseMoveEvent(QMouseEvent *event, gGraph *graph)
 {
+    bool handled = false;
     if (m_mainlayer) {
-        return m_mainlayer->mouseMoveEvent(event, graph);
+        handled = m_mainlayer->mouseMoveEvent(event, graph);
     }
 
-    return false;
+    // Like gYAxis::mouseMoveEvent(), but without its double-click scaling hint: the main
+    // layer scales its own axis and double clicking here does nothing.
+    if (m_unitsTooltip && graph && AppSetting->graphTooltips() && !graph->units().isEmpty()) {
+        const QPointF pos = event->position();
+        graph->ToolTip(graph->units(), static_cast<int>(pos.x()) + 10,
+                       static_cast<int>(pos.y()) + 10, TT_AlignLeft);
+    }
+
+    return handled;
 }
 int gLabelArea::minimumWidth()
 {

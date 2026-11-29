@@ -496,10 +496,15 @@ Daily::Daily(QWidget *parent,gGraphView * shared)
 
     // Create Timea at Pressure graph
     gGraph * TAP2;
-    graphlist[STR_GRAPH_TAP] = TAP2 = new gGraph(STR_GRAPH_TAP, GraphView, tr("Time at Pressure"), tr("Time at Pressure"), default_height);
+    // Units text in channelInfo()'s layout: the Y-axis tooltip shows all of it, the Modern
+    // card header the unit in brackets (GitLab #446)
+    const QString tapInfo = tr("Time at Pressure") + "\n" +
+                            tr("Time spent at each pressure during the part of the day shown in the graphs") +
+                            "\n(" + STR_UNIT_Minutes + ")";
+    graphlist[STR_GRAPH_TAP] = TAP2 = new gGraph(STR_GRAPH_TAP, GraphView, tr("Time at Pressure"), tapInfo, default_height);
     MinutesAtPressure * map;
     TAP2->AddLayer(map = new MinutesAtPressure());
-    TAP2->AddLayer(new gLabelArea(map),LayerLeft,gYAxis::Margin);
+    TAP2->AddLayer(new gLabelArea(map, true),LayerLeft,gYAxis::Margin);
     TAP2->AddLayer(new gXAxisPressure(),LayerBottom,gXAxisPressure::Margin);
     TAP2->setBlockSelect(true);
 

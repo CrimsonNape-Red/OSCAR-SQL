@@ -4,6 +4,91 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-11-29 - Daily: Time at Pressure graph had no Y-axis tooltip (GitLab #446)
+
+**Files:** `oscar/Graphs/gFlagsLine.cpp`, `gFlagsLine.h`, `oscar/daily.cpp`
+
+**Symptom:** Hovering over the Y-axis of most Daily graphs explains the graph and its unit;
+on Time at Pressure nothing appeared, and its unlabelled axis (minutes) was not obvious.
+
+**Root cause:** That graph draws its own Y-axis labels, so its left margin is a `gLabelArea`,
+which only forwards mouse moves to `MinutesAtPressure` (a redraw, no tooltip). Its units
+text was also just the title, so there was nothing to show.
+
+**Fix:** `gLabelArea` takes an opt-in flag to show the graph's units text as a tooltip, like
+`gYAxis` but without the double-click scaling hint (that axis has no scaling modes); only
+Time at Pressure sets it, so the Event Flags margin is unchanged. The graph's units text now
+follows `channelInfo()`'s layout (name, description, "(Minutes)"), so the Modern card header
+shows "Minutes" next to the title.
+
+---
+
+## 2026-11-28 - Legacy BMC: nights without waveform had no pressure graph and sat at the wrong time (GitLab #445)
+
+**Files:** `oscar/SleepLib/loader_plugins/bmcDataParsing.cpp`, `bmcDataParsing.h`, `bmc_loader.cpp`
+
+**Symptom:** On a G2S A20 card, one night showed only event flags, while PAP-Link showed a
+pressure graph for it. The card has no waveform packets for that night at all (the device's
+session counter shows none was written), only its USR record. The night was placed from its
+first event (03:33) for the USR duration, instead of at mask-on (22:51 to 04:48). Every night
+older than the waveform ring was imported the same way, and nights without events started at
+noon.
+
+**Root cause:** The USR historic record's trend arrays were read into `DataMessages16/32` and
+never used. Type 0x81 is a run-length pressure trend (half cmH2O, minutes from noon) that
+matches the waveform pressure on 95-99.8% of minutes on seven cards and five models; on
+bilevel it is the EPAP.
+
+**Fix:** `ReadHistoricSession()` decodes 0x81 (and 0x86 leak) into `BmcUsrSession`.
+`BmcBuildTrendSessions()` turns a night without waveform into one session per stretch of use,
+with a pressure reading per minute (EPAP only on bilevel). Events go to the session holding
+them or the nearest one, widened to fit. Without a trend the old fallback stays. The leak
+trend is not imported: it reads 15-25% above the waveform leak on every model. The shared
+no-waveform path in `setSessionWaveforms()` now creates pressure lists on first use and uses
+the snapshot gain constant (0.01, equal to the G3X gain). No loader version change, so nights
+already imported change only when re-imported.
+
+---
+
+## 2026-11-28 - Overview pressure graph: TriLevel EEPAP slices used the CPAP Pressure calc (GitLab #444)
+
+**Files:** `oscar/Graphs/gPressureChart.cpp`, `gPressureChart.h`
+
+**Symptom (from reading the code; no TriLevel data available):** On Löwenstein TriLevel days
+(`MODE_TRILEVEL_AUTO_VARIABLE_PDIFF`, BiSoft = TriLevel), the EEPAPLo, EEPAP median and EEPAP 95%
+segments were drawn in the CPAP Pressure colour, fed a bogus "CPAP min/mid/max" group in the
+header text, and were described as "Highest pressure" in the details popup.
+
+**Root cause:** The constructor never registered calc items for those three code/type pairs.
+`getCalc()` used `m_calcs[code][type]`, which on a non-const `QHash` silently inserts index 0
+(the CPAP Pressure setting item), so the slices shared that item.
+
+**Fix:** Registered `CPAP_EEPAPLo`/`ST_SETMAX` and `CPAP_EEPAP`/`ST_MID`, `ST_90P`; the header
+shows an EEPAPLo group like EPAPLo. `getCalc()` now uses `value()` and logs a warning for an
+unregistered pair instead of silently borrowing item 0. All other pairs used by `populate()`
+and `afterDraw()` were checked and are registered.
+
+---
+
+## 2026-11-28 - Overview pressure graph: APAP bar topped by max pressure setting (GitLab #443)
+
+**File:** `oscar/Graphs/gPressureChart.cpp`
+
+**Symptom:** On the Overview Pressure graph, APAP bars ended at the device's max pressure setting,
+leaving an empty segment above the 95% pressure and scaling the Y axis to the setting. No other
+auto mode shows its ceiling setting.
+
+**Root cause:** The setting slice dates back to SleepyHead. #104 replaced the bilevel/ASV ceiling
+settings (`addSlice(CPAP_IPAPHi)`) with the observed peak, but APAP uses `CPAP_PressureMax`, so
+it was not covered.
+
+**Fix:** The APAP bar is now min setting -> median -> percentile; the `CPAP_PressureMax` slice and
+its calc item are removed, and the header text reads "APAP min/med/95". The max setting is still
+shown in the tooltip and details popup via `Day::getPressureSettings()`. On summary-only days the
+APAP bar is now just the min setting.
+
+---
+
 ## 2026-11-26 - Renaming the open profile restarted OSCAR (GitLab #185)
 
 **Files:** `oscar/SleepLib/profiles.cpp/.h` (`Profiles::Rename()`, `Profile::setFolder()`, new),
@@ -10029,3 +10114,165 @@ serial number out of the serial tests.
   `ProfileImporter::importProfile()`: with the old rules the oximeter got 0 sessions and the
   position sensor 3; with the fix 2 and 1, and no "Machine ID does not match" lines.
   Not checked: an import through the GUI, a full-size profile, Linux, macOS.
+
+---
+
+## 2026-11-27 - Statistics: five calculation faults found in a review against real data
+
+**Files:** `oscar/statistics.cpp` (`firstGoodDay()`, `formatTime()`,
+`Statistics::updateRXChanges()`, `StatisticsRow::oximetryValue()`, `StatisticsRow::value()`),
+`oscar/SleepLib/profiles.cpp` (`Profile::calcWavg()`), `oscar/tests/daytests.cpp/.h`
+
+**Symptom:** A review of the Statistics page against a profile with an AirCurve 10 and a Viatom
+oximeter (every row recalculated from oscar.db and compared) found:
+1. Date Range mode: the default "Everything" column started 5/23/20, the first oximetry night,
+   instead of 2/17/20, the first CPAP night (1947 days and AHI 0.63 instead of 2043 and 0.68).
+   The same range clamped a device's First Use in Device Information.
+2. Averages on nights with both CPAP and oximetry were off: Avg Pulse 30 days 50.10 (49.77),
+   last year 55.88 (56.02); Avg SpO2 6 months 96.48 (96.41); Avg Pressure 30 days 11.42 (11.41).
+3. Average and Median Hours per Night could show a minute low (07:01 for 7 h 1.6 min).
+4. Changes to Device Settings: the first night of a settings period counted oximetry hours.
+5. "% of time above Leak Rate threshold" used a threshold that is 0 unless the Daily page has
+   set it, which it does only while "Show leak redline" is on.
+
+**Root cause:**
+1. `firstGoodDay()` returned the later of the first CPAP and first oximetry day (`qMax`).
+2. `Profile::calcWavg()` weighted each day by `day->hours()`, which covers every device used
+   that night, and `StatisticsRow::oximetryValue()` (#439) copied that weighting.
+3. `formatTime()` truncated to the minute.
+4. The branch of `updateRXChanges()` that creates a new record used `day->hours()`; the others
+   use `day->hours(MT_CPAP)`.
+5. `SC_ABOVE` read `schema::channel[code].upperThreshold()`, which `Daily` sets to the leak
+   redline or to 0.
+
+**Fix:**
+1. `qMin`.
+2. `calcWavg()` weights by `day->hours(mt)` (`day->hours()` for `MT_UNKNOWN`);
+   `oximetryValue()` weights by `day->oximetryHours()`, as its indices already did.
+3. Round to the nearest minute.
+4. `day->hours(MT_CPAP)`.
+5. For Leak, use `p_profile->cpap->leakRedline()`; a threshold of 0 or less shows "-".
+
+**Non-obvious:**
+- `calcWavg()` is also used by the Welcome page leak averages and the Overview range figures,
+  which get the same correction.
+- #438 (days without the channel still add their hours, minimum 0.00 in mixed periods) is in the
+  same function and is not touched here.
+- `testOximetryStatisticsUseOximetryNights` expected 63.33 for a pulse average, the value the
+  old weighting gives for a night of 1 h CPAP plus 1 h oximeter. Pulse was recorded for 1 h each
+  night, so it is now 65.00.
+- Finding 4 did not affect the reviewed profile: none of its settings periods starts on a night
+  with oximetry.
+- Checked: two new unit tests (weighting by device hours, rounding) and the corrected
+  expectation above; all 63 suites pass (681 passed, 7 skipped) on Linux, GCC, Qt 6.4.2. The
+  Statistics page of the reviewed profile was written out in all four report modes and every
+  row compared with figures recalculated from its oscar.db: all match, including Date Range
+  "Everything" from 2/17/20 (2043 days, AHI 0.68). Time above the leak redline is unchanged
+  for that profile, whose redline is shown. Not checked: finding 4 on real data (no settings
+  period there starts on an oximetry night), "Show leak redline" off, the printed report,
+  Windows, macOS.
+
+---
+
+## 2026-11-27 - session_channels.count stored summary-only event counts as whole numbers
+
+**Files:** `oscar/database/session_channels_repository.cpp/.h` (`SessionChannelData::count`,
+`SessionChannelsRepository::restoreSummaryOnlyCounts()` new), `oscar/SleepLib/session.cpp/.h`
+(`Session::StoreToDatabase()`, `Session::LoadFromDatabase()`, `Session::restoredEventCount()`
+new), `oscar/SleepLib/profiles.cpp/.h` (`Profile::repairSessionChannelCounts()` new,
+`STR_PREF_SessionChannelCountsRepaired`), `oscar/SleepLib/day.cpp` (comment),
+`oscar/tests/summarystatisticstests.cpp/.h`
+
+**Symptom:** For summary-only sessions (ResMed nights with STR.edf only), SQL over
+`session_channels.count` undercounted events: in the reviewed profile, 291 rows of 288 summary-only
+sessions summed to 61 events where the indices give 143. A night of five sessions at 0.1-0.2/h,
+4 events by the device's daily index, summed to 0. The same nights also had other counts after a
+restart (112 events, rounded per session) than when they were imported (143).
+
+**Root cause:** A summary-only session's count is estimated as index x hours (0.1/h over 2.8 h is
+0.28 events). `SessionChannelData::count` was an `int`, so the value was truncated, and since #287
+rounded, per session, on store; `LoadFromDatabase()` then restored it as `qRound(cph x hours)`.
+Rounding each session to a whole event loses every session under half an event.
+
+**Fix:**
+1. `SessionChannelData::count` is a `double`; the store writes `m_cnt` as it is and the load
+   reads it back with `toDouble()`. The column keeps its INTEGER declaration: SQLite stores a
+   value that is not a whole number as REAL in it, so no schema change is needed and older
+   builds still open the database.
+2. `LoadFromDatabase()` restores a summary-only count as cph x hours unrounded, through
+   `Session::restoredEventCount()`, which snaps a result within 0.01 of a whole number to it (a
+   loader that stores count / hours as the index, such as ICON, gets its whole count back).
+3. One-time repair on profile load (`Profile::repairSessionChannelCounts()`, flag
+   `SessionChannelCountsRepaired`): rewrites `session_channels.count` of summary-only sessions
+   from cph x `session_summaries.hours_used` in SQL, then recalculates the daily_summaries rows
+   of the days that have a summary-only session.
+
+**Non-obvious:**
+- The count columns of session_summaries and daily_summaries are left as #287 made them: whole
+  numbers, rounded. They are per-session and per-day totals of a kind that reads as a number of
+  events; the fractional value is kept in session_channels.
+- Sessions with detail data are untouched: their counts are whole numbers already, and the
+  repair only takes summary-only sessions with an index.
+- Effect on the reviewed profile's Statistics page: 31 more events over about 15,000 hours
+  moved the Date Range "Everything" AHI from 0.68 to 0.69, and February 2026's OA index in the
+  Monthly report from 0.24 to 0.25. Daily AHI of summary-only nights moves to what the device's
+  indices give, e.g. 2021-10-20 from 0.46 (per-session rounding) to 0.40.
+- Checked: three new unit tests (restoredEventCount, store and reload of a 0.28 count, repair of a
+  count stored as 0); all 63 suites pass (684 passed, 7 skipped) on Linux, GCC, Qt 6.4.2.
+  A copy of the reviewed profile opened with the fix: the repair rewrote 291 session_channels
+  rows and 79 daily summaries and set its flag; the summary-only AHI events in session_channels
+  went from 61 to 142.97; sessions with detail data were unchanged (same total, no fractional
+  counts); the Standard and 90 Days reports were identical to before, the others changed as
+  above. Not checked: ICON or PRS1 summary-only data, a backup restored from before the fix,
+  Windows, macOS.
+
+---
+
+## 2026-11-27 - Statistics: averages too low and minimum 0.00 when a period mixes nights with and without a channel (GitLab #438)
+
+**Files:** `oscar/SleepLib/profiles.cpp` (`Profile::calcWavg()`, `calcMin()`, `calcMax()`),
+`oscar/SleepLib/day.cpp` (`Day::wavg()`, `Day::Min()`, `Day::Max()`), `oscar/statistics.cpp`
+(`StatisticsRow::value()`), `oscar/tests/daytests.cpp/.h`
+
+**Symptom:** See #438: a Statistics column whose period mixed nights with data for a channel and
+nights without showed an average that fell as the period grew (Average Pressure 7.29 / 3.45 / 1.80
+on a test profile whose pressure never changed) and a minimum of 0.00.
+
+**Root cause:** `calcWavg()`, `calcMin()` and `calcMax()` took every day that passed
+`!day->summaryOnly() || day->hasData(code, ...)`, which a day with detail data passes whether or not
+it has the channel. Such a day added its hours to the average's divisor and 0 to the total, and
+gave `calcMin()` a 0. The same happened one level down: `Day::wavg()`, `Min()` and `Max()` took
+every session with the channel in its summaries, including a channel a loader created and never
+filled (count 0, all summaries 0), so a night mixing such a session with a real one had its average
+halved and its minimum 0.
+
+**Fix:**
+1. The three period functions leave out a day with nothing recorded on the channel
+   (`Day::channelHasRecordedData()`, #436).
+2. The three day functions leave out a session with nothing recorded on it
+   (`Session::channelHasRecordedData()`).
+3. `StatisticsRow::value()` shows "-" for a measurement row (average, minimum, maximum,
+   percentile, time over or under a threshold) when nothing was recorded on the channel in the
+   column's period, as the Oximeter section does, instead of 0.00.
+
+**Non-obvious:**
+- A channel whose samples are all zero (a night with no leak) is a recording and still counts:
+  "recorded" means samples or a non-zero summary, not non-zero values.
+- Callers checked: Statistics; Overview summary charts (`gSummaryChart`, Calc_Min/Calc_Max); range
+  figures (`rangefigures.cpp`, middle value, and its "calcMax > 0" channel test, which cannot change:
+  a left-out day only ever supplied 0); Welcome leak averages; and the day-level users (Daily
+  details, line charts, Overview graph, daily_summaries). All want the nights or sessions without
+  the channel left out. Over a night that has nothing recorded the day functions still return 0.
+- `calcAvg()` is not affected (a day without the channel adds 0 to sum and count).
+  `calcPercentile()` is not affected either: a channel never filled has no value histogram, so it
+  adds nothing.
+- `calcWavg()` weights a night by the device type's hours even when only some of its sessions
+  recorded the channel; `Day::wavg()` itself now averages over those sessions only.
+- Checked: two new unit tests (a period with a night that has the channel stored but never
+  filled and a night without it: average 10 and minimum 8 where they were 3.33 and 0, and "-" for a
+  column with neither; a night with one filled and one empty session: average 10 and minimum 8
+  where they were 5 and 0); all 63 suites pass (686 passed, 7 skipped) on Linux, GCC, Qt 6.4.2.
+  The Statistics page of a profile with an AirCurve 10 and a Viatom oximeter, written out in all
+  four report modes, is identical to before the fix: its nights without detail data are
+  summary-only and were already left out. Not checked: the #438 test profile itself, a profile
+  with two makes of CPAP, the Overview charts by eye, Windows, macOS.

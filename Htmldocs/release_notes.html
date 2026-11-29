@@ -44,7 +44,6 @@
       <li>[fix] Session and Daily leak data now reported the same way for CSV and other exports and reports</li>
       <li>[fix] Preference settings now preserved through language change or update</li>
       <li>[fix] Reduce size of screen capture files by about 50%</li>
-      <li>[fix] Dark mode on Linux did not work on Daily left sidebar</li>
       <li>[fix] Crash in auto-restart after renaming an open profile</li>
       <li>[fix] Statistics tab no longer shown if disabled</li>
       <li>[fix] BMC Legacy had mask pressure graph too high</li>
@@ -71,7 +70,19 @@
       <li>[fix] ResMed loader ignored a session recorded with the SD card out when the same night had other sessions with detailed data</li>
       <li>[fix] Statistics page no longer shows pressure and leak rows that have no data in the period shown</li>
       <li>[fix] Statistics page Oximeter section counted CPAP days as oximetry days and showed zeros when the period had no oximetry</li>
-      <li>[fix] Importing an OSCAR 1.x profile could store sessions from an oximeter or other device without a serial number under the wrong device; re-import the profile to correct it</li>    </ul>
+      <li>[fix] Importing an OSCAR 1.x profile could store sessions from an oximeter or other device without a serial number under the wrong device; re-import the profile to correct it</li>
+      <li>[fix] Statistics page Date Range report now starts at the first CPAP night by default, not at the first oximetry night</li>
+      <li>[fix] Statistics page averages on nights with both CPAP and oximetry are weighted by the hours of the device reported on</li>
+      <li>[fix] Statistics page hours per night are rounded to the nearest minute instead of cut off</li>
+      <li>[fix] Statistics page time above the leak redline no longer reads near 100% when the redline is not shown on the Daily page</li>
+      <li>[fix] Changes to Device Settings no longer counts oximetry hours on the first night of a settings period</li>
+      <li>[fix] Event counts of nights imported from summary data only (e.g. ResMed with the SD card out) are kept as estimated instead of being rounded per session, which lost events in reports; existing data is corrected on the first start</li>
+      <li>[fix] Statistics and Overview averages, minimums and maximums leave out nights (and sessions) that recorded nothing on the channel, which made averages too low and minimums 0.00; a Statistics column with no data for a row shows "-"</li>
+      <li>[fix] Overview Pressure graph no longer shows max pressure setting for APAP in the graph, so is now like all other modes</li>
+      <li>[fix] Overview Pressure graph shows the EEPAP bars for Löwenstein TriLevel nights in their own colours and labels</li>
+      <li>[fix] BMC Legacy nights with only summary data now show a pressure graph and start at the correct time (re-import to update nights already in OSCAR)</li>
+      <li>[fix] Time at Pressure graph now has an explanatory tooltip</li>
+    </ul>
   <p>
 
   <b>Changes and fixes in OSCAR v2.1.1</b>

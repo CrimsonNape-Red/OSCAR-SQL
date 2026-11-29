@@ -22,6 +22,10 @@ private slots:
     void testRecordedDataIgnoresDisabledSessions();
     void testOximetryFromAnyDevice();
     void testOximetryStatisticsUseOximetryNights();
+    void testWavgWeightsByDeviceHours();
+    void testStatisticsHoursRoundToMinute();
+    void testPeriodLeavesOutNightsWithoutChannel();
+    void testDayLeavesOutSessionsWithoutChannel();
     void testAllSummarySessions();
     void testMixedDayIsNotSummaryOnly();
     void testOximeterDoesNotCountAsDetail();

@@ -601,24 +601,35 @@ void BmcLoader::setSessionRespiratoryEvents(BmcSession* bmcSession, Session* osc
 //Given a created session, we add the BMC waveforms for the session to the OSCAR session
 void BmcLoader::setSessionWaveforms(BmcSession* bmcSession, Session* oscarSession)
 {
-    // ---- EVT-only path: pressure snapshots only, no waveform ----
+    // ---- No-waveform path: pressure readings only ----
+    // G3X fills PressureSnapshots from EVT 0x42; legacy BMC from the USR pressure trend
+    // (GitLab #445).
     if (bmcSession->Waveforms.isEmpty() && !bmcSession->PressureSnapshots.isEmpty()) {
-        const double pressureGain = PressureChannelGain();
-        auto wPressure = oscarSession->AddEventList(CPAP_Pressure, EVL_Event, pressureGain, 0.0, 0.0, 0.0, 1000);
-        auto wIPAP     = oscarSession->AddEventList(CPAP_IPAP,     EVL_Event, pressureGain, 0.0, 0.0, 0.0, 1000);
-        auto wEPAP     = oscarSession->AddEventList(CPAP_EPAP,     EVL_Event, pressureGain, 0.0, 0.0, 0.0, 1000);
+        // Snapshots are hundredths of cmH2O whatever the model family.
+        const double pressureGain = kBmcSnapshotPressureGain;
+        // Lists are made on the first reading: an empty one would be stored as a
+        // zero-count channel (a legacy bilevel night has EPAP only).
+        EventList* wPressure = nullptr;
+        EventList* wIPAP = nullptr;
+        EventList* wEPAP = nullptr;
 
         for (const BmcPressureSnapshot& snap : bmcSession->PressureSnapshots) {
             const qint64 ts = snap.Timestamp.toMSecsSinceEpoch();
             if (snap.IpapHundredths > 0) {
+                if (!wPressure) {
+                    wPressure = oscarSession->AddEventList(CPAP_Pressure, EVL_Event, pressureGain, 0.0, 0.0, 0.0, 1000);
+                    wIPAP     = oscarSession->AddEventList(CPAP_IPAP,     EVL_Event, pressureGain, 0.0, 0.0, 0.0, 1000);
+                }
                 wPressure->AddEvent(ts, static_cast<qint16>(snap.IpapHundredths));
                 wIPAP->AddEvent(ts,     static_cast<qint16>(snap.IpapHundredths));
             }
             if (snap.EpapHundredths > 0) {
+                if (!wEPAP)
+                    wEPAP = oscarSession->AddEventList(CPAP_EPAP, EVL_Event, pressureGain, 0.0, 0.0, 0.0, 1000);
                 wEPAP->AddEvent(ts, static_cast<qint16>(snap.EpapHundredths));
             }
         }
-        return; // No flow, no mask pressure, no other channels for EVT-only sessions.
+        return; // No flow, no mask pressure, no other channels without a waveform.
     }
     // ---- Normal waveform path continues below ----
 
