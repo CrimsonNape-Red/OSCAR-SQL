@@ -4,6 +4,26 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-11-28 - Overview pressure graph: TriLevel EEPAP slices used the CPAP Pressure calc (GitLab #444)
+
+**Files:** `oscar/Graphs/gPressureChart.cpp`, `gPressureChart.h`
+
+**Symptom (from reading the code; no TriLevel data available):** On Löwenstein TriLevel days
+(`MODE_TRILEVEL_AUTO_VARIABLE_PDIFF`, BiSoft = TriLevel), the EEPAPLo, EEPAP median and EEPAP 95%
+segments were drawn in the CPAP Pressure colour, fed a bogus "CPAP min/mid/max" group in the
+header text, and were described as "Highest pressure" in the details popup.
+
+**Root cause:** The constructor never registered calc items for those three code/type pairs.
+`getCalc()` used `m_calcs[code][type]`, which on a non-const `QHash` silently inserts index 0
+(the CPAP Pressure setting item), so the slices shared that item.
+
+**Fix:** Registered `CPAP_EEPAPLo`/`ST_SETMAX` and `CPAP_EEPAP`/`ST_MID`, `ST_90P`; the header
+shows an EEPAPLo group like EPAPLo. `getCalc()` now uses `value()` and logs a warning for an
+unregistered pair instead of silently borrowing item 0. All other pairs used by `populate()`
+and `afterDraw()` were checked and are registered.
+
+---
+
 ## 2026-11-28 - Overview pressure graph: APAP bar topped by max pressure setting (GitLab #443)
 
 **File:** `oscar/Graphs/gPressureChart.cpp`

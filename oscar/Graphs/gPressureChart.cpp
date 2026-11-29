@@ -25,11 +25,14 @@ gPressureChart::gPressureChart()
     addCalc(CPAP_IPAP, ST_SETMAX);
     addCalc(CPAP_EPAPLo, ST_SETMAX);
     addCalc(CPAP_IPAPHi, ST_SETMAX);
+    addCalc(CPAP_EEPAPLo, ST_SETMAX);   // Löwenstein TriLevel floor (#444)
 
     addCalc(CPAP_EPAP, ST_MID);
     addCalc(CPAP_EPAP, ST_90P);
     addCalc(CPAP_IPAP, ST_MID);
     addCalc(CPAP_IPAP, ST_90P);
+    addCalc(CPAP_EEPAP, ST_MID);
+    addCalc(CPAP_EEPAP, ST_90P);
 
     // PRS1 reports pressure adjustments instead of observed pressures on some machines
     addCalc(CPAP_PressureSet, ST_MID);
@@ -60,7 +63,15 @@ int gPressureChart::addCalc(ChannelID code, SummaryType type)
 
 SummaryCalcItem* gPressureChart::getCalc(ChannelID code, SummaryType type)
 {
-    return &calcitems[m_calcs[code][type]];
+    // value() rather than operator[]: operator[] would silently insert index 0 for a pair the
+    // constructor never registered, and that pair would then feed the CPAP Pressure item (#444).
+    const int index = m_calcs.value(code).value(type, -1);
+    if (index < 0) {
+        qWarning() << "gPressureChart: no calc registered for channel" << Qt::hex << code
+                   << Qt::dec << "type" << type << "- add it in the constructor";
+        return &calcitems[0];
+    }
+    return &calcitems[index];
 }
 
 
@@ -119,6 +130,10 @@ void gPressureChart::afterDraw(QPainter &, gGraph &graph, QRectF rect)
 
     if (getCalc(CPAP_EPAPLo)->cnt > 0) {
         presstr.append(channelRange(CPAP_EPAPLo, STR_TR_EPAPLo));
+    }
+
+    if (getCalc(CPAP_EEPAPLo)->cnt > 0) {
+        presstr.append(channelRange(CPAP_EEPAPLo, STR_TR_EEPAPLo));
     }
 
     if (getCalc(CPAP_IPAPHi)->cnt > 0) {
