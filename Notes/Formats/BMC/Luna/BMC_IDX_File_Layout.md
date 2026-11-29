@@ -33,7 +33,7 @@ Packets are read in a single pass: each 512-byte block is parsed **twice** from 
 
 | Offset | Size | Type | Field | Notes |
 |--------|------|------|-------|-------|
-| 0x007 | 6 | — | *skipped* | Unknown |
+| 0x007 | 6 | — | *skipped* | Observed on a G2S A20 (2026-11-28): 0x008–0x00A = hour, minute, second of the **last** mask-on within the entry, and 0x004–0x006 is that mask-on's date, so an entry that runs past midnight or has a morning fragment carries the next day's date. Not used by the parser |
 | 0x00D | 2 | uint16 LE | StartOffsetPacket | Waveform file packet index; byte offset = value × 0x100 |
 | 0x00F | 2 | uint16 LE | StartFileIndex | Waveform file number (0–999 → extension `.000`–`.999`) |
 | 0x011 | 2 | uint16 LE | NextOffsetPacket | Packet index of next session's start |

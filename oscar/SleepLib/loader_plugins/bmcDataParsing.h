@@ -134,14 +134,30 @@ public:
     int DurationMs = 0; ///< Device-reported breath duration in milliseconds (EVT value2)
 };
 
-/// @brief A pressure snapshot from an EVT 0x42 record.
-/// Used for EVT-only sessions where no waveform packets are present.
+/// @brief A pressure reading for a session that has no waveform packets.
+/// G3X: from an EVT 0x42 record.  Legacy BMC: one per minute of the USR pressure trend
+/// (GitLab #445).
 class BmcPressureSnapshot
 {
 public:
     QDateTime Timestamp;
     int EpapHundredths = 0; ///< EPAP in hundredths of cmH2O
     int IpapHundredths = 0; ///< IPAP in hundredths of cmH2O
+};
+
+/// Gain of BmcPressureSnapshot values: hundredths of cmH2O.
+constexpr double kBmcSnapshotPressureGain = 0.01;
+
+/// @brief One run of a legacy BMC USR trend array (GitLab #445)
+///
+/// A value held for a number of minutes.  Times count from noon of the USR session date.
+/// See Notes/Formats/BMC/Luna/BMC_Legacy_File_Formats.md, section 1.4.
+struct BmcTrendRun
+{
+    int StartMinute = 0;    ///< Minutes after noon of the session date
+    int Minutes = 0;        ///< Length of the run
+    /// 0x81 pressure trend: half cmH2O, 0 = not in use.  0x86 leak trend: about L/min.
+    int Value = 0;
 };
 
 /// @brief The longest plausible single BMC recording session, in minutes (48 hours).
@@ -166,6 +182,12 @@ public:
     /// than holding indeterminate stack data.
     int DurationMinutes = 0;
     QList<BmcRespiratoryEvent> RespiratoryEvents;
+    /// Historic records only: the 0x81 pressure trend, every run in order (including the
+    /// value-0 runs before mask-on and between uses).  Empty for the in-progress session.
+    QList<BmcTrendRun> PressureTrend;
+    /// Historic records only: the 0x86 leak trend, in order.  Not imported: it reads about
+    /// 15-25% above the waveform leak on every model checked, cause unknown (GitLab #445).
+    QList<BmcTrendRun> LeakTrend;
 
     BmcUsrSession();
     BmcUsrSession(QDataStream*, bool inProgressSession);
@@ -476,8 +498,28 @@ public:
     QList<BmcWaveformPacket> Waveforms;
     QList<BmcRespiratoryEvent> RespiratoryEvents;
     QList<BmcFlowLimitEvent> FlowLimitEvents;
-    QList<BmcPressureSnapshot> PressureSnapshots; ///< From EVT 0x42; populated for EVT-only sessions (waveLen==0).
+    QList<BmcPressureSnapshot> PressureSnapshots; ///< Only for sessions without waveform: G3X EVT 0x42, legacy USR trend.
 };
+
+/**
+ * @brief Build the sessions of a legacy BMC night that has no waveform from its USR trends
+ *
+ * Each stretch of non-zero 0x81 pressure runs becomes one session, from its first minute
+ * to the end of its last, so the night sits at the device's mask-on times rather than at
+ * its first event.  Each session gets one pressure reading per minute, plus one at its
+ * last second.  The 0x86 leak trend is left out (see BmcUsrSession::LeakTrend).
+ *
+ * Respiratory events are given to the session that contains their start.  An event
+ * outside every session (seen just after the last minute) goes to the nearest one, which
+ * is widened to hold it.
+ *
+ * @param usr              The night's USR record
+ * @param singleLevel      True for CPAP and APAP, where the trend is the one pressure and is
+ *                         stored as both IPAP and EPAP, as the waveform path does.  False
+ *                         for bilevel modes: the trend is the EPAP, and no IPAP is stored.
+ * @return New sessions, owned by the caller; empty when the trend shows no use
+ */
+QList<BmcSession*> BmcBuildTrendSessions(const BmcUsrSession& usr, bool singleLevel);
 
 class BmcDateSession
 {

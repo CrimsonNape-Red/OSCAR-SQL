@@ -4,6 +4,33 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-11-28 - Legacy BMC: nights without waveform had no pressure graph and sat at the wrong time (GitLab #445)
+
+**Files:** `oscar/SleepLib/loader_plugins/bmcDataParsing.cpp`, `bmcDataParsing.h`, `bmc_loader.cpp`
+
+**Symptom:** On a G2S A20 card, one night showed only event flags, while PAP-Link showed a
+pressure graph for it. The card has no waveform packets for that night at all (the device's
+session counter shows none was written), only its USR record. The night was placed from its
+first event (03:33) for the USR duration, instead of at mask-on (22:51 to 04:48). Every night
+older than the waveform ring was imported the same way, and nights without events started at
+noon.
+
+**Root cause:** The USR historic record's trend arrays were read into `DataMessages16/32` and
+never used. Type 0x81 is a run-length pressure trend (half cmH2O, minutes from noon) that
+matches the waveform pressure on 95-99.8% of minutes on seven cards and five models; on
+bilevel it is the EPAP.
+
+**Fix:** `ReadHistoricSession()` decodes 0x81 (and 0x86 leak) into `BmcUsrSession`.
+`BmcBuildTrendSessions()` turns a night without waveform into one session per stretch of use,
+with a pressure reading per minute (EPAP only on bilevel). Events go to the session holding
+them or the nearest one, widened to fit. Without a trend the old fallback stays. The leak
+trend is not imported: it reads 15-25% above the waveform leak on every model. The shared
+no-waveform path in `setSessionWaveforms()` now creates pressure lists on first use and uses
+the snapshot gain constant (0.01, equal to the G3X gain). No loader version change, so nights
+already imported change only when re-imported.
+
+---
+
 ## 2026-11-28 - Overview pressure graph: TriLevel EEPAP slices used the CPAP Pressure calc (GitLab #444)
 
 **Files:** `oscar/Graphs/gPressureChart.cpp`, `gPressureChart.h`

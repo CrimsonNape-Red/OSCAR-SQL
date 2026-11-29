@@ -141,6 +141,33 @@ Element sizes depend on the array type:
 Event start time = session start + (Byte0 hours) + (Byte1 minutes).
 Event end time = start time + Byte2 seconds.
 
+#### Historic Session Trend Arrays (types 0x81, 0x82, 0x86) — 2026-11-28
+
+The loader uses 0x81 for nights without waveform (GitLab #445, below); 0x82 and 0x86 are
+decoded or documented only. All times are minutes after noon of the session date. Checked
+against the waveform packets of the same nights on seven legacy cards (G2S A20 ×2, G3 A20,
+G3 B20A, G3 B25A, E5 B25A, E5 B25A Plus330).
+
+| Type | Item | Meaning | Evidence |
+|------|------|---------|----------|
+| 0x81 | 2 bytes: value, minutes | **Pressure trend**, run-length coded: hold `value ÷ 2` cmH2O for `minutes`. Leading runs of value 0 (up to 254 min each) cover noon to mask-on; a trailing 0 run may follow | Matches the lower pressure in the waveform packets (0x04) minute by minute on 95–99.8% of minutes on every model; on the G3 B25A bilevel it is the EPAP, never the IPAP. Sum of non-zero runs = USR duration on most nights. Where IPAP is kept for bilevel nights is not known |
+| 0x82 | 4 bytes: uint16 start, uint8 (always 0), uint8 minutes | Usage in 10-minute blocks (last block shorter) | Block minutes add up to the USR duration; first start = first non-zero 0x81 minute (±1) |
+| 0x86 | 4 bytes: uint16 start, uint8 value, uint8 minutes | **Leak trend**, variable-length runs; value ≈ leak in L/min | Correlates with the waveform leak (0xC4 ÷ 10; r = 0.73–0.95) but reads high on every model: fit of waveform against trend has slope 0.71–0.87, so a run of 40 reads about 28–35 L/min in the waveform. Cause unknown (a peak rather than a mean?). **Not imported** |
+
+These arrays are the only pressure and leak record for nights that have no waveform on the
+card: nights older than the ring, and nights the device recorded no waveform for at all
+(a G2S A20 card has USR records, including events and these trends, for nights with no
+waveform packets in the middle of its ring; the waveform session counter shows no gap, so
+the device never wrote them). The vendor program draws a pressure graph for such nights,
+presumably from 0x81.
+
+Import of such nights (GitLab #445, `BmcBuildTrendSessions()`): each stretch of non-zero
+0x81 runs becomes a session at the device's mask-on times, with one pressure reading per
+minute (CPAP/APAP: pressure, IPAP and EPAP; bilevel modes: EPAP only). Events go to the
+session that holds them, or to the nearest one, widened to fit. Nights with no 0x81 use
+keep the older fallback: a session from the first event (or noon) for the USR duration.
+Leak is left out because of the 0x86 offset above.
+
 ---
 
 ## 2. IDX File
