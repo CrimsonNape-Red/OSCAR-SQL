@@ -2223,7 +2223,7 @@ The start date MUST be before the end date</source>
         <location filename="../oscar/devicetimecorrectiondialog.ui" line="175"/>
         <location filename="../oscar/devicetimecorrectiondialog.ui" line="185"/>
         <source>yyyy-MM-dd</source>
-        <translation>aaaa-MM-jj</translation>
+        <translation>dd-MM-yyyy</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.ui" line="180"/>
@@ -2669,7 +2669,7 @@ The start date MUST be before the end date</source>
         <location filename="../oscar/driftanalysisdialog.ui" line="47"/>
         <location filename="../oscar/driftanalysisdialog.ui" line="56"/>
         <source>yyyy-MM-dd</source>
-        <translation>aaaa-MM-jj</translation>
+        <translation>dd-MM-yyyy</translation>
     </message>
     <message>
         <location filename="../oscar/driftanalysisdialog.ui" line="51"/>
@@ -3399,7 +3399,7 @@ Veuillez patienter...</translation>
     <message>
         <location filename="../oscar/insightspage.cpp" line="153"/>
         <source>Last %1 days: %2 – %3</source>
-        <translation>%1 derniers jours : %2 - %3</translation>
+        <translation>%1 derniers jours : %2 – %3</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="163"/>
@@ -3460,12 +3460,12 @@ Veuillez patienter...</translation>
     <message>
         <location filename="../oscar/insightspage.cpp" line="229"/>
         <source>Device changed</source>
-        <translation>Modifications de l&apos;appareil</translation>
+        <translation>Appareil modifié</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="231"/>
         <source>New device: %1. Not compared with the previous device, which may score events differently.</source>
-        <translation>Nouvel appareil : %1. Aucune comparaison n’est effectuée avec l’appareil précédent, ce dernier pourrant évaluer les événements de manière différente.</translation>
+        <translation>Nouvel appareil : %1. Aucune comparaison n’est effectuée avec l’appareil précédent. Ce dernierpourrait évaluer les événements de manière différente.</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="234"/>
@@ -3475,7 +3475,7 @@ Veuillez patienter...</translation>
     <message>
         <location filename="../oscar/insightspage.cpp" line="236"/>
         <source>This period has %1. A comparison needs at least %2.</source>
-        <translation>Cette période comporte %1 valeurs. Une comparaison en nécessite au moins %2.</translation>
+        <translation>Cette période comporte %1. Une comparaison nécessite au moins %2.</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="245"/>
@@ -3490,7 +3490,7 @@ Veuillez patienter...</translation>
     <message>
         <location filename="../oscar/insightspage.cpp" line="251"/>
         <source>Higher</source>
-        <translation>plus haut</translation>
+        <translation>Plus haut</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="253"/>
@@ -3510,7 +3510,7 @@ Veuillez patienter...</translation>
     <message>
         <location filename="../oscar/insightspage.cpp" line="264"/>
         <source>No real change</source>
-        <translation>Pas vraiment un changement</translation>
+        <translation>Aucun changement réel</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="265"/>
@@ -3530,7 +3530,7 @@ Veuillez patienter...</translation>
     <message>
         <location filename="../oscar/insightspage.cpp" line="305"/>
         <source>Time at maximum pressure</source>
-        <translation>Durée à la pression maximale</translation>
+        <translation>Temps à la pression maximale</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="308"/>
@@ -3575,7 +3575,7 @@ Veuillez patienter...</translation>
     <message>
         <location filename="../oscar/insightspage.cpp" line="351"/>
         <source>Pressures used for less than %1 hours are left out.</source>
-        <translation>Les pressions utilisées pendant moins de %1 heure(s) sont exclues.</translation>
+        <translation>Les pressions utilisées pendant moins de %1 heure sont exclues.</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="370"/>
@@ -3605,7 +3605,7 @@ Veuillez patienter...</translation>
     <message>
         <location filename="../oscar/insightspage.cpp" line="383"/>
         <source>Summary data only</source>
-        <translation>Uniquement un résumé</translation>
+        <translation>Seulement un résumé</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="404"/>
@@ -3615,7 +3615,7 @@ Veuillez patienter...</translation>
     <message>
         <location filename="../oscar/insightspage.cpp" line="408"/>
         <source>Mask usually comes off</source>
-        <translation>Fin d'utilisation du masque au bout de (en heures)</translation>
+        <translation>Heure habituelle de fin d&apos;utilisation du masque</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="410"/>
@@ -3625,7 +3625,7 @@ Veuillez patienter...</translation>
     <message>
         <location filename="../oscar/insightspage.cpp" line="411"/>
         <source>%1 min</source>
-        <translation>%1 min</translation>
+        <translation>%1 mn</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="412"/>
@@ -3635,12 +3635,12 @@ Veuillez patienter...</translation>
     <message>
         <location filename="../oscar/insightspage.cpp" line="491"/>
         <source>Insights needs CPAP data. Import a night to see it here.</source>
-        <translation>Analyses nécessite des données de PPC. Importez au moins une nuit pour les consulter ici.</translation>
+        <translation>Analyses nécessite des données de PPC. Importez une nuit pour les consulter ici.</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="504"/>
         <source>Insights describes what happened. It doesn&apos;t tell you what to change: talk to your clinician before changing settings.</source>
-        <translation>La rubrique « Analyses » décrit ce qui s’est passé. Elle ne vous indique pas ce qu’il faut modifier : consultez votre pneumologue avant de changer les réglages.</translation>
+        <translation>La rubrique « Analyses » décrit ce qui s’est passé. Elle ne vous indique pas ce qu’il faut modifier : consultez votre pneumologue avant de toucher aux réglages.</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="507"/>
@@ -3650,7 +3650,7 @@ Veuillez patienter...</translation>
     <message>
         <location filename="../oscar/insightspage.cpp" line="511"/>
         <source>Data and habits, last %1 days</source>
-        <translation>Données et habitudes des %1 derniers jours</translation>
+        <translation>Données et habitudes, %1 derniers jours</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="516"/>
@@ -4325,7 +4325,7 @@ OSCAR redémarrera lorsque vous cliquerez sur OK.</translation>
     <message>
         <location filename="../oscar/mainwindow.ui" line="871"/>
         <source>Show Insights view</source>
-        <translation>Afficher la vue Analyses</translation>
+        <translation>Afficher la vua Analyses</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.ui" line="1018"/>
@@ -7467,7 +7467,7 @@ so Rebuild CPAP Data still restores the same nights.
 Turn this off to keep every card.</source>
         <translation>OSCAR conserve une copie de chaque carte Weinmann qu&apos;il importe, soit environ 1,6 Mo par jour.
 Une copie est supprimée lorsque les autres copies contiennent l&apos;ensemble de ses nuits ;
-ainsi, la fonction « Reconstruire les données CPAP » (Rebuild CPAP Data) permet toujours de restaurer les mêmes nuits.
+ainsi, la fonction « Reconstruire les données PPC » permet toujours de restaurer les mêmes nuits.
 Désactivez cette option pour conserver toutes les cartes.</translation>
     </message>
     <message>
@@ -7644,17 +7644,17 @@ Les percentiles plus élevés gèrent mieux les nuits passées en grande partie 
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2111"/>
         <source>SpO2 drop and pulse change flags are calculated when data is imported and are saved with it. Choose whether changes to the settings above also recalculate the data you already have.</source>
-        <translation>Les indicateurs de baisse de la SpO2 et de variation du pouls sont calculés lors de l’importation des données et sont enregistrés avec celles-ci. Vous pouvez choisir si les modifications apportées aux paramètres ci-dessus doivent également entraîner un nouveau calcul des données dont vous disposez déjà.</translation>
+        <translation>Les indicateurs de baisse de la SpO2 et de variation du pouls sont calculés lors de l’import des données et sont enregistrés avec celles-ci. Vous pouvez choisir si les modifications apportées aux paramètres ci-dessus doivent également entraîner un nouveau calcul des données dont vous disposez déjà.</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2117"/>
         <source>New data only</source>
-        <translation>Seulement des nouvelles données</translation>
+        <translation>Nouvelles données uniquement</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2120"/>
         <source>Existing data keeps the flags it has. The new settings are used for data imported from now on.</source>
-        <translation>Les données existantes conservent les indicateurs dont elles disposent. Les nouveaux paramètres ne s’appliquent qu&apos;aux données qui seront importées.</translation>
+        <translation>Les données existantes conservent les indicateurs dont elles disposent. Les nouveaux paramètres ne s’appliquent qu&apos;aux nouvelles données.</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2127"/>
@@ -7669,7 +7669,7 @@ Les percentiles plus élevés gèrent mieux les nuits passées en grande partie 
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2140"/>
         <source>Note: depending on how much oximetry data you have, recalculating may take a while.</source>
-        <translation>Remarque : En fonction de la quantité de données d’oxymétrie dont vous disposez, le recalcul peut prendre du temps.</translation>
+        <translation>Remarque : En donction de la quantité de données d’oxymétrie, le recalcul peut prendre beaucoup de temps.</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2244"/>
@@ -7699,7 +7699,7 @@ Destiné au personnel de support et aux développeurs.</translation>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2487"/>
         <source>Show the Insights page: its tab, its Welcome tile and its View menu entry. Untick to hide Insights.</source>
-        <translation>Affichez la page Analyses : son onglet, sa tuile « Bienvenue » et son entrée dans le menu « Affichage ». Décochez pour masquer l&apos;onglet &quot;Analyses&quot;.</translation>
+        <translation>Affichez la page Analyses : son onglet, sa tuile « Bienvenue » et son entrée dans le menu « Affichage ». Décochez pour masquer Analyse.</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2490"/>
@@ -7709,22 +7709,22 @@ Destiné au personnel de support et aux développeurs.</translation>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2855"/>
         <source>Daily Graph Height</source>
-        <translation>Hauteur graphique Quotidien</translation>
+        <translation>Hauteur du graphique Quotidien</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3048"/>
         <source>Default display height of Daily graphs in pixels</source>
-        <translation>Hauteur d’affichage par défaut des graphiques journaliers, en pixels</translation>
+        <translation>Hauteur en pixels par défaut du graphique Quotidien</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3067"/>
         <source>Overview Graph Height</source>
-        <translation>Hauteur du graphique Aperçu</translation>
+        <translation>Hauteur du graphique Aperçus</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3083"/>
         <source>Default display height of Overview graphs in pixels</source>
-        <translation>Hauteur d’affichage par défaut des graphiques de l&apos;onglet Aperçu, en pixels</translation>
+        <translation>Hauteur en pixels par défaut du graphique Aperçus</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3159"/>
@@ -9226,7 +9226,7 @@ Si vous utilisez des masques différents, utilisez plutôt la valeur moyenne, ce
     <message>
         <location filename="../oscar/profileselector.cpp" line="461"/>
         <source>Open</source>
-        <translation>Ouvert</translation>
+        <translation>Ouvrir</translation>
     </message>
     <message>
         <location filename="../oscar/profileselector.cpp" line="524"/>
@@ -9779,7 +9779,7 @@ Si vous utilisez des masques différents, utilisez plutôt la valeur moyenne, ce
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2854"/>
         <source>PC</source>
         <comment>Ventilator mode name (Pressure Control), not Pulse Change</comment>
-        <translatorcomment>Contrôle de Pression</translatorcomment>
+        <translatorcomment>Contrôle de la Pression</translatorcomment>
         <translation>CP</translation>
     </message>
     <message>
@@ -12527,33 +12527,33 @@ OSCAR ne connaît pas votre %1 %2 (%3).</translation>
         <translation>Médian</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/day.cpp" line="1640"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1645"/>
         <source>n/a</source>
         <translation>n/a</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/day.cpp" line="1657"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1662"/>
         <source>Fixed %1 (%2)</source>
         <translation>Fixe %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/day.cpp" line="1664"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1669"/>
         <source>EPAP %1 IPAP %2 (%3)</source>
         <translation>EPAP %1 IPAP %2 (%3)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/day.cpp" line="1678"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1683"/>
         <source>Min EEPAP %1 Max EEPAP %2 PDIFF %3-%4 (%5)</source>
         <translation>Min EEPAP %1 Max EEPAP %2 PDIFF %3-%4 (%5)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/day.cpp" line="1683"/>
-        <location filename="../oscar/SleepLib/day.cpp" line="1704"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1688"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1709"/>
         <source>EPAP %1 PS %2-%3 (%4)</source>
         <translation>EPAP %1 PS %2-%3 (%4)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/day.cpp" line="1697"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1702"/>
         <source>EPAP %1-%2 PS %3-%4 (%5)</source>
         <translation>EPAP %1-%2 PS %3-%4 (%5)</translation>
     </message>
@@ -13246,7 +13246,7 @@ Début : %2</translation>
         <translation>Arrêt automatique de l&apos;appareil</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/day.cpp" line="1668"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1673"/>
         <source>PS %1 over %2-%3 (%4)</source>
         <translation>PS %1 sur %2-%3 (%4)</translation>
     </message>
@@ -13473,7 +13473,7 @@ Début : %2
         <translation>Durée d&apos;inspiration par rapport à la durée d&apos;expiration, exprimée en pourcentage</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/day.cpp" line="1588"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1593"/>
         <source>varies</source>
         <translation>varie</translation>
     </message>
@@ -14127,8 +14127,8 @@ TTIA : %1</translation>
         <translation>% Index de performance</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/day.cpp" line="1673"/>
-        <location filename="../oscar/SleepLib/day.cpp" line="1687"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1678"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1692"/>
         <source>Min EPAP %1 Max IPAP %2 PS %3-%4 (%5)</source>
         <translation>EPAP mini %1 IPAP maxi %2 PS %3-%4 (%5)</translation>
     </message>
@@ -14671,8 +14671,8 @@ TTIA : %1</translation>
         <translation>Arrêt en cours</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/day.cpp" line="1539"/>
-        <location filename="../oscar/SleepLib/day.cpp" line="1563"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1544"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1568"/>
         <source>ERROR:NOT AVAILABLE</source>
         <translation>ERREUR : NON DISPONIBLE</translation>
     </message>
@@ -15120,7 +15120,7 @@ Démarrage de l&apos;import...</translation>
         <translation>La migration depuis ce répertoire est impossible :</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/day.cpp" line="1660"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1665"/>
         <source>Min %1 Max %2 (%3)</source>
         <translation>Mini %1 Maxi %2 (%3)</translation>
     </message>
@@ -16072,13 +16072,13 @@ Les données Dreem doivent être formatées en tant que fichier CSV délimité p
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1873"/>
         <source>OSCAR&apos;s backup of this device holds the nights from %1 on. Older nights cannot be restored from it.</source>
-        <translation>La sauvegarde de cet appareil effectuée par OSCAR ne contient les nuits qu&apos;à partir du %1. Les nuits antérieures à cette date ne pourront pas être restaurées à partir de celle-ci.</translation>
+        <translation>La sauvegarde de cet appareil effectuée par OSCAR contient les nuits à partir du %1. Les nuits antérieures ne peuvent pas être restaurées à partir de celle-ci.</translation>
     </message>
     <message numerus="yes">
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1910"/>
         <source>%n night(s) are not in OSCAR&apos;s backup of this device (%1) and will be missing after rebuilding.</source>
         <translation>
-            <numerusform>%n nuit(s) ne figure pas dans la sauvegarde OSCAR de cet appareil (%1) et sera absente après la reconstruction.</numerusform>
+            <numerusform>%n nuit ne figure pas dans la sauvegarde OSCAR de cet appareil (%1) et sera absente après la reconstruction.</numerusform>
             <numerusform>%n nuits ne figurent pas dans la sauvegarde OSCAR de cet appareil (%1) et seront absentes après la reconstruction.</numerusform>
         </translation>
     </message>
@@ -16093,7 +16093,7 @@ Les données Dreem doivent être formatées en tant que fichier CSV délimité p
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1918"/>
         <source>Before rebuilding, import saved copies of the cards that hold these nights, so they are added to the backup.</source>
-        <translation>Avant de procéder à la reconstruction, importez les copies sauvegardées des cartes contenant ces nuits afin qu’elles soient intégrées à la sauvegarde.</translation>
+        <translation>Avant de procéder à la reconstruction, importez les copies sauvegardées des cartes contenant ces nuits, afin qu’elles soient intégrées à la sauvegarde.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1930"/>
