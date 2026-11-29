@@ -4,6 +4,25 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-11-28 - Overview pressure graph: APAP bar topped by max pressure setting (GitLab #443)
+
+**File:** `oscar/Graphs/gPressureChart.cpp`
+
+**Symptom:** On the Overview Pressure graph, APAP bars ended at the device's max pressure setting,
+leaving an empty segment above the 95% pressure and scaling the Y axis to the setting. No other
+auto mode shows its ceiling setting.
+
+**Root cause:** The setting slice dates back to SleepyHead. #104 replaced the bilevel/ASV ceiling
+settings (`addSlice(CPAP_IPAPHi)`) with the observed peak, but APAP uses `CPAP_PressureMax`, so
+it was not covered.
+
+**Fix:** The APAP bar is now min setting -> median -> percentile; the `CPAP_PressureMax` slice and
+its calc item are removed, and the header text reads "APAP min/med/95". The max setting is still
+shown in the tooltip and details popup via `Day::getPressureSettings()`. On summary-only days the
+APAP bar is now just the min setting.
+
+---
+
 ## 2026-11-26 - Renaming the open profile restarted OSCAR (GitLab #185)
 
 **Files:** `oscar/SleepLib/profiles.cpp/.h` (`Profiles::Rename()`, `Profile::setFolder()`, new),
