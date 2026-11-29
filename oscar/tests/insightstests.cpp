@@ -663,7 +663,9 @@ void InsightsTests::testRealDataSnapshot()
         const QJsonObject events = c["events"].toObject();
         for (auto ev = events.begin(); ev != events.end(); ++ev) {
             QVERIFY2(channelId(ev.key()), qPrintable("unknown event " + ev.key()));
-            QCOMPARE(day->count(channelId(ev.key())), EventDataType(ev.value().toInt()));
+            // Summary-only sessions have fractional counts (index x hours, since 6f683eee).
+            QVERIFY2(qAbs(day->count(channelId(ev.key())) - ev.value().toDouble()) < 0.01,
+                     qPrintable(it.key() + " " + ev.key()));
         }
     }
 
