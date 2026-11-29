@@ -1039,6 +1039,7 @@ test {
         tests/summarystatisticstests.cpp \
         tests/bmcsessionendstests.cpp \
         tests/clockdriftmigrationtests.cpp \
+        tests/profilescantests.cpp \
         tests/bmcusrsessionstests.cpp \
         tests/bmcpressurewavetests.cpp \
         tests/steadybreathingsettingstests.cpp \
@@ -1107,6 +1108,7 @@ test {
         tests/summarystatisticstests.h \
         tests/bmcsessionendstests.h \
         tests/clockdriftmigrationtests.h \
+        tests/profilescantests.h \
         tests/bmcusrsessionstests.h \
         tests/bmcpressurewavetests.h \
         tests/steadybreathingsettingstests.h \

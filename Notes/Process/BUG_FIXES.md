@@ -4,6 +4,26 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-11-29 - Leftover in-place Profile.xml handling; deleted last profile could come back (GitLab #448)
+
+**Files:** `oscar/SleepLib/profiles.cpp`, `oscar/tests/profilescantests.cpp`
+
+**Symptom:** None reported. `Profiles::Scan()` fell back to loading every folder under
+`Profiles` when the database had no profiles. That path was how early 2.x used a 1.x profile
+in place (then `Profile::Save()` deleted the 1.x `Profile.xml`). Since #201 it could only load
+leftovers: if deleting the last profile removed its row but not its folder, the profile came
+back on the next start.
+
+**Root cause:** Code from the early SQLite design, which updated 1.x data in place instead of
+importing it into a new database; #201 made the in-place route unreachable.
+
+**Fix:** `Scan()` loads only profiles listed in the database. The constructor's `Profile.xml`
+branch stays (it keeps an import source's 1.x preferences from being replaced by a database
+row of the same name), and so does the removal of a stray `Profile.xml` in `Save()`; both now
+say what they are for.
+
+---
+
 ## 2026-11-29 - Legacy clockDrift migrated again after a crash or kill (GitLab #441, MR !99)
 
 **Files:** `oscar/SleepLib/profiles.cpp`, `profiles.h`, `oscar/tests/clockdriftmigrationtests.cpp`

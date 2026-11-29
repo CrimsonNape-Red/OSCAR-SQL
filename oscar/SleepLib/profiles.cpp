@@ -125,16 +125,16 @@ Profile::Profile(QString path, bool open)
 
         OpenMachines();
 
-        // IMPORTANT: Handle migration from Profile.xml to database
-        // If Profile.xml exists, this is an old-style profile that needs migration
+        // A folder with Profile.xml is an OSCAR 1.x profile, opened as the source of an import
+        // (ProfileImporter, MigrationManager) so its preferences can be copied into the
+        // database. Open() above has read them from the XML. The database must not be read
+        // here: a row with this name is the import's destination, or another profile, and its
+        // values would replace the 1.x ones. OSCAR 2 profile folders have no Profile.xml.
         QString profileXmlPath = p_path + "Profile.xml";
         bool hasProfileXml = QFile::exists(profileXmlPath);
-        
+
         if (hasProfileXml) {
-            qDebug() << "Profile::Profile(): Profile.xml exists, XML data loaded - will migrate to database on Save()";
-            // XML data is already loaded by Open() above
-            // We'll save it to database when Save() is called, then delete Profile.xml
-            // Don't call loadExtendedDataFromDatabase() - would overwrite XML data with wrong profile
+            qDebug() << "Profile::Profile(): OSCAR 1.x profile, preferences read from Profile.xml";
         } else {
             // No Profile.xml, so this is a database-only profile
             ProfileRepository profileRepo;
@@ -209,18 +209,18 @@ bool Profile::Save(QString filename)
         
         // Save extended data to database
         if (saveExtendedDataToDatabase()) {
-            // IMPORTANT: Only delete Profile.xml from THIS profile's directory after migration
-            // Never delete from source directories during import - old OSCAR versions still need them
-            // This is safe because:
-            // 1. Import creates new directories WITHOUT Profile.xml (only machines.xml is copied)
-            // 2. Source profiles opened during import are never saved (no Save() call)
-            // 3. This only deletes Profile.xml from in-place migrations of existing profiles
+            // A 1.x profile folder is never saved: import sources are only read, OSCAR 2
+            // refuses a 1.x data folder (#201), and Profiles::Scan() loads only profiles listed
+            // in the database (#448). A Profile.xml found here is therefore a stray copy in an
+            // OSCAR 2 profile folder (left by in-place use before #201, or copied by hand). It
+            // makes the constructor read the XML instead of the database, so remove it once
+            // its values are in the database.
             QString profileXmlPath = p_path + "Profile.xml";
             if (QFile::exists(profileXmlPath)) {
                 if (QFile::remove(profileXmlPath)) {
-                    qDebug() << "Profile::Save() - Deleted Profile.xml after migrating to database";
+                    qDebug() << "Profile::Save() - Removed stray Profile.xml";
                 } else {
-                    qWarning() << "Profile::Save() - Failed to delete Profile.xml after migration";
+                    qWarning() << "Profile::Save() - Failed to remove stray Profile.xml";
                 }
             }
         }
@@ -1787,8 +1787,8 @@ int CleanupProfile(Profile *prof)
 /**
  * @brief Scan Profile directory loading user profiles
  * 
- * Database-first approach: Loads profiles from database if available,
- * falls back to directory scanning if database is empty.
+ * Loads the profiles listed in the database. A profile whose folder has gone is marked
+ * "missing" and not loaded; a folder without a database row is ignored.
  */
 void Scan()
 {
@@ -1857,53 +1857,10 @@ void Scan()
         qDebug() << "Profiles::Scan() - Loaded" << profiles.size() << "profiles from database";
         return;
     }
-    
-    // Fall back to directory scanning if database is empty
-    qDebug() << "Profiles::Scan() - Database empty, falling back to directory scan";
-    
-    QDir dir(path);
-    if (!dir.exists(path)) {
-        return;
-    }
 
-    if (!dir.isReadable()) {
-        qWarning() << "Profiles::scan(): Can't open " << path;
-        return;
-    }
-
-    dir.setFilter(QDir::Dirs | QDir::NoDotAndDotDot);
-
-    QFileInfoList list = dir.entryInfoList();
-
-    int cleanup = 0;
-
-    // Iterate through subdirectories and load profiles..
-    for (auto & fi : list) {
-        QString npath = fi.canonicalFilePath();
-        QDir profilePath(npath);
-        if (profilePath.isEmpty())  // skip any empty folders
-            continue;
-        Profile *prof = new Profile(npath);
-
-        // validate user name in profile.
-        QString dbname = prof->user->userName();
-        QString fname = QFileInfo(fi).fileName();
-        if (fname != dbname) {
-            prof->user->setUserName(fname);
-            QString message = "Profiles::scan(): " + QString("%1 %2 %3 %4").arg("Changing Profile Name").arg(dbname).arg("==>").arg(fname);
-            qDebug() << message;
-        }
-
-        profiles[fi.fileName()] = prof;
-
-        // Migrate any old settings
-        cleanup += CleanupProfile(prof);
-    }
-
-    if (cleanup > 0) {
-        qDebug() << "Profiles::scan(): Saving preferences after migration";
-        p_pref->Save();
-    }
+    // The profile list is the database's. A folder under Profiles without a row is not a
+    // profile: it is left over (a failed delete, a copy made by hand) and is not loaded (#448).
+    qDebug() << "Profiles::Scan() - No profiles in database";
 }
 
 
