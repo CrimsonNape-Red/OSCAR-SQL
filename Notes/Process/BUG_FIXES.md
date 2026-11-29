@@ -4,6 +4,25 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-11-29 - Legacy clockDrift migrated again after a crash or kill (GitLab #441, MR !99)
+
+**Files:** `oscar/SleepLib/profiles.cpp`, `profiles.h`, `oscar/tests/clockdriftmigrationtests.cpp`
+
+**Symptom:** For a profile carrying a 1.x `ClockDrift` offset, every start that did not end
+with a normal close added another open-ended `offset` row to `device_time_corrections`, so all
+session times moved by one more offset each time.
+
+**Root cause:** The migration in `Profile::LoadMachineData()` wrote the correction row at once
+but reset `ClockDrift` only in memory; the preference reached the database at
+`Profile::Save()` on close. After a crash or kill the next start read the old value again.
+
+**Fix:** The migration (moved unchanged into `Profile::migrateLegacyClockDrift()`) saves
+`ClockDrift = 0` to the database, category `"profile"`, right after the row is created.
+Profiles already holding duplicate rows are not cleaned up. Contributed MR, reviewed and
+tested on Windows (MSVC, Qt 6.12).
+
+---
+
 ## 2026-11-29 - Daily: Time at Pressure graph had no Y-axis tooltip (GitLab #446)
 
 **Files:** `oscar/Graphs/gFlagsLine.cpp`, `gFlagsLine.h`, `oscar/daily.cpp`
