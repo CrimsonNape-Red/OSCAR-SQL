@@ -17,6 +17,7 @@
 #include <QProcess>
 #include <QDesktopServices>
 #include <QFileDialog>
+#include <QGuiApplication>
 #include <QTextStream>
 #include <QCalendarWidget>
 #include <QMenu>
@@ -33,6 +34,7 @@
 #include "treecheckdelegate.h"
 #include "tooltipcolors.h"
 #include "colorscheme.h"
+#include "uikit/theme.h"
 #include "version.h"
 
 #include <Graphs/gGraphView.h>
@@ -798,6 +800,17 @@ void PreferencesDialog::InitWaveInfo()
     }
 
     ui->waveView->setAlternatingRowColors(true);
+
+    // The Events and Waveforms lists' alternate rows: in dark mode the desktop's palette can make
+    // them a vivid accent colour (Windows uses its darkest accent shade), so they take the theme's
+    // green row tint, as Daily's Events list does. The scheme only changes when the dialog is
+    // saved, so setting it once here is enough.
+    if (Theme::isDark(QGuiApplication::palette())) {
+        const QString rowTint = QString("QAbstractItemView { alternate-background-color: %1; }")
+                                    .arg(Theme::css(Theme::Role::RowTint));
+        ui->chanView->setStyleSheet(rowTint);
+        ui->waveView->setStyleSheet(rowTint);
+    }
 
     // ui->graphView->setFirstColumnSpanned(0,daily->index(),true); // Crashes on windows.. Why do I need this again?
 
