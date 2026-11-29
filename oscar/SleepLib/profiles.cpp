@@ -1210,6 +1210,11 @@ void Profile::LoadMachineData(ProgressDialog *progress)
         qWarning() << "Profile::LoadMachineData() - Cannot check daily summaries, profile not in database";
     }
 
+    migrateLegacyClockDrift();
+}
+
+void Profile::migrateLegacyClockDrift()
+{
     // Migrate legacy clockDrift preference to a single open-ended offset row (one-time, Bug 8 fix)
     if (cpap->clockDrift() != 0) {
         Machine* cpapMach = nullptr;
@@ -1229,6 +1234,12 @@ void Profile::LoadMachineData(ProgressDialog *progress)
             migRow.reason    = "Migrated from legacy clockDrift preference";
             if (corrRepo.create(migRow) >= 0) {
                 cpap->setClockDrift(0);
+                // Save now, not at profile close: after a crash or kill the next start would
+                // still read the old value and add the offset again (#441).
+                if (!PreferencesRepository().savePreference(cpapMach->getProfileId(), "profile",
+                                                            STR_CS_ClockDrift, 0)) {
+                    qWarning() << "Profile::migrateLegacyClockDrift() - Failed to save ClockDrift";
+                }
                 Machine::reloadCorrectionsFromDb(cpapMach);
                 qDebug() << "Profile::LoadMachineData() - Migrated clockDrift" << driftMs
                          << "ms to open-ended offset row from" << earliest.toString(Qt::ISODate);

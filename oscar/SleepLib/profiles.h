@@ -119,6 +119,10 @@ class Profile : public Preferences
     //! \return true once the repair is committed; false to retry on the next load
     bool repairBmcSessionEnds(qint64 profileId, ProgressDialog *progress);
 
+    //! \brief Move a legacy ClockDrift preference into one open-ended offset row in
+    //!        device_time_corrections, and save ClockDrift = 0 at once (#441)
+    void migrateLegacyClockDrift();
+
     //! \brief Rewrite the leak and percentile columns of session_summaries and daily_summaries
     //!        stored before the two tables were made consistent (#212)
     //! \return true once the repair is committed; false to retry on the next load
