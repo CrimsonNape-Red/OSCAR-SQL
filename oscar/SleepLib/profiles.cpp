@@ -1241,7 +1241,7 @@ void Profile::migrateLegacyClockDrift()
                     qWarning() << "Profile::migrateLegacyClockDrift() - Failed to save ClockDrift";
                 }
                 Machine::reloadCorrectionsFromDb(cpapMach);
-                qDebug() << "Profile::LoadMachineData() - Migrated clockDrift" << driftMs
+                qDebug() << "Profile::migrateLegacyClockDrift() - Migrated clockDrift" << driftMs
                          << "ms to open-ended offset row from" << earliest.toString(Qt::ISODate);
             }
         }
