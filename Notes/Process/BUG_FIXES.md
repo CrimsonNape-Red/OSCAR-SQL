@@ -4,6 +4,25 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-11-29 - Daily: Time at Pressure graph had no Y-axis tooltip (GitLab #446)
+
+**Files:** `oscar/Graphs/gFlagsLine.cpp`, `gFlagsLine.h`, `oscar/daily.cpp`
+
+**Symptom:** Hovering over the Y-axis of most Daily graphs explains the graph and its unit;
+on Time at Pressure nothing appeared, and its unlabelled axis (minutes) was not obvious.
+
+**Root cause:** That graph draws its own Y-axis labels, so its left margin is a `gLabelArea`,
+which only forwards mouse moves to `MinutesAtPressure` (a redraw, no tooltip). Its units
+text was also just the title, so there was nothing to show.
+
+**Fix:** `gLabelArea` takes an opt-in flag to show the graph's units text as a tooltip, like
+`gYAxis` but without the double-click scaling hint (that axis has no scaling modes); only
+Time at Pressure sets it, so the Event Flags margin is unchanged. The graph's units text now
+follows `channelInfo()`'s layout (name, description, "(Minutes)"), so the Modern card header
+shows "Minutes" next to the title.
+
+---
+
 ## 2026-11-28 - Legacy BMC: nights without waveform had no pressure graph and sat at the wrong time (GitLab #445)
 
 **Files:** `oscar/SleepLib/loader_plugins/bmcDataParsing.cpp`, `bmcDataParsing.h`, `bmc_loader.cpp`
