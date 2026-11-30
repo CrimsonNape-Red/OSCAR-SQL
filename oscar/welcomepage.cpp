@@ -366,7 +366,7 @@ QWidget *WelcomePage::buildCardsSection(const NightSummary &night)
     head->addStretch(1);
     head->addWidget(makeLegend({ { Role::Good, tr("Better than average") },
                                  { Role::Bad, tr("Worse than average") },
-                                 { Role::Neutral, tr("Neither better nor worse") } }, section));
+                                 { Role::NeutralMark, tr("Neither better nor worse") } }, section));
     auto *gear = new IconButton(LineIcon::Settings, tr("Choose which cards to show"), section);
     connect(gear, &QAbstractButton::clicked, this, &WelcomePage::chooseCards);
     head->addWidget(gear);

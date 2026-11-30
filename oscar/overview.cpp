@@ -599,7 +599,7 @@ void Overview::styleRangeStrip()
         "QPushButton:hover, QToolButton:hover { border-color: %4; }"
         "QPushButton:pressed, QToolButton:pressed { background: %5; }")
         .arg(Theme::css(GraphTheme::outline()), Theme::css(Theme::Role::Surface), Theme::css(Theme::Role::Ink),
-             Theme::css(Theme::Role::Accent), Theme::css(Theme::Role::AccentSoft));
+             Theme::css(Theme::Role::AccentInk), Theme::css(Theme::Role::AccentSoft));
     ui->zoomButton->setStyleSheet(box);
     ui->layout->setStyleSheet(box);
     ui->graphHelp->setStyleSheet(box);
@@ -829,8 +829,8 @@ void Overview::ReloadGraphs()
     }
     if (m_dateAxis) m_dateAxis->setVisible(hasData);
 
-    // A reload keeps the same range (it follows a light/dark switch, a journal edit or an
-    // import), so the details popups stay open
+    // A reload keeps the same range (it follows a journal edit or an import), so the details
+    // popups stay open
     const QScopedValueRollback<bool> keep(m_keepDetailPopups, true);
     on_rangeCombo_activated(ui->rangeCombo->currentIndex());
 }

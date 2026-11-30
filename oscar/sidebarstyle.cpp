@@ -58,7 +58,7 @@ QString styleSheet(const QPalette &palette, bool modern)
                      " border-radius: %4px; padding: 3px 6px; }")
                  .arg(Theme::css(c.panel), Theme::css(c.text), Theme::css(c.border)).arg(smallRadius);
     sheet += QString("QLineEdit#filterBookmarks:focus { border: 1px solid %1; }")
-                 .arg(Theme::css(Theme::color(Theme::Role::Accent, palette)));
+                 .arg(Theme::css(Theme::color(Theme::Role::AccentInk, palette)));
     sheet += QString("QToolButton#filterBookmarksButton { background: transparent; border: none;"
                      " color: %1; padding: 0px 6px; }")
                  .arg(Theme::css(c.muted));

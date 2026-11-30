@@ -1093,7 +1093,7 @@ void Daily::applyModernStyles()
         "%6 { background: %1; }"
         "%7 { background: %1; color: %3; }"
         "%8 { color: %3; }")
-        .arg(surface, line, ink, ink2, Theme::css(Theme::Role::Accent), pages,
+        .arg(surface, line, ink, ink2, Theme::css(Theme::Role::AccentInk), pages,
              inPages("QTreeWidget") + ", " + inPages("QTextEdit") + ", " + inPages("QTableWidget"),
              inPages("QLabel")));
 }
@@ -3257,9 +3257,10 @@ void Daily::set_BmiUI(double user_weight_kg) {
         // And make it invisible
         ui->BMIlabel->setVisible(false);
     }
-    if (mainwin) {
-        mainwin->updateOverview();
-    }
+    // No Overview reload here: this runs on every day load (Daily::Load() → set_WeightUI()),
+    // where a reload put Overview back to its range button's dates, losing a zoom or typed
+    // dates whenever Daily loaded a day or the colour scheme changed (Daily reloads the day
+    // for the new colours). A weight edit reloads Overview itself (on_weightSpinBox_editingFinished()).
 };
 
 void Daily::set_WeightUI(double kg) {

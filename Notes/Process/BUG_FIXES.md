@@ -4,6 +4,88 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-11-29 - Overview lost its zoom on a light/dark switch or a Daily day load (GitLab #451)
+
+**Files:** `oscar/daily.cpp`, `oscar/overview.cpp` (comment only)
+
+**Symptom:** Switching between the Light and Dark looks set Overview's dates back from a zoom or
+typed dates to the range button's dates, often a much broader range. Loading a day on Daily did
+the same.
+
+**Root cause:** `Daily::set_BmiUI()` called `MainWindow::updateOverview()`, i.e.
+`Overview::ReloadGraphs()`, and it runs on every day load (`Daily::Load()` → `set_WeightUI(0)` →
+`set_BmiUI()`). The reload ends in `on_rangeCombo_activated(currentIndex)`, which sets the range
+button's dates. Since `MainWindow::applyPageThemes()` reloads Daily's day for the new colours, a
+light/dark switch triggered it too.
+
+**Fix:** no Overview reload in `set_BmiUI()`. A weight edit still reloads Overview through its own
+call in `on_weightSpinBox_editingFinished()`; the Feelings slider has its own call too.
+
+**Non-obvious:**
+- Present since early 2024 for Daily day loads; the light/dark path since the 2026-11-10 theme work.
+- Overview does not need a reload to recolour: the charts map their colours at paint time.
+- Found with temporary logging of every X-bounds set/reset and Overview reload: before the fix each
+  switch logged `Overview::ReloadGraphs` then `on_rangeCombo_activated`; after it, neither.
+- Checked: Windows, 1 month range, Light → Dark → Light by UI Automation (range kept, colours
+  change); the user confirmed with their own zoom. Not checked: macOS, Linux.
+
+---
+
+## 2026-11-29 - Welcome page, Light look: green and gray trend arrows looked the same (GitLab #450)
+
+**Files:** `oscar/uikit/theme.cpp`, `theme.h`, `metriccard.cpp`, `oscar/welcomepage.cpp`,
+`oscar/tests/themetests.cpp`
+
+**Symptom:** On the Welcome cards in the Light look, green "better" arrows could hardly be told
+from gray "neither" arrows. Dark look fine.
+
+**Root cause:** the light Good green (`#1b6b43`) and Neutral (text 38% towards the surface) are
+almost exactly as bright, about 1.2:1; on a 3 px arrow stroke the hue doesn't show.
+
+**Fix:** new role `NeutralMark` for neutral marks (trend arrows, the legend swatch): text 52%
+towards the surface in the Light look (about 1.9:1 against Good, 3:1 against the comparison box),
+plain Neutral in the Dark look. Neutral text and the Good green are unchanged (the green is the
+Oximetry Wizard's value and is also used for text).
+
+**Non-obvious:** Checked: new theme test; all suites pass; user confirmed by eye on Windows. Not
+checked: macOS, Linux.
+
+---
+
+## 2026-11-29 - macOS Light look: accent-blue icons, outlines and chips barely visible (GitLab #449)
+
+**Files:** `oscar/uikit/theme.cpp`, `theme.h`, `actiontile.cpp`, `commandbutton.cpp`,
+`collapsiblecard.cpp`, `iconbutton.cpp`, `oscar/dailycalendar.cpp`, `daily.cpp`,
+`dailytoolbar.cpp`, `overview.cpp`, `profileselectorstyle.cpp`, `sidebarstyle.cpp`,
+`oscar/tests/themetests.cpp`
+
+**Symptom:** On macOS in the Light look, the Welcome tile icons, the Profile page's button icons,
+Daily's selected-day outline and Insights' accent chips were a pale blue that was hard to see.
+
+**Root cause:** `Accent` is the palette's Highlight, which on macOS is the pale text-selection
+blue (`#a5cdff`), in Light and Dark alike. Icons and outlines used it as it is (about 1.6:1 on
+white); `AccentInk` was it darkened by 30% (about 2.7:1).
+
+**Fix:** `AccentInk` keeps the usual darker / lighter shade where that reaches 4.5:1 against the
+surface; otherwise it is the accent's own hue and saturation with the lightness moved until it
+does (macOS: about `#0057c2`). All thin lines and icons that used `Accent` (tile and button icons
+and hover borders, calendar outline, collapsible-card and icon-button focus/hover, Daily's tab
+underline, Daily and Overview toolbar hover borders, profile and bookmark filter focus borders)
+now use `AccentInk`; `Accent` stays the fill colour.
+
+**Non-obvious:**
+- A fixed OSCAR blue (the reporter's first suggestion) was not used: Windows and Linux users with
+  a non-blue accent (purple, Mint's green) would get blue ink beside their own colour on fills.
+- Lightness is moved in HSL, not with `QColor::darker()`: darker() lowers HSV value only, which
+  turns the pale macOS blue grey-blue.
+- Windows' default accent already passes, so `AccentInk` there is unchanged; icons and hover
+  borders that used `Accent` are a shade darker.
+- Checked: Windows build; new theme tests (Windows and purple accents unchanged; the macOS blue
+  reaches 4.5:1 with its hue kept; a dim dark-mode accent is lightened); all 65 suites pass.
+  Not checked: macOS, Linux, by eye on any platform.
+
+---
+
 ## 2026-11-29 - Leftover in-place Profile.xml handling; deleted last profile could come back (GitLab #448)
 
 **Files:** `oscar/SleepLib/profiles.cpp`, `oscar/tests/profilescantests.cpp`

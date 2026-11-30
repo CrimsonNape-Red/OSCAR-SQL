@@ -49,7 +49,7 @@ void DailyCalendar::paintCell(QPainter *painter, const QRect &rect, QDate date) 
 
     const qreal width = 2;
     painter->setRenderHint(QPainter::Antialiasing);
-    painter->setPen(QPen(Theme::color(Theme::Role::Accent), width));
+    painter->setPen(QPen(Theme::color(Theme::Role::AccentInk), width));
     painter->setBrush(Qt::NoBrush);
     const qreal inset = width / 2 + 1;
     painter->drawRoundedRect(QRectF(rect).adjusted(inset, inset, -inset, -inset), 4, 4);
