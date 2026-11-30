@@ -4,6 +4,30 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-11-30 - Time at Pressure graph counted disabled sessions (GitLab #463)
+
+**Files:** `oscar/Graphs/MinutesAtPressure.cpp`, `oscar/tests/minutesatpressuretests.{h,cpp}`
+
+**Symptom:** With a session disabled on the Daily page (Permissive Mode), the Time at Pressure graph
+still counted its time and showed its events. In the report, disabling the middle one of three
+sessions cut the day's therapy time from 2:48:05 to 2:05:36 while the graph's totals stayed at
+2:48:12. All devices. Split from #455.
+
+**Root cause:** `RecalcMAP::calculate()` totalled every CPAP session of the day; it checked the
+session's type but not whether it was enabled. The other graph layers skip a disabled session.
+
+**Fix:** The loop also requires `sess->enabled()`.
+
+**Non-obvious:**
+- `enabled()` is true for every session in Clinical Mode, so nothing changes there.
+- Toggling a session reloads the day (`Daily::doToggleSession()` calls `LoadDate()`), and
+  `SetDay()` clears the layer's last range, so the graph recalculates without further changes.
+- The calculation runs on a worker thread. `enabled()` reads a cached preference flag
+  (`CPAPSettings::m_clinicalMode`), not the preference hash.
+- Not checked in the GUI; the new test drives the layer directly.
+
+---
+
 ## 2026-11-30 - SEFAM: events were flagged at their start, not their end (GitLab #462, SEFAM part)
 
 **Files:** `oscar/SleepLib/loader_plugins/sefam_loader.{h,cpp}`, `oscar/tests/sefamtests.{h,cpp}`,

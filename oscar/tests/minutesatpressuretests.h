@@ -31,6 +31,7 @@ class MinutesAtPressureTests : public QObject
 private slots:
     void initTestCase();
     void testSynchronousTotals();
+    void testDisabledSessionNotCounted();
     void testNewestRangeWins();
     void testSetDayStopsCalculation();
     void testCloneHasNoCalculation();

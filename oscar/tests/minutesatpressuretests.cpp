@@ -3,7 +3,8 @@
  * Tests the background recalculation of the Time at Pressure graph layer
  * (MinutesAtPressure / RecalcMAP): the totals themselves, that a calculation replaced by a
  * newer one never overwrites the newer totals, and that changing the day, cloning the layer
- * and destroying it are safe while a calculation is under way (#276).
+ * and destroying it are safe while a calculation is under way (#276). Also tests that a
+ * disabled session is left out of the totals (#463).
  *
  * The layer is driven through startRecalc(), which needs no graph or graph view.
  *
@@ -166,6 +167,67 @@ void MinutesAtPressureTests::testSynchronousTotals()
         if ((i != kLowBucket) && (i != kHighBucket)) QCOMPARE(result[i], 0);
     }
     QCOMPARE(layer.ipap.numEvents.value(CPAP_Obstructive), 2);
+}
+
+void MinutesAtPressureTests::testDisabledSessionNotCounted()
+{
+    // One day with two sessions: ten minutes at 10.0 cmH2O, then ten minutes at 12.0 cmH2O.
+    // Each has one obstructive apnea.
+    const QDate date(2026, 10, 5);
+    const qint64 start = QDateTime(date, QTime(23, 0)).toMSecsSinceEpoch();
+    const int seconds = 10 * 60;
+    const auto addSession = [&](qint64 begin, EventStoreType raw) {
+        Session *sess = new Session(m_machine, static_cast<SessionID>(begin / 1000L));
+        EventList *pressure = sess->AddEventList(CPAP_Pressure, EVL_Event, kGain);
+        for (int i = 0; i < seconds; ++i) {
+            pressure->AddEvent(begin + i * 1000LL, raw);
+        }
+        EventList *oa = sess->AddEventList(CPAP_Obstructive, EVL_Event);
+        oa->AddEvent(begin + 5 * 60000LL, 12);
+        sess->really_set_first(begin);
+        sess->really_set_last(begin + (seconds - 1) * 1000LL);
+        sess->SetChanged(true);
+        sess->UpdateSummaries();
+        return m_machine->AddSession(sess) ? sess : nullptr;
+    };
+    Session *low = addSession(start, kLowRaw);
+    Session *high = addSession(start + 30 * 60000LL, kHighRaw);
+    QVERIFY(low != nullptr);
+    QVERIFY(high != nullptr);
+    Day *day = p_profile->GetDay(date, MT_CPAP);
+    QVERIFY(day != nullptr);
+    QCOMPARE(day->sessions.size(), 2);
+
+    // Time is counted between pressure samples, so a session of n samples gives n - 1 seconds.
+    const int sessionMs = (seconds - 1) * 1000;
+    const qint64 end = start + kHourMs;
+    const auto totals = [&]() {
+        MinutesAtPressure layer;
+        layer.SetDay(day);
+        layer.startRecalc(start, end, nullptr, true);
+        return qMakePair(times(layer), layer.ipap.numEvents.value(CPAP_Obstructive));
+    };
+
+    // Both sessions enabled: both pressures and both apneas are counted.
+    p_profile->cpap->setClinicalMode(false);        // Permissive Mode: disabling takes effect
+    auto both = totals();
+    QCOMPARE(both.first[kLowBucket], sessionMs);
+    QCOMPARE(both.first[kHighBucket], sessionMs);
+    QCOMPARE(both.second, 2);
+
+    // The second session disabled: its time and its apnea are gone, as on the other graphs.
+    high->setEnabled(false);
+    auto one = totals();
+    QCOMPARE(one.first[kLowBucket], sessionMs);
+    QCOMPARE(one.first[kHighBucket], 0);
+    QCOMPARE(one.second, 1);
+
+    // Clinical Mode shows every session, disabled or not.
+    p_profile->cpap->setClinicalMode(true);
+    QCOMPARE(totals(), both);
+
+    p_profile->cpap->setClinicalMode(false);
+    high->setEnabled(true);
 }
 
 void MinutesAtPressureTests::testNewestRangeWins()

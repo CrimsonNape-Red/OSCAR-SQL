@@ -599,7 +599,10 @@ bool RecalcMAP::calculate()
 
     for ( int idx=0; idx<sessions.size() ; idx++ ) {
         auto & sess = sessions[idx];
-        if (sess->type() == MT_CPAP) {
+        // A session the user disabled on the Daily page is left out, as on the other graphs
+        // (#463): its time and its events used to be counted here all the same.  enabled()
+        // is true for every session in Clinical Mode.
+        if (sess->type() == MT_CPAP && sess->enabled()) {
             IPAP.updateBucketsPerPressure(sess);
             EPAP.updateBucketsPerPressure(sess);
             IPAP.eventLists = sess->eventlist.value(ipapcode);
