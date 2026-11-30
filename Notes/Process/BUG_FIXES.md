@@ -4,6 +4,87 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-11-30 - Day hours cache not cleared when a session is removed (GitLab #458)
+
+**Files:** `oscar/SleepLib/day.{h,cpp}`, `oscar/SleepLib/machine.{h,cpp}`,
+`oscar/tests/daytests.{h,cpp}`
+
+**Symptom:** None reported. After a session was taken out of a day, the day's hours (and anything
+divided by them: AHI, indices, Time used) could still count it.
+
+**Root cause:** `Day::hours()` and `Day::hours(MachineType)` cache their result until
+`Day::invalidate()`. `Day::addSession()` and `Session::setEnabled()` invalidate, but
+`Day::removeSession()` and `Machine::unlinkSession()` (used by `Session::Destroy()`) removed the
+session from `Day::sessions` without doing so.
+
+**Fix:** Both call `invalidate()` on each day they actually take the session out of.
+
+**Non-obvious:**
+- Found while checking #456 (closed, no action). Loader re-imports were not affected in practice:
+  adding the replacement session invalidates the day again. Only a removal with nothing added back
+  showed the stale figure.
+- `Day::d_count` / `d_sum` (filled by `updateCPAPCache()`) are not read anywhere, so `invalidate()`
+  still only clears the hours.
+
+---
+
+## 2026-11-29 - Overview lost its zoom on a Modern/Classic switch (GitLab #453)
+
+**Files:** `oscar/mainwindow.cpp`
+
+**Symptom:** Switching between the Modern and Classic pages (the button by the tabs, or the
+Preferences checkbox) set Overview's dates back from a zoom or drag to the range button's dates.
+
+**Root cause:** `MainWindow::rebuildDailyPage()` deletes and recreates the Daily and Overview pages.
+The new Overview's `ReloadGraphs()` applies the saved range button
+(`p_profile->general->lastOverviewRange()`), and nothing carried over the range on screen.
+
+**Fix:** `rebuildDailyPage()` reads the old graph view's bounds (`GetXBounds()`) before deleting
+it and sets them on the new one after `ReloadGraphs()`. `gGraphView::SetXBounds()` emits
+`XBoundsChanged`, so the date boxes, nights count and statistics row follow.
+
+**Non-obvious:**
+- The vertical scroll position is not kept: card and classic graph heights differ, so the same
+  offset would land on another graph. The new page starts at the top.
+- Same family as #451 (a light/dark switch reloading Overview), which was a different path.
+- Checked: built on Windows (MSVC, Qt 6.12); the user confirmed by testing that the range is kept.
+  Not checked: Linux, macOS.
+
+---
+
+## 2026-11-29 - Overview: light bar outlines dominated narrow bars in dark mode (GitLab #452)
+
+**Files:** `oscar/Graphs/overviewbars.{h,cpp}`, `oscar/Graphs/gSummaryChart.cpp`,
+`oscar/Graphs/gSessionTimesChart.cpp`, `oscar/tests/overviewbarstests.{h,cpp}`
+
+**Symptom:** In dark mode, at ranges where each day's bar is only a few pixels wide (3 months on a
+typical window), light lines between the bars outweighed the bars themselves.
+
+**Root cause:** Modern look: `paintSegment()` outlines every bar 4 px or wider, in dark mode in the
+0xD0 grey added in 9faebc5a. On a 4–5 px bar a one-pixel light line on each side is a large share
+of the bar. Classic look: the outlines were drawn in `GraphTheme::ink(Qt::black)`, which is
+near-white in dark mode, at fractional x positions with antialiasing on, so each line smeared
+across two pixels.
+
+**Fix:**
+1. Modern: new `OverviewBars::outlineColour(bool dark, double barWidth)` fades the dark-mode
+   outline from transparent at 4 px to full at 12 px (`kDarkOutlineFull`). Light mode and
+   printing are unchanged.
+2. Classic: new `paintClassicOutlines()` draws in `classicOutlineColour()` (black in light mode,
+   the graph background in dark mode, so the lines read as seams) and snaps each rect to pixel
+   centres (`snapToPixelCentres()`), so touching bars share one sharp line.
+
+**Non-obvious:**
+- The screenshots were the Modern look; the first attempt changed only the Classic path and made
+  no visible difference. Check which look (`gGraphView::cardLook()`) is on screen first.
+- At 1 month and 2 weeks the Modern bars are over 12 px wide, so the dark-mode outline there is
+  as before.
+- Checked: built on Windows (MSVC, Qt 6.12); the user confirmed the Modern and Classic looks by
+  testing; three new unit tests, and all 65 suites pass (MSVC, Qt 6.12). Not checked: Linux,
+  macOS.
+
+---
+
 ## 2026-11-29 - Overview lost its zoom on a light/dark switch or a Daily day load (GitLab #451)
 
 **Files:** `oscar/daily.cpp`, `oscar/overview.cpp` (comment only)

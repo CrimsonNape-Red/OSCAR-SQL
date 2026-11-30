@@ -109,7 +109,8 @@ class Machine
     //!        number of sessions removed so far, for progress reporting.
     bool Purge(int secret, const std::function<void(int)> &onSessionPurged = nullptr);
 
-    //! \brief Unlink a session from any device related indexes
+    //! \brief Unlink a session from any device related indexes, clearing the cached hours of
+    //!        each day it is taken out of
     bool unlinkSession(Session * sess);
 
     bool unlinkDay(Day * day);

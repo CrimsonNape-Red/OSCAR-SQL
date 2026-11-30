@@ -123,6 +123,12 @@ void OverviewBarsTests::testOutlineColour()
     QCOMPARE(c.hslSaturationF(), 0.0f);
     QVERIFY(c.lightnessF() >= 0.75f);
     QVERIFY(c.lightnessF() <= 0.88f);
+    // Dark mode fades it out on narrow bars; light mode keeps it at every width
+    QCOMPARE(outlineColour(true, 4.0).alpha(), 0);
+    QVERIFY(outlineColour(true, 8.0).alpha() > 0);
+    QVERIFY(outlineColour(true, 8.0).alpha() < 255);
+    QCOMPARE(outlineColour(true, 12.0).alpha(), 255);
+    QCOMPARE(outlineColour(false, 4.0), QColor(Qt::black));
 }
 
 void OverviewBarsTests::testLightBarHasThinBlackOutline()
@@ -240,6 +246,39 @@ void OverviewBarsTests::testClassicSegmentSquareTop()
     // The slice colour at the left edge, brightening to the right
     QVERIFY(qAbs(qRed(img.pixel(0, 20)) - 0x40) <= 3);
     QVERIFY(qRed(img.pixel(39, 20)) > 0x70);
+}
+
+void OverviewBarsTests::testClassicOutlineColour()
+{
+    QCOMPARE(classicOutlineColour(false), QColor(Qt::black));
+}
+
+void OverviewBarsTests::testSnapToPixelCentres()
+{
+    const QRectF s = snapToPixelCentres(QRectF(QPointF(0.3, 2.0), QPointF(5.6, 9.8)));
+    QCOMPARE(s.left(), 0.5);
+    QCOMPARE(s.top(), 2.5);
+    QCOMPARE(s.right(), 5.5);
+    QCOMPARE(s.bottom(), 9.5);
+    // A shared edge lands on the same pixel from both sides
+    QCOMPARE(snapToPixelCentres(QRectF(QPointF(5.6, 0), QPointF(10.9, 10))).left(), s.right());
+}
+
+void OverviewBarsTests::testClassicOutlinesAreCrisp()
+{
+    // Two touching bars on fractional positions, with antialiasing on as in the graph view: the
+    // line between them is one black pixel, not two grey ones
+    QImage img(12, 12, QImage::Format_ARGB32);
+    img.fill(Qt::white);
+    {
+        QPainter p(&img);
+        p.setRenderHint(QPainter::Antialiasing, true);
+        paintClassicOutlines(p, { QRectF(QPointF(0.3, 0), QPointF(5.6, 10)),
+                                  QRectF(QPointF(5.6, 0), QPointF(10.9, 10)) });
+    }
+    QVERIFY(qGray(img.pixel(5, 5)) < 40);
+    QCOMPARE(img.pixel(4, 5), QColor(Qt::white).rgba());
+    QCOMPARE(img.pixel(6, 5), QColor(Qt::white).rgba());
 }
 
 void OverviewBarsTests::testDaySlot()

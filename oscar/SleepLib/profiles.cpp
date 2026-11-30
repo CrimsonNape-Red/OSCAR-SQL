@@ -3022,8 +3022,6 @@ void Profile::resetOxiChannelPref() {
 // Calculate and store daily summaries for all loaded days
 void Profile::calculateDailySummaries()
 {
-    qDebug() << "Profile::calculateDailySummaries() - CALLED";
-    
     ProfileRepository profileRepo;
     ProfileData profileData = profileRepo.findByUsername(user->userName());
     
@@ -3083,8 +3081,7 @@ void Profile::calculateDailySummaries()
 #endif
 
             if (!day->hasEnabledSessions()) {
-                skippedNoSessions++;
-                qDebug() << "Profile::calculateDailySummaries() - Skipping day" << day->date() << "- no enabled sessions";
+                skippedNoSessions++;    // counted in the summary line below
                 continue;  // Skip days without enabled sessions
             }
             

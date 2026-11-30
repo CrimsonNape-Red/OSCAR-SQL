@@ -19,6 +19,7 @@
 #include <QDebug>
 #include <QHash>
 #include <QVector>
+#include <atomic>
 
 #include "SleepLib/machine.h"
 #include "SleepLib/schema.h"
@@ -78,6 +79,21 @@ class Session
 
     //! \brief Saves session summary data to database
     bool StoreToDatabase();
+
+    /*! \brief Running totals of what StoreToDatabase() and StoreRespiratoryEvents() wrote.
+
+        Import tasks store sessions one at a time, often on worker threads. Rather than log a
+        line per session, they add to these totals; MachineLoader::runTasks() resets them at
+        the start of an import and logs them once at the end.
+        */
+    struct StoreTally {
+        std::atomic<int> sessions{0};               //!< session rows created or updated
+        std::atomic<int> summaryOnly{0};            //!< of which summary-only sessions
+        std::atomic<qint64> respiratoryEvents{0};   //!< respiratory_events rows written
+        void reset() { sessions = 0; summaryOnly = 0; respiratoryEvents = 0; }
+    };
+    //! \brief The process-wide store tally (see StoreTally)
+    static StoreTally & storeTally();
     
     //! \brief Loads session summary data from database
     bool LoadFromDatabase();

@@ -1439,7 +1439,6 @@ QStringList getDriveList()
             }
 #endif
             if (storage.fileSystemType() == VFAT) {
-                qDebug() << "Adding" << storage.name() << "on" << storage.rootPath() << "to drivelist";
                 drivelist.append(storage.rootPath());
             } else if (storage.fileSystemType() == "9p") {
                 qDebug() << "Crostini filesystem 9p found";
@@ -1544,8 +1543,6 @@ QList<ImportPath> MainWindow::detectCPAPCards()
                 break;                                    // break out of the 20 second wait loop
             }
         }
-
-        qDebug() << "Drive list size:" << AutoScannerPaths.size();
 
         if ( (lastpath.size()>0) && ( ! AutoScannerPaths.contains(lastpath))) {
             if (QFile(lastpath).exists())
@@ -1883,7 +1880,8 @@ void MainWindow::importCPAPDataCards(const QList<ImportPath> & datacards)
 
         if (!dir.isEmpty()) {
             c = importCPAP(datacards[i], tr("Importing Data"));
-            qDebug() << "MainWindow::importCPAPDataCards: Finished importing data for machine" << i << "with" << c << "sessions";
+            qDebug().nospace() << "MainWindow::importCPAPDataCards: " << loader->loaderName()
+                               << " import from " << dir << " finished: " << c << " sessions";
 
             if (c >= 0) {
                 QDir d(dir.section("/",0,-1));
@@ -2271,6 +2269,10 @@ void MainWindow::rebuildDailyPage()
     const bool dailyEnabled = ui->tabWidget->isTabEnabled(dailyIndex);
     const bool overviewEnabled = ui->tabWidget->isTabEnabled(overviewIndex);
     const QDate date = daily->getDate();
+    // The dates Overview shows, which the user may have zoomed or dragged away from the chosen
+    // range; the new page would otherwise start again from the range button
+    qint64 overviewMinX = 0, overviewMaxX = 0;
+    overview->graphView()->GetXBounds(overviewMinX, overviewMaxX);
 
     // Save the day's journal notes before the page goes
     daily->Unload();
@@ -2296,6 +2298,9 @@ void MainWindow::rebuildDailyPage()
     overview = new Overview(ui->tabWidget, daily->graphView());
     ui->tabWidget->insertTab(overviewIndex, overview, STR_TR_Overview);
     overview->ReloadGraphs();
+    if (overviewMinX > 0 && overviewMaxX > overviewMinX) {
+        overview->graphView()->SetXBounds(overviewMinX, overviewMaxX);
+    }
 
     ui->tabWidget->setTabEnabled(dailyIndex, dailyEnabled);
     ui->tabWidget->setTabEnabled(overviewIndex, overviewEnabled);
@@ -2934,12 +2939,13 @@ void MainWindow::on_action_Edit_Profile_triggered()
 {
     QString name = p_profile ? p_profile->user->userName() : selectedProfileName();
     if (name.isEmpty()) return;
+    qDebug() << "Profile: user requested edit of" << name;
     NewProfile *newprof = new NewProfile(this);
     newprof->edit(name);
     newprof->setWindowModality(Qt::ApplicationModal);
     newprof->setModal(true);
-    newprof->exec();
-    qDebug()  << newprof;
+    const bool saved = (newprof->exec() != NewProfile::Rejected);
+    qDebug() << "Profile: edit of" << name << (saved ? "saved" : "cancelled");
     delete newprof;
 }
 

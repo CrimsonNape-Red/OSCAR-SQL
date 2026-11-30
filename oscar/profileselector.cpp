@@ -577,7 +577,7 @@ void ProfileSelector::on_buttonEditProfile_clicked()
 {
     if (ui->profileView->currentIndex().isValid()) {
         QString name = proxy->data(proxy->index(ui->profileView->currentIndex().row(), 0, QModelIndex()), Qt::UserRole+2).toString();
-        qDebug() << "Editing" << name;
+        qDebug() << "Profile: user requested edit of" << name;
 
         Profile * prof = Profiles::profiles[name];
         //SelectProfile(name); // may not be necessary...
@@ -586,7 +586,9 @@ void ProfileSelector::on_buttonEditProfile_clicked()
         newprof->edit(name);
         newprof->setWindowModality(Qt::ApplicationModal);
         newprof->setModal(true);
-        if (newprof->exec() != NewProfile::Rejected) {
+        const bool saved = (newprof->exec() != NewProfile::Rejected);
+        qDebug() << "Profile: edit of" << name << (saved ? "saved" : "cancelled");
+        if (saved) {
             QString usersname;
             if (!prof->user->lastName().isEmpty()) {
                 usersname = formattedName(prof->user->lastName(), prof->user->firstName());
@@ -606,6 +608,7 @@ void ProfileSelector::on_buttonEditProfile_clicked()
 
 void ProfileSelector::on_buttonNewProfile_clicked()
 {
+    qDebug() << "Profile: user requested a new profile";
     if (p_profile)
         mainwin->CloseProfile();
 
@@ -614,6 +617,7 @@ void ProfileSelector::on_buttonNewProfile_clicked()
     newprof->setWindowModality(Qt::ApplicationModal);
     newprof->setModal(true);
     if (newprof->exec() == NewProfile::Accepted) {
+        qDebug() << "Profile: created new profile" << AppSetting->profileName();
         p_profile = Profiles::Get(AppSetting->profileName());
         if (p_profile != nullptr) {
             QString name = p_profile->user->userName();
@@ -629,6 +633,8 @@ void ProfileSelector::on_buttonNewProfile_clicked()
             p_profile=nullptr;
         }
         updateProfileList();
+    } else {
+        qDebug() << "Profile: new profile cancelled";
     }
     delete newprof;
 }
@@ -639,6 +645,7 @@ void ProfileSelector::on_buttonDestroyProfile_clicked()
         QString name = proxy->data(proxy->index(ui->profileView->currentIndex().row(), 0, QModelIndex()), Qt::UserRole+2).toString();
         // profiles.value() avoids inserting a null entry when the profile has a missing directory
         Profile * profile = Profiles::profiles.value(name, nullptr);
+        qDebug() << "Profile: user requested deletion of" << name;
 
         // For profiles whose directory is missing (e.g. a cancelled import that left a DB
         // row behind), profile is null. Resolve the path from the database instead.
@@ -686,10 +693,13 @@ void ProfileSelector::on_buttonDestroyProfile_clicked()
         confirmdlg.connect(&accept, SIGNAL(clicked()), &confirmdlg, SLOT(accept()));
         confirmdlg.connect(&lineedit, SIGNAL(returnPressed()), &confirmdlg, SLOT(accept()));
 
-        if (confirmdlg.exec() != QDialog::Accepted)
+        if (confirmdlg.exec() != QDialog::Accepted) {
+            qDebug() << "Profile: deletion of" << name << "cancelled";
             return;
+        }
 
         if (lineedit.text().compare(tr("DELETE"))!=0) {
+            qDebug() << "Profile: deletion of" << name << "not confirmed (DELETE not typed)";
             QMessageBox::information(NULL, tr("Sorry"), tr("You need to enter DELETE in capital letters."), QMessageBox::Ok);
             return;
         }

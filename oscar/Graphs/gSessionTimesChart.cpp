@@ -401,8 +401,7 @@ void gSessionTimesChart::paint(QPainter &painter, gGraph &graph, const QRegion &
 
     m_detailsRect = QRectF();
     if (classic) {
-        painter.setPen(QPen(GraphTheme::ink(Qt::black), 1));
-        painter.drawRects(outlines);
+        OverviewBars::paintClassicOutlines(painter, outlines);
         // The day under the mouse was washed red above; in the other graphs the line cursor marks it
         if (hlIdx < 0) paintDayCursor(painter, graph, rect, days);
     } else if (hlIdx >= 0) {

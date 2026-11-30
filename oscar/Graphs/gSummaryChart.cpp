@@ -960,8 +960,7 @@ void gSummaryChart::paint(QPainter &painter, gGraph &graph, const QRegion &regio
 
     m_detailsRect = QRectF();
     if (classic) {
-        painter.setPen(QPen(GraphTheme::ink(Qt::black), 1));
-        painter.drawRects(outlines);
+        OverviewBars::paintClassicOutlines(painter, outlines);
         // The day under the mouse is washed red; in the other graphs the line cursor marks it
         if (hl) painter.fillRect(hl_rect, QBrush(QColor(255, 0, 0, 64)));
         else paintDayCursor(painter, graph, rect, days);

@@ -32,6 +32,9 @@ private slots:
     void testContrastingText();
     void testClassicGeometryHasNoGap();
     void testClassicSegmentSquareTop();
+    void testClassicOutlineColour();
+    void testSnapToPixelCentres();
+    void testClassicOutlinesAreCrisp();
     void testDaySlot();
     void testDaySlotLineX();
     void testDaySlotAtTime();

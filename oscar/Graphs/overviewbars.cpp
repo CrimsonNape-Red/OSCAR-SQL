@@ -32,6 +32,7 @@ constexpr float kDarkWarmLift = 0.13f;  //!< Lightness added to orange in dark m
 constexpr float kWarmHue = 45.0f;       //!< Hue (degrees) that gets all of kDarkWarmLift
 constexpr float kWarmSpread = 30.0f;    //!< Degrees either side of kWarmHue over which the lift fades out
 constexpr double kMinOutlined = 4.0;    //!< Narrowest bar that gets an outline
+constexpr double kDarkOutlineFull = 12.0; //!< Narrowest bar whose dark-mode outline is fully drawn
 
 double toLinear(double v) { return v <= 0.04045 ? v / 12.92 : std::pow((v + 0.055) / 1.055, 2.4); }
 
@@ -67,6 +68,30 @@ void paintClassicSegment(QPainter &p, const QRectF &r, const QColor &c, double b
     } else {
         p.fillRect(r, GraphTheme::barShade(c, 1.25f));
     }
+}
+
+QColor classicOutlineColour(bool dark)
+{
+    return dark ? GraphTheme::background() : QColor(Qt::black);
+}
+
+QRectF snapToPixelCentres(const QRectF &r)
+{
+    auto snap = [](double v) { return std::floor(v) + 0.5; };
+    return QRectF(QPointF(snap(r.left()), snap(r.top())), QPointF(snap(r.right()), snap(r.bottom())));
+}
+
+void paintClassicOutlines(QPainter &p, const QVector<QRectF> &rects)
+{
+    if (rects.isEmpty()) return;
+    QVector<QRectF> snapped;
+    snapped.reserve(rects.size());
+    for (const QRectF &r : rects) snapped.append(snapToPixelCentres(r));
+    p.save();
+    p.setPen(QPen(classicOutlineColour(GraphTheme::dark()), 1));
+    p.setBrush(Qt::NoBrush);
+    p.drawRects(snapped);
+    p.restore();
 }
 
 QLinearGradient barGradient(const QColor &c, double left, double width)
@@ -108,12 +133,19 @@ QColor outlineColour(bool dark)
     return dark ? QColor(kDarkOutline, kDarkOutline, kDarkOutline) : QColor(Qt::black);
 }
 
+QColor outlineColour(bool dark, double barWidth)
+{
+    QColor c = outlineColour(dark);
+    if (dark) c.setAlphaF(qBound(0.0, (barWidth - kMinOutlined) / (kDarkOutlineFull - kMinOutlined), 1.0));
+    return c;
+}
+
 void paintSegment(QPainter &p, const QRectF &r, const QColor &c, bool top, bool shaded, bool closed)
 {
     if (r.isEmpty()) return;
     const bool dark = GraphTheme::dark();
     // A thin line up the sides and across the top: black in light mode, as in OSCAR 2.1.0, and
-    // a light grey in dark mode, where black would not show
+    // a light grey in dark mode, where black would not show, fading out on narrow bars
     const bool outlined = r.width() >= kMinOutlined;
     QBrush brush;
     if (shaded) brush = QBrush(barGradient(c, r.left(), r.width(), dark));
@@ -155,7 +187,7 @@ void paintSegment(QPainter &p, const QRectF &r, const QColor &c, bool top, bool 
     if (outlined) {
         // Flat ends: the default square ends run half a pixel past the bottom of an open
         // outline, which showed as short legs sticking out under the axis line
-        p.setPen(QPen(outlineColour(dark), 1, Qt::SolidLine, Qt::FlatCap));
+        p.setPen(QPen(outlineColour(dark, r.width()), 1, Qt::SolidLine, Qt::FlatCap));
         p.setBrush(Qt::NoBrush);
         p.drawPath(closed ? filled : path);
     }

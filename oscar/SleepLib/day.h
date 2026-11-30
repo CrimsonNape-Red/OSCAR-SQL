@@ -250,7 +250,7 @@ class Day
     //! \brief Returns true if this day contains the supplied settings Channel id
     bool settingExists(ChannelID id);
 
-    //! \brief Removes a session from this day
+    //! \brief Removes a session from this day and clears the cached hours. The caller owns \a sess.
     bool removeSession(Session *sess);
 
     /*! \brief Returns a list of channels of supplied types, according to channel orders

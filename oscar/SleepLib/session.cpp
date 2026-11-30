@@ -2687,6 +2687,12 @@ void Session::offsetSession(qint64 offset)
 
 }
 
+Session::StoreTally & Session::storeTally()
+{
+    static StoreTally tally;
+    return tally;
+}
+
 bool Session::StoreToDatabase()
 {
     PERF_TIMER_SCOPE("Session::StoreToDatabase");
@@ -2767,7 +2773,9 @@ bool Session::StoreToDatabase()
         }
     }
     PERF_TIMER_STOP("Session::StoreDB::SessionRecord");
-    
+    storeTally().sessions++;
+    if (s_summaryOnly) storeTally().summaryOnly++;
+
     // 2. Save settings
     PERF_TIMER_START("Session::StoreDB::Settings");
     if (!settings.isEmpty()) {
@@ -3666,7 +3674,7 @@ bool Session::StoreRespiratoryEvents()
             qWarning() << "Session::StoreRespiratoryEvents() - Failed to store respiratory events";
             return false;
         }
-        qDebug() << "Session" << s_session << "stored" << respiratoryEvents.size() << "respiratory events";
+        storeTally().respiratoryEvents += respiratoryEvents.size();
     }
     return true;
 }

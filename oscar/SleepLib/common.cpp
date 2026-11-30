@@ -552,7 +552,7 @@ void setApplicationFont () {
 	qWarning() << "Warning: mainwin not set in setApplicationFont";
 	return;	
     }
-    qDebug() << "Application font starts out as" << QApplication::font();
+    const QFont before = QApplication::font();
     if (p_pref == nullptr) {
 	qWarning() << "Warning: p_pref not set in setApplicationFont";
 	return;
@@ -585,9 +585,13 @@ void setApplicationFont () {
             w->update();
         }
     }
-    qDebug() << "Application font set to" << font;
-    qDebug() << "Application font reads back as" << QApplication::font();
-    qDebug() << "system font is" << QFontDatabase::systemFont(QFontDatabase::GeneralFont).family();
+    // This runs on every Daily page load, so log only the first call and real changes.
+    static bool logged = false;
+    if (!logged || QApplication::font() != before) {
+        qDebug() << "Application font set to" << QApplication::font() << "(system font is"
+                 << QFontDatabase::systemFont(QFontDatabase::GeneralFont).family() + ")";
+        logged = true;
+    }
 }
 
 bool removeDir(const QString &path)

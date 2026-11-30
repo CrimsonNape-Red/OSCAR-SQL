@@ -1459,6 +1459,8 @@ bool Day::removeSession(Session *sess)
     sess->machine()->sessionlist.remove(sess->session());
     MachineType mt = sess->type();
     bool b = sessions.removeAll(sess) > 0;
+    // The cached hours still count the session (#458)
+    if (b) invalidate();
     if (!searchMachine(mt)) {
         machines.remove(mt);
     }

@@ -31,6 +31,7 @@
 #include <QMutexLocker>
 #include <QFile>
 #include <QToolButton>
+#include <QLoggingCategory>
 
 #include <algorithm>
 #include <cmath>
@@ -42,6 +43,12 @@
 #define COMBINE_MODE_3
 
 #include "saveGraphLayoutSettings.h"
+
+/*! Trace of how Daily::UpdateEventsTree() built the Events tab. Off by default: it runs on
+    every Daily page load. tests/eventstabtests.cpp turns it on with
+    QLoggingCategory::setFilterRules("oscar.daily.eventstree.debug=true") because it checks
+    these lines. */
+Q_LOGGING_CATEGORY(lcEventsTree, "oscar.daily.eventstree", QtWarningMsg)
 #include "daily.h"
 #include "ui_daily.h"
 #include "dailySearchTab.h"
@@ -1236,7 +1243,7 @@ void Daily::UpdateEventsTree(QTreeWidget *tree,Day *day)
     for (QHash<ChannelID,QTreeWidgetItem *>::iterator m=mcroot.begin();m!=mcroot.end();m++) {
         tree->insertTopLevelItem(cnt++,m.value());
     }
-    qDebug() << "Daily::UpdateEventsTree(): max_t_post_context:" << max_t_post_context;
+    qCDebug(lcEventsTree) << "Daily::UpdateEventsTree(): max_t_post_context:" << max_t_post_context;
 
     // Sort the top-level nodes (i.e., event types)
     // note: Done here so that UA occurs before Session Start/End
@@ -1267,7 +1274,7 @@ void Daily::UpdateEventsTree(QTreeWidget *tree,Day *day)
     // Note: The test for consolidation is based on debugging output, so make
     // sure changes here are reflected in tests/eventstabtests.cpp. In addition,
     // mainwin is undefined during tests and access should be guarded elsewhere.
-    qDebug() << "Daily::UpdateEventsTree(): consolidate:" << p_profile->cpap->consolidateEvents();
+    qCDebug(lcEventsTree) << "Daily::UpdateEventsTree(): consolidate:" << p_profile->cpap->consolidateEvents();
     if (p_profile->cpap->consolidateEvents()) {
 
         // Sort all items by date (e.g., so CA's interleaved w/ OA's, etc.)
@@ -1282,7 +1289,7 @@ void Daily::UpdateEventsTree(QTreeWidget *tree,Day *day)
             EventTreeWidgetItem child = all_events.at(event_num);
             QString label = child.text(0);
             QString new_label=QString("#%1: %2").arg((int)event_num + 1,(int)numDigits_all,(int)10,QChar('0')).arg(label);
-            qDebug() << "Daily::UpdateEventsTree(): new_label:" << new_label;
+            qCDebug(lcEventsTree) << "Daily::UpdateEventsTree(): new_label:" << new_label;
             child.setText(0, new_label);
             all_numbered_events->addChild(new EventTreeWidgetItem(child));
         }
@@ -1294,9 +1301,11 @@ void Daily::UpdateEventsTree(QTreeWidget *tree,Day *day)
     }
 
     // Trace out event-type nodes
-    qDebug() << "Daily::UpdateEventsTree(): final top-level items:";
-    for (int level = 0; level < tree->topLevelItemCount(); level++) {
-        qDebug() << "Daily::UpdateEventsTree(): " << tree->topLevelItem(level)->text(0);
+    if (lcEventsTree().isDebugEnabled()) {
+        qCDebug(lcEventsTree) << "Daily::UpdateEventsTree(): final top-level items:";
+        for (int level = 0; level < tree->topLevelItemCount(); level++) {
+            qCDebug(lcEventsTree) << "Daily::UpdateEventsTree(): " << tree->topLevelItem(level)->text(0);
+        }
     }
 }
 
