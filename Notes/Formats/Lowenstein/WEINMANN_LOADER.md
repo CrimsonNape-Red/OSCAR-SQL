@@ -216,6 +216,10 @@ Overlap: `a.end > b.end - b.duration` and `a.end - a.duration <= b.end`.
 
 * Week data: Weinmann drops RERA events of the week data (it shows no RERA statistics for such nights), so the loader does not add them either.
 * Weinmann's RDI = apneas + hypopneas **without** RERA; OSCAR's RDI includes RERA. Small differences in RDI against WEINMANNsupport are expected.
+* The RDI in the device diary (`WM_DIARY.CSV`) also counts central apneas and hypopneas that overlap a RERA, which
+  WEINMANNsupport does not show (suppression rule 2). On nights with such events OSCAR's AHI is below the diary: on the test
+  device 1.33 against 1.8 and 1.85 against 2.3 per hour (2026-10-23 and 2026-11-22, four central hypopneas each); without the
+  suppression rules 1.81 and 2.34.
 
 ---
 
@@ -365,6 +369,26 @@ OSCAR keeps a copy of each card it imports (section 6a), so Rebuild CPAP Data re
 before card backups existed are not in the backup, and Rebuild CPAP Data lists them before it deletes anything. Import saved
 copies of older cards once to add them (each card in its own folder; selecting the folder that holds these folders imports all
 of them).
+
+### Device clock
+
+The device stores its local time without a time zone and does not change between summer and winter time by itself. The loader
+reads the times as local time of the computer, so a clock that is off shifts the nights in OSCAR by the same amount. Set the
+clock after every change between summer and winter time, and now and then against drift. On the test device the clock had not
+been set for a long time; after it was set to the correct winter time on 2026-10-26, the nights started at about 22:55 instead
+of about 00:20.
+
+Time and date are set in the physician menu (Weinmann, "SOMNObalance (e) / SOMNOsoft 2 (e) Instructions for making settings",
+section 3), which also holds the therapy settings, so change only these two:
+
+1. With the device on standby, keep the softstart key depressed and also press the humidifier key. After about 4 seconds the
+   first parameter flashes.
+2. Press the humidifier key to move to the next parameter, up to `Time` (hh:mm) and `Date` (DD.MM.YYYY).
+3. The on/off key (+) and the softstart key (-) change the value; the device adopts it when the next parameter is selected.
+4. Leave the menu with the Info key, or wait 15 s without pressing a key.
+
+Days recorded before keep their times: on the test device the week data of the following cards still had the nights before
+2026-10-26 at the old clock time.
 
 ---
 
