@@ -10478,3 +10478,41 @@ halved and its minimum 0.
   four report modes, is identical to before the fix: its nights without detail data are
   summary-only and were already left out. Not checked: the #438 test profile itself, a profile
   with two makes of CPAP, the Overview charts by eye, Windows, macOS.
+
+---
+
+## 2026-11-27 - Weinmann week data: events of older nights imported as events of the night
+
+**Files:** `oscar/SleepLib/loader_plugins/weinmann_loader.cpp` (`OpenCard()`, `wmReadCardNights()`),
+`Notes/Formats/Lowenstein/WEINMANN_LOADER.md`
+
+**Symptom:** Nights known only from week data had far more events than the device counts. On one
+SOMNObalance e, 55 such nights had an AHI of 2.92 per hour in OSCAR against an RDI of 1.80 in the
+device diary (`WM_DIARY.CSV`). For 30 nights that the cards also hold as day data, the week data gave
+689 apneas and hypopneas where the day data has 413, and up to twice the flow limitations and epochs.
+
+**Root cause:** The event slot of a week record holds 460 events (+110), but only the number at +78
+belongs to the day. The device reuses the slot 60 days later without clearing it, so the rest of it
+still holds events of older nights, up to an `FF FF` end marker. The loader read up to the end marker
+and imported the leftover events whose times fell inside a session.
+
+**Fix:** The events of a week record are read up to the count at +78. A count larger than the slot
+marks the record as damaged, in `OpenCard()` and in `wmReadCardNights()`.
+
+**Non-obvious:**
+- The leftover entries outnumber the real events: 263,323 against 119,977 in the 1920 week records
+  of 32 cards. The end marker follows the events of the day directly in only 13 records.
+- The other counts of the record (+68 sessions, +70/+72/+76 pressure and leak minutes, +74 snore
+  bits) and the slot sizes (+100 ... +110) are described in WEINMANN_LOADER.md. The loader still takes
+  the session lengths from the I/O table.
+- RERA and artefacts are still not imported from week data; the comparisons leave them out.
+- `weinmann_data_version` stays at 3: an upgrade would purge the device and rebuild it from the card
+  backups, which exist only since MR !88, so most users would lose nights. Week-only nights imported
+  before keep their extra events until Rebuild CPAP Data and an import of the saved cards.
+- Checked: on Linux (Qt 6) with 31 daily cards of one SOMNObalance e. The newest card alone (week data
+  for 30 nights that the other cards hold as day data): 411 apneas and hypopneas against 413 from the
+  day data, flow limitations and epochs the same, 28 of 30 nights identical; the other two miss one
+  event in the last minute, because a week session ends about a minute before the day record. All 31
+  cards: the 34 nights with day data are unchanged, and the 55 week-only nights match the device
+  diary (AHI 1.79 against RDI 1.80 per hour, each night within 0.3). Not checked: other devices or
+  firmware versions, Windows, macOS.

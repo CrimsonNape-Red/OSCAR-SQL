@@ -1,7 +1,7 @@
 # Weinmann SOMNObalance e Loader
 
 **Source:** `oscar/SleepLib/loader_plugins/weinmann_loader.cpp` / `.h`
-**Data version:** `weinmann_data_version = 3` (unchanged). The loader now stores its data under the real serial number of the device instead of the old hard-coded `141819`, so old and new data never share a device and no re-import is needed. Increment the version whenever a later change alters data that was imported before.
+**Data version:** `weinmann_data_version = 3` (unchanged). The loader now stores its data under the real serial number of the device instead of the old hard-coded `141819`, so old and new data never share a device and no re-import is needed. Increment the version whenever a later change alters data that was imported before (for an exception see section 7).
 **Origin:** ported from TBM's SleepyHead fork; the event table, timing, suppression rules and bounds checks were verified or added for OSCAR against
 WEINMANNsupport (the manufacturer's Windows software) using real cards.
 
@@ -56,9 +56,27 @@ The size of a block is the difference to the next offset (the last one runs to t
 
 ### Week record (0x84 B)
 
-Date/time of the session start (year as two bytes, month, day, hour, minute, second), session count (`wnsess` at +68, at most 30 sessions per record),
-and per session the offset and duration into the 1440 B pressure/leak blocks (+102/+104/+108/+110 hold the block lengths and are always 1440/1440/1440/460).
-Each session has pointers into the week event table and the I/O table; those pointers are checked against the block sizes.
+Date/time of the session start (year as two bytes, month, day, hour, minute, second), then two groups of counts (16 bit, the
+session count one byte): what the device wrote for this day, and the size of the slot of the record in each block.
+
+| Data | Written | Slot size (always) |
+|---|---|---|
+| sessions (I/O records, start and duration of each session) | +68 (`wnsess`) | +100: 30 |
+| inspiratory pressure, minutes | +70 | +102: 1440 |
+| expiratory pressure, minutes | +72 | +104: 1440 |
+| snore bits (2 min each) | +74 | +106: 720 |
+| leak, minutes | +76 | +108: 1440 |
+| events | +78 (`wevtCount`) | +110: 460 (`wevtLength`) |
+
+The loader takes the duration of each session from the I/O table and its offset into the pressure/leak slots from the durations
+of the sessions before it. The pointers into the slots are checked against the block sizes.
+
+**Only the first `+78` events of the event slot belong to the day.** The device keeps 60 week records and reuses the slots of a
+record 60 days later without clearing them, so behind the events of the day the slot still holds those of older days, up to an
+`FF FF` end marker (on 32 cards it followed the events of the day directly in only 13 of 1920 records). They are the ends of
+the event lists of older nights that used the slot (runs of them were found among the events of nights exactly 2160 days =
+36 x 60 days earlier), so their times usually fall inside the night. Until 2026-11 the loader read up to the end marker,
+which gave week-only nights about 60 % more events than the device counts (section 4).
 
 Sessions starting between 00:00 and 12:00 belong to the night that began on the previous day (`date.addDays(1)` logic is applied
 to the *evening* date; see the code for the exact 12:00 noon convention). The operating manual confirms it: each therapy day
@@ -158,6 +176,11 @@ An event record has 6 bytes: `[code, hour, minute, second, dataLo, dataHi]`.
 * `data` is the duration in 1/10 s. Day data: `duration = ceil(data / 10)`. Week data: `floor(data / 10)` (rounding up produced out-of-order events there).
 * Start = stamp - 1 s - duration. Only events that *start inside the session* are kept (window filter).
 * Codes >= 0x80 are **settings changes** (0x84 soft start, 0x85/0x86 soft start time/pressure, 0x87/0x88 humidifier), not events.
+* Week data: only the first `+78` events of the slot of the record are read (section 2). Checked with 31 daily cards: the week
+  data of the newest card gives its 30 nights the same apneas, hypopneas, flow limitations and epochs as the day data of
+  these nights in 28 of them; in the other two one event of the last minute is missing, because a week session ends about
+  a minute before the day record. For 55 week-only nights OSCAR's AHI matches the RDI of the device diary (`WM_DIARY.CSV`):
+  1.79 against 1.80 per hour, each night within 0.3 (before the fix 2.92 per hour).
 
 ### Code table (`wmEventChannel()`)
 
@@ -241,7 +264,7 @@ TBM reports that damaged cards ("hiccups") crash the manufacturer's software. Th
 
 * `wmIndexValid()` right after `ParseIndex()`: week keys ascending and inside the file, day keys all zero or ascending, `WeekComplianceOffset - YearComplianceOffset >= 752`,
   record counts fit into their blocks. A card failing this is rejected (`return -1`, log: *the index of WM_DATA.TDF is damaged*).
-* Week record: session count <= 30, cumulative offsets inside the 1440 B blocks, event and I/O pointers inside their blocks -> the remaining week data is ignored.
+* Week record: session count <= 30, event count (+78) <= slot size (+110), cumulative offsets inside the 1440 B blocks, event and I/O pointers inside their blocks -> the remaining week data is ignored.
 * Day record: valid date, every start + length inside its block, usable length -> the record is skipped (*skipping a damaged session record*).
 
 All records of the real test cards pass these checks.
@@ -300,6 +323,9 @@ else the file time). Only the files of the device (`WM_*`: `WM_DATA.TDF`, `WM_PA
 * Cancel discards the import of the current card (nothing of it is saved, no stored session is replaced), so the import can simply
   be repeated. In a folder of cards (section 6a) the cards before it stay imported.
 * `weinmann_data_version` stays at 3 (see the header of this note). Users with data imported by the old loader can delete the old device (serial `141819`) by hand.
+* The fix of the week events (section 2) changes data imported before, but the version stays at 3: an upgrade purges the device
+  and rebuilds it from the card backups, which exist only since 2026-11, so most users would lose nights. Week-only nights
+  imported before the fix keep their extra events until Rebuild CPAP Data, followed by an import of the saved cards.
 * Mask open events (96/97) are not imported (no OSCAR channel).
 * Codes 0x0B / 0x0C as RERA are taken from Weinmann's table, not verified with real data.
 * The card holds no leak curve for detailed days; the leak is derived as in section 3a.

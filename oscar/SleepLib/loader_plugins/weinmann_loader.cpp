@@ -447,9 +447,10 @@ static bool wmReadCardNights(const QString &folder, WmCardNights &nights)
         const quint32 pexLength = p[104] | p[105] << 8;
         const quint32 lfLength = p[108] | p[109] << 8;
         const quint32 evtLength = p[110] | p[111] << 8;
+        const quint32 evtCount = p[78] | p[79] << 8;
         // as Open(): the rest of the week data is ignored after a damaged record
-        if ((sessions > 30) || (pinOffset + pinLength > pinSize) || (pexOffset + pexLength > pexSize) || (lfOffset + lfLength > lfSize) ||
-            (evtOffset + evtLength * 6 > evtSize) || (quint64(c + 1) * 0xb4 > quint64(io.size()))) {
+        if ((sessions > 30) || (evtCount > evtLength) || (pinOffset + pinLength > pinSize) || (pexOffset + pexLength > pexSize) ||
+            (lfOffset + lfLength > lfSize) || (evtOffset + evtLength * 6 > evtSize) || (quint64(c + 1) * 0xb4 > quint64(io.size()))) {
             break;
         }
         QDate date(QString::asprintf("%02i%02i", p[0], p[1]).toInt(), p[2], p[3]);
@@ -1146,11 +1147,16 @@ int WeinmannLoader::OpenCard(const QString &path)
 
         quint32 wlfLength = p[108] | p[109] << 8;
 
-        quint32 wevtLength = p[110] | p[111] << 8; // in events - NOT bytes!
+        quint32 wevtLength = p[110] | p[111] << 8; // size of the event block in events - NOT bytes!
+
+        // Number of events the device wrote for this day. The block of a day is not cleared when the device reuses it
+        // 60 days later, so after these events it still holds those of older days.
+        quint32 wevtCount = p[78] | p[79] << 8;
 
         // a damaged record must not make the loader read beyond the week data
-        if ((wnsess > 30) || (wpinoffset + wpinLength > quint64(wpinSize)) || (wpexoffset + wpexLength > quint64(wpexSize)) ||
-            (wlfoffset + wlfLength > quint64(wlfSize)) || (quint64(pwevt - (unsigned char *)wevt) + wevtLength * 6 > quint64(wevtSize)) ||
+        if ((wnsess > 30) || (wevtCount > wevtLength) || (wpinoffset + wpinLength > quint64(wpinSize)) ||
+            (wpexoffset + wpexLength > quint64(wpexSize)) || (wlfoffset + wlfLength > quint64(wlfSize)) ||
+            (quint64(pwevt - (unsigned char *)wevt) + wevtLength * 6 > quint64(wevtSize)) ||
             (quint64(pwio - (unsigned char *)wio) + 0xb4 > quint64(wioSize))) {
             qWarning() << "WMLoader: damaged week record, ignoring the remaining week data";
             break;
@@ -1224,7 +1230,7 @@ int WeinmannLoader::OpenCard(const QString &path)
             wleak->AddWaveform(ti, wleakf, twsteps, twsteps * wsrate);
             QHash<ChannelID, EventList *> evlists;
 
-            if (wevtLength > 0) {
+            if (j < wevtCount) {
                 QList<WmEvent> weekEvents;
                 qint64 twet = 0;
                 do {
@@ -1260,7 +1266,7 @@ int WeinmannLoader::OpenCard(const QString &path)
                     // when the device is switched on without a therapy session and are not imported.
                     else {
                         if (tpwevt[0] >= 0x80) {
-                            if ((tpwevt[1] < 0x19) && (j < wevtLength)) {
+                            if ((tpwevt[1] < 0x19) && (j < wevtCount)) {
                                 j++;
                                 tpwevt += 6;
                                 twet = 0;
@@ -1268,7 +1274,7 @@ int WeinmannLoader::OpenCard(const QString &path)
                         } // else - real event after the session end - it is either picked up by the next session
                         // or discarded as there are no more sessions for this day
                     }
-                } while ((j < wevtLength) && (twet <= (te - 2000)));
+                } while ((j < wevtCount) && (twet <= (te - 2000)));
 
                 // Weinmann's software drops the RERA events of the week data (no RERA statistics for
                 // those nights), so they are only imported from the day data.
