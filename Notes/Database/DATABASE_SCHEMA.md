@@ -283,7 +283,9 @@ CREATE TABLE respiratory_events (
 )
 ```
 
-**Event Types:** 0=Obstructive, 1=Unclassified, 2=Hypopnea, 3=RERA, 4=Clear Airway, 5=User-flagged
+**Event Types:** 1 = the channel counts toward AHI (obstructive, clear airway, unclassified apnea, hypopnea of any kind, RERA), 0 = any other flag or span channel. `channel_id` says which event it is.
+
+**Times:** OSCAR flags an event at its end. `end_time` is that flag time (the time the Daily page shows), `duration` is the flag's value in seconds, and `start_time` is `end_time` minus the duration. Until #461 `start_time` held the flag time and `end_time` was one duration later; rows written before are rebuilt when the profile is next opened. A few flags carry a value that is not a duration (a count or a status byte); their `end_time` is still right, their `start_time` and `duration` mean nothing.
 
 **Note:** `profile_id` and `channel_id` added in v12. `channel_id` references the OSCAR channel ID constant (not a FK to the channels table).
 

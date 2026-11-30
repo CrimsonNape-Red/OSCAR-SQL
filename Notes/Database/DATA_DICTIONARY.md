@@ -167,10 +167,10 @@ Re-import is required to repair pre-fix rows; the discontinuity is accepted.
 | session_id | INTEGER | FK | NO | → sessions(id) |
 | profile_id | INTEGER | FK | NO | → profiles(id) (denormalized, NEW IN v12) |
 | channel_id | INTEGER | | YES | OSCAR channel ID constant (NEW IN v12) |
-| event_type | INTEGER | | NO | 0=OA, 1=UA, 2=H, 3=RERA, 4=CAA, 5=User |
-| start_time | INTEGER | | NO | Start (Unix timestamp) |
-| end_time | INTEGER | | NO | End (Unix timestamp) |
-| duration | INTEGER | | NO | Duration (seconds) |
+| event_type | INTEGER | | NO | 1 = channel counts toward AHI, 0 = any other flag or span channel |
+| start_time | INTEGER | | NO | Start of the event: end_time minus the duration (Unix timestamp, ms) |
+| end_time | INTEGER | | NO | End of the event: the flag time shown in Daily (Unix timestamp, ms) |
+| duration | INTEGER | | NO | Duration (seconds): the flag's value |
 | desaturation | REAL | | YES | O₂ desaturation (%) |
 | severity | INTEGER | | YES | Severity rating |
 | created_at | TEXT | | NO | Creation timestamp |

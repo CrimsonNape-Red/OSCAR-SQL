@@ -4,6 +4,44 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-11-30 - respiratory_events: start_time held the event's end, end_time was one duration late (GitLab #461)
+
+**Files:** `oscar/SleepLib/session.{h,cpp}`, `oscar/SleepLib/profiles.{h,cpp}`,
+`oscar/database/respiratory_events_repository.{h,cpp}`, `oscar/tests/respiratoryeventstests.{h,cpp}`,
+`Notes/Database/` (four schema documents)
+
+**Symptom:** In the `respiratory_events` table and the system report *Statistics / Respiratory
+Events*, every event with a duration was listed one duration late: Start_Time showed when it ended.
+All devices. The Daily page was not affected; OSCAR never reads this table. Split from #455.
+
+**Root cause:** OSCAR flags an event at its end and keeps the duration as the flag's value.
+`Session::extractRespiratoryEvents()` stored the flag time as `start_time` and the flag time plus
+the duration as `end_time`.
+
+**Fix:** `end_time` is the flag time and `start_time` is the flag time minus the duration
+(`Session::appendRespiratoryEvents()`). The duration now applies the list's gain. Rows already
+stored are rebuilt once per profile at load, from the event lists in the database
+(`Profile::repairRespiratoryEventTimes()`, preference `RespiratoryEventTimesRepaired`).
+
+**Non-obvious:**
+- "Flag = end" was checked per loader, in the code and against flow data:
+  `Notes/Investigations/EVENT_FLAG_TIME_SURVEY_2026-11-30.md`. SEFAM and DV6 flag apneas at the start;
+  the user decided both are to change to the end. Until then, and for nights imported before, their
+  rows (and Daily flags) are one duration early.
+- The repair rebuilds the rows instead of shifting them in SQL. A shift cannot be repeated safely,
+  and the preference is saved later than the repair's commit, so a crash in between would shift
+  twice. A rebuild gives the same rows however often it runs.
+- It reads only flag and span event lists, straight from the database, so no session is opened
+  and no waveform loaded. On the largest test profile that is 11,700 lists and 50,000 rows; a script
+  read those lists in about a second. The repair itself has not been timed in OSCAR.
+- An event list whose data cannot be read is left out, not treated as a failure; otherwise the
+  repair would run, and fail, on every load.
+- It runs before the #335 repair, which then finds nothing to do.
+- The schema documents listed event types 0 to 5 by kind. The code only ever wrote 1 (counts
+  toward AHI) or 0; corrected.
+
+---
+
 ## 2026-11-30 - BMC G3X: waveform drifts early because same-second packets were dropped (GitLab #460)
 
 **Files:** `oscar/SleepLib/loader_plugins/bmcG3xDataParsing.cpp`,

@@ -115,6 +115,11 @@ class Profile : public Preferences
     //! \return true if no affected sessions remain
     bool repairRespiratoryEvents(qint64 profileId, ProgressDialog *progress);
 
+    //! \brief Rebuild every respiratory_events row of the profile from its stored event lists,
+    //!        so that a row's start and end are those of the event (#461)
+    //! \return true once the rebuild is committed; false to retry on the next load
+    bool repairRespiratoryEventTimes(qint64 profileId, ProgressDialog *progress);
+
     //! \brief Trim BMC sessions stretched past their waveforms on multi-session nights (#342)
     //! \return true once the repair is committed; false to retry on the next load
     bool repairBmcSessionEnds(qint64 profileId, ProgressDialog *progress);
@@ -505,6 +510,7 @@ const QString STR_IS_SplitNonCPAPSessions = "SplitNonCPAPSessions";
 
 // One-time data repairs (set once the repair has completed for the profile)
 const QString STR_PREF_RespiratoryEventsRepaired = "RespiratoryEventsRepaired";  ///< #335
+const QString STR_PREF_RespiratoryEventTimesRepaired = "RespiratoryEventTimesRepaired";  ///< #461
 const QString STR_PREF_BmcSessionEndsRepaired = "BmcSessionEndsRepaired";  ///< #342
 const QString STR_PREF_SummaryStatisticsRepaired = "SummaryStatisticsRepaired";  ///< #212
 /// session_channels.count of summary-only sessions rewritten from index x hours

@@ -2,7 +2,9 @@
  *
  * Tests that re-saving a session replaces its respiratory_events rows rather than
  * appending another copy, and that the load-time repair rebuilds rows written before
- * that was fixed (#335).
+ * that was fixed (#335).  Also tests that a row's start and end are those of the event,
+ * whose flag marks its end, and the repair of rows written with the two the wrong way
+ * round (#461).
  *
  * Copyright (c) 2026 The OSCAR Team
  *
@@ -105,6 +107,41 @@ int RespiratoryEventsTests::rowCount(const Session *sess) const
     return query.value(0).toInt();
 }
 
+QStringList RespiratoryEventsTests::rows(const Session *sess) const
+{
+    QStringList result;
+    QSqlQuery query(DatabaseManager::instance().database());
+    query.prepare(QStringLiteral(
+        "SELECT channel_id, start_time, end_time, duration, event_type FROM respiratory_events "
+        "WHERE session_id = ? ORDER BY end_time, channel_id"));
+    query.addBindValue(sess->sessionRowId());
+    if (!query.exec()) return result;
+    while (query.next()) {
+        result << QStringLiteral("%1 %2 %3 %4 %5").arg(query.value(0).toLongLong())
+                      .arg(query.value(1).toLongLong()).arg(query.value(2).toLongLong())
+                      .arg(query.value(3).toInt()).arg(query.value(4).toInt());
+    }
+    return result;
+}
+
+QStringList RespiratoryEventsTests::expectedRows() const
+{
+    // An event is flagged at its end and the flag's value is its duration in seconds, so
+    // a row runs from the flag time minus the duration to the flag time.
+    const qint64 startMs = QDateTime(QDate(2026, 10, 1), QTime(23, 0)).toMSecsSinceEpoch();
+    const auto row = [startMs](ChannelID channel, int minute, int seconds) {
+        const qint64 flag = startMs + minute * 60000LL;
+        return QStringLiteral("%1 %2 %3 %4 1").arg(channel).arg(flag - seconds * 1000LL).arg(flag).arg(seconds);
+    };
+    return { row(CPAP_Obstructive, 10, 12), row(CPAP_Obstructive, 20, 15), row(CPAP_Obstructive, 30, 12),
+             row(CPAP_Hypopnea, 40, 20), row(CPAP_Hypopnea, 50, 18) };
+}
+
+void RespiratoryEventsTests::testRowTimesAreThoseOfTheEvent()
+{
+    QCOMPARE(rows(m_session), expectedRows());
+}
+
 void RespiratoryEventsTests::testResaveReplacesRows()
 {
     // Recompress, reindex and the day split all re-save a session like this.
@@ -153,6 +190,49 @@ void RespiratoryEventsTests::testRepairRebuildsDuplicatedRows()
     QCOMPARE(rowCount(m_session), kEventCount);
     QVERIFY(repo.findSessionsWithExcessRows(profileId).isEmpty());
     QVERIFY(!m_session->eventsLoaded());
+}
+
+void RespiratoryEventsTests::testRepairRebuildsRowTimes()
+{
+    const qint64 profileId = m_machine->getProfileId();
+    const qint64 rowId = m_session->sessionRowId();
+    QSqlQuery query(DatabaseManager::instance().database());
+
+    // What a build before #461 stored: the flag time as the start, and the end one
+    // duration after it.
+    query.prepare(QStringLiteral(
+        "UPDATE respiratory_events SET start_time = end_time, end_time = end_time + duration * 1000 "
+        "WHERE session_id = ?"));
+    query.addBindValue(rowId);
+    QVERIFY(query.exec());
+    QVERIFY(rows(m_session) != expectedRows());
+    // A row whose event list is gone must not survive either.
+    query.prepare(QStringLiteral(
+        "INSERT INTO respiratory_events "
+        "(session_id, profile_id, channel_id, event_type, start_time, end_time, duration) "
+        "VALUES (?, ?, ?, 1, ?, ?, 10)"));
+    query.addBindValue(rowId);
+    query.addBindValue(profileId);
+    query.addBindValue(static_cast<int>(CPAP_ClearAirway));
+    query.addBindValue(m_session->first() + 5 * 60000LL);
+    query.addBindValue(m_session->first() + 5 * 60000LL + 10000LL);
+    QVERIFY(query.exec());
+
+    // The repair runs at profile load, when only summaries are in memory, and reads the
+    // stored event lists itself.
+    m_session->TrashEvents();
+    QVERIFY(p_profile->repairRespiratoryEventTimes(profileId, nullptr));
+
+    QCOMPARE(rows(m_session), expectedRows());
+    QVERIFY(!m_session->eventsLoaded());
+}
+
+void RespiratoryEventsTests::testRepairRowTimesTwice()
+{
+    // The rows are rebuilt from the event lists, not shifted, so a second run (after a
+    // crash before the preference was saved, say) leaves them as they are.
+    QVERIFY(p_profile->repairRespiratoryEventTimes(m_machine->getProfileId(), nullptr));
+    QCOMPARE(rows(m_session), expectedRows());
 }
 
 void RespiratoryEventsTests::cleanupTestCase()

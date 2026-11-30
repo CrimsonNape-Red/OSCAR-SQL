@@ -53,6 +53,7 @@
 #include "channel_store.h"
 #include "../database/daily_summary_repository.h"
 #include "../database/device_time_correction_repository.h"
+#include "../database/event_data_repository.h"
 #include "../database/respiratory_events_repository.h"
 #include "../database/session_repository.h"
 #include "../database/session_summaries_repository.h"
@@ -1163,6 +1164,14 @@ void Profile::LoadMachineData(ProgressDialog *progress)
             } else {
                 qDebug() << "Profile::LoadMachineData() - Found" << existingCount << "existing daily summaries";
             }
+        }
+
+        // One-time rebuild of the respiratory_events rows, which stored an event's end as its
+        // start until #461; retried only if it failed. It comes before the #335 repair, which
+        // then finds nothing left to do, because every row has just been rebuilt.
+        if (!(*this)[STR_PREF_RespiratoryEventTimesRepaired].toBool()
+                && repairRespiratoryEventTimes(profileData.id, progress)) {
+            Set(STR_PREF_RespiratoryEventTimesRepaired, true);
         }
 
         // One-time repair of rows duplicated before #335 was fixed. The flag is only set once
@@ -3110,6 +3119,129 @@ void Profile::calculateDailySummaries()
     qDebug() << "Profile::calculateDailySummaries() - Summary: calculated" << calculatedCount
              << "days, totalDays" << totalDays << ", skipped (noDay" << skippedNoDay
              << ", noSessions" << skippedNoSessions << ", notCPAP" << skippedNotCPAP << ")";
+}
+
+/**
+ * @brief Rebuild every respiratory_events row of a profile from its stored event lists.
+ *
+ * Until #461 a row held the event's flag time as start_time and the flag time plus the
+ * duration as end_time. The flag marks the END of an event, so both were one duration
+ * late. The rows are derived data: this deletes them and writes them again from the event
+ * lists in the database, with Session::appendRespiratoryEvents().
+ *
+ * The rows are rebuilt, not shifted in SQL, so that running twice does no harm: the
+ * preference STR_PREF_RespiratoryEventTimesRepaired is saved with the profile, later than
+ * this commit, and a crash in between makes the next load repeat the repair. Only the
+ * event lists of flag and span channels are read (no waveform), straight from the database,
+ * so no session has to be opened. Restoring a backup made before the fix restores its
+ * preferences without the flag, and the restored rows are rebuilt on the next load.
+ *
+ * @param profileId Database ID of the profile
+ * @param progress  Load progress dialog (may be null)
+ * @return true once the rebuild is committed; false if the database refused a statement
+ *         (nothing is changed then), so the caller retries on the next load. An event list
+ *         whose data cannot be read is left out and does not fail the repair.
+ */
+bool Profile::repairRespiratoryEventTimes(qint64 profileId, ProgressDialog *progress)
+{
+    DatabaseManager &dbm = DatabaseManager::instance();
+
+    // The event lists that can hold events. Read them all before loading any data, so
+    // that no other statement runs while this one is open.
+    struct ListRow {
+        qint64 id;
+        qint64 sessionRowId;
+        ChannelID channel;
+        qint64 first;
+        qint64 last;
+        quint32 count;
+        EventDataType gain;
+        bool secondField;
+    };
+    QVector<ListRow> lists;
+    {
+        QSqlQuery query(dbm.database());
+        query.prepare(QStringLiteral(
+            "SELECT id, session_id, channel_id, first_time, last_time, count, gain, has_second_field "
+            "FROM event_lists WHERE profile_id = ? AND event_type = ? "
+            "ORDER BY session_id, channel_id, eventlist_index"));
+        query.addBindValue(profileId);
+        query.addBindValue(static_cast<int>(EVL_Event));
+        if (!query.exec()) {
+            qWarning() << "Profile::repairRespiratoryEventTimes() - could not list the event lists:"
+                       << query.lastError().text();
+            return false;
+        }
+        while (query.next()) {
+            const ChannelID channel = static_cast<ChannelID>(query.value(2).toUInt());
+            const schema::ChanType type = schema::channel[channel].type();
+            if (!(type & (schema::FLAG | schema::MINOR_FLAG | schema::SPAN))) continue;
+            lists.append({ query.value(0).toLongLong(), query.value(1).toLongLong(), channel,
+                           query.value(3).toLongLong(), query.value(4).toLongLong(),
+                           query.value(5).toUInt(), static_cast<EventDataType>(query.value(6).toDouble()),
+                           query.value(7).toBool() });
+        }
+    }
+
+    qDebug() << "Profile::repairRespiratoryEventTimes() - rebuilding the respiratory events of"
+             << lists.size() << "event lists";
+    if (progress && !lists.isEmpty()) {
+        progress->setMessage(QObject::tr("Repairing Respiratory Event Records"));
+        progress->setProgressMax(lists.size());
+        progress->setProgressValue(0);
+    }
+
+    // One transaction: all rows are replaced, or none.
+    const bool ownTransaction = !dbm.inTransaction() && dbm.transaction();
+    const auto fail = [&](const char *what) {
+        if (ownTransaction) dbm.rollback();
+        qWarning() << "Profile::repairRespiratoryEventTimes() -" << what
+                   << "- nothing changed, will retry on the next load";
+        return false;
+    };
+
+    RespiratoryEventsRepository respRepo;
+    if (!respRepo.deleteByProfile(profileId)) return fail("could not delete the old rows");
+
+    EventDataRepository dataRepo;
+    QList<RespiratoryEventData> rows;
+    int done = 0, written = 0, unreadable = 0;
+    for (const ListRow &row : lists) {
+        if (row.count > 0) {
+            EventList list(EVL_Event, row.gain, 0.0, 0.0, 0.0, 0.0, row.secondField);
+            list.setFirst(row.first);
+            list.setLast(row.last);
+            list.setCount(row.count);
+            // A list whose data is missing or damaged cannot be shown in Daily either. It is
+            // left out; failing here would repeat the repair, and fail, on every load.
+            if (dataRepo.loadEventListData(row.id, &list)) {
+                Session::appendRespiratoryEvents(rows, row.sessionRowId, profileId, row.channel, &list);
+            } else {
+                ++unreadable;
+            }
+        }
+        // Write in batches to keep memory flat on a profile with years of data.
+        if (rows.size() >= 5000) {
+            if (!respRepo.createBatch(rows)) return fail("could not write the new rows");
+            written += rows.size();
+            rows.clear();
+        }
+        if (progress && (++done % 200 == 0)) {
+            progress->setProgressValue(done);
+            QApplication::processEvents();
+        }
+    }
+    if (!respRepo.createBatch(rows)) return fail("could not write the new rows");
+    written += rows.size();
+
+    if (ownTransaction && !dbm.commit()) {
+        qWarning() << "Profile::repairRespiratoryEventTimes() - commit failed; nothing changed";
+        return false;
+    }
+
+    qDebug() << "Profile::repairRespiratoryEventTimes() - wrote" << written << "rows;"
+             << unreadable << "event lists could not be read";
+    return true;
 }
 
 /**

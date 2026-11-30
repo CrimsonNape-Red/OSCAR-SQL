@@ -136,6 +136,23 @@ class Session
     //! \brief Extracts respiratory events from EventLists for storage in respiratory_events table
     QList<struct RespiratoryEventData> extractRespiratoryEvents();
 
+    /*! \brief Appends the respiratory_events rows of one event list to \a events
+
+        Does nothing unless \a channelId is a flag or span channel and \a eventList is an
+        event (not waveform) list.  An event is flagged at its end and the flag's value is
+        its duration in seconds, so a row runs from the flag time minus the duration to the
+        flag time (#461).  Shared by extractRespiratoryEvents() and
+        Profile::repairRespiratoryEventTimes(), which reads the lists straight from the database.
+
+        \param events       The rows collected so far
+        \param sessionRowId Database row id of the session the list belongs to
+        \param profileId    Database id of the session's profile
+        \param channelId    The list's channel
+        \param eventList    The list, with its data loaded
+     */
+    static void appendRespiratoryEvents(QList<struct RespiratoryEventData> &events, qint64 sessionRowId,
+                                        qint64 profileId, ChannelID channelId, EventList *eventList);
+
     //! \brief Replaces this session's respiratory_events rows with ones extracted from the loaded EventLists
     bool StoreRespiratoryEvents();
 
