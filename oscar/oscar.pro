@@ -1062,6 +1062,7 @@ test {
         tests/sessiongaptests.cpp \
         tests/dailydetailstests.cpp \
         tests/bmcg3xsettingstests.cpp \
+        tests/bmcg3xevtsessiontests.cpp \
         tests/bmcg3xpressuretests.cpp \
         tests/bmcnightreplacementtests.cpp \
         tests/bmcg3xleaktests.cpp \
@@ -1131,6 +1132,7 @@ test {
         tests/sessiongaptests.h \
         tests/dailydetailstests.h \
         tests/bmcg3xsettingstests.h \
+        tests/bmcg3xevtsessiontests.h \
         tests/bmcg3xpressuretests.h \
         tests/bmcnightreplacementtests.h \
         tests/bmcg3xleaktests.h \

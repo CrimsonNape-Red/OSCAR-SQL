@@ -1,0 +1,148 @@
+/* BMC G3X Events-Only Session Unit Tests
+ *
+ * Tests BmcG3xPairEvtSessionMarkers(): how the start and stop markers of a night without
+ * waveform become sessions, including a start whose stop marker is missing (#459).
+ *
+ * Copyright (c) 2026 The OSCAR Team
+ *
+ * This file is subject to the terms and conditions of the GNU General Public
+ * License. See the file COPYING in the main directory of the source code
+ * for more details. */
+
+#include "bmcg3xevtsessiontests.h"
+
+#include "SleepLib/loader_plugins/bmcG3xDataParsing.h"
+
+namespace {
+
+//! \brief A time on the morning after the 2026-10-13 therapy day, with milliseconds
+QDateTime morning(int hour, int minute, int second, int ms = 0)
+{
+    return QDateTime(QDate(2026, 10, 14), QTime(hour, minute, second, ms));
+}
+
+} // namespace
+
+void BmcG3xEvtSessionTests::testPairedMarkers()
+{
+    const QVector<QDateTime> starts = { morning(1, 0, 0), morning(4, 0, 0) };
+    const QVector<QDateTime> ends   = { morning(3, 0, 0), morning(7, 0, 0) };
+
+    const auto sessions = BmcG3xPairEvtSessionMarkers(starts, ends, { morning(2, 0, 0) });
+
+    QCOMPARE(sessions.size(), 2);
+    QCOMPARE(sessions.at(0).Start, morning(1, 0, 0));
+    QCOMPARE(sessions.at(0).End,   morning(3, 0, 0));
+    QCOMPARE(sessions.at(1).Start, morning(4, 0, 0));
+    QCOMPARE(sessions.at(1).End,   morning(7, 0, 0));
+}
+
+void BmcG3xEvtSessionTests::testMissingStopEndsAtLastRecord()
+{
+    // The #459 night: a start, pressure records to 06:41:25, and a hypopnea starting at
+    // 06:45:23.872 that lasts 15 s, so it is flagged at 06:45:38.872 (the caller passes
+    // that end time).  Records are not in time order in the EVT stream.  The old code
+    // ended the session at noon of the IDX date + usage, ten hours before it started.
+    const QDateTime start = morning(3, 59, 31, 736);
+    const QVector<QDateTime> records = { start, morning(6, 28, 3, 896), morning(6, 45, 23, 872),
+                                         morning(6, 41, 25), morning(6, 45, 38, 872),
+                                         morning(6, 37, 32) };
+
+    const auto sessions = BmcG3xPairEvtSessionMarkers({ start }, {}, records);
+
+    QCOMPARE(sessions.size(), 1);
+    QCOMPARE(sessions.at(0).Start, start);
+    QCOMPARE(sessions.at(0).End,   morning(6, 45, 38, 872));
+}
+
+void BmcG3xEvtSessionTests::testMissingStopMidNight()
+{
+    // Three sessions; the first one's stop is lost.  Pairing by index used to give the
+    // first session the second one's stop and leave the last one unpaired.
+    const QVector<QDateTime> starts  = { morning(1, 0, 0), morning(3, 0, 0), morning(5, 0, 0) };
+    const QVector<QDateTime> ends    = { morning(4, 0, 0), morning(6, 0, 0) };
+    const QVector<QDateTime> records = { morning(1, 0, 0), morning(1, 45, 0), morning(2, 59, 0),
+                                         morning(3, 30, 0) };
+
+    const auto sessions = BmcG3xPairEvtSessionMarkers(starts, ends, records);
+
+    QCOMPARE(sessions.size(), 3);
+    QCOMPARE(sessions.at(0).Start, morning(1, 0, 0));
+    QCOMPARE(sessions.at(0).End,   morning(2, 59, 0));   // last record before the next start
+    QCOMPARE(sessions.at(1).Start, morning(3, 0, 0));
+    QCOMPARE(sessions.at(1).End,   morning(4, 0, 0));
+    QCOMPARE(sessions.at(2).Start, morning(5, 0, 0));
+    QCOMPARE(sessions.at(2).End,   morning(6, 0, 0));
+}
+
+void BmcG3xEvtSessionTests::testOrphanStopIgnored()
+{
+    const QVector<QDateTime> starts = { morning(2, 0, 0) };
+    const QVector<QDateTime> ends   = { morning(1, 0, 0), morning(3, 0, 0) };
+
+    const auto sessions = BmcG3xPairEvtSessionMarkers(starts, ends, {});
+
+    QCOMPARE(sessions.size(), 1);
+    QCOMPARE(sessions.at(0).Start, morning(2, 0, 0));
+    QCOMPARE(sessions.at(0).End,   morning(3, 0, 0));
+}
+
+void BmcG3xEvtSessionTests::testStopPairsOnce()
+{
+    // A stop at the very moment the next session starts closes the first session only.
+    const QVector<QDateTime> starts  = { morning(1, 0, 0), morning(2, 0, 0) };
+    const QVector<QDateTime> ends    = { morning(2, 0, 0) };
+    const QVector<QDateTime> records = { morning(2, 30, 0) };
+
+    const auto sessions = BmcG3xPairEvtSessionMarkers(starts, ends, records);
+
+    QCOMPARE(sessions.size(), 2);
+    QCOMPARE(sessions.at(0).End, morning(2, 0, 0));
+    QCOMPARE(sessions.at(1).End, morning(2, 30, 0));
+}
+
+void BmcG3xEvtSessionTests::testSampleCardNightsImportable()
+{
+    const QString card = qEnvironmentVariable("OSCAR_BMC_G3X_CARD");
+    if (card.isEmpty()) {
+        QSKIP("OSCAR_BMC_G3X_CARD is not set to a BMC G3X card folder");
+    }
+    QVERIFY(BmcG3xData::DirectoryHasBmcG3xData(card));
+
+    BmcG3xData data(card);
+    data.ReadData();
+    QVERIFY(!data.GetSessionLinks().isEmpty());
+
+    // Every night must give at least one session the loader would import: a real time
+    // window with pressure (bmc_loader.cpp skips a session that has neither waveform
+    // nor pressure records).
+    for (const BmcDataLink& link : data.GetSessionLinks()) {
+        const QDate night = link.UsrSession.StartTimestamp.date();
+        const BmcDateSession dateSession = data.ReadDateSession(night);
+        int importable = 0;
+        for (const BmcSession* s : dateSession.Sessions) {
+            QVERIFY2(s->EndTimestamp > s->StartTimestamp, qPrintable(night.toString(Qt::ISODate)));
+            if (!s->Waveforms.isEmpty() || !s->PressureSnapshots.isEmpty()) {
+                ++importable;
+            }
+            qDebug().noquote() << night.toString(Qt::ISODate) << s->StartTimestamp.toString(Qt::ISODateWithMs)
+                               << "->" << s->EndTimestamp.toString(Qt::ISODateWithMs)
+                               << "events" << s->RespiratoryEvents.size();
+        }
+        QVERIFY2(importable > 0, qPrintable(night.toString(Qt::ISODate) + " has no importable session"));
+    }
+}
+
+void BmcG3xEvtSessionTests::testMissingStopNoTimeDropped()
+{
+    // The first start has no stop and no record after it before the next start.
+    const QVector<QDateTime> starts  = { morning(1, 0, 0), morning(2, 0, 0) };
+    const QVector<QDateTime> ends    = { morning(3, 0, 0) };
+    const QVector<QDateTime> records = { morning(1, 0, 0), morning(2, 0, 0), morning(2, 20, 0) };
+
+    const auto sessions = BmcG3xPairEvtSessionMarkers(starts, ends, records);
+
+    QCOMPARE(sessions.size(), 1);
+    QCOMPARE(sessions.at(0).Start, morning(2, 0, 0));
+    QCOMPARE(sessions.at(0).End,   morning(3, 0, 0));
+}

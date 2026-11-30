@@ -813,6 +813,47 @@ void BmcG3xHoldLastPressureToEnd(QList<BmcPressureSnapshot>& snapshots, const QD
     snapshots.append(held);
 }
 
+QList<BmcG3xEvtSessionWindow> BmcG3xPairEvtSessionMarkers(QVector<QDateTime> starts,
+                                                          QVector<QDateTime> ends,
+                                                          const QVector<QDateTime>& recordTimes)
+{
+    std::sort(starts.begin(), starts.end());
+    std::sort(ends.begin(), ends.end());
+
+    QList<BmcG3xEvtSessionWindow> sessions;
+    auto unusedEnds = ends.cbegin();   // a stop pairs with one start at most
+    for (int i = 0; i < starts.size(); ++i) {
+        const QDateTime& start = starts.at(i);
+        const QDateTime nextStart = (i + 1 < starts.size()) ? starts.at(i + 1) : QDateTime();
+
+        // The first stop at or after this start, unless it belongs after the next start.
+        // Pairing by time rather than by index keeps one lost stop from shifting the rest.
+        QDateTime end;
+        const auto it = std::lower_bound(unusedEnds, ends.cend(), start);
+        if (it != ends.cend() && (!nextStart.isValid() || *it <= nextStart)) {
+            end = *it;
+            unusedEnds = it + 1;
+        } else {
+            // No stop: the session lasts as long as the card has records for it.
+            for (const QDateTime& t : recordTimes) {
+                if (t > start && (!nextStart.isValid() || t < nextStart) &&
+                    (!end.isValid() || t > end)) {
+                    end = t;
+                }
+            }
+            if (!end.isValid()) {
+                qDebug() << "BmcG3xData EVT: session starting" << start
+                         << "has no stop marker and no later record - not imported";
+                continue;
+            }
+            qDebug() << "BmcG3xData EVT: session starting" << start
+                     << "has no stop marker - ending it at its last record" << end;
+        }
+        sessions.append(BmcG3xEvtSessionWindow{start, end});
+    }
+    return sessions;
+}
+
 // ============================================================
 // BmcG3xData — public interface
 // ============================================================
@@ -992,6 +1033,7 @@ BmcDateSession BmcG3xData::ReadDateSession(QDate aDate)
     // Collected for EVT-only session boundary detection (waveLen == 0).
     QVector<QDateTime> evtSessionStarts;
     QVector<QDateTime> evtSessionEnds;
+    QVector<QDateTime> evtRecordTimes;   // every record, to end a session whose stop is missing
 
     const QString evtFilePath = fileBasePath + ".evt";
     QFile evtFile(evtFilePath);
@@ -1022,6 +1064,7 @@ BmcDateSession BmcG3xData::ReadDateSession(QDate aDate)
                 if (!DecodeG3xEvtTimestamp(rec, &evtTime)) {
                     continue;
                 }
+                evtRecordTimes.append(evtTime);
 
                 const int messageType = static_cast<unsigned char>(rec[0x10]);
                 const int value2      = ReadUInt16LEPtr(rec, 0x1C);
@@ -1382,15 +1425,23 @@ BmcDateSession BmcG3xData::ReadDateSession(QDate aDate)
         }
 
         if (!evtSessionStarts.isEmpty()) {
-            // Build one BmcSession per 0x40 marker.  Pair by index: the i-th start
-            // pairs with the i-th end (BMC firmware emits them in matched pairs).
-            // Fall back to dayEntry->EndTimestamp if the corresponding end is absent.
-            for (int i = 0; i < evtSessionStarts.size(); ++i) {
+            // Build one BmcSession per 0x40 marker, ended by its 0x41 marker.  A start
+            // without a stop ends at its last record (#459).  It used to end at
+            // dayEntry->EndTimestamp, which for a night without waveform is noon of the
+            // IDX date + usage, hours before the start: the session got no pressure
+            // records and the night was not imported.
+            // A respiratory event is flagged at its end (start + duration), so its end
+            // counts as a record too; otherwise the last event could be flagged after the
+            // session it belongs to.
+            for (const BmcRespiratoryEvent& evt : dateSession.RespiratoryEvents) {
+                evtRecordTimes.append(evt.EndTime);
+            }
+            const QList<BmcG3xEvtSessionWindow> windows =
+                BmcG3xPairEvtSessionMarkers(evtSessionStarts, evtSessionEnds, evtRecordTimes);
+            for (const BmcG3xEvtSessionWindow& window : windows) {
                 BmcSession* s      = new BmcSession();
-                s->StartTimestamp  = evtSessionStarts.at(i);
-                s->EndTimestamp    = (i < evtSessionEnds.size())
-                                         ? evtSessionEnds.at(i)
-                                         : dayEntry->EndTimestamp;
+                s->StartTimestamp  = window.Start;
+                s->EndTimestamp    = window.End;
 
                 // Snapshots carry whole seconds (G3xTimedSampleUpdate::TimestampSec) while the
                 // 0x40 marker keeps its milliseconds, so the window opens at the start of the

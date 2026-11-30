@@ -4,6 +4,37 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-11-30 - BMC G3X: events-only night with a missing stop marker not imported (GitLab #459)
+
+**Files:** `oscar/SleepLib/loader_plugins/bmcG3xDataParsing.{h,cpp}`,
+`oscar/tests/bmcg3xevtsessiontests.{h,cpp}`, `oscar/oscar.pro`
+
+**Symptom:** On a G3X card reformatted between nights, one night with 5 h 35 min of usage and four
+hypopneas was missing after import: 26 of the card's 27 nights with usage appeared. Split from #455.
+
+**Root cause:** The night has no waveform, a session start marker (0x40) and no stop marker (0x41).
+`ReadDateSession()` paired the i-th start with the i-th stop and, with no stop, ended the session at
+`dayEntry->EndTimestamp`. For a night without waveform that is noon of the IDX date + usage, here ten
+hours before the start. No pressure record fell in the window, and `bmc_loader.cpp` skips a session
+without pressure.
+
+**Fix:** `BmcG3xPairEvtSessionMarkers()` pairs each start with the first stop after it and before the
+next start. A start without a stop ends at its last EVT record (respiratory events counted at their
+end, where OSCAR flags them). A start with no later record is dropped.
+
+**Non-obvious:**
+- The IDX usage was not used for the end, by the user's decision. On this card the events stop at
+  06:45 while start + usage gives 09:35, and an older copy of the night held 9 events against the 4
+  left. Ending at the last record keeps AHI close to the real value; the night's usage is understated.
+- On every other night of both sample cards the stop-minus-start spans add up to the IDX usage
+  (single-session nights to the second, multi-session nights within about 80 s).
+- Pairing by index would also shift every later pair after one lost stop mid-night.
+- `testSampleCardNightsImportable` runs against a real card when `OSCAR_BMC_G3X_CARD` is set; with the
+  #455 card it reads 27 nights. No data-version bump. An import only reads from the last stored day
+  on, so an older missing night needs a purge back to it and a new import of the card.
+
+---
+
 ## 2026-11-30 - Day hours cache not cleared when a session is removed (GitLab #458)
 
 **Files:** `oscar/SleepLib/day.{h,cpp}`, `oscar/SleepLib/machine.{h,cpp}`,

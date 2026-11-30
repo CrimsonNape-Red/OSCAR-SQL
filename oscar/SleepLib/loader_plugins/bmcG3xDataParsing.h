@@ -5,8 +5,10 @@
 #include <QDateTime>
 #include <QFile>
 #include <QIODevice>
+#include <QList>
 #include <QMutex>
 #include <QString>
+#include <QVector>
 
 #include <memory>
 #include <vector>
@@ -72,6 +74,38 @@ int BmcG3xPacketLeakTenths(const QByteArray& packet);
 /// @param snapshots   The session's pressure records, in time order; changed in place.
 /// @param sessionEnd  When the session ends.
 void BmcG3xHoldLastPressureToEnd(QList<BmcPressureSnapshot>& snapshots, const QDateTime& sessionEnd);
+
+/// @brief Start and end of one session of an events-only G3X night.
+struct BmcG3xEvtSessionWindow
+{
+    QDateTime Start;
+    QDateTime End;
+};
+
+/// @brief Builds the sessions of an events-only G3X night from its EVT start and stop markers.
+///
+/// Each start marker (0x40) is paired with the first stop marker (0x41) after it and
+/// before the next start.  A stop that is missing (seen on a card reformatted between
+/// nights, #459) leaves a start without an end; such a session ends at its last EVT
+/// record before the next start.
+///
+/// The IDX usage would give a longer session, but on the #459 card the events end hours
+/// before that usage does: the records past them are gone.  Ending at the last record keeps
+/// the session's time and events consistent, so its AHI is not diluted by hours that have
+/// no events on the card.  The same holds for a night still in progress when the card is
+/// read.
+///
+/// A session left with no time at all is dropped.  A stop with no start before it is
+/// ignored.
+///
+/// @param starts       Start-marker times, as read from the EVT stream.
+/// @param ends         Stop-marker times.
+/// @param recordTimes  Times of every EVT record of the night, in any order.  The caller
+///                     adds the end of each respiratory event, where OSCAR flags it.
+/// @return The sessions in time order.
+QList<BmcG3xEvtSessionWindow> BmcG3xPairEvtSessionMarkers(QVector<QDateTime> starts,
+                                                          QVector<QDateTime> ends,
+                                                          const QVector<QDateTime>& recordTimes);
 
 class BmcG3xData : public BmcDataParser
 {
