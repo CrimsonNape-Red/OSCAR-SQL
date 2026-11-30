@@ -138,13 +138,11 @@ is known which the vendor considers authoritative.
   `SefamLoader::Open()` for why an average and not a median. The analyzer draws
   its own trace from the same source by its own method. Session averages agree;
   individual samples will not.
-- **Hypopnea flag positions.** The card records no event durations, so the loader
-  places obstructive and central hypopnea flags using the vendor's published mean
-  durations — **16 s and 15 s**. Those came from one patient's report and are
-  **not device constants**. Counts are unaffected; positions on any other card,
-  the Néa included, are approximate.
-- Apnoea flags are placed at the start of the event, from the duration the log
-  does carry, matching the ResMed convention.
+- **Flag positions.** OSCAR flags an event at its end, so every flag sits at the log
+  timestamp (GitLab #462, 2026-11-30). The analyzer draws events from their start, so an
+  apnoea flag in OSCAR is one duration later than the start the analyzer shows. The card
+  records no duration for hypopneas; their flags carry none. Before that change the loader
+  moved apnoea flags back by their duration and hypopnea flags back by 16 s or 15 s.
 
 ## 6. Settings — resolved, and the traps that remain
 

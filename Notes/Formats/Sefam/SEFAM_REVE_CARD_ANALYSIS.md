@@ -1304,9 +1304,9 @@ nights while flow amplitude and leak stayed put. See its section.
    **positively excluded** (absent for ~93 % of events; runs of ~0.75 s where
    present). The analyzer must compute them, most plausibly by re-scoring `FLW`.
    Not worth chasing further: OSCAR renders events itself, so replicating a
-   vendor scoring algorithm buys nothing. What *is* worth remembering is that the
-   loader's 16 s / 15 s flag-placement constants came from this one patient's
-   report and are not device constants — see "Loader viability".
+   vendor scoring algorithm buys nothing. (The loader once shifted hypopnea flags
+   back by 16 s / 15 s, one patient's averages; that was removed on 2026-11-30,
+   GitLab #462, and flags now sit at the log timestamp.)
 2. **`Y17` bit meanings** still unknown, and it is now known *not* to be an event
    extent channel (see its section). It is not the apnea source either — the
    `.LOG` is — and its runs do not line up with log records, so it remains an
@@ -1385,6 +1385,9 @@ Two caveats for implementation. Apnea durations come from the log argument but
 **hypopnea durations do not, and cannot be recovered** — they are not on the
 card in any form (open problem 1), so they stay zero-duration flags.
 
+> **No longer the case (2026-11-30, GitLab #462):** the shift described here was removed.
+> OSCAR flags an event at its end, so hypopnea and apnea flags sit at the log timestamp.
+>
 > **A live wart, worth knowing about.** Because the hypopnea log timestamp sits
 > at the event *end*, the loader shifts those flags back for display by
 > `kObstructiveHypopneaPlacementMs` = 16 s and `kCentralHypopneaPlacementMs` =

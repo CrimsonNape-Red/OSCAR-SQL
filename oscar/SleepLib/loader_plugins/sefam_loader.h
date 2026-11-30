@@ -15,7 +15,7 @@
 #include "SleepLib/machine.h"
 #include "SleepLib/machine_loader.h"
 
-namespace SefamParsing { struct SessionSummary; }
+namespace SefamParsing { struct SessionSummary; struct LogRecord; }
 
 //! Bump when a format change requires reimporting existing SEFAM data.
 const int sefam_data_version = 1;
@@ -112,6 +112,18 @@ class SefamLoader : public CPAPLoader
         GitLab #425 it is true only when no session of the device has detail.) */
     static void populateArchiveSession(Session *session,
                                        const SefamParsing::SessionSummary &summary);
+
+    /*! \brief Add a session's events from the card's .LOG records.
+        \param session  Session to add to.
+        \param log      The decoded records of the whole card.
+        \param utcEpoch The session's start as the log counts it (header UTC epoch).
+        \param startMs  Session start.
+        \param endMs    Session end; records outside the session are ignored.
+
+        Each event is flagged at the record's time, which is the event's end, with the
+        duration as the flag's value: apneas carry one, hypopneas do not (GitLab #462). */
+    static void addLogEvents(Session *session, const QVector<SefamParsing::LogRecord> &log,
+                             qint64 utcEpoch, qint64 startMs, qint64 endMs);
 
   protected:
     bool rebuild_from_backups = false;

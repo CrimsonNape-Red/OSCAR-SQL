@@ -8,7 +8,8 @@ or the end of the event.
 
 - Most loaders flag an event at its **end**. Measured on real data for ResMed, BMC G3X, Prisma,
   Weinmann and Resvent.
-- Two loaders flag apneas at the **start**: SEFAM and the DV6 path of the IntelliPAP loader.
+- Two loaders flagged apneas earlier than the end: SEFAM at the start, and the DV6 path of the
+  IntelliPAP loader one duration before the recorded begin.
 - The rest store no duration, so the question does not arise.
 - OSCAR's graphs take a side only for spans (CSR, periodic breathing, large leak): a span is drawn
   backwards from its flag, so the flag is its end (`gLineOverlay.cpp`, `gFlagsLine.cpp`). Apneas and
@@ -27,7 +28,7 @@ or the end of the event.
 | Weinmann | all | end (record time minus 1 s) | **End** |
 | Resvent | OA, CA, H, FL | card time (start) + duration | **End** |
 | SEFAM | OA, CA | card time (end) **minus** duration, so the start | not confirmed, see below |
-| IntelliPAP, DV6 | OA, CA, H, RERA; LL, PB, ExP spans | **start** | not confirmed, see below |
+| IntelliPAP, DV6 | OA, CA, H, RERA; LL, PB, ExP spans | was: recorded begin **minus** duration | see "DV6 in detail" |
 | PRS1 | PB, LL, VB spans | device time (start) + duration, so the end | not measured |
 | PRS1 | OA, CA, H, FL | duration 0 in the two devices checked | - |
 | IntelliPAP, DV5 | - | record time; the value is a status byte, not a duration | - |
@@ -41,8 +42,11 @@ Notes on the two start loaders:
   "passes the EDF+ annotation onset, so the convention is flag-at-start". The measurement below shows
   ResMed's annotation time is the end of the apnea, so that reason does not hold. Hypopneas there
   have no duration; their flags are moved back by a fixed 15 or 16 s.
-- **DV6** flags its spans (large leak, periodic breathing, exhale puff) at the start too. The
-  graphs draw spans backwards from the flag, so these are drawn one duration too early.
+- **DV6** takes each event's begin and end from an `E.BIN` record and flags it at
+  begin minus duration, one duration *before* the recorded begin. A comment calls this an
+  ad hoc adjustment that made events line up better with the flow graph. Spans (large leak,
+  periodic breathing, exhale puff) get the same time; the graphs draw a span backwards from its
+  flag, so these are drawn two durations before the recorded begin. See "DV6 in detail" below.
 
 ## Measurement
 
@@ -76,6 +80,39 @@ Limits: the database held data as imported by earlier builds, so a row shows wha
 at that import. SEFAM flow is sampled at 10 Hz, the others at 25 or 50 Hz. On an ASV the machine
 ventilates through an apnea, so flow is not flat.
 
+## DV6 in detail
+
+Three machines were looked at: one in a development database, and two raw cards read directly
+(`E.BIN` for the events, `R.BIN` for the flow and the per-second severity stored next to it).
+
+**Apneas and hypopneas run about 40 s behind the flow.**
+
+- Database machine, 11 apneas with a clear flat stretch: the flat flow starts 38 to 41 s before
+  the recorded begin, whatever the length (10 to 17 s).
+- Card A, 12 apneas: quiet flow starts a median 37.5 s before the recorded begin and ends a median
+  40.5 s before the recorded end. Card B, 8 apneas: 39 s and 39.5 s.
+- Hypopneas of 10 to 14 s, averaged (83 on card A, 93 on card B): breathing amplitude is reduced
+  from about 40 s to about 30 s before the recorded begin.
+
+**Flow limitation and snore records are on time.** `R.BIN` holds a flow-limitation and a snore
+severity for every second. Over 2,068 flow limitations on card A and 2,040 on card B, the
+severity goes up at the recorded begin and down within a second of the recorded end. The five
+snores on card A agree.
+
+**Not measurable here:** RERA (5 short ones, no clear pattern), exhale puff, periodic breathing,
+large leak. The status bits that disabled code in the loader assigns to these, and to apneas, do
+not follow the events on either card.
+
+The flow shares the session clock: the first flow record of a session is within 3 s of the
+session's begin in `U.BIN`, the last within 2 s of its end. So the 40 s is a delay in when the
+machine logs an apnea or hypopnea, not a shifted flow.
+
+**What the loader does now (#462):** an event is flagged at its recorded end, and for central
+apnea, obstructive apnea and hypopnea 40 s before that (`dv6EventFlagTimeMs()`). Before, every
+event was flagged at the recorded begin less the duration. For a 10 s apnea that was 20 s after
+its real end; for flow limitations, snores and the spans it was one duration before the event
+began.
+
 ## What this means for `respiratory_events` (#461)
 
 `Session::extractRespiratoryEvents()` stores the flag time as `start_time` and flag + duration as
@@ -93,8 +130,10 @@ which convention a loader uses.
 - The table follows it: `end_time` is the flag time and `start_time` is the flag time minus the
   duration. Rows written before are rebuilt from the stored event lists when a profile is next
   opened (#461).
-- SEFAM and DV6 are to be changed to flag at the end. Until a night is imported again, its flags
-  and its table rows stay one duration early on those two devices.
+- SEFAM was changed to flag at the end (#462). Nights imported before keep their old flag
+  times, and with them table rows one duration early, until they are imported again.
+- DV6 was changed to flag at the end too, allowing for a 40 s delay in its apnea and hypopnea
+  records (#462, "DV6 in detail"). The same applies to nights imported before.
 
 ## Other things to know
 

@@ -4,6 +4,72 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-11-30 - SEFAM: events were flagged at their start, not their end (GitLab #462, SEFAM part)
+
+**Files:** `oscar/SleepLib/loader_plugins/sefam_loader.{h,cpp}`, `oscar/tests/sefamtests.{h,cpp}`,
+`Notes/Formats/Sefam/` (three documents)
+
+**Symptom:** On SEFAM devices apnea flags sat one duration earlier than on other devices, and
+hypopnea flags 16 s or 15 s earlier than the card's own timestamp. Since #461 the
+`respiratory_events` rows of these devices were one duration early too.
+
+**Root cause:** The card's log timestamp is the end of the event. The loader moved apnea flags back
+by the duration, and hypopnea flags (no duration on the card) back by a vendor's mean duration, to
+follow what it took to be OSCAR's rule: its notes say ResMed flags at the start. Measured against
+flow data, ResMed flags at the end, and so do the other loaders that were checked.
+
+**Fix:** Every log event is flagged at its log timestamp. The two hypopnea placement constants are
+gone. The code moved into `SefamLoader::addLogEvents()` so that it can be tested.
+
+**Non-obvious:**
+- The user decided that "flag = end" is the rule for all loaders (survey:
+  `Notes/Investigations/EVENT_FLAG_TIME_SURVEY_2026-11-30.md`).
+- Flow data could not confirm SEFAM's flag position either way: no clear flat stretch was found
+  near its apneas (flow is 10 Hz). The change rests on the loader's own finding that the log time
+  is the event end (no overlaps between 362 consecutive event pairs when read that way).
+- The manufacturer's report shows an apnea where it starts, so an OSCAR flag is now one duration
+  later than the start shown there.
+- Events of archive-only sessions (one-minute resolution, no duration) are placed as before.
+- No data-version bump. Nights imported before keep their old flag times until imported again.
+- DV6, the other loader in #462, has its own entry below.
+
+---
+
+## 2026-11-30 - DV6: events flagged one duration before their recorded begin (GitLab #462, DV6 part)
+
+**Files:** `oscar/SleepLib/loader_plugins/intellipap_loader.{h,cpp}`,
+`oscar/tests/dv6eventtimetests.{h,cpp}`, `oscar/oscar.pro`
+
+**Symptom:** DV6 flags did not sit at the end of their events. A 10 s apnea was flagged about 20 s
+after it ended; a flow limitation, snore, large leak or periodic breathing span was flagged (and a
+span drawn) one duration before it began.
+
+**Root cause:** Every `E.BIN` event was flagged at its recorded begin less its duration, an ad hoc
+shift from 2021 that made apneas line up better with the flow. What it partly made up for: the
+machine logs an apnea or hypopnea about 40 s late. Flow limitation and snore records are on time,
+so the shift moved those the wrong way.
+
+**Fix:** `dv6EventFlagTimeMs()` flags an event at its recorded end, and central apnea, obstructive
+apnea and hypopnea 40 s before that. The event types got names (`DV6_EVENT_...`).
+
+**Non-obvious:**
+- The 40 s was measured on three machines, two of them raw cards: quiet flow starts 37.5 to 39 s
+  (median) before the recorded begin and ends 39.5 to 40.5 s before the recorded end, whatever the
+  length. Averaged hypopneas show the same. Details in
+  `Notes/Investigations/EVENT_FLAG_TIME_SURVEY_2026-11-30.md`.
+- Flow limitation records were checked against the per-second severity in `R.BIN`: over 4,100
+  events on two cards the severity rises at the recorded begin and falls within a second of the
+  recorded end.
+- RERA, exhale puff, periodic breathing and large leak could not be measured. They are flagged at
+  the recorded end, with no allowance.
+- The flow shares the session clock (within 3 s), so the delay is in the event log.
+- `intellipap_data_version` stays at 3; a bump has to be discussed first. Nights imported before
+  keep their old flag times until imported again.
+- The loader itself was not run on the cards: the timing was measured by reading `E.BIN` and
+  `R.BIN` with a script, and the new function is unit-tested.
+
+---
+
 ## 2026-11-30 - respiratory_events: start_time held the event's end, end_time was one duration late (GitLab #461)
 
 **Files:** `oscar/SleepLib/session.{h,cpp}`, `oscar/SleepLib/profiles.{h,cpp}`,
