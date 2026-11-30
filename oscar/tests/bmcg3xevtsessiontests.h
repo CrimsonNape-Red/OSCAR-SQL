@@ -1,7 +1,8 @@
-/* BMC G3X Events-Only Session Unit Tests
+/* BMC G3X Session Unit Tests
  *
- * Tests how the BMC G3X parser turns the start and stop markers of a night without
- * waveform into sessions, including a start whose stop marker is missing (#459).
+ * Tests how the BMC G3X parser builds sessions: the start and stop markers of a night
+ * without waveform, including a start whose stop marker is missing (#459), and on a real
+ * card (OSCAR_BMC_G3X_CARD) whether every waveform packet is kept in place (#460).
  *
  * Copyright (c) 2026 The OSCAR Team
  *
@@ -33,6 +34,8 @@ private slots:
     void testMissingStopNoTimeDropped();
     //! \brief Every night of a real card (OSCAR_BMC_G3X_CARD) gives an importable session
     void testSampleCardNightsImportable();
+    //! \brief A real card's waveform packets fill their session's span (#460)
+    void testSampleCardWaveformAligned();
 };
 
 DECLARE_TEST(BmcG3xEvtSessionTests)

@@ -1,7 +1,9 @@
-/* BMC G3X Events-Only Session Unit Tests
+/* BMC G3X Session Unit Tests
  *
  * Tests BmcG3xPairEvtSessionMarkers(): how the start and stop markers of a night without
- * waveform become sessions, including a start whose stop marker is missing (#459).
+ * waveform become sessions, including a start whose stop marker is missing (#459).  With
+ * OSCAR_BMC_G3X_CARD set, also checks a real card: every night importable, and every
+ * waveform packet kept in place (#460).
  *
  * Copyright (c) 2026 The OSCAR Team
  *
@@ -115,21 +117,65 @@ void BmcG3xEvtSessionTests::testSampleCardNightsImportable()
 
     // Every night must give at least one session the loader would import: a real time
     // window with pressure (bmc_loader.cpp skips a session that has neither waveform
-    // nor pressure records).
+    // nor pressure records).  A night whose sessions all last under a minute is exempt:
+    // the machine was switched on and off (seen: a 2 s session with no pressure record).
     for (const BmcDataLink& link : data.GetSessionLinks()) {
         const QDate night = link.UsrSession.StartTimestamp.date();
         const BmcDateSession dateSession = data.ReadDateSession(night);
         int importable = 0;
+        bool onlyShort = true;
         for (const BmcSession* s : dateSession.Sessions) {
             QVERIFY2(s->EndTimestamp > s->StartTimestamp, qPrintable(night.toString(Qt::ISODate)));
             if (!s->Waveforms.isEmpty() || !s->PressureSnapshots.isEmpty()) {
                 ++importable;
             }
+            if (s->StartTimestamp.secsTo(s->EndTimestamp) >= 60) {
+                onlyShort = false;
+            }
             qDebug().noquote() << night.toString(Qt::ISODate) << s->StartTimestamp.toString(Qt::ISODateWithMs)
                                << "->" << s->EndTimestamp.toString(Qt::ISODateWithMs)
                                << "events" << s->RespiratoryEvents.size();
         }
-        QVERIFY2(importable > 0, qPrintable(night.toString(Qt::ISODate) + " has no importable session"));
+        QVERIFY2(importable > 0 || onlyShort,
+                 qPrintable(night.toString(Qt::ISODate) + " has no importable session"));
+    }
+}
+
+void BmcG3xEvtSessionTests::testSampleCardWaveformAligned()
+{
+    const QString card = qEnvironmentVariable("OSCAR_BMC_G3X_CARD");
+    if (card.isEmpty()) {
+        QSKIP("OSCAR_BMC_G3X_CARD is not set to a BMC G3X card folder");
+    }
+
+    BmcG3xData data(card);
+    data.ReadData();
+
+    // OSCAR stores a session's waveform as contiguous one-second packets from its first
+    // packet, so the packet count must match the session's span, or the waveform drifts
+    // against the clock (#460: 33 s early by the end of one night).  The stamps jitter by
+    // a second, and on some cards a packet now and then covers slightly more than a
+    // second of clock time (a lone 2 s step with smooth flow across it), up to 3 s in a
+    // night.  So allow 5 s.  A card with many waveform nights can take longer than
+    // QtTest's 5-minute limit; raise it with QTEST_FUNCTION_TIMEOUT (milliseconds).
+    int checked = 0;
+    for (const BmcDataLink& link : data.GetSessionLinks()) {
+        const QDate night = link.UsrSession.StartTimestamp.date();
+        const BmcDateSession dateSession = data.ReadDateSession(night);
+        for (const BmcSession* s : dateSession.Sessions) {
+            if (s->Waveforms.size() < 2) {
+                continue;
+            }
+            const qint64 spanSecs = s->StartTimestamp.secsTo(s->EndTimestamp);
+            const qint64 drift = spanSecs - s->Waveforms.size();
+            qDebug().noquote() << night.toString(Qt::ISODate) << "packets" << s->Waveforms.size()
+                               << "span" << spanSecs << "drift" << drift;
+            QVERIFY2(qAbs(drift) <= 5, qPrintable(night.toString(Qt::ISODate)));
+            ++checked;
+        }
+    }
+    if (checked == 0) {
+        QSKIP("The card has no night with waveform");
     }
 }
 

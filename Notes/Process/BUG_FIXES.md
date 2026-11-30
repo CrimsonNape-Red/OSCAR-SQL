@@ -4,6 +4,39 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-11-30 - BMC G3X: waveform drifts early because same-second packets were dropped (GitLab #460)
+
+**Files:** `oscar/SleepLib/loader_plugins/bmcG3xDataParsing.cpp`,
+`oscar/tests/bmcarchivetests.{h,cpp}`, `oscar/tests/bmcg3xevtsessiontests.{h,cpp}`
+
+**Symptom:** On one G3X night the flow and mask-pressure waveform was drawn progressively earlier;
+its last samples were 33 s before the time of the packet they came from. Split from #455.
+
+**Root cause:** The device writes one waveform packet a second, stamped with a whole second, and
+now and then stamps one a second late: two packets share a second next to a 2 s step. The parser
+took a packet with the previous packet's second for a duplicate and dropped it. OSCAR stores a
+waveform as contiguous samples from its first packet, so each dropped packet lost its samples and
+pulled the rest of the session one second earlier. That night had 26,804 packets over 26,803 s with
+34 same-second pairs.
+
+**Fix:** A same-second packet is kept. Only a byte-for-byte copy of the previous packet is dropped.
+
+**Non-obvious:**
+- Seven G3X sample cards checked (about 5 million packets): no same-second pair was a copy. On the
+  two cards measured, flow runs on across those boundaries as smoothly as across ordinary
+  one-second steps.
+- Some cards also show lone 2 s steps with no same-second partner, again with smooth flow across
+  them: a packet then covers a bit more than a second of clock time. The waveform ends up to 3 s
+  early on such a night. Left as is.
+- Same-second packets give two per-packet events (leak, pressure, rate) at the same time. That is
+  harmless.
+- No data-version bump. Nights imported before keep the drift until they are purged and imported
+  again.
+- The real-card checks in `bmcg3xevtsessiontests.cpp` run when `OSCAR_BMC_G3X_CARD` is set. On the
+  #455 card all four waveform nights end within 1 s of their clock span.
+
+---
+
 ## 2026-11-30 - BMC G3X: events-only night with a missing stop marker not imported (GitLab #459)
 
 **Files:** `oscar/SleepLib/loader_plugins/bmcG3xDataParsing.{h,cpp}`,

@@ -1613,6 +1613,7 @@ BmcDateSession BmcG3xData::ReadDateSession(QDate aDate)
     qint16 waveformRawIpapMax   = std::numeric_limits<qint16>::min();
     int    outOfOrderPacketCount = 0;
     qint64 lastTimestampKey      = std::numeric_limits<qint64>::min();
+    QByteArray lastPacket;               // the previous packet kept, to spot an exact copy
     int    timedUpdateIndex      = 0;
     int    staleWindowPacketCount = 0;
 
@@ -1657,15 +1658,23 @@ BmcDateSession BmcG3xData::ReadDateSession(QDate aDate)
                 continue;
             }
 
-            // Timestamp validation: skip exact duplicates and stale ring-buffer packets.
+            // Skip exact copies and stale ring-buffer packets.
+            //
+            // A packet stamped with the same second as the one before is NOT a copy (#460).
+            // The device writes one packet a second but now and then stamps one a second
+            // late, so two packets share a second next to a two-second step; flow runs on
+            // smoothly across both.  Dropping the second packet lost its samples and, as
+            // OSCAR stores the waveform as contiguous samples, drew everything after it a
+            // second early (33 s by the end of one night).  Only a byte-for-byte copy of
+            // the previous packet is dropped; none has been seen on any sample card.
+            //
             // Allow backward jumps up to kMaxAllowedBackwardSecs to handle DST "fall back"
             // (clocks go back 1 hour). Larger backward jumps indicate stale ring-buffer
             // data from a previous recording cycle and are discarded.
             // Matches the tolerance used by the legacy BMC loader.
             constexpr qint64 kMaxAllowedBackwardSecs = 7200LL;
             const qint64 timestampKey = packetTimestamp.toSecsSinceEpoch();
-            if (timestampKey == lastTimestampKey) {
-                // Exact duplicate: skip silently.
+            if (timestampKey == lastTimestampKey && waveformPacket == lastPacket) {
                 cursor += kG3xWaveformPacketSize;
                 continue;
             }
@@ -1822,6 +1831,7 @@ BmcDateSession BmcG3xData::ReadDateSession(QDate aDate)
 #endif // BMCDEBUG
 
             lastTimestampKey = timestampKey;
+            lastPacket       = waveformPacket;   // implicitly shared, no copy made
             cursor += kG3xWaveformPacketSize;
         }
     }
