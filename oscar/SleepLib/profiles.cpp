@@ -1167,11 +1167,12 @@ void Profile::LoadMachineData(ProgressDialog *progress)
         }
 
         // One-time rebuild of the respiratory_events rows, which stored an event's end as its
-        // start until #461; retried only if it failed. It comes before the #335 repair, which
-        // then finds nothing left to do, because every row has just been rebuilt.
-        if (!(*this)[STR_PREF_RespiratoryEventTimesRepaired].toBool()
+        // start until #461 and marked RERA as counting toward AHI until #464; retried only if
+        // it failed. It comes before the #335 repair, which then finds nothing left to do,
+        // because every row has just been rebuilt.
+        if (!(*this)[STR_PREF_RespiratoryEventRowsRebuilt].toBool()
                 && repairRespiratoryEventTimes(profileData.id, progress)) {
-            Set(STR_PREF_RespiratoryEventTimesRepaired, true);
+            Set(STR_PREF_RespiratoryEventRowsRebuilt, true);
         }
 
         // One-time repair of rows duplicated before #335 was fixed. The flag is only set once
@@ -3127,10 +3128,11 @@ void Profile::calculateDailySummaries()
  * Until #461 a row held the event's flag time as start_time and the flag time plus the
  * duration as end_time. The flag marks the END of an event, so both were one duration
  * late. The rows are derived data: this deletes them and writes them again from the event
- * lists in the database, with Session::appendRespiratoryEvents().
+ * lists in the database, with Session::appendRespiratoryEvents(). The same rebuild corrects
+ * event_type, which was 1 for RERA until #464.
  *
  * The rows are rebuilt, not shifted in SQL, so that running twice does no harm: the
- * preference STR_PREF_RespiratoryEventTimesRepaired is saved with the profile, later than
+ * preference STR_PREF_RespiratoryEventRowsRebuilt is saved with the profile, later than
  * this commit, and a crash in between makes the next load repeat the repair. Only the
  * event lists of flag and span channels are read (no waveform), straight from the database,
  * so no session has to be opened. Restoring a backup made before the fix restores its

@@ -4,7 +4,7 @@
  * appending another copy, and that the load-time repair rebuilds rows written before
  * that was fixed (#335).  Also tests that a row's start and end are those of the event,
  * whose flag marks its end, and the repair of rows written with the two the wrong way
- * round (#461).
+ * round (#461), and that event_type marks the channels counted toward AHI (#464).
  *
  * Copyright (c) 2026 The OSCAR Team
  *
@@ -30,6 +30,8 @@ private slots:
     void initTestCase();
     //! \brief A row runs from flag time minus duration to the flag time (#461)
     void testRowTimesAreThoseOfTheEvent();
+    //! \brief event_type is 1 exactly for the channels OSCAR counts toward AHI (#464)
+    void testEventTypeFollowsAhiChannels();
     void testResaveReplacesRows();
     void testRepairRebuildsDuplicatedRows();
     //! \brief Rows written before #461 are rebuilt from the stored event lists

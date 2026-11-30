@@ -4,7 +4,7 @@
  * appending another copy, and that the load-time repair rebuilds rows written before
  * that was fixed (#335).  Also tests that a row's start and end are those of the event,
  * whose flag marks its end, and the repair of rows written with the two the wrong way
- * round (#461).
+ * round (#461), and that event_type marks the channels counted toward AHI (#464).
  *
  * Copyright (c) 2026 The OSCAR Team
  *
@@ -140,6 +140,28 @@ QStringList RespiratoryEventsTests::expectedRows() const
 void RespiratoryEventsTests::testRowTimesAreThoseOfTheEvent()
 {
     QCOMPARE(rows(m_session), expectedRows());
+}
+
+void RespiratoryEventsTests::testEventTypeFollowsAhiChannels()
+{
+    // The system report "Respiratory Events" selects event_type = 1 as "AHI-contributing
+    // only". RERA counts toward RDI, not AHI, yet it used to get a 1 from a list of its own.
+    const qint64 flag = QDateTime(QDate(2026, 10, 1), QTime(23, 30)).toMSecsSinceEpoch();
+    const auto typeOf = [flag](ChannelID channel) {
+        EventList list(EVL_Event);
+        list.AddEvent(flag, 12);
+        QList<RespiratoryEventData> rows;
+        Session::appendRespiratoryEvents(rows, 1, 1, channel, &list);
+        return rows.size() == 1 ? rows.first().eventType : -1;
+    };
+
+    QVERIFY(!ahiChannels.isEmpty());
+    for (ChannelID channel : ahiChannels) {
+        QCOMPARE(typeOf(channel), 1);
+    }
+    QCOMPARE(typeOf(CPAP_RERA), 0);
+    QCOMPARE(typeOf(CPAP_LargeLeak), 0);
+    QCOMPARE(typeOf(CPAP_VSnore), 0);
 }
 
 void RespiratoryEventsTests::testResaveReplacesRows()

@@ -510,7 +510,10 @@ const QString STR_IS_SplitNonCPAPSessions = "SplitNonCPAPSessions";
 
 // One-time data repairs (set once the repair has completed for the profile)
 const QString STR_PREF_RespiratoryEventsRepaired = "RespiratoryEventsRepaired";  ///< #335
-const QString STR_PREF_RespiratoryEventTimesRepaired = "RespiratoryEventTimesRepaired";  ///< #461
+/// respiratory_events rows rebuilt from the event lists: start and end times (#461) and
+/// event_type (#464). The name changed with #464 so that a profile rebuilt for #461 alone is
+/// rebuilt once more.
+const QString STR_PREF_RespiratoryEventRowsRebuilt = "RespiratoryEventRowsRebuilt";
 const QString STR_PREF_BmcSessionEndsRepaired = "BmcSessionEndsRepaired";  ///< #342
 const QString STR_PREF_SummaryStatisticsRepaired = "SummaryStatisticsRepaired";  ///< #212
 /// session_channels.count of summary-only sessions rewritten from index x hours

@@ -4,6 +4,29 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-11-30 - Respiratory Events report listed RERA as AHI-contributing (GitLab #464)
+
+**Files:** `oscar/SleepLib/session.cpp`, `oscar/SleepLib/profiles.{h,cpp}`,
+`oscar/tests/respiratoryeventstests.{h,cpp}`, `Notes/Database/` (four schema documents)
+
+**Symptom:** The system report *Statistics / Respiratory Events* ("AHI-contributing only") listed
+RERA as well: 22 rows on a night where Daily counts 20 events toward AHI. Split from #455.
+
+**Root cause:** The report selects `event_type = 1`. That column was filled from a list of channels
+written out in `session.cpp`, which held RERA. OSCAR's own `ahiChannels` (`schema.cpp`) does not;
+RERA counts toward RDI.
+
+**Fix:** `event_type` is 1 exactly when the channel is in `ahiChannels`. The report needs no change.
+
+**Non-obvious:**
+- Rows already stored are corrected by the #461 rebuild, which writes every row again. Its
+  preference was renamed `RespiratoryEventRowsRebuilt`, so a profile already rebuilt for #461 (by a
+  build made between the two fixes) is rebuilt once more.
+- The schema documents corrected for #461 named RERA among the AHI channels; that is put right.
+- `CPAP_AllApnea` is in both lists, so it keeps a 1.
+
+---
+
 ## 2026-11-30 - Time at Pressure graph counted disabled sessions (GitLab #463)
 
 **Files:** `oscar/Graphs/MinutesAtPressure.cpp`, `oscar/tests/minutesatpressuretests.{h,cpp}`
@@ -111,7 +134,8 @@ the duration as `end_time`.
 **Fix:** `end_time` is the flag time and `start_time` is the flag time minus the duration
 (`Session::appendRespiratoryEvents()`). The duration now applies the list's gain. Rows already
 stored are rebuilt once per profile at load, from the event lists in the database
-(`Profile::repairRespiratoryEventTimes()`, preference `RespiratoryEventTimesRepaired`).
+(`Profile::repairRespiratoryEventTimes()`, preference `RespiratoryEventTimesRepaired`, renamed
+`RespiratoryEventRowsRebuilt` with #464).
 
 **Non-obvious:**
 - "Flag = end" was checked per loader, in the code and against flow data:

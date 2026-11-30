@@ -3397,18 +3397,10 @@ void Session::appendRespiratoryEvents(QList<RespiratoryEventData> &events, qint6
     const schema::ChanType chanType = schema::channel[channelId].type();
     if (!(chanType & (schema::FLAG | schema::MINOR_FLAG | schema::SPAN))) return;
 
-    // Channels that count toward AHI get eventType 1, all others 0.
-    static const QSet<ChannelID> primaryRespiratoryChannels = {
-        CPAP_Obstructive,    // OA
-        CPAP_Apnea,          // UA (unclassified)
-        CPAP_Hypopnea,       // H
-        CPAP_ObstructiveHypopnea, // OH
-        CPAP_CentralHypopnea,     // CH
-        CPAP_RERA,           // RERA
-        CPAP_ClearAirway,    // CA
-        CPAP_AllApnea        // All
-    };
-    const int eventType = primaryRespiratoryChannels.contains(channelId) ? 1 : 0;
+    // Channels that count toward AHI get eventType 1, all others 0.  The list is OSCAR's
+    // own (schema.cpp), so the table cannot drift from what Daily counts.  Until #464 a list
+    // written out here also held RERA, which counts toward RDI but not AHI.
+    const int eventType = ahiChannels.contains(channelId) ? 1 : 0;
 
     const qint64 base = eventList->first();
     if (base == 0) return;

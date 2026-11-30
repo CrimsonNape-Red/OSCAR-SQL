@@ -167,7 +167,7 @@ Re-import is required to repair pre-fix rows; the discontinuity is accepted.
 | session_id | INTEGER | FK | NO | → sessions(id) |
 | profile_id | INTEGER | FK | NO | → profiles(id) (denormalized, NEW IN v12) |
 | channel_id | INTEGER | | YES | OSCAR channel ID constant (NEW IN v12) |
-| event_type | INTEGER | | NO | 1 = channel counts toward AHI, 0 = any other flag or span channel |
+| event_type | INTEGER | | NO | 1 = channel counts toward AHI, 0 = any other flag or span channel (RERA included) |
 | start_time | INTEGER | | NO | Start of the event: end_time minus the duration (Unix timestamp, ms) |
 | end_time | INTEGER | | NO | End of the event: the flag time shown in Daily (Unix timestamp, ms) |
 | duration | INTEGER | | NO | Duration (seconds): the flag's value |
