@@ -9,6 +9,7 @@
 #include <QDateTime>
 
 #include <algorithm>
+#include <cmath>
 
 #include "insights.h"
 #include "day.h"
@@ -255,18 +256,6 @@ UsagePattern usagePattern(const QList<Day *> &days)
     return r;
 }
 
-QList<int> topPressureBins(const EventsAtPressure &eap, int n)
-{
-    QList<int> keys;
-    for (auto it = eap.bins.cbegin(); it != eap.bins.cend(); ++it) {
-        if (it->hours >= kMinBinHours && it->events > 0) { keys << it.key(); }
-    }
-    std::stable_sort(keys.begin(), keys.end(), [&eap](int a, int b) {
-        return eap.bins[a].events / eap.bins[a].hours > eap.bins[b].events / eap.bins[b].hours;
-    });
-    return keys.mid(0, n);
-}
-
 LatestChange latestSettingsChange(const QVector<SettingsNight> &nights, int maxNights)
 {
     LatestChange r;
@@ -277,16 +266,33 @@ LatestChange latestSettingsChange(const QVector<SettingsNight> &nights, int maxN
         if (n.device == device) mine.append(n);
         else r.otherDevices = true;
     }
-    const QStringList now = mine.last().settings;
-    int i = mine.size() - 1;
-    while (i >= 0 && mine[i].settings == now) --i;
-    if (i < 0) return r;
+    // Runs of equal settings. A run shorter than the minimum before the newest one is
+    // skipped, as the settings table this card replaced did: a night or two on other settings is not a
+    // new setting to compare against, and skipping it keeps the comparison useful.
+    QVector<QVector<SettingsNight>> runs;
+    for (const SettingsNight &n : mine) {
+        if (runs.isEmpty() || runs.last().last().settings != n.settings) {
+            runs.append(QVector<SettingsNight>());
+        }
+        runs.last().append(n);
+    }
+    QVector<QVector<SettingsNight>> kept;
+    for (int i = 0; i < runs.size(); ++i) {
+        if (runs[i].size() < kRxMinNights && i + 1 < runs.size()) continue;
+        // A skipped run leaves a gap, so the same settings on both sides of it are one run
+        if (!kept.isEmpty() && kept.last().last().settings == runs[i].first().settings) {
+            kept.last() += runs[i];
+        } else {
+            kept.append(runs[i]);
+        }
+    }
+    if (kept.size() < 2) return r;
     r.changed = true;
-    r.settingsBefore = mine[i].settings;
-    int first = i;
-    while (first > 0 && mine[first - 1].settings == r.settingsBefore) --first;
-    r.before = mine.mid(qMax(first, i + 1 - maxNights), qMin(i + 1 - first, maxNights));
-    r.after = mine.mid(i + 1, maxNights);
+    const QVector<SettingsNight> &earlier = kept[kept.size() - 2];
+    const QVector<SettingsNight> &newest = kept.last();
+    r.settingsBefore = earlier.last().settings;
+    r.before = earlier.mid(qMax(0, earlier.size() - maxNights));
+    r.after = newest.mid(0, maxNights);
     return r;
 }
 

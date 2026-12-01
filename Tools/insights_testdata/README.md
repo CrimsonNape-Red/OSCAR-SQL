@@ -119,7 +119,7 @@ Channel codes match `schema.cpp`. `SleepStage` values are `SleepStageValue` nega
 | `f2_auto_bilevel` | Events are binned by EPAP. Time at max compares IPAP with `IPAPHi`. |
 | `f5_two_oximeters_one_night` | Use only the oximeter with the longest CPAP overlap. |
 | `f6_*` | Somnopose's degree convention is unconfirmed: its app lets users adjust the angles, and the loader stores raw degrees. The scenarios declare 0° = supine, ±45°. Check against a real Somnopose export. |
-| `f1_*` | The generator works out the 95 % interval with the same formula as `Insights::compareRxPeriods` (ratio-estimator standard errors, Welch's t), so the label, the pooled AHIs and the interval must match. Seeds are chosen so the label is well clear of the boundary. |
+| `f1_*` | The generator works out the 95 % interval with the same formula as `Insights::compareRxPeriods` (t limits on the log scale for each side, combined into limits of the difference, MOVER), so the label, the pooled AHIs and the interval must match. Seeds are chosen so the label is well clear of the boundary. |
 | `general_two_cpap_devices` | A Day holds one device per type, so OSCAR keeps the first device's sessions and refuses the other's; the insights use what OSCAR keeps. |
 | `f1_small_but_real` | The interval excludes 0, but a change below `Insights::kMinAhiChange` (1 event/h) is labelled within. |
 | `f1_unclear` | The interval includes 0 but reaches past `Insights::kMinAhiChange` on both sides: labelled unclear, since a change that size can't be ruled out. |

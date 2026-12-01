@@ -330,7 +330,9 @@ QWidget *lastChangeCard(const QVector<Insights::SettingsNight> &all,
     legend->setSpacing(6);
     addLegend(legend, Role::Ink3, InsightsPage::tr("%1 of a night before the change").arg(ahiText), c);
     addLegend(legend, Role::AccentInk, InsightsPage::tr("after it"), c);
-    addLegend(legend, Role::Ink, InsightsPage::tr("%1 of all the nights on that side").arg(ahiText), c);
+    if (cmp.valid) {
+        addLegend(legend, Role::Ink, InsightsPage::tr("%1 of all the nights on that side").arg(ahiText), c);
+    }
     legend->addStretch(1);
     col->addLayout(legend);
 
@@ -373,7 +375,7 @@ QWidget *lastChangeCard(const QVector<Insights::SettingsNight> &all,
             tag = InsightsPage::tr("Can't say yet");
             text = InsightsPage::tr("%1 was %2 before and %3 after, but the nights vary too much to "
                                     "say whether that is a real difference.").arg(ahiText, from, to);
-            if (after.size() < kRangeDays) {
+            if (after.size() < kRangeDays && after.size() < before.size()) {
                 text += " " + InsightsPage::tr("More nights on these settings may settle it.");
             }
             break;
@@ -398,6 +400,13 @@ QWidget *lastChangeCard(const QVector<Insights::SettingsNight> &all,
     }
     result->addLayout(texts, 1);
     col->addLayout(result);
+    // After the first kRangeDays nights the newest ones are left out; say which nights are used
+    if (lc.after.last().date < all.last().date) {
+        col->addWidget(body(InsightsPage::tr("Only the first %1 after the change are used, up to %2, "
+                                            "so that both sides are close to the change.")
+                                .arg(nights(lc.after.size())).arg(date(lc.after.last().date)),
+                            c, Role::Ink2));
+    }
     chart->setAccessibleName(InsightsPage::tr("%1 of each night before and after the change").arg(ahiText));
     chart->setAccessibleDescription(text + " " + detail);
 

@@ -230,9 +230,12 @@ are suggestions; the data-driven test in §8.1 replaces most of them.
     settings after bad nights. The card says so.
   - Only nights on the device of the newest night are used, since devices score events
     differently (`Insights::latestSettingsChange`). A switch of device is not a settings
-    change: someone who alternates between two devices (Guy, on !53) gets the latest change of
-    mode, pressure or relief on the device in use, and "before" is the run of nights on the
-    earlier settings on that device. With no change on that device, the card says so.
+    change: someone who alternates between two devices (on !53) gets the latest change of
+    mode, pressure or relief on the device in use, and "before" is the last run of at least
+    `Insights::kRxMinNights` nights on the earlier settings there; shorter runs before the
+    newest are skipped, as the old table did. With no change on that device, the card says so.
+  - "After" is the first up-to-90 nights from the change, and the card says when that stops
+    before the newest night.
   - No comparison when either side has fewer nights than the minimum-days pref in §6.
 - **Gate:** CPAP days with event data.
 - **Surface:** Insights page, "Since the latest settings change": what changed, a bar chart

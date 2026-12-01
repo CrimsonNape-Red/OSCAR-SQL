@@ -85,12 +85,16 @@ struct LatestChange {
 //! \brief Finds the latest settings change in \a nights (oldest first) on the device of the
 //! newest night. Nights on other devices are left out, since devices score events
 //! differently: someone who switches between two devices still gets their latest real
-//! change, and a switch of device alone is not a change. "Before" is the run of nights on
-//! the earlier settings just before the change.
+//! change, and a switch of device alone is not a change. Runs of equal settings shorter
+//! than kRxMinNights are skipped, except the newest one, as the old settings table did:
+//! "before" is the last run on the earlier settings, and a run of the same settings on both
+//! sides of a skipped one counts as one run.
 LatestChange latestSettingsChange(const QVector<SettingsNight> &nights, int maxNights);
 
 //! \brief The two-sided 95 % point of Student's t with \a df degrees of freedom (df >= 2).
-//! A series around the normal value; within 0.01 of the tables from df = 4 up.
+//! A series around the normal value; within 0.01 of the tables from df = 4 up. It is
+//! slightly low below that (4.17 against 4.30 at df = 2), which only matters with
+//! minNights 3.
 double tCritical95(double df);
 
 // Covers device pressure quantization when comparing with the max setting. A fixed value
@@ -131,10 +135,6 @@ EventsAtPressure eventsAtPressure(const QList<Day *> &days);
 // A bin needs this much time before its rate is ranked, so a pressure visited for a few
 // minutes doesn't top the list. A fixed value for now; could become a preference.
 const double kMinBinHours = 0.5;
-
-//! \brief Pressures of the \a n bins with the most events per hour, highest first, among
-//! bins with at least kMinBinHours of data.
-QList<int> topPressureBins(const EventsAtPressure &eap, int n = 3);
 
 // Data-quality thresholds. Fixed values for now; could become preferences.
 const double kLargeLeakPct = 5.0;       //!< % of mask-on time in large leak

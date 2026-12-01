@@ -543,10 +543,6 @@ void InsightsTests::testScenario()
     QSKIP(qPrintable(feature + " is not implemented yet"));
 }
 
-// Opens a temporary copy of testdata/insights/real/ (see Tools/insights_testdata/README.md)
-// and compares one YAML file per night with testdata/insights/output/. A missing file is
-// written instead: review those nights against the Daily view before trusting them. Delete
-// output/ to re-baseline after an intended change.
 //! \brief The settings-change interval on numbers small enough to check by hand.
 void InsightsTests::testIntervalByHand()
 {
@@ -633,17 +629,36 @@ void InsightsTests::testLatestSettingsChange()
     QVERIFY(!lc.changed);
     QVERIFY(lc.otherDevices);
 
-    // Before is only the run just before the change: X, Y, X gives Y before, not Y and X
+    // Short runs before the newest are skipped, as the old table did: X, Y for 3 nights,
+    // X again is nothing new on X, so there is no change
     n.clear();
-    for (int i = 0; i < 9; ++i) n.append(night(i, i < 3 ? x : (i < 6 ? y : x), "A"));
+    for (int i = 0; i < 12; ++i) n.append(night(i, i < 6 ? x : (i < 9 ? y : x), "A"));
     lc = Insights::latestSettingsChange(n, 90);
-    QCOMPARE(lc.settingsBefore, y);
-    QCOMPARE(lc.before.size(), 3);
-    QCOMPARE(lc.before.first().date, d0.addDays(3));
+    QVERIFY(!lc.changed);
+
+    // Y's 3 nights are skipped, so X is compared with Z, not with Y
+    const QStringList z = {"APAP", "9-12", "EPR 2"};
+    n.clear();
+    for (int i = 0; i < 13; ++i) n.append(night(i, i < 6 ? x : (i < 9 ? y : z), "A"));
+    lc = Insights::latestSettingsChange(n, 90);
+    QVERIFY(lc.changed);
+    QCOMPARE(lc.settingsBefore, x);
+    QCOMPARE(lc.before.size(), 6);
+    QCOMPARE(lc.after.size(), 4);
+    QCOMPARE(lc.after.first().date, d0.addDays(9));
+
+    // A short first run leaves nothing to compare with
+    n.clear();
+    for (int i = 0; i < 9; ++i) n.append(night(i, i < 3 ? x : y, "A"));
+    QVERIFY(!Insights::latestSettingsChange(n, 90).changed);
 
     QVERIFY(!Insights::latestSettingsChange({}, 90).changed);
 }
 
+// Opens a temporary copy of testdata/insights/real/ (see Tools/insights_testdata/README.md)
+// and compares one YAML file per night with testdata/insights/output/. A missing file is
+// written instead: review those nights against the Daily view before trusting them. Delete
+// output/ to re-baseline after an intended change.
 void InsightsTests::testRealDataSnapshot()
 {
     const QString realDir = TESTDATA_PATH "insights/real/";
