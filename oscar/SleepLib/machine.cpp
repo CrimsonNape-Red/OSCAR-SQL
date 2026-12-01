@@ -444,6 +444,7 @@ bool Machine::unlinkSession(Session * sess)
         d = days.at(i);
         if (d->sessions.removeAll(sess)) {
             b=true;
+            d->invalidate();   // the day's cached hours still count the session (#458)
             if (!d->searchMachine(mt)) {
                 d->machines.remove(mt);
                 day.remove(dates[i]);
@@ -903,11 +904,8 @@ void Machine::queTask(ImportTask * task)
 void Machine::runTasks()
 {
     if (m_tasklist.isEmpty()) {
-        qDebug() << "Machine::runTasks(): No tasks in m_tasklist";
         return;
     }
-    qDebug() << "Machine::runTasks(): m_tasklist size is" << m_tasklist.size();
-    int taskNum = 0;
 
     QThreadPool * threadpool = QThreadPool::globalInstance();
 /***********************************************************
@@ -916,13 +914,10 @@ void Machine::runTasks()
     while ( ! m_tasklist.isEmpty()) {
         if (threadpool->tryStart(m_tasklist.at(0))) {
             m_tasklist.pop_front();
-            qDebug() << "Machine:runTasks running task" << ++taskNum;
 /************************************************************
 ***************************************************************/
         }
     }
-    int activeCount = threadpool->activeThreadCount();
-    qDebug() << "Machine::runTasks:" << activeCount << "threads running";
     threadpool->waitForDone(-1);
 }
 
@@ -940,10 +935,6 @@ bool Machine::hasModifiedSessions()
 
 bool Machine::Save()
 {
-    //int size;
-
-    qDebug() << "Machine::Save entered";
-
     QString path = getDataPath();
     QDir dir(path);
 
@@ -1011,15 +1002,11 @@ bool Machine::Save()
         }
     }
 
-    qDebug() << "Machine::Save(): calling runTasks()";
     runTasks();
 
     // NOW save all sessions to database in a SINGLE TRANSACTION (machine now has a database ID)
     // Check again after SaveToDatabase() call above
     if (m_database_id > 0) {
-        qDebug() << "Machine::Save(): Machine database ID is" << m_database_id 
-                 << "- saving" << sessionlist.size() << "sessions to database";
-        
         // Check if we're already in a transaction (e.g., during profile import)
         // If so, don't create a nested transaction - just save the sessions
         DatabaseManager& dbMgr = DatabaseManager::instance();
@@ -1033,12 +1020,12 @@ bool Machine::Save()
                 qWarning() << "Machine::Save(): Failed to begin transaction for batch session save";
             } else {
                 ownTransaction = true;
-                qDebug() << "Machine::Save(): Started transaction for batch session save";
             }
         }
         
         int savedCount = 0;
-        int skippedCount = 0;
+        int unchangedCount = 0;     // already stored and not modified since
+        int failedCount = 0;
         
         // Save all sessions (within existing or new transaction)
         for (s = sessionlist.begin(); s != sessionlist.end(); s++) {
@@ -1051,26 +1038,31 @@ bool Machine::Save()
                 if (sess->StoreToDatabase()) {
                     savedCount++;
                 } else {
-                    skippedCount++;
+                    failedCount++;
                     // Don't fail the entire batch for one session failure
                     qWarning() << "Machine::Save(): Failed to save session" << sess->session() << "- continuing";
                 }
             } else {
-                skippedCount++;
+                // Includes sessions the SaveTask above has just stored: Session::Store()
+                // writes the row and clears the changed flag.
+                unchangedCount++;
             }
         }
-        
+
         // Commit our transaction if we started one
+        bool committed = true;
         if (ownTransaction) {
             SessionRepository sessionRepo;
-            if (sessionRepo.commitTransaction()) {
-                qDebug() << "Machine::Save(): Transaction committed -" << savedCount << "sessions saved to database," << skippedCount << "skipped/failed";
-            } else {
+            if (!sessionRepo.commitTransaction()) {
                 qWarning() << "Machine::Save(): Failed to commit transaction - rolling back";
                 sessionRepo.rollbackTransaction();
+                committed = false;
             }
-        } else {
-            qDebug() << "Machine::Save(): Saved" << savedCount << "sessions to database," << skippedCount << "skipped/failed (parent transaction will commit)";
+        }
+        if (committed) {
+            qDebug().nospace() << "Machine::Save(): " << loaderName() << " " << serial()
+                               << " (id " << m_database_id << "): " << savedCount << " sessions written, "
+                               << unchangedCount << " already stored, " << failedCount << " failed";
         }
     } else {
         qWarning() << "Machine::Save(): Machine database ID is 0, cannot save" << sessionlist.size() << "sessions to database";

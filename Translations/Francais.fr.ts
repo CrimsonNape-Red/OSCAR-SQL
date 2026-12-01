@@ -3465,7 +3465,7 @@ Veuillez patienter...</translation>
     <message>
         <location filename="../oscar/insightspage.cpp" line="231"/>
         <source>New device: %1. Not compared with the previous device, which may score events differently.</source>
-        <translation>Nouvel appareil : %1. Aucune comparaison n’est effectuée avec l’appareil précédent. Ce dernierpourrait évaluer les événements de manière différente.</translation>
+        <translation>Nouvel appareil : %1. Aucune comparaison n’est effectuée avec l’appareil précédent. Ce dernier pourrait évaluer les événements de manière différente.</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="234"/>
@@ -9201,7 +9201,7 @@ Si vous utilisez des masques différents, utilisez plutôt la valeur moyenne, ce
     <message>
         <location filename="../oscar/profileselector.cpp" line="106"/>
         <source>Change personal, device and doctor details</source>
-        <translation>Modifier les informations personnelles, cellede l&apos;appareil et/ou celle du médecin</translation>
+        <translation>Modifier les informations personnelles, celle de l&apos;appareil et/ou celle du médecin</translation>
     </message>
     <message>
         <location filename="../oscar/profileselector.cpp" line="108"/>
@@ -9226,7 +9226,7 @@ Si vous utilisez des masques différents, utilisez plutôt la valeur moyenne, ce
     <message>
         <location filename="../oscar/profileselector.cpp" line="461"/>
         <source>Open</source>
-        <translation>Ouvrir</translation>
+        <translation>Ouvert</translation>
     </message>
     <message>
         <location filename="../oscar/profileselector.cpp" line="524"/>
@@ -12262,14 +12262,14 @@ OSCAR ne connaît pas votre %1 %2 (%3).</translation>
         <location filename="../oscar/datafolderdialog.cpp" line="231"/>
         <location filename="../oscar/datafolderdialog.cpp" line="280"/>
         <source>Create OSCAR 2 data folder</source>
-        <translation>Creation du répertoire de données d&apos;OSCAR 2</translation>
+        <translation>Creation répertoire OSCAR 2</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="232"/>
         <location filename="../oscar/datafolderdialog.cpp" line="257"/>
         <location filename="../oscar/datafolderdialog.cpp" line="281"/>
         <source>Find my OSCAR 2 data folder</source>
-        <translation>Recherche de mon répertoire de données d&apos;OSCAR 2</translation>
+        <translation>Recherche répertoire OSCAR 2</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="247"/>
@@ -12984,7 +12984,7 @@ Merci de reconstruire les données de PPC</translation>
         <location filename="../oscar/SleepLib/common.cpp" line="1081"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="208"/>
         <source>LL</source>
-        <translation>Grosses fuites</translation>
+        <translation>GF</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/common.cpp" line="1088"/>
@@ -14620,7 +14620,7 @@ TTIA : %1</translation>
     <message>
         <location filename="../oscar/SleepLib/schema.cpp" line="178"/>
         <source>Clear Airway (CA)</source>
-        <translation>Apnées centrales (CA)</translation>
+        <translation>Apnées centrales (AC)</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="3063"/>
@@ -14850,7 +14850,7 @@ TTIA : %1</translation>
     <message>
         <location filename="../oscar/SleepLib/common.cpp" line="1080"/>
         <source>Large Leak</source>
-        <translation>Grosses fuites (LL)</translation>
+        <translation>Grosses fuites (GF)</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2974"/>
@@ -15289,7 +15289,7 @@ Longueur : %1</translation>
     <message>
         <location filename="../oscar/SleepLib/schema.cpp" line="208"/>
         <source>Large Leak (LL)</source>
-        <translation>Grosses fuites (LL)</translation>
+        <translation>Grosses fuites (GF)</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="744"/>
@@ -15722,27 +15722,27 @@ Dreem data must be formatted as a semicolon-delimited CSV file. Please ensure yo
 Les données Dreem doivent être formatées en tant que fichier CSV délimité par des points-virgules. Veuillez vérifier que vos données sont bien au format CSV et réessayer.</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gPressureChart.cpp" line="226"/>
+        <location filename="../oscar/Graphs/gPressureChart.cpp" line="240"/>
         <source>Lowest pressure</source>
         <translation>Pression la plus basse</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gPressureChart.cpp" line="227"/>
+        <location filename="../oscar/Graphs/gPressureChart.cpp" line="241"/>
         <source>Highest pressure</source>
         <translation>Pression la plus haute</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gPressureChart.cpp" line="228"/>
+        <location filename="../oscar/Graphs/gPressureChart.cpp" line="242"/>
         <source>The middle of the night&apos;s pressures</source>
         <translation>Le milieu des pressions de la nuit</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gPressureChart.cpp" line="229"/>
+        <location filename="../oscar/Graphs/gPressureChart.cpp" line="243"/>
         <source>At or below this %1% of the time</source>
         <translation>À ou sous cette valeur %1% du temps</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gPressureChart.cpp" line="336"/>
+        <location filename="../oscar/Graphs/gPressureChart.cpp" line="352"/>
         <source>Peak Pressure</source>
         <translation>Pression crête</translation>
     </message>

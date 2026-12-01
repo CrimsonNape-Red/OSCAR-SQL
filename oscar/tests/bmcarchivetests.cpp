@@ -747,6 +747,46 @@ void BmcArchiveTests::testG3xTailOnly()
     QVERIFY(recordFor(card.ArchiveRecords(), kG3xNights.at(1)).info.complete);
 }
 
+void BmcArchiveTests::testG3xSameSecondPacketsKept()
+{
+    // The device writes one packet a second, but now and then stamps one a second late,
+    // so two packets share a second next to a two-second step (#460).  Both carry their
+    // own samples; dropping the second one lost them and drew the rest of the night a
+    // second earlier each time.  A byte-for-byte copy of the previous packet is still
+    // dropped.
+    QTemporaryDir dir;
+    const QDate night(2026, 3, 10);
+    const QDateTime start = nightStart(night);
+
+    QByteArray run;
+    QList<qint16> written;
+    for (int i = 0; i < 30; ++i) {
+        const QDateTime stamp = start.addSecs(i == 10 ? 11 : i);   // packet 10 stamped late
+        QByteArray packet = g3xPacket(stamp);
+        const qint16 flow = static_cast<qint16>(10 * (i + 1));
+        qToLittleEndian<qint16>(flow, packet.data() + 0x56E);      // first flow sample
+        run.append(packet);
+        written.append(flow);
+        if (i == 20) {
+            run.append(packet);                                   // an exact copy
+        }
+    }
+    const quint32 length = static_cast<quint32>(run.size());
+    QVERIFY(writeRing(dir.path(), 0, 0, run));
+    QVERIFY(makeG3xIndex(dir.path(), { { night, 0, length, length } }, 63));
+
+    BmcG3xData card(dir.path());
+    card.ReadData();
+    const BmcDateSession session = card.ReadDateSession(night);
+
+    QList<qint16> flows;
+    for (const BmcWaveformPacket &packet : session.Waveforms) {
+        flows.append(packet.Raw.Flow[0]);
+    }
+    QCOMPARE(flows, written);
+    QCOMPARE(session.Sessions.size(), 1);
+}
+
 void BmcArchiveTests::testG3xArchiveRoundTrip()
 {
     QTemporaryDir cardDir;

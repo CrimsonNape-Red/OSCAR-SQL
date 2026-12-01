@@ -32,6 +32,8 @@ private slots:
     void testG3xBytesMatchImport();
     void testG3xWrappedNight();
     void testG3xTailOnly();
+    //! \brief Two packets stamped with the same second are both kept; an exact copy is not (#460)
+    void testG3xSameSecondPacketsKept();
     void testG3xArchiveRoundTrip();
     void testG3xMissingAndCorruptSegment();
     void testG3xRecordRule();

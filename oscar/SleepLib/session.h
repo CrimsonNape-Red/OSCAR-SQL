@@ -19,6 +19,7 @@
 #include <QDebug>
 #include <QHash>
 #include <QVector>
+#include <atomic>
 
 #include "SleepLib/machine.h"
 #include "SleepLib/schema.h"
@@ -78,6 +79,21 @@ class Session
 
     //! \brief Saves session summary data to database
     bool StoreToDatabase();
+
+    /*! \brief Running totals of what StoreToDatabase() and StoreRespiratoryEvents() wrote.
+
+        Import tasks store sessions one at a time, often on worker threads. Rather than log a
+        line per session, they add to these totals; MachineLoader::runTasks() resets them at
+        the start of an import and logs them once at the end.
+        */
+    struct StoreTally {
+        std::atomic<int> sessions{0};               //!< session rows created or updated
+        std::atomic<int> summaryOnly{0};            //!< of which summary-only sessions
+        std::atomic<qint64> respiratoryEvents{0};   //!< respiratory_events rows written
+        void reset() { sessions = 0; summaryOnly = 0; respiratoryEvents = 0; }
+    };
+    //! \brief The process-wide store tally (see StoreTally)
+    static StoreTally & storeTally();
     
     //! \brief Loads session summary data from database
     bool LoadFromDatabase();
@@ -119,6 +135,24 @@ class Session
     
     //! \brief Extracts respiratory events from EventLists for storage in respiratory_events table
     QList<struct RespiratoryEventData> extractRespiratoryEvents();
+
+    /*! \brief Appends the respiratory_events rows of one event list to \a events
+
+        Does nothing unless \a channelId is a flag or span channel and \a eventList is an
+        event (not waveform) list.  An event is flagged at its end and the flag's value is
+        its duration in seconds, so a row runs from the flag time minus the duration to the
+        flag time (#461).  The row of a calculated SpO2 drop also gets the drop's depth, the
+        flag's second value (#470).  Shared by extractRespiratoryEvents() and
+        Profile::repairRespiratoryEventTimes(), which reads the lists straight from the database.
+
+        \param events       The rows collected so far
+        \param sessionRowId Database row id of the session the list belongs to
+        \param profileId    Database id of the session's profile
+        \param channelId    The list's channel
+        \param eventList    The list, with its data loaded
+     */
+    static void appendRespiratoryEvents(QList<struct RespiratoryEventData> &events, qint64 sessionRowId,
+                                        qint64 profileId, ChannelID channelId, EventList *eventList);
 
     //! \brief Replaces this session's respiratory_events rows with ones extracted from the loaded EventLists
     bool StoreRespiratoryEvents();

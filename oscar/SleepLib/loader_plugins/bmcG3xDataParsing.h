@@ -5,8 +5,10 @@
 #include <QDateTime>
 #include <QFile>
 #include <QIODevice>
+#include <QList>
 #include <QMutex>
 #include <QString>
+#include <QVector>
 
 #include <memory>
 #include <vector>
@@ -72,6 +74,75 @@ int BmcG3xPacketLeakTenths(const QByteArray& packet);
 /// @param snapshots   The session's pressure records, in time order; changed in place.
 /// @param sessionEnd  When the session ends.
 void BmcG3xHoldLastPressureToEnd(QList<BmcPressureSnapshot>& snapshots, const QDateTime& sessionEnd);
+
+/// @brief Start and end of one session of an events-only G3X night.
+struct BmcG3xEvtSessionWindow
+{
+    QDateTime Start;
+    QDateTime End;
+};
+
+/// @brief Builds the sessions of an events-only G3X night from its EVT start and stop markers.
+///
+/// Each start marker (0x40) is paired with the first stop marker (0x41) after it and
+/// before the next start.  A stop that is missing (seen on a card reformatted between
+/// nights, #459) leaves a start without an end; such a session ends at its last EVT
+/// record before the next start.
+///
+/// The IDX usage would give a longer session, but on the #459 card the events end hours
+/// before that usage does: the records past them are gone.  Ending at the last record keeps
+/// the session's time and events consistent, so its AHI is not diluted by hours that have
+/// no events on the card.  The same holds for a night still in progress when the card is
+/// read.
+///
+/// A session left with no time at all is dropped.  A stop with no start before it is
+/// ignored.
+///
+/// @param starts       Start-marker times, as read from the EVT stream.
+/// @param ends         Stop-marker times.
+/// @param recordTimes  Times of every EVT record of the night, in any order.  The caller
+///                     adds the end of each respiratory event, where OSCAR flags it.
+/// @return The sessions in time order.
+QList<BmcG3xEvtSessionWindow> BmcG3xPairEvtSessionMarkers(QVector<QDateTime> starts,
+                                                          QVector<QDateTime> ends,
+                                                          const QVector<QDateTime>& recordTimes);
+
+/// @brief Duration of a G3X respiratory event in whole seconds, as OSCAR stores it.
+///
+/// The EVT record gives the duration in milliseconds (16 bits, so at most 65.5 s).  It is
+/// rounded to the nearest second and otherwise taken as the machine recorded it.  It used
+/// to be limited to 10..180 s, which turned an apnea recorded as 2 s long into a 10 s one
+/// and moved its flag 8 s past its end (GitLab #469).  OSCAR reports what the machine
+/// reports: the machine counts such short events in its own nightly indices.
+///
+/// @param durationMs  The record's duration field.
+/// @return The duration in seconds; 0 for a negative value.
+int BmcG3xRespEventDurationSeconds(int durationMs);
+
+/// @brief Shortest stretch of a session without waveform that gets a session of its own.
+///
+/// On a normal night the waveform starts a second or two after the session's start marker.
+/// A minute is far above that, and far below the stretches seen on cards whose waveform
+/// ring had wrapped (hours).  It also leaves out a session of a few seconds, recorded when
+/// the machine is switched on and off.
+constexpr int kBmcG3xMinEventsOnlyStretchSeconds = 60;
+
+/// @brief Finds the stretches of a night's EVT sessions that its waveform does not cover.
+///
+/// A night with waveform gets its sessions from the waveform packets.  When the card's
+/// waveform ring has wrapped, the oldest nights keep only the tail of their waveform, while
+/// the event stream still holds each session's start, stop, events and pressure.  The part
+/// before the tail used to be dropped with its usage and events (GitLab #467).  Each stretch
+/// returned here becomes a session without waveform, as on a night that has none.
+///
+/// @param evtSessions  The night's sessions from the EVT start and stop markers, as
+///                     BmcG3xPairEvtSessionMarkers() returns them.
+/// @param covered      The sessions built from waveform packets, in any order.
+/// @param minSeconds   Stretches shorter than this are left out.
+/// @return The uncovered stretches in time order.
+QList<BmcG3xEvtSessionWindow> BmcG3xUncoveredStretches(const QList<BmcG3xEvtSessionWindow>& evtSessions,
+                                                      QList<BmcG3xEvtSessionWindow> covered,
+                                                      int minSeconds);
 
 class BmcG3xData : public BmcDataParser
 {

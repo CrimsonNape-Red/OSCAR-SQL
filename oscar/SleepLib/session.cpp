@@ -2687,6 +2687,12 @@ void Session::offsetSession(qint64 offset)
 
 }
 
+Session::StoreTally & Session::storeTally()
+{
+    static StoreTally tally;
+    return tally;
+}
+
 bool Session::StoreToDatabase()
 {
     PERF_TIMER_SCOPE("Session::StoreToDatabase");
@@ -2767,7 +2773,9 @@ bool Session::StoreToDatabase()
         }
     }
     PERF_TIMER_STOP("Session::StoreDB::SessionRecord");
-    
+    storeTally().sessions++;
+    if (s_summaryOnly) storeTally().summaryOnly++;
+
     // 2. Save settings
     PERF_TIMER_START("Session::StoreDB::Settings");
     if (!settings.isEmpty()) {
@@ -3380,108 +3388,78 @@ qint64 Session::last()
 
 // ===== NEW DATABASE STORAGE FOR EVENTS/WAVEFORMS =====
 
+void Session::appendRespiratoryEvents(QList<RespiratoryEventData> &events, qint64 sessionRowId,
+                                      qint64 profileId, ChannelID channelId, EventList *eventList)
+{
+    if (!eventList || eventList->type() != EVL_Event) return;
+
+    // Only flag, minor flag and span channels hold events.
+    const schema::ChanType chanType = schema::channel[channelId].type();
+    if (!(chanType & (schema::FLAG | schema::MINOR_FLAG | schema::SPAN))) return;
+
+    // Channels that count toward AHI get eventType 1, all others 0.  The list is OSCAR's
+    // own (schema.cpp), so the table cannot drift from what Daily counts.  Until #464 a list
+    // written out here also held RERA, which counts toward RDI but not AHI.
+    const int eventType = ahiChannels.contains(channelId) ? 1 : 0;
+
+    const qint64 base = eventList->first();
+    if (base == 0) return;
+
+    const quint32 *timePtr = eventList->rawTime();
+    const EventStoreType *dataPtr = eventList->rawData();
+    const double gain = eventList->gain();
+    const bool isSpO2Drop = (channelId == OXI_SPO2Drop) && eventList->hasSecondField();
+
+    for (quint32 i = 0; i < eventList->count(); i++) {
+        const qint64 flagTime = base + timePtr[i];
+        if (flagTime == 0) continue;
+
+        // The flag marks the END of the event and its value is the duration in seconds:
+        // the graphs draw a span backwards from its flag, and the loaders stamp apneas
+        // the same way (Notes/Investigations/EVENT_FLAG_TIME_SURVEY_2026-11-30.md).  Until
+        // #461 the flag time was stored as the start and the end was one duration late.
+        // A flag whose value is not a duration (a count, a status byte) still gets the
+        // right end_time; only its start_time is meaningless, as its duration always was.
+        const double seconds = dataPtr[i] * gain;
+
+        RespiratoryEventData event;
+        event.sessionId = sessionRowId;
+        event.profileId = profileId;  // Schema v12 requirement
+        event.channelId = channelId;   // Schema v12 requirement
+        event.eventType = eventType;
+        event.duration = qRound(seconds);
+        event.endTime = flagTime;
+        event.startTime = flagTime - qRound64(seconds * 1000.0);
+        // A calculated SpO2 drop carries its depth as the flag's second value, in SpO2 points
+        // from the baseline to the lowest reading (calcSPO2Drop()).  Zero means the drop was
+        // flagged before depths were recorded; the row's column then stays empty (#470).  No
+        // other channel's second value is a desaturation.
+        event.desaturation = isSpO2Drop ? static_cast<double>(eventList->raw2(i)) : 0.0;
+        event.severity = 0;
+        events.append(event);
+    }
+}
+
 QList<RespiratoryEventData> Session::extractRespiratoryEvents()
 {
     QList<RespiratoryEventData> events;
-#ifdef DBDEBUG
-    qDebug() << "=== Session::extractRespiratoryEvents() CALLED for session" << s_session << "===";
-    qDebug() << "    Session starts" << QDateTime::fromSecsSinceEpoch(s_first/1000).toString("yyyy-MM-dd HH:mm:ss");
-    qDebug() << "    eventlist.size():" << eventlist.size();
-#endif
 
     // Get profile_id from machine (Schema v12 requirement)
-    qint64 profileId = s_machine->getProfileId();
-#ifdef DBDEBUG
-    qDebug() << "    profileId:" << profileId;
-#endif
-
+    const qint64 profileId = s_machine->getProfileId();
     if (profileId == 0) {
         qWarning() << "Session::extractRespiratoryEvents() - machine has no profile_id";
         return events;  // Return empty list
     }
-    
-    // Primary respiratory event channel IDs
-    // If channel is in this list, eventType = 1; otherwise eventType = 0
-    QSet<ChannelID> primaryRespiratoryChannels = {
-        CPAP_Obstructive,    // OA
-        CPAP_Apnea,          // UA (unclassified)
-        CPAP_Hypopnea,       // H
-        CPAP_ObstructiveHypopnea, // OH
-        CPAP_CentralHypopnea,     // CH
-        CPAP_RERA,           // RERA
-        CPAP_ClearAirway,    // CA
-        CPAP_AllApnea        // All
-    };
-    
-    // Examine all channels in eventlist
-#ifdef DBDEBUG
-    int channelsProcessed = 0;
-    int flagChannels = 0;
-#endif
+
     for (auto channelIt = eventlist.begin(); channelIt != eventlist.end(); ++channelIt) {
-        ChannelID channelId = channelIt.key();
-#ifdef DBDEBUG
-        channelsProcessed++;
-#endif
-        // Get channel type from schema
-        schema::ChanType chanType = schema::channel[channelId].type();
-        
-        // Check if FLAG, MINOR_FLAG, or SPAN bits are set
-        bool isFlagType = (chanType & schema::FLAG) || 
-                          (chanType & schema::MINOR_FLAG) || 
-                          (chanType & schema::SPAN);
-        
-        if (!isFlagType) continue;
-        
-#ifdef DBDEBUG
-        flagChannels++;
-        qDebug() << "    Processing FLAG channel:" << QString::number(channelId, 16)
-                 << "EventLists:" << channelIt.value().size();
-#endif
-        // Determine eventType based on whether channel is in primary list
-        int eventType = primaryRespiratoryChannels.contains(channelId) ? 1 : 0;
-        
-        // Process all EventLists for this channel
-        for (EventList* eventList : channelIt.value()) {
-            if (!eventList || eventList->type() != EVL_Event) continue;
-            
-            qint64 startBase = eventList->first();
-            
-            // Skip if startTime is zero
-            if (startBase == 0) continue;
-            
-            quint32* timePtr = eventList->rawTime();
-            EventStoreType* dataPtr = eventList->rawData();
-            
-            for (quint32 i = 0; i < eventList->count(); i++) {
-                qint64 startTime = startBase + timePtr[i];
-                
-                // Skip if startTime is zero
-                if (startTime == 0) continue;
-#ifdef DBDEBUG
-                qDebug() << "Session::extractRespiratoryEvents() profile" <<  profileId << "channel" << channelId
-                         << "eventType" << eventType;
-#endif
-                RespiratoryEventData event;
-                event.sessionId = m_sessionrow_id;
-                event.profileId = profileId;  // Schema v12 requirement
-                event.channelId = channelId;   // Schema v12 requirement
-                event.eventType = eventType;
-                event.startTime = startTime;
-                event.duration = static_cast<int>(dataPtr[i]);
-                event.endTime = event.startTime + (event.duration * 1000LL);
-                event.desaturation = 0.0;  // TODO: Link to SpO2 data in future
-                event.severity = 0;
-                events.append(event);
-            }
+        for (EventList *eventList : channelIt.value()) {
+            appendRespiratoryEvents(events, m_sessionrow_id, profileId, channelIt.key(), eventList);
         }
     }
-    
+
 #ifdef DBDEBUG
-    qDebug() << "=== extractRespiratoryEvents() COMPLETE ===";
-    qDebug() << "    Channels processed:" << channelsProcessed;
-    qDebug() << "    FLAG channels:" << flagChannels;
-    qDebug() << "    Total events extracted:" << events.size();
+    qDebug() << "Session::extractRespiratoryEvents() - session" << s_session
+             << "extracted" << events.size() << "events";
 #endif
 
     return events;
@@ -3666,7 +3644,7 @@ bool Session::StoreRespiratoryEvents()
             qWarning() << "Session::StoreRespiratoryEvents() - Failed to store respiratory events";
             return false;
         }
-        qDebug() << "Session" << s_session << "stored" << respiratoryEvents.size() << "respiratory events";
+        storeTally().respiratoryEvents += respiratoryEvents.size();
     }
     return true;
 }

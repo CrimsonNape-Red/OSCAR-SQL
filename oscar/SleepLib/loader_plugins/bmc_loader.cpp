@@ -41,6 +41,16 @@ ChannelID BMC_RESLEX_MODE, BMC_RESLEX_PATIENT;
 const QDate baseDate(2010 , 1, 1);
 
 
+void BmcKeepUserChoices(const Session *stored, Session *replacement)
+{
+    if (stored == nullptr || replacement == nullptr) {
+        return;
+    }
+    // enabled(true) is the stored flag itself. Without the argument, Clinical Mode reports
+    // every session as enabled, and a re-import in that mode would then lose the flag.
+    replacement->setEnabled(stored->enabled(true));
+}
+
 BmcReplacementPlan BmcPlanNightReplacement(const QList<BmcSessionSpan> & incoming,
                                            const QList<BmcSessionSpan> & stored)
 {
@@ -349,6 +359,7 @@ void BmcLoaderTask::run()
             // We always re-import the final day since a session might still be in progress.
             // If this session id already exists for the day, remove it before adding replacement data.
             if (Session* existingSession = mach->SessionExists(sessionID)) {
+                BmcKeepUserChoices(existingSession, session);   // keep it disabled if it was (#466)
                 mach->unlinkSession(existingSession);
             }
 

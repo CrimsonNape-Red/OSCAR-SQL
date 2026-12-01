@@ -4,6 +4,553 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-12-01 - respiratory_events: the depth of an SpO2 drop is now stored (GitLab #470)
+
+**Files:** `oscar/SleepLib/session.{h,cpp}`, `oscar/SleepLib/profiles.{h,cpp}`,
+`oscar/tests/respiratoryeventstests.{h,cpp}`, `Notes/Database/` (four schema documents)
+
+**What was missing:** The table's `desaturation` column was never filled. OSCAR calculates the depth
+of each SpO2 drop and keeps it as the flag's second value, but only in the compressed event data.
+Split from #455; not a fault, a column nobody had wired up.
+
+**Change:** `Session::appendRespiratoryEvents()` writes the second value of an SpO2 Drop flag to
+`desaturation`.
+
+**Non-obvious:**
+- Depths have been recorded since 2026-10-21 (e76d92a9). An older flag holds 0 there, and its row
+  stays empty (NULL, not 0) until the oximetry is recalculated. On one development database that
+  was 686 of 1,827 drops.
+- A Pulse Change flag also has a second value, the size of the change. It is not a desaturation
+  and is not written.
+- The rows already stored are rebuilt once more. The marker for that is now a version number,
+  `RespiratoryEventRowsVersion` against `kRespiratoryEventRowsVersion` (3), so the next change only
+  has to raise the number. The two earlier marker names (#461, #464) are no longer read.
+- No built-in report shows the column.
+- `CardArchiveTests::testConversionCompleteFlag` failed once in a full run started straight after
+  two builds, then passed three times alone and in the next full run. Unrelated; it writes files.
+
+---
+
+## 2026-12-01 - BMC G3X: events shorter than 10 s were shown as 10 s long (GitLab #469)
+
+**Files:** `oscar/SleepLib/loader_plugins/bmcG3xDataParsing.{h,cpp}`,
+`oscar/tests/bmcg3xevtsessiontests.{h,cpp}`
+
+**Symptom:** A respiratory event the machine records as shorter than 10 s was shown as lasting 10 s,
+with its flag that much later. The reported case: a central apnea of 2,066 ms, shown as 10 s with
+its flag 8 s past its real end. Split from #455.
+
+**Root cause:** The parser limited every respiratory event's duration to 10..180 s as a guard
+against corrupt records.
+
+**Fix:** `BmcG3xRespEventDurationSeconds()` rounds the record's milliseconds to whole seconds and
+applies no limit. The two limit constants are gone.
+
+**Non-obvious:**
+- The user's rule: OSCAR reports what the machine reports. A scoring standard would not call a 2 s
+  pause an apnea (AASM: at least 10 s), but the machine recorded it as one.
+- The machine counts these events itself: its nightly per-type indices in the index file include
+  the short events in 40 of the 42 night/type cases that can be told apart, and exclude them in none.
+- 60 of about 17,300 respiratory events on eight sample cards are under 10 s, down to 0.7 s. None
+  lies at a session's stop marker, so they are not events cut off by the end of therapy.
+- The upper limit of 180 s could never apply: the duration field is 16 bits of milliseconds, 65.5 s
+  at most.
+- The event count is unchanged; only the duration and the flag time differ. Nights imported before
+  keep the 10 s until imported again.
+- Checked with the built program on the reporter's files in a scratch data folder: the same 1,314
+  AHI events as before; the short one is now stored as 2 s, 08:19:30 to 08:19:32.
+
+---
+
+## 2026-11-30 - BMC G3X: the part of a session without waveform was dropped (GitLab #467)
+
+**Files:** `oscar/SleepLib/loader_plugins/bmcG3xDataParsing.{h,cpp}`,
+`oscar/tests/bmcg3xevtsessiontests.{h,cpp}`
+
+**Symptom:** A night whose waveform covers only part of a session was imported as that part alone.
+On the reported night the event file holds a session of 6 h 25 min with 38 AHI events; only the last
+53 minutes of waveform were left, so OSCAR showed 53 minutes, 16 events and an AHI of 18.0 where the
+full session gives 5.9. Split from #455.
+
+**Root cause:** On a night with any waveform, `ReadDateSession()` built its sessions from the
+waveform packets alone and gave events only to those. The waveform's earlier part had been
+overwritten when the card's ring wrapped; the event stream still held the session's start, stop,
+events and pressure.
+
+**Fix:** Phase 7 of `ReadDateSession()`: `BmcG3xUncoveredStretches()` finds each stretch of an
+event-stream session that the waveform sessions do not cover. A stretch of a minute or more becomes
+a session without waveform, with its events and pressure records, as on a night that has no
+waveform. The reported night now has two sessions.
+
+**Non-obvious:**
+- The user chose two sessions over one session with a partial waveform; the latter would have
+  changed the loader code that legacy BMC machines share.
+- On about 250 waveform nights of other sample cards the waveform covers the event stream's
+  sessions to within 10 s, except three nights on two cards (stretches up to 3 h 43 min). The one
+  minute limit lies far from both, and leaves out the few-second sessions of #465.
+- An event in the second where a stretch borders on a waveform session goes to the waveform
+  session only.
+- The index record of the reported night already points at the surviving tail: the device keeps the
+  index in step with what the ring still holds.
+- The pressure code of the events-only path moved into a lambda that both paths use.
+- Only the newest stored night is read again on import, so an older night imported before keeps its
+  short session until it is purged and imported again.
+- Checked with the built program: the reporter's three files imported into a scratch data folder
+  give two sessions for the night (02:49:00 to 08:20:39 without flow, 22 events; 08:21:09 to
+  09:13:58 with flow, 16 events), 6.41 h and an AHI of 5.9. Two other real cards still give one
+  session per waveform night.
+
+---
+
+## 2026-11-30 - BMC: a disabled session was enabled again when its night was imported again (GitLab #466)
+
+**Files:** `oscar/SleepLib/loader_plugins/bmc_loader.{h,cpp}`,
+`oscar/tests/bmcsessionendstests.{h,cpp}`
+
+**Symptom:** A session disabled on the Daily page (Permissive Mode) came back enabled after the next
+import of the card. Both BMC loaders. Split from #455.
+
+**Root cause:** The loader imports the newest stored day again on every import. For each session it
+builds a new `Session`, removes the stored one with the same ID and saves the new one. A new session
+starts out enabled, and saving writes that over the stored row; the stored flag was not carried
+across.
+
+**Fix:** `BmcKeepUserChoices()` copies the stored session's enabled flag to its replacement, just
+before the stored one is unlinked.
+
+**Non-obvious:**
+- Only the newest stored day is affected, because only that day is imported again. After a purge
+  the import starts at the purged date, so every stored night from there on was affected, once.
+- The flag is read with `enabled(true)`. Without the argument Clinical Mode reports every session
+  as enabled, and an import in that mode would lose the flag.
+- A stored session that is removed because it overlaps the import window but has a different ID
+  (the night's sessions were numbered differently) still loses its flag. Not seen; left as is.
+- ResMed and Weinmann replace stored sessions only when a night is upgraded (summary-only to full
+  detail, week data to day data). The flag is lost there too; not changed.
+- Checked with the built program: a one-night G3X card imported into a scratch data folder, the
+  session's `enabled` set to 0, the card imported again. Before the fix the flag came back as 1;
+  with the fix it stayed 0 over two more imports.
+
+---
+
+## 2026-11-30 - Respiratory Events report listed RERA as AHI-contributing (GitLab #464)
+
+**Files:** `oscar/SleepLib/session.cpp`, `oscar/SleepLib/profiles.{h,cpp}`,
+`oscar/tests/respiratoryeventstests.{h,cpp}`, `Notes/Database/` (four schema documents)
+
+**Symptom:** The system report *Statistics / Respiratory Events* ("AHI-contributing only") listed
+RERA as well: 22 rows on a night where Daily counts 20 events toward AHI. Split from #455.
+
+**Root cause:** The report selects `event_type = 1`. That column was filled from a list of channels
+written out in `session.cpp`, which held RERA. OSCAR's own `ahiChannels` (`schema.cpp`) does not;
+RERA counts toward RDI.
+
+**Fix:** `event_type` is 1 exactly when the channel is in `ahiChannels`. The report needs no change.
+
+**Non-obvious:**
+- Rows already stored are corrected by the #461 rebuild, which writes every row again. Its
+  preference was renamed `RespiratoryEventRowsRebuilt`, so a profile already rebuilt for #461 (by a
+  build made between the two fixes) is rebuilt once more.
+- The schema documents corrected for #461 named RERA among the AHI channels; that is put right.
+- `CPAP_AllApnea` is in both lists, so it keeps a 1.
+
+---
+
+## 2026-11-30 - Time at Pressure graph counted disabled sessions (GitLab #463)
+
+**Files:** `oscar/Graphs/MinutesAtPressure.cpp`, `oscar/tests/minutesatpressuretests.{h,cpp}`
+
+**Symptom:** With a session disabled on the Daily page (Permissive Mode), the Time at Pressure graph
+still counted its time and showed its events. In the report, disabling the middle one of three
+sessions cut the day's therapy time from 2:48:05 to 2:05:36 while the graph's totals stayed at
+2:48:12. All devices. Split from #455.
+
+**Root cause:** `RecalcMAP::calculate()` totalled every CPAP session of the day; it checked the
+session's type but not whether it was enabled. The other graph layers skip a disabled session.
+
+**Fix:** The loop also requires `sess->enabled()`.
+
+**Non-obvious:**
+- `enabled()` is true for every session in Clinical Mode, so nothing changes there.
+- Toggling a session reloads the day (`Daily::doToggleSession()` calls `LoadDate()`), and
+  `SetDay()` clears the layer's last range, so the graph recalculates without further changes.
+- The calculation runs on a worker thread. `enabled()` reads a cached preference flag
+  (`CPAPSettings::m_clinicalMode`), not the preference hash.
+- Not checked in the GUI; the new test drives the layer directly.
+
+---
+
+## 2026-11-30 - SEFAM: events were flagged at their start, not their end (GitLab #462, SEFAM part)
+
+**Files:** `oscar/SleepLib/loader_plugins/sefam_loader.{h,cpp}`, `oscar/tests/sefamtests.{h,cpp}`,
+`Notes/Formats/Sefam/` (three documents)
+
+**Symptom:** On SEFAM devices apnea flags sat one duration earlier than on other devices, and
+hypopnea flags 16 s or 15 s earlier than the card's own timestamp. Since #461 the
+`respiratory_events` rows of these devices were one duration early too.
+
+**Root cause:** The card's log timestamp is the end of the event. The loader moved apnea flags back
+by the duration, and hypopnea flags (no duration on the card) back by a vendor's mean duration, to
+follow what it took to be OSCAR's rule: its notes say ResMed flags at the start. Measured against
+flow data, ResMed flags at the end, and so do the other loaders that were checked.
+
+**Fix:** Every log event is flagged at its log timestamp. The two hypopnea placement constants are
+gone. The code moved into `SefamLoader::addLogEvents()` so that it can be tested.
+
+**Non-obvious:**
+- The user decided that "flag = end" is the rule for all loaders (survey:
+  `Notes/Investigations/EVENT_FLAG_TIME_SURVEY_2026-11-30.md`).
+- Flow data could not confirm SEFAM's flag position either way: no clear flat stretch was found
+  near its apneas (flow is 10 Hz). The change rests on the loader's own finding that the log time
+  is the event end (no overlaps between 362 consecutive event pairs when read that way).
+- The manufacturer's report shows an apnea where it starts, so an OSCAR flag is now one duration
+  later than the start shown there.
+- Events of archive-only sessions (one-minute resolution, no duration) are placed as before.
+- No data-version bump. Nights imported before keep their old flag times until imported again.
+- DV6, the other loader in #462, has its own entry below.
+
+---
+
+## 2026-11-30 - DV6: events flagged one duration before their recorded begin (GitLab #462, DV6 part)
+
+**Files:** `oscar/SleepLib/loader_plugins/intellipap_loader.{h,cpp}`,
+`oscar/tests/dv6eventtimetests.{h,cpp}`, `oscar/oscar.pro`
+
+**Symptom:** DV6 flags did not sit at the end of their events. A 10 s apnea was flagged about 20 s
+after it ended; a flow limitation, snore, large leak or periodic breathing span was flagged (and a
+span drawn) one duration before it began.
+
+**Root cause:** Every `E.BIN` event was flagged at its recorded begin less its duration, an ad hoc
+shift from 2021 that made apneas line up better with the flow. What it partly made up for: the
+machine logs an apnea or hypopnea about 40 s late. Flow limitation and snore records are on time,
+so the shift moved those the wrong way.
+
+**Fix:** `dv6EventFlagTimeMs()` flags an event at its recorded end, and central apnea, obstructive
+apnea and hypopnea 40 s before that. The event types got names (`DV6_EVENT_...`).
+
+**Non-obvious:**
+- The 40 s was measured on three machines, two of them raw cards: quiet flow starts 37.5 to 39 s
+  (median) before the recorded begin and ends 39.5 to 40.5 s before the recorded end, whatever the
+  length. Averaged hypopneas show the same. Details in
+  `Notes/Investigations/EVENT_FLAG_TIME_SURVEY_2026-11-30.md`.
+- Flow limitation records were checked against the per-second severity in `R.BIN`: over 4,100
+  events on two cards the severity rises at the recorded begin and falls within a second of the
+  recorded end.
+- RERA, exhale puff, periodic breathing and large leak could not be measured. They are flagged at
+  the recorded end, with no allowance.
+- The flow shares the session clock (within 3 s), so the delay is in the event log.
+- `intellipap_data_version` stays at 3; a bump has to be discussed first. Nights imported before
+  keep their old flag times until imported again.
+- The loader itself was not run on the cards: the timing was measured by reading `E.BIN` and
+  `R.BIN` with a script, and the new function is unit-tested.
+
+---
+
+## 2026-11-30 - respiratory_events: start_time held the event's end, end_time was one duration late (GitLab #461)
+
+**Files:** `oscar/SleepLib/session.{h,cpp}`, `oscar/SleepLib/profiles.{h,cpp}`,
+`oscar/database/respiratory_events_repository.{h,cpp}`, `oscar/tests/respiratoryeventstests.{h,cpp}`,
+`Notes/Database/` (four schema documents)
+
+**Symptom:** In the `respiratory_events` table and the system report *Statistics / Respiratory
+Events*, every event with a duration was listed one duration late: Start_Time showed when it ended.
+All devices. The Daily page was not affected; OSCAR never reads this table. Split from #455.
+
+**Root cause:** OSCAR flags an event at its end and keeps the duration as the flag's value.
+`Session::extractRespiratoryEvents()` stored the flag time as `start_time` and the flag time plus
+the duration as `end_time`.
+
+**Fix:** `end_time` is the flag time and `start_time` is the flag time minus the duration
+(`Session::appendRespiratoryEvents()`). The duration now applies the list's gain. Rows already
+stored are rebuilt once per profile at load, from the event lists in the database
+(`Profile::repairRespiratoryEventTimes()`, preference `RespiratoryEventTimesRepaired`, renamed
+`RespiratoryEventRowsRebuilt` with #464).
+
+**Non-obvious:**
+- "Flag = end" was checked per loader, in the code and against flow data:
+  `Notes/Investigations/EVENT_FLAG_TIME_SURVEY_2026-11-30.md`. SEFAM and DV6 flag apneas at the start;
+  the user decided both are to change to the end. Until then, and for nights imported before, their
+  rows (and Daily flags) are one duration early.
+- The repair rebuilds the rows instead of shifting them in SQL. A shift cannot be repeated safely,
+  and the preference is saved later than the repair's commit, so a crash in between would shift
+  twice. A rebuild gives the same rows however often it runs.
+- It reads only flag and span event lists, straight from the database, so no session is opened
+  and no waveform loaded. On the largest test profile that is 11,700 lists and 50,000 rows; a script
+  read those lists in about a second. The repair itself has not been timed in OSCAR.
+- An event list whose data cannot be read is left out, not treated as a failure; otherwise the
+  repair would run, and fail, on every load.
+- It runs before the #335 repair, which then finds nothing to do.
+- The schema documents listed event types 0 to 5 by kind. The code only ever wrote 1 (counts
+  toward AHI) or 0; corrected.
+
+---
+
+## 2026-11-30 - BMC G3X: waveform drifts early because same-second packets were dropped (GitLab #460)
+
+**Files:** `oscar/SleepLib/loader_plugins/bmcG3xDataParsing.cpp`,
+`oscar/tests/bmcarchivetests.{h,cpp}`, `oscar/tests/bmcg3xevtsessiontests.{h,cpp}`
+
+**Symptom:** On one G3X night the flow and mask-pressure waveform was drawn progressively earlier;
+its last samples were 33 s before the time of the packet they came from. Split from #455.
+
+**Root cause:** The device writes one waveform packet a second, stamped with a whole second, and
+now and then stamps one a second late: two packets share a second next to a 2 s step. The parser
+took a packet with the previous packet's second for a duplicate and dropped it. OSCAR stores a
+waveform as contiguous samples from its first packet, so each dropped packet lost its samples and
+pulled the rest of the session one second earlier. That night had 26,804 packets over 26,803 s with
+34 same-second pairs.
+
+**Fix:** A same-second packet is kept. Only a byte-for-byte copy of the previous packet is dropped.
+
+**Non-obvious:**
+- Seven G3X sample cards checked (about 5 million packets): no same-second pair was a copy. On the
+  two cards measured, flow runs on across those boundaries as smoothly as across ordinary
+  one-second steps.
+- Some cards also show lone 2 s steps with no same-second partner, again with smooth flow across
+  them: a packet then covers a bit more than a second of clock time. The waveform ends up to 3 s
+  early on such a night. Left as is.
+- Same-second packets give two per-packet events (leak, pressure, rate) at the same time. That is
+  harmless.
+- No data-version bump. Nights imported before keep the drift until they are purged and imported
+  again.
+- The real-card checks in `bmcg3xevtsessiontests.cpp` run when `OSCAR_BMC_G3X_CARD` is set. On the
+  #455 card all four waveform nights end within 1 s of their clock span.
+
+---
+
+## 2026-11-30 - BMC G3X: events-only night with a missing stop marker not imported (GitLab #459)
+
+**Files:** `oscar/SleepLib/loader_plugins/bmcG3xDataParsing.{h,cpp}`,
+`oscar/tests/bmcg3xevtsessiontests.{h,cpp}`, `oscar/oscar.pro`
+
+**Symptom:** On a G3X card reformatted between nights, one night with 5 h 35 min of usage and four
+hypopneas was missing after import: 26 of the card's 27 nights with usage appeared. Split from #455.
+
+**Root cause:** The night has no waveform, a session start marker (0x40) and no stop marker (0x41).
+`ReadDateSession()` paired the i-th start with the i-th stop and, with no stop, ended the session at
+`dayEntry->EndTimestamp`. For a night without waveform that is noon of the IDX date + usage, here ten
+hours before the start. No pressure record fell in the window, and `bmc_loader.cpp` skips a session
+without pressure.
+
+**Fix:** `BmcG3xPairEvtSessionMarkers()` pairs each start with the first stop after it and before the
+next start. A start without a stop ends at its last EVT record (respiratory events counted at their
+end, where OSCAR flags them). A start with no later record is dropped.
+
+**Non-obvious:**
+- The IDX usage was not used for the end, by the user's decision. On this card the events stop at
+  06:45 while start + usage gives 09:35, and an older copy of the night held 9 events against the 4
+  left. Ending at the last record keeps AHI close to the real value; the night's usage is understated.
+- On every other night of both sample cards the stop-minus-start spans add up to the IDX usage
+  (single-session nights to the second, multi-session nights within about 80 s).
+- Pairing by index would also shift every later pair after one lost stop mid-night.
+- `testSampleCardNightsImportable` runs against a real card when `OSCAR_BMC_G3X_CARD` is set; with the
+  #455 card it reads 27 nights. No data-version bump. An import only reads from the last stored day
+  on, so an older missing night needs a purge back to it and a new import of the card.
+
+---
+
+## 2026-11-30 - Day hours cache not cleared when a session is removed (GitLab #458)
+
+**Files:** `oscar/SleepLib/day.{h,cpp}`, `oscar/SleepLib/machine.{h,cpp}`,
+`oscar/tests/daytests.{h,cpp}`
+
+**Symptom:** None reported. After a session was taken out of a day, the day's hours (and anything
+divided by them: AHI, indices, Time used) could still count it.
+
+**Root cause:** `Day::hours()` and `Day::hours(MachineType)` cache their result until
+`Day::invalidate()`. `Day::addSession()` and `Session::setEnabled()` invalidate, but
+`Day::removeSession()` and `Machine::unlinkSession()` (used by `Session::Destroy()`) removed the
+session from `Day::sessions` without doing so.
+
+**Fix:** Both call `invalidate()` on each day they actually take the session out of.
+
+**Non-obvious:**
+- Found while checking #456 (closed, no action). Loader re-imports were not affected in practice:
+  adding the replacement session invalidates the day again. Only a removal with nothing added back
+  showed the stale figure.
+- `Day::d_count` / `d_sum` (filled by `updateCPAPCache()`) are not read anywhere, so `invalidate()`
+  still only clears the hours.
+
+---
+
+## 2026-11-29 - Overview lost its zoom on a Modern/Classic switch (GitLab #453)
+
+**Files:** `oscar/mainwindow.cpp`
+
+**Symptom:** Switching between the Modern and Classic pages (the button by the tabs, or the
+Preferences checkbox) set Overview's dates back from a zoom or drag to the range button's dates.
+
+**Root cause:** `MainWindow::rebuildDailyPage()` deletes and recreates the Daily and Overview pages.
+The new Overview's `ReloadGraphs()` applies the saved range button
+(`p_profile->general->lastOverviewRange()`), and nothing carried over the range on screen.
+
+**Fix:** `rebuildDailyPage()` reads the old graph view's bounds (`GetXBounds()`) before deleting
+it and sets them on the new one after `ReloadGraphs()`. `gGraphView::SetXBounds()` emits
+`XBoundsChanged`, so the date boxes, nights count and statistics row follow.
+
+**Non-obvious:**
+- The vertical scroll position is not kept: card and classic graph heights differ, so the same
+  offset would land on another graph. The new page starts at the top.
+- Same family as #451 (a light/dark switch reloading Overview), which was a different path.
+- Checked: built on Windows (MSVC, Qt 6.12); the user confirmed by testing that the range is kept.
+  Not checked: Linux, macOS.
+
+---
+
+## 2026-11-29 - Overview: light bar outlines dominated narrow bars in dark mode (GitLab #452)
+
+**Files:** `oscar/Graphs/overviewbars.{h,cpp}`, `oscar/Graphs/gSummaryChart.cpp`,
+`oscar/Graphs/gSessionTimesChart.cpp`, `oscar/tests/overviewbarstests.{h,cpp}`
+
+**Symptom:** In dark mode, at ranges where each day's bar is only a few pixels wide (3 months on a
+typical window), light lines between the bars outweighed the bars themselves.
+
+**Root cause:** Modern look: `paintSegment()` outlines every bar 4 px or wider, in dark mode in the
+0xD0 grey added in 9faebc5a. On a 4–5 px bar a one-pixel light line on each side is a large share
+of the bar. Classic look: the outlines were drawn in `GraphTheme::ink(Qt::black)`, which is
+near-white in dark mode, at fractional x positions with antialiasing on, so each line smeared
+across two pixels.
+
+**Fix:**
+1. Modern: new `OverviewBars::outlineColour(bool dark, double barWidth)` fades the dark-mode
+   outline from transparent at 4 px to full at 12 px (`kDarkOutlineFull`). Light mode and
+   printing are unchanged.
+2. Classic: new `paintClassicOutlines()` draws in `classicOutlineColour()` (black in light mode,
+   the graph background in dark mode, so the lines read as seams) and snaps each rect to pixel
+   centres (`snapToPixelCentres()`), so touching bars share one sharp line.
+
+**Non-obvious:**
+- The screenshots were the Modern look; the first attempt changed only the Classic path and made
+  no visible difference. Check which look (`gGraphView::cardLook()`) is on screen first.
+- At 1 month and 2 weeks the Modern bars are over 12 px wide, so the dark-mode outline there is
+  as before.
+- Checked: built on Windows (MSVC, Qt 6.12); the user confirmed the Modern and Classic looks by
+  testing; three new unit tests, and all 65 suites pass (MSVC, Qt 6.12). Not checked: Linux,
+  macOS.
+
+---
+
+## 2026-11-29 - Overview lost its zoom on a light/dark switch or a Daily day load (GitLab #451)
+
+**Files:** `oscar/daily.cpp`, `oscar/overview.cpp` (comment only)
+
+**Symptom:** Switching between the Light and Dark looks set Overview's dates back from a zoom or
+typed dates to the range button's dates, often a much broader range. Loading a day on Daily did
+the same.
+
+**Root cause:** `Daily::set_BmiUI()` called `MainWindow::updateOverview()`, i.e.
+`Overview::ReloadGraphs()`, and it runs on every day load (`Daily::Load()` → `set_WeightUI(0)` →
+`set_BmiUI()`). The reload ends in `on_rangeCombo_activated(currentIndex)`, which sets the range
+button's dates. Since `MainWindow::applyPageThemes()` reloads Daily's day for the new colours, a
+light/dark switch triggered it too.
+
+**Fix:** no Overview reload in `set_BmiUI()`. A weight edit still reloads Overview through its own
+call in `on_weightSpinBox_editingFinished()`; the Feelings slider has its own call too.
+
+**Non-obvious:**
+- Present since early 2024 for Daily day loads; the light/dark path since the 2026-11-10 theme work.
+- Overview does not need a reload to recolour: the charts map their colours at paint time.
+- Found with temporary logging of every X-bounds set/reset and Overview reload: before the fix each
+  switch logged `Overview::ReloadGraphs` then `on_rangeCombo_activated`; after it, neither.
+- Checked: Windows, 1 month range, Light → Dark → Light by UI Automation (range kept, colours
+  change); the user confirmed with their own zoom. Not checked: macOS, Linux.
+
+---
+
+## 2026-11-29 - Welcome page, Light look: green and gray trend arrows looked the same (GitLab #450)
+
+**Files:** `oscar/uikit/theme.cpp`, `theme.h`, `metriccard.cpp`, `oscar/welcomepage.cpp`,
+`oscar/tests/themetests.cpp`
+
+**Symptom:** On the Welcome cards in the Light look, green "better" arrows could hardly be told
+from gray "neither" arrows. Dark look fine.
+
+**Root cause:** the light Good green (`#1b6b43`) and Neutral (text 38% towards the surface) are
+almost exactly as bright, about 1.2:1; on a 3 px arrow stroke the hue doesn't show.
+
+**Fix:** new role `NeutralMark` for neutral marks (trend arrows, the legend swatch): text 52%
+towards the surface in the Light look (about 1.9:1 against Good, 3:1 against the comparison box),
+plain Neutral in the Dark look. Neutral text and the Good green are unchanged (the green is the
+Oximetry Wizard's value and is also used for text).
+
+**Non-obvious:** Checked: new theme test; all suites pass; user confirmed by eye on Windows. Not
+checked: macOS, Linux.
+
+---
+
+## 2026-11-29 - macOS Light look: accent-blue icons, outlines and chips barely visible (GitLab #449)
+
+**Files:** `oscar/uikit/theme.cpp`, `theme.h`, `actiontile.cpp`, `commandbutton.cpp`,
+`collapsiblecard.cpp`, `iconbutton.cpp`, `oscar/dailycalendar.cpp`, `daily.cpp`,
+`dailytoolbar.cpp`, `overview.cpp`, `profileselectorstyle.cpp`, `sidebarstyle.cpp`,
+`oscar/tests/themetests.cpp`
+
+**Symptom:** On macOS in the Light look, the Welcome tile icons, the Profile page's button icons,
+Daily's selected-day outline and Insights' accent chips were a pale blue that was hard to see.
+
+**Root cause:** `Accent` is the palette's Highlight, which on macOS is the pale text-selection
+blue (`#a5cdff`), in Light and Dark alike. Icons and outlines used it as it is (about 1.6:1 on
+white); `AccentInk` was it darkened by 30% (about 2.7:1).
+
+**Fix:** `AccentInk` keeps the usual darker / lighter shade where that reaches 4.5:1 against the
+surface; otherwise it is the accent's own hue and saturation with the lightness moved until it
+does (macOS: about `#0057c2`). All thin lines and icons that used `Accent` (tile and button icons
+and hover borders, calendar outline, collapsible-card and icon-button focus/hover, Daily's tab
+underline, Daily and Overview toolbar hover borders, profile and bookmark filter focus borders)
+now use `AccentInk`; `Accent` stays the fill colour.
+
+**Non-obvious:**
+- A fixed OSCAR blue (the reporter's first suggestion) was not used: Windows and Linux users with
+  a non-blue accent (purple, Mint's green) would get blue ink beside their own colour on fills.
+- Lightness is moved in HSL, not with `QColor::darker()`: darker() lowers HSV value only, which
+  turns the pale macOS blue grey-blue.
+- Windows' default accent already passes, so `AccentInk` there is unchanged; icons and hover
+  borders that used `Accent` are a shade darker.
+- Checked: Windows build; new theme tests (Windows and purple accents unchanged; the macOS blue
+  reaches 4.5:1 with its hue kept; a dim dark-mode accent is lightened); all 65 suites pass.
+  Not checked: macOS, Linux, by eye on any platform.
+
+---
+
+## 2026-11-29 - Leftover in-place Profile.xml handling; deleted last profile could come back (GitLab #448)
+
+**Files:** `oscar/SleepLib/profiles.cpp`, `oscar/tests/profilescantests.cpp`
+
+**Symptom:** None reported. `Profiles::Scan()` fell back to loading every folder under
+`Profiles` when the database had no profiles. That path was how early 2.x used a 1.x profile
+in place (then `Profile::Save()` deleted the 1.x `Profile.xml`). Since #201 it could only load
+leftovers: if deleting the last profile removed its row but not its folder, the profile came
+back on the next start.
+
+**Root cause:** Code from the early SQLite design, which updated 1.x data in place instead of
+importing it into a new database; #201 made the in-place route unreachable.
+
+**Fix:** `Scan()` loads only profiles listed in the database. The constructor's `Profile.xml`
+branch stays (it keeps an import source's 1.x preferences from being replaced by a database
+row of the same name), and so does the removal of a stray `Profile.xml` in `Save()`; both now
+say what they are for.
+
+---
+
+## 2026-11-29 - Legacy clockDrift migrated again after a crash or kill (GitLab #441, MR !99)
+
+**Files:** `oscar/SleepLib/profiles.cpp`, `profiles.h`, `oscar/tests/clockdriftmigrationtests.cpp`
+
+**Symptom:** For a profile carrying a 1.x `ClockDrift` offset, every start that did not end
+with a normal close added another open-ended `offset` row to `device_time_corrections`, so all
+session times moved by one more offset each time.
+
+**Root cause:** The migration in `Profile::LoadMachineData()` wrote the correction row at once
+but reset `ClockDrift` only in memory; the preference reached the database at
+`Profile::Save()` on close. After a crash or kill the next start read the old value again.
+
+**Fix:** The migration (moved unchanged into `Profile::migrateLegacyClockDrift()`) saves
+`ClockDrift = 0` to the database, category `"profile"`, right after the row is created.
+Profiles already holding duplicate rows are not cleaned up. Contributed MR, reviewed and
+tested on Windows (MSVC, Qt 6.12).
+
+---
+
 ## 2026-11-29 - Daily: Time at Pressure graph had no Y-axis tooltip (GitLab #446)
 
 **Files:** `oscar/Graphs/gFlagsLine.cpp`, `gFlagsLine.h`, `oscar/daily.cpp`
@@ -10276,3 +10823,41 @@ halved and its minimum 0.
   four report modes, is identical to before the fix: its nights without detail data are
   summary-only and were already left out. Not checked: the #438 test profile itself, a profile
   with two makes of CPAP, the Overview charts by eye, Windows, macOS.
+
+---
+
+## 2026-11-27 - Weinmann week data: events of older nights imported as events of the night
+
+**Files:** `oscar/SleepLib/loader_plugins/weinmann_loader.cpp` (`OpenCard()`, `wmReadCardNights()`),
+`Notes/Formats/Lowenstein/WEINMANN_LOADER.md`
+
+**Symptom:** Nights known only from week data had far more events than the device counts. On one
+SOMNObalance e, 55 such nights had an AHI of 2.92 per hour in OSCAR against an RDI of 1.80 in the
+device diary (`WM_DIARY.CSV`). For 30 nights that the cards also hold as day data, the week data gave
+689 apneas and hypopneas where the day data has 413, and up to twice the flow limitations and epochs.
+
+**Root cause:** The event slot of a week record holds 460 events (+110), but only the number at +78
+belongs to the day. The device reuses the slot 60 days later without clearing it, so the rest of it
+still holds events of older nights, up to an `FF FF` end marker. The loader read up to the end marker
+and imported the leftover events whose times fell inside a session.
+
+**Fix:** The events of a week record are read up to the count at +78. A count larger than the slot
+marks the record as damaged, in `OpenCard()` and in `wmReadCardNights()`.
+
+**Non-obvious:**
+- The leftover entries outnumber the real events: 263,323 against 119,977 in the 1920 week records
+  of 32 cards. The end marker follows the events of the day directly in only 13 records.
+- The other counts of the record (+68 sessions, +70/+72/+76 pressure and leak minutes, +74 snore
+  bits) and the slot sizes (+100 ... +110) are described in WEINMANN_LOADER.md. The loader still takes
+  the session lengths from the I/O table.
+- RERA and artefacts are still not imported from week data; the comparisons leave them out.
+- `weinmann_data_version` stays at 3: an upgrade would purge the device and rebuild it from the card
+  backups, which exist only since MR !88, so most users would lose nights. Week-only nights imported
+  before keep their extra events until Rebuild CPAP Data and an import of the saved cards.
+- Checked: on Linux (Qt 6) with 31 daily cards of one SOMNObalance e. The newest card alone (week data
+  for 30 nights that the other cards hold as day data): 411 apneas and hypopneas against 413 from the
+  day data, flow limitations and epochs the same, 28 of 30 nights identical; the other two miss one
+  event in the last minute, because a week session ends about a minute before the day record. All 31
+  cards: the 34 nights with day data are unchanged, and the 55 week-only nights match the device
+  diary (AHI 1.79 against RDI 1.80 per hour, each night within 0.3). Not checked: other devices or
+  firmware versions, Windows, macOS.

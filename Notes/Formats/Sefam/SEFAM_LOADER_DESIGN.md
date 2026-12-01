@@ -421,6 +421,14 @@ put a fabricated number in the database as though it had been measured.
 
 ### Event placement — direction established, exact alignment unverified
 
+> **Changed 2026-11-30 (GitLab #462).** Flags now sit at the log timestamp, the event's end,
+> for apneas and hypopneas alike, and the two hypopnea placement constants are gone. The
+> reasoning below rested on ResMed flagging at the start. Measured against flow data, ResMed
+> flags at the end, as do BMC, Prisma, Weinmann and Resvent
+> (`Notes/Investigations/EVENT_FLAG_TIME_SURVEY_2026-11-30.md`), and that is OSCAR's rule. The
+> finding that the log timestamp is the event end stands. The rest of this section is kept
+> as the record of the earlier design.
+
 **The log timestamp is the event END.** Two independent lines of evidence agree:
 reading it as a start produces impossible overlaps across 362 consecutive event
 pairs (zero overlaps when read as an end), and apnea flags placed at the raw

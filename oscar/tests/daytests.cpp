@@ -465,3 +465,48 @@ void DayTests::testEmptyDay()
     Day day;
     QVERIFY(!day.summaryOnly());
 }
+
+// GitLab #458: a session taken out of a day no longer counts in the day's hours, even when
+// the hours were read (and cached) before it was taken out.
+void DayTests::testRemoveSessionUpdatesHours()
+{
+    if (CPAP_Pressure == 0) { schema::init(); }
+    ScopedProfile scoped;
+    CPAP cpap(&scoped.profile(), 1);
+    cpap.setType(MT_CPAP);
+    Day day;
+    addPlainSession(day, cpap, 1000000);
+    Session *second = addPlainSession(day, cpap, 1010000);
+    QCOMPARE(day.hours(), EventDataType(2));
+    QCOMPARE(day.hours(MT_CPAP), EventDataType(2));
+
+    QVERIFY(day.removeSession(second));
+    delete second;
+    QCOMPARE(day.hours(), EventDataType(1));
+    QCOMPARE(day.hours(MT_CPAP), EventDataType(1));
+}
+
+// GitLab #458: the same through the device, as a loader replacing a session does
+// (Session::Destroy() unlinks it from its device and from the device's days).
+void DayTests::testUnlinkSessionUpdatesHours()
+{
+    if (CPAP_Pressure == 0) { schema::init(); }
+    ScopedProfile scoped;
+    CPAP cpap(&scoped.profile(), 1);
+    cpap.setType(MT_CPAP);
+    Day day;
+    day.setDate(QDate(2026, 3, 1));
+    Session *first = addPlainSession(day, cpap, 1000000);
+    Session *second = addPlainSession(day, cpap, 1010000);
+    cpap.sessionlist.insert(first->session(), first);
+    cpap.sessionlist.insert(second->session(), second);
+    cpap.day.insert(day.date(), &day);
+    QCOMPARE(day.hours(), EventDataType(2));
+    QCOMPARE(day.hours(MT_CPAP), EventDataType(2));
+
+    QVERIFY(cpap.unlinkSession(second));
+    delete second;
+    QCOMPARE(day.hours(), EventDataType(1));
+    QCOMPARE(day.hours(MT_CPAP), EventDataType(1));
+    cpap.day.clear();
+}

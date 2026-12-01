@@ -115,6 +115,11 @@ class Profile : public Preferences
     //! \return true if no affected sessions remain
     bool repairRespiratoryEvents(qint64 profileId, ProgressDialog *progress);
 
+    //! \brief Rebuild every respiratory_events row of the profile from its stored event lists,
+    //!        so that a row's start and end are those of the event (#461)
+    //! \return true once the rebuild is committed; false to retry on the next load
+    bool repairRespiratoryEventTimes(qint64 profileId, ProgressDialog *progress);
+
     //! \brief Trim BMC sessions stretched past their waveforms on multi-session nights (#342)
     //! \return true once the repair is committed; false to retry on the next load
     bool repairBmcSessionEnds(qint64 profileId, ProgressDialog *progress);
@@ -505,6 +510,15 @@ const QString STR_IS_SplitNonCPAPSessions = "SplitNonCPAPSessions";
 
 // One-time data repairs (set once the repair has completed for the profile)
 const QString STR_PREF_RespiratoryEventsRepaired = "RespiratoryEventsRepaired";  ///< #335
+/// Version of the respiratory_events rows a profile holds; the rows are rebuilt from the
+/// event lists when it is below kRespiratoryEventRowsVersion.
+const QString STR_PREF_RespiratoryEventRowsVersion = "RespiratoryEventRowsVersion";
+/// What the rows hold now: 1 = an event's real start and end (#461), 2 = event_type marks
+/// only the AHI channels (#464), 3 = the depth of an SpO2 drop (#470). Raise it whenever
+/// Session::appendRespiratoryEvents() writes something different, so that stored rows are
+/// rebuilt once. (Builds of 2026-11-30 and 2026-12-01 recorded versions 1 and 2 under the
+/// keys RespiratoryEventTimesRepaired and RespiratoryEventRowsRebuilt; those are not read.)
+constexpr int kRespiratoryEventRowsVersion = 3;
 const QString STR_PREF_BmcSessionEndsRepaired = "BmcSessionEndsRepaired";  ///< #342
 const QString STR_PREF_SummaryStatisticsRepaired = "SummaryStatisticsRepaired";  ///< #212
 /// session_channels.count of summary-only sessions rewritten from index x hours

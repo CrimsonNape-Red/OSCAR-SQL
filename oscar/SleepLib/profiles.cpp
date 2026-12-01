@@ -53,6 +53,7 @@
 #include "channel_store.h"
 #include "../database/daily_summary_repository.h"
 #include "../database/device_time_correction_repository.h"
+#include "../database/event_data_repository.h"
 #include "../database/respiratory_events_repository.h"
 #include "../database/session_repository.h"
 #include "../database/session_summaries_repository.h"
@@ -125,16 +126,16 @@ Profile::Profile(QString path, bool open)
 
         OpenMachines();
 
-        // IMPORTANT: Handle migration from Profile.xml to database
-        // If Profile.xml exists, this is an old-style profile that needs migration
+        // A folder with Profile.xml is an OSCAR 1.x profile, opened as the source of an import
+        // (ProfileImporter, MigrationManager) so its preferences can be copied into the
+        // database. Open() above has read them from the XML. The database must not be read
+        // here: a row with this name is the import's destination, or another profile, and its
+        // values would replace the 1.x ones. OSCAR 2 profile folders have no Profile.xml.
         QString profileXmlPath = p_path + "Profile.xml";
         bool hasProfileXml = QFile::exists(profileXmlPath);
-        
+
         if (hasProfileXml) {
-            qDebug() << "Profile::Profile(): Profile.xml exists, XML data loaded - will migrate to database on Save()";
-            // XML data is already loaded by Open() above
-            // We'll save it to database when Save() is called, then delete Profile.xml
-            // Don't call loadExtendedDataFromDatabase() - would overwrite XML data with wrong profile
+            qDebug() << "Profile::Profile(): OSCAR 1.x profile, preferences read from Profile.xml";
         } else {
             // No Profile.xml, so this is a database-only profile
             ProfileRepository profileRepo;
@@ -209,18 +210,18 @@ bool Profile::Save(QString filename)
         
         // Save extended data to database
         if (saveExtendedDataToDatabase()) {
-            // IMPORTANT: Only delete Profile.xml from THIS profile's directory after migration
-            // Never delete from source directories during import - old OSCAR versions still need them
-            // This is safe because:
-            // 1. Import creates new directories WITHOUT Profile.xml (only machines.xml is copied)
-            // 2. Source profiles opened during import are never saved (no Save() call)
-            // 3. This only deletes Profile.xml from in-place migrations of existing profiles
+            // A 1.x profile folder is never saved: import sources are only read, OSCAR 2
+            // refuses a 1.x data folder (#201), and Profiles::Scan() loads only profiles listed
+            // in the database (#448). A Profile.xml found here is therefore a stray copy in an
+            // OSCAR 2 profile folder (left by in-place use before #201, or copied by hand). It
+            // makes the constructor read the XML instead of the database, so remove it once
+            // its values are in the database.
             QString profileXmlPath = p_path + "Profile.xml";
             if (QFile::exists(profileXmlPath)) {
                 if (QFile::remove(profileXmlPath)) {
-                    qDebug() << "Profile::Save() - Deleted Profile.xml after migrating to database";
+                    qDebug() << "Profile::Save() - Removed stray Profile.xml";
                 } else {
-                    qWarning() << "Profile::Save() - Failed to delete Profile.xml after migration";
+                    qWarning() << "Profile::Save() - Failed to remove stray Profile.xml";
                 }
             }
         }
@@ -1165,6 +1166,15 @@ void Profile::LoadMachineData(ProgressDialog *progress)
             }
         }
 
+        // Rebuild of the respiratory_events rows when what they hold has changed (see
+        // kRespiratoryEventRowsVersion: event times #461, event_type #464, SpO2 drop depth
+        // #470); retried only if it failed. It comes before the #335 repair, which then finds
+        // nothing left to do, because every row has just been rebuilt.
+        if ((*this)[STR_PREF_RespiratoryEventRowsVersion].toInt() < kRespiratoryEventRowsVersion
+                && repairRespiratoryEventTimes(profileData.id, progress)) {
+            Set(STR_PREF_RespiratoryEventRowsVersion, kRespiratoryEventRowsVersion);
+        }
+
         // One-time repair of rows duplicated before #335 was fixed. The flag is only set once
         // no affected sessions remain, so a failed or partial repair is retried next load.
         if (!(*this)[STR_PREF_RespiratoryEventsRepaired].toBool()
@@ -1787,8 +1797,8 @@ int CleanupProfile(Profile *prof)
 /**
  * @brief Scan Profile directory loading user profiles
  * 
- * Database-first approach: Loads profiles from database if available,
- * falls back to directory scanning if database is empty.
+ * Loads the profiles listed in the database. A profile whose folder has gone is marked
+ * "missing" and not loaded; a folder without a database row is ignored.
  */
 void Scan()
 {
@@ -1857,53 +1867,10 @@ void Scan()
         qDebug() << "Profiles::Scan() - Loaded" << profiles.size() << "profiles from database";
         return;
     }
-    
-    // Fall back to directory scanning if database is empty
-    qDebug() << "Profiles::Scan() - Database empty, falling back to directory scan";
-    
-    QDir dir(path);
-    if (!dir.exists(path)) {
-        return;
-    }
 
-    if (!dir.isReadable()) {
-        qWarning() << "Profiles::scan(): Can't open " << path;
-        return;
-    }
-
-    dir.setFilter(QDir::Dirs | QDir::NoDotAndDotDot);
-
-    QFileInfoList list = dir.entryInfoList();
-
-    int cleanup = 0;
-
-    // Iterate through subdirectories and load profiles..
-    for (auto & fi : list) {
-        QString npath = fi.canonicalFilePath();
-        QDir profilePath(npath);
-        if (profilePath.isEmpty())  // skip any empty folders
-            continue;
-        Profile *prof = new Profile(npath);
-
-        // validate user name in profile.
-        QString dbname = prof->user->userName();
-        QString fname = QFileInfo(fi).fileName();
-        if (fname != dbname) {
-            prof->user->setUserName(fname);
-            QString message = "Profiles::scan(): " + QString("%1 %2 %3 %4").arg("Changing Profile Name").arg(dbname).arg("==>").arg(fname);
-            qDebug() << message;
-        }
-
-        profiles[fi.fileName()] = prof;
-
-        // Migrate any old settings
-        cleanup += CleanupProfile(prof);
-    }
-
-    if (cleanup > 0) {
-        qDebug() << "Profiles::scan(): Saving preferences after migration";
-        p_pref->Save();
-    }
+    // The profile list is the database's. A folder under Profiles without a row is not a
+    // profile: it is left over (a failed delete, a copy made by hand) and is not loaded (#448).
+    qDebug() << "Profiles::Scan() - No profiles in database";
 }
 
 
@@ -3065,8 +3032,6 @@ void Profile::resetOxiChannelPref() {
 // Calculate and store daily summaries for all loaded days
 void Profile::calculateDailySummaries()
 {
-    qDebug() << "Profile::calculateDailySummaries() - CALLED";
-    
     ProfileRepository profileRepo;
     ProfileData profileData = profileRepo.findByUsername(user->userName());
     
@@ -3126,8 +3091,7 @@ void Profile::calculateDailySummaries()
 #endif
 
             if (!day->hasEnabledSessions()) {
-                skippedNoSessions++;
-                qDebug() << "Profile::calculateDailySummaries() - Skipping day" << day->date() << "- no enabled sessions";
+                skippedNoSessions++;    // counted in the summary line below
                 continue;  // Skip days without enabled sessions
             }
             
@@ -3156,6 +3120,130 @@ void Profile::calculateDailySummaries()
     qDebug() << "Profile::calculateDailySummaries() - Summary: calculated" << calculatedCount
              << "days, totalDays" << totalDays << ", skipped (noDay" << skippedNoDay
              << ", noSessions" << skippedNoSessions << ", notCPAP" << skippedNotCPAP << ")";
+}
+
+/**
+ * @brief Rebuild every respiratory_events row of a profile from its stored event lists.
+ *
+ * Until #461 a row held the event's flag time as start_time and the flag time plus the
+ * duration as end_time. The flag marks the END of an event, so both were one duration
+ * late. The rows are derived data: this deletes them and writes them again from the event
+ * lists in the database, with Session::appendRespiratoryEvents(). The same rebuild corrects
+ * event_type, which was 1 for RERA until #464, and fills in the depth of SpO2 drops (#470).
+ *
+ * The rows are rebuilt, not shifted in SQL, so that running twice does no harm: the
+ * preference STR_PREF_RespiratoryEventRowsVersion is saved with the profile, later than
+ * this commit, and a crash in between makes the next load repeat the repair. Only the
+ * event lists of flag and span channels are read (no waveform), straight from the database,
+ * so no session has to be opened. Restoring a backup made before the fix restores its
+ * preferences without the flag, and the restored rows are rebuilt on the next load.
+ *
+ * @param profileId Database ID of the profile
+ * @param progress  Load progress dialog (may be null)
+ * @return true once the rebuild is committed; false if the database refused a statement
+ *         (nothing is changed then), so the caller retries on the next load. An event list
+ *         whose data cannot be read is left out and does not fail the repair.
+ */
+bool Profile::repairRespiratoryEventTimes(qint64 profileId, ProgressDialog *progress)
+{
+    DatabaseManager &dbm = DatabaseManager::instance();
+
+    // The event lists that can hold events. Read them all before loading any data, so
+    // that no other statement runs while this one is open.
+    struct ListRow {
+        qint64 id;
+        qint64 sessionRowId;
+        ChannelID channel;
+        qint64 first;
+        qint64 last;
+        quint32 count;
+        EventDataType gain;
+        bool secondField;
+    };
+    QVector<ListRow> lists;
+    {
+        QSqlQuery query(dbm.database());
+        query.prepare(QStringLiteral(
+            "SELECT id, session_id, channel_id, first_time, last_time, count, gain, has_second_field "
+            "FROM event_lists WHERE profile_id = ? AND event_type = ? "
+            "ORDER BY session_id, channel_id, eventlist_index"));
+        query.addBindValue(profileId);
+        query.addBindValue(static_cast<int>(EVL_Event));
+        if (!query.exec()) {
+            qWarning() << "Profile::repairRespiratoryEventTimes() - could not list the event lists:"
+                       << query.lastError().text();
+            return false;
+        }
+        while (query.next()) {
+            const ChannelID channel = static_cast<ChannelID>(query.value(2).toUInt());
+            const schema::ChanType type = schema::channel[channel].type();
+            if (!(type & (schema::FLAG | schema::MINOR_FLAG | schema::SPAN))) continue;
+            lists.append({ query.value(0).toLongLong(), query.value(1).toLongLong(), channel,
+                           query.value(3).toLongLong(), query.value(4).toLongLong(),
+                           query.value(5).toUInt(), static_cast<EventDataType>(query.value(6).toDouble()),
+                           query.value(7).toBool() });
+        }
+    }
+
+    qDebug() << "Profile::repairRespiratoryEventTimes() - rebuilding the respiratory events of"
+             << lists.size() << "event lists";
+    if (progress && !lists.isEmpty()) {
+        progress->setMessage(QObject::tr("Repairing Respiratory Event Records"));
+        progress->setProgressMax(lists.size());
+        progress->setProgressValue(0);
+    }
+
+    // One transaction: all rows are replaced, or none.
+    const bool ownTransaction = !dbm.inTransaction() && dbm.transaction();
+    const auto fail = [&](const char *what) {
+        if (ownTransaction) dbm.rollback();
+        qWarning() << "Profile::repairRespiratoryEventTimes() -" << what
+                   << "- nothing changed, will retry on the next load";
+        return false;
+    };
+
+    RespiratoryEventsRepository respRepo;
+    if (!respRepo.deleteByProfile(profileId)) return fail("could not delete the old rows");
+
+    EventDataRepository dataRepo;
+    QList<RespiratoryEventData> rows;
+    int done = 0, written = 0, unreadable = 0;
+    for (const ListRow &row : lists) {
+        if (row.count > 0) {
+            EventList list(EVL_Event, row.gain, 0.0, 0.0, 0.0, 0.0, row.secondField);
+            list.setFirst(row.first);
+            list.setLast(row.last);
+            list.setCount(row.count);
+            // A list whose data is missing or damaged cannot be shown in Daily either. It is
+            // left out; failing here would repeat the repair, and fail, on every load.
+            if (dataRepo.loadEventListData(row.id, &list)) {
+                Session::appendRespiratoryEvents(rows, row.sessionRowId, profileId, row.channel, &list);
+            } else {
+                ++unreadable;
+            }
+        }
+        // Write in batches to keep memory flat on a profile with years of data.
+        if (rows.size() >= 5000) {
+            if (!respRepo.createBatch(rows)) return fail("could not write the new rows");
+            written += rows.size();
+            rows.clear();
+        }
+        if (progress && (++done % 200 == 0)) {
+            progress->setProgressValue(done);
+            QApplication::processEvents();
+        }
+    }
+    if (!respRepo.createBatch(rows)) return fail("could not write the new rows");
+    written += rows.size();
+
+    if (ownTransaction && !dbm.commit()) {
+        qWarning() << "Profile::repairRespiratoryEventTimes() - commit failed; nothing changed";
+        return false;
+    }
+
+    qDebug() << "Profile::repairRespiratoryEventTimes() - wrote" << written << "rows;"
+             << unreadable << "event lists could not be read";
+    return true;
 }
 
 /**

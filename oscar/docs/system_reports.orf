@@ -17,6 +17,13 @@
 # On such rows the hand-rolled AHI sums below also understate any device-reported
 # undifferentiated apnea, which is what all_apnea_count now records.
 #
+# Note on dates: a report that takes its date from a session computes it as the
+# session's start time minus 12 hours, a fixed noon day split. The Daily page also
+# applies the day split time preference, "combine close sessions", time corrections
+# and "ignore short sessions", none of which is stored with the session, so it can
+# place a session on another day. The descriptions of those reports say so. Storing
+# the assigned day needs a schema change.
+#
 # Copyright (c) 2026 The OSCAR Team
 
 # ============================================================================
@@ -141,7 +148,7 @@ SQL
 === Folder: Session Summaries ===
 
 === Report: Session Summaries/by Session ===
-Description: Individual sessions, one row per session, no aggregation
+Description: Individual sessions, one row per session, no aggregation. Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.
 Query: <<SQL
 -- One row per session. Date is the OSCAR day (noon-split); Start is the
 -- session's clock start time so sessions on the same day are distinguishable.
@@ -189,7 +196,7 @@ ORDER BY s.start_time
 SQL
 
 === Report: Session Summaries/by Day ===
-Description: Daily aggregation of session summaries
+Description: Daily aggregation of session summaries. Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.
 Query: <<SQL
 SELECT
   date(s.start_time/1000 - 43200, 'unixepoch', 'localtime') as Period,
@@ -217,7 +224,7 @@ ORDER BY Period
 SQL
 
 === Report: Session Summaries/by Week ===
-Description: Weekly aggregation of session summaries
+Description: Weekly aggregation of session summaries. Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.
 Query: <<SQL
 SELECT
   strftime('%Y-W%W', date(s.start_time/1000 - 43200, 'unixepoch', 'localtime')) as Period,
@@ -247,7 +254,7 @@ ORDER BY Period
 SQL
 
 === Report: Session Summaries/by Month ===
-Description: Monthly aggregation of session summaries
+Description: Monthly aggregation of session summaries. Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.
 Query: <<SQL
 SELECT
   strftime('%Y-%m', date(s.start_time/1000 - 43200, 'unixepoch', 'localtime')) as Period,
@@ -307,7 +314,7 @@ ORDER BY el.channel_id
 SQL
 
 === Report: Other/Device Settings ===
-Description: Machine configuration settings for all sessions
+Description: Machine configuration settings for all sessions. Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.
 Query: <<SQL
 SELECT
   date(s.start_time/1000 - 43200, 'unixepoch', 'localtime') as Date,
@@ -341,7 +348,7 @@ ORDER BY p.username
 SQL
 
 === Report: Other/Profiles with Data ===
-Description: Profiles that have imported CPAP data with date ranges
+Description: Profiles that have imported CPAP data with date ranges. Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.
 Query: <<SQL
 SELECT
   p.id as Profile_ID,
@@ -367,7 +374,7 @@ SQL
 === Folder: Statistics ===
 
 === Report: Statistics/Respiratory Events ===
-Description: Individual respiratory events with timestamps (AHI-contributing only)
+Description: Individual respiratory events with timestamps (AHI-contributing only). Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.
 Query: <<SQL
 SELECT
   p.username as Profile_Name,
@@ -482,7 +489,7 @@ ORDER  BY month
 SQL
 
 === Report: Statistics/Sessions ===
-Description: Detailed per-session channel statistics (selected respiratory channels)
+Description: Detailed per-session channel statistics (selected respiratory channels). Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.
 Query: <<SQL
 SELECT
   p.id,

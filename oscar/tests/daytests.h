@@ -12,7 +12,8 @@
     \brief When a day counts as summary-only (Day::summaryOnly()), when a channel counts as
     recorded on a day (Day::channelHasRecordedData()), and which days are nights of oximetry
     with the Statistics figures taken from them (Day::hasRecordedOximetry(),
-    Profile::oximetryDays(), StatisticsRow::oximetryValue()) */
+    Profile::oximetryDays(), StatisticsRow::oximetryValue()), and that a day's cached hours
+    follow sessions taken out of it (Day::removeSession(), Machine::unlinkSession()) */
 class DayTests : public QObject
 {
     Q_OBJECT
@@ -31,5 +32,7 @@ private slots:
     void testOximeterDoesNotCountAsDetail();
     void testPerMachine();
     void testEmptyDay();
+    void testRemoveSessionUpdatesHours();
+    void testUnlinkSessionUpdatesHours();
 };
 DECLARE_TEST(DayTests)

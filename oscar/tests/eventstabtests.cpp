@@ -10,6 +10,7 @@
 #include "eventstabtests.h"
 
 #include <QDebug>
+#include <QLoggingCategory>
 #include <QProgressBar>
 #include <QSettings>
 #include "mainwindow.h"
@@ -180,6 +181,8 @@ void EventsTabTests::init()
     }
     // Install the custom message handler and store the original one
     originalMessageHandler = qInstallMessageHandler(capturingMessageOutput);
+    // Daily::UpdateEventsTree() traces to a logging category that is off by default
+    QLoggingCategory::setFilterRules(QStringLiteral("oscar.daily.eventstree.debug=true"));
     capturedDebugMessages.clear(); // Ensure the list is empty before running tests
 }
 
@@ -190,8 +193,9 @@ void EventsTabTests::cleanup()
     if (!m_app) {
         return;     // init() skipped before installing the message handler
     }
-    // Restore the original message handler
+    // Restore the original message handler and logging rules
     qInstallMessageHandler(originalMessageHandler);
+    QLoggingCategory::setFilterRules(QString());
 
     // Clear the list after running tests
     capturedDebugMessages.clear();

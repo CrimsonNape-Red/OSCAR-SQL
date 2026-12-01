@@ -16,6 +16,7 @@
 #include <QColor>
 #include <QLinearGradient>
 #include <QRectF>
+#include <QVector>
 #include <QtGlobal>
 
 class QPainter;
@@ -57,10 +58,18 @@ QColor darkBarColour(const QColor &c);
     light grey, which shows on the dark background without the glare of white. */
 QColor outlineColour(bool dark);
 
+/*! \brief The outline colour for a bar \a barWidth pixels wide
+
+    In light mode, outlineColour(false). In dark mode, outlineColour(true) faded out as bars get
+    narrow: a light line every few pixels outweighs the bars themselves, while the gap between
+    bars already separates them. Fully transparent at 4 pixels, fully drawn from 12. */
+QColor outlineColour(bool dark, double barWidth);
+
 /*! \brief Draws one part of a bar in \a r
 
-    In light mode a bar at least 4 pixels wide has a one-pixel black line up its sides and
-    across its top (as in OSCAR 2.1.0); in dark mode, where it would not show, there is none.
+    A bar at least 4 pixels wide has a one-pixel line up its sides and across its top (as in
+    OSCAR 2.1.0): black in light mode, light grey in dark mode, where it fades out on narrow bars
+    (see outlineColour(bool, double)).
 
     \param top The top part of the bar, whose top corners are rounded when \a shaded is true
     \param closed The outline also runs along the bottom: for a piece that stands on nothing
@@ -81,6 +90,20 @@ BarGeometry classicBarGeometry(double slotWidth);
     filled with \a c.
     \param barWidth The width of the whole bar (the day's slot), which picks the fill */
 void paintClassicSegment(QPainter &p, const QRectF &r, const QColor &c, double barWidth);
+
+/*! \brief The colour of the classic look's lines between and round bar parts: black in light
+    mode, as in OSCAR 2.1, and the graph background in dark mode, so the lines between touching
+    bars read as seams, as black lines do on a white background, instead of glowing */
+QColor classicOutlineColour(bool dark);
+
+/*! \brief \a r with each edge moved onto the centre of the pixel it starts in, so that a
+    one-pixel line along it is one sharp pixel wide rather than two half-bright ones. Edges that
+    bars share land on the same pixel, so touching bars get a single line between them. */
+QRectF snapToPixelCentres(const QRectF &r);
+
+/*! \brief Draws the classic look's one-pixel outlines round \a rects, in classicOutlineColour(),
+    snapped to pixel centres (see snapToPixelCentres()) */
+void paintClassicOutlines(QPainter &p, const QVector<QRectF> &rects);
 
 //! \brief White or black, whichever reads better on \a background
 QColor contrastingText(const QColor &background);
