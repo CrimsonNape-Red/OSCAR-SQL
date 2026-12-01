@@ -74,8 +74,9 @@ of the sessions before it. The pointers into the slots are checked against the b
 **Only the first `+78` events of the event slot belong to the day.** The device keeps 60 week records and reuses the slots of a
 record 60 days later without clearing them, so behind the events of the day the slot still holds those of older days, up to an
 `FF FF` end marker (on 32 cards it followed the events of the day directly in only 13 of 1920 records). They are the ends of
-the event lists of older nights that used the slot (runs of them were found among the events of nights exactly 2160 days =
-36 x 60 days earlier), so their times usually fall inside the night. Until 2026-11 the loader read up to the end marker,
+the event lists of older nights that used the slot (runs of them were found among the events of nights on a card from 2020,
+for example the night of 2020-11-10 in the slot of the night of 2026-10-11, 2161 days later), so their times usually fall
+inside the night. Until 2026-11 the loader read up to the end marker,
 which gave week-only nights about 60 % more events than the device counts (section 4).
 
 Sessions starting between 00:00 and 12:00 belong to the night that began on the previous day (`date.addDays(1)` logic is applied
@@ -219,7 +220,8 @@ Overlap: `a.end > b.end - b.duration` and `a.end - a.duration <= b.end`.
 * The RDI in the device diary (`WM_DIARY.CSV`) also counts central apneas and hypopneas that overlap a RERA, which
   WEINMANNsupport does not show (suppression rule 2). On nights with such events OSCAR's AHI is below the diary: on the test
   device 1.33 against 1.8 and 1.85 against 2.3 per hour (2026-10-23 and 2026-11-22, four central hypopneas each); without the
-  suppression rules 1.81 and 2.34.
+  suppression rules 1.81 and 2.34. The 55 week-only nights of section 4 stay within 0.3 per hour of the diary because they
+  have fewer such events: 16 of them have one or two (at most 0.21 per hour below the diary), the others none.
 
 ---
 
