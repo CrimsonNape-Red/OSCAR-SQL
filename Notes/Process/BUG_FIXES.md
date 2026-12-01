@@ -4,6 +4,37 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-12-01 - BMC G3X: events shorter than 10 s were shown as 10 s long (GitLab #469)
+
+**Files:** `oscar/SleepLib/loader_plugins/bmcG3xDataParsing.{h,cpp}`,
+`oscar/tests/bmcg3xevtsessiontests.{h,cpp}`
+
+**Symptom:** A respiratory event the machine records as shorter than 10 s was shown as lasting 10 s,
+with its flag that much later. The reported case: a central apnea of 2,066 ms, shown as 10 s with
+its flag 8 s past its real end. Split from #455.
+
+**Root cause:** The parser limited every respiratory event's duration to 10..180 s as a guard
+against corrupt records.
+
+**Fix:** `BmcG3xRespEventDurationSeconds()` rounds the record's milliseconds to whole seconds and
+applies no limit. The two limit constants are gone.
+
+**Non-obvious:**
+- The user's rule: OSCAR reports what the machine reports. A scoring standard would not call a 2 s
+  pause an apnea (AASM: at least 10 s), but the machine recorded it as one.
+- The machine counts these events itself: its nightly per-type indices in the index file include
+  the short events in 40 of the 42 night/type cases that can be told apart, and exclude them in none.
+- 60 of about 17,300 respiratory events on eight sample cards are under 10 s, down to 0.7 s. None
+  lies at a session's stop marker, so they are not events cut off by the end of therapy.
+- The upper limit of 180 s could never apply: the duration field is 16 bits of milliseconds, 65.5 s
+  at most.
+- The event count is unchanged; only the duration and the flag time differ. Nights imported before
+  keep the 10 s until imported again.
+- Checked with the built program on the reporter's files in a scratch data folder: the same 1,314
+  AHI events as before; the short one is now stored as 2 s, 08:19:30 to 08:19:32.
+
+---
+
 ## 2026-11-30 - BMC G3X: the part of a session without waveform was dropped (GitLab #467)
 
 **Files:** `oscar/SleepLib/loader_plugins/bmcG3xDataParsing.{h,cpp}`,

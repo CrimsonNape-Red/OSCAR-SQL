@@ -107,6 +107,18 @@ QList<BmcG3xEvtSessionWindow> BmcG3xPairEvtSessionMarkers(QVector<QDateTime> sta
                                                           QVector<QDateTime> ends,
                                                           const QVector<QDateTime>& recordTimes);
 
+/// @brief Duration of a G3X respiratory event in whole seconds, as OSCAR stores it.
+///
+/// The EVT record gives the duration in milliseconds (16 bits, so at most 65.5 s).  It is
+/// rounded to the nearest second and otherwise taken as the machine recorded it.  It used
+/// to be limited to 10..180 s, which turned an apnea recorded as 2 s long into a 10 s one
+/// and moved its flag 8 s past its end (GitLab #469).  OSCAR reports what the machine
+/// reports: the machine counts such short events in its own nightly indices.
+///
+/// @param durationMs  The record's duration field.
+/// @return The duration in seconds; 0 for a negative value.
+int BmcG3xRespEventDurationSeconds(int durationMs);
+
 /// @brief Shortest stretch of a session without waveform that gets a session of its own.
 ///
 /// On a normal night the waveform starts a second or two after the session's start marker.

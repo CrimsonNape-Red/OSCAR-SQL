@@ -215,18 +215,15 @@ constexpr int kG3xEvtTypeBreathExpiration  = 0x0D;
 // durations, rather than inferring timing from 0x0C breath gaps.
 
 /// Minimum device-reported apnea duration to qualify for PB scoring (seconds).
-/// 3 s matches the AASM PB definition; in practice the G3X firmware never classifies
-/// an event as an apnea unless it is ≥10 s, so this threshold has no practical effect.
+/// 3 s matches the AASM PB definition.  The G3X firmware rarely records an apnea shorter
+/// than 10 s (about 1 event in 300 on the sample cards, GitLab #469), so this threshold
+/// seldom has an effect.
 constexpr int kG3xPbMinApneaDurationSec = 3;
 /// Maximum normal-breathing interval between consecutive apneas for them to belong to
 /// the same PB cluster (AASM: ≤20 s of normal breathing between apneas).
 constexpr int kG3xPbMaxInterApneaNormalBreathSec = 20;
 /// Minimum number of qualifying apneas in a cluster to score as a PB episode (AASM: ≥3).
 constexpr int kG3xPbMinApneasPerEpisode = 3;
-
-/// Clamping limits for respiratory event duration.
-constexpr int kG3xRespEventMinDurationSec = 10;
-constexpr int kG3xRespEventMaxDurationSec = 180;
 
 /// @brief True if a waveform packet stamped @p ts can belong to the IDX record dated @p d.
 ///
@@ -854,6 +851,11 @@ QList<BmcG3xEvtSessionWindow> BmcG3xPairEvtSessionMarkers(QVector<QDateTime> sta
     return sessions;
 }
 
+int BmcG3xRespEventDurationSeconds(int durationMs)
+{
+    return durationMs <= 0 ? 0 : (durationMs + 500) / 1000;
+}
+
 QList<BmcG3xEvtSessionWindow> BmcG3xUncoveredStretches(const QList<BmcG3xEvtSessionWindow>& evtSessions,
                                                       QList<BmcG3xEvtSessionWindow> covered,
                                                       int minSeconds)
@@ -1360,10 +1362,9 @@ BmcDateSession BmcG3xData::ReadDateSession(QDate aDate)
             BmcRespiratoryEvent evt;
             evt.EventType = mappedType;
             evt.StartTime = rawEvt.Timestamp;
-            // value2 encodes duration in milliseconds (confirmed 2026-03-25).
-            // Clamp to [10, 180] seconds to guard against corrupt records.
-            const int durationSec = static_cast<int>(rawEvt.Value2Millis / 1000.0 + 0.5);
-            evt.DurationSeconds = qBound(kG3xRespEventMinDurationSec, durationSec, kG3xRespEventMaxDurationSec);
+            // value2 encodes duration in milliseconds (confirmed 2026-03-25).  It is taken
+            // as recorded, however short: see BmcG3xRespEventDurationSeconds() (#469).
+            evt.DurationSeconds = BmcG3xRespEventDurationSeconds(rawEvt.Value2Millis);
             evt.EndTime = evt.StartTime.addSecs(evt.DurationSeconds);
             dateSession.RespiratoryEvents.append(evt);
 

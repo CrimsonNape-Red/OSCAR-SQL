@@ -2,7 +2,8 @@
  *
  * Tests BmcG3xPairEvtSessionMarkers(): how the start and stop markers of a night without
  * waveform become sessions, including a start whose stop marker is missing (#459), and
- * BmcG3xUncoveredStretches(): the parts of a session that the waveform does not cover (#467).  With
+ * BmcG3xUncoveredStretches(): the parts of a session that the waveform does not cover (#467).  Also
+ * BmcG3xRespEventDurationSeconds(): an event keeps the machine's duration (#469).  With
  * OSCAR_BMC_G3X_CARD set, also checks a real card: every night importable, and every
  * waveform packet kept in place (#460).
  *
@@ -158,6 +159,25 @@ void BmcG3xEvtSessionTests::testShortStretchIgnored()
     QVERIFY(BmcG3xUncoveredStretches({ { morning(1, 0, 0), morning(2, 0, 0) } }, wave, 60).isEmpty());
     QCOMPARE(BmcG3xUncoveredStretches({ { morning(0, 59, 59), morning(2, 0, 0) } }, wave, 60).size(), 1);
     QVERIFY(BmcG3xUncoveredStretches({ { morning(0, 30, 0), morning(0, 30, 11) } }, wave, 60).isEmpty());
+}
+
+void BmcG3xEvtSessionTests::testEventDurationIsTheMachines()
+{
+    // OSCAR reports what the machine reports.  A central apnea recorded as 2,066 ms long
+    // used to be stretched to 10 s, the shortest event a scoring standard allows, and its
+    // flag moved 8 s past its end.  The machine counts such events in its own nightly
+    // indices.
+    QCOMPARE(BmcG3xRespEventDurationSeconds(2066), 2);
+    QCOMPARE(BmcG3xRespEventDurationSeconds(677), 1);
+    QCOMPARE(BmcG3xRespEventDurationSeconds(400), 0);
+    QCOMPARE(BmcG3xRespEventDurationSeconds(9940), 10);
+    // Ordinary events are rounded to the nearest second, as before.
+    QCOMPARE(BmcG3xRespEventDurationSeconds(13982), 14);
+    QCOMPARE(BmcG3xRespEventDurationSeconds(14499), 14);
+    // The record's field is 16 bits wide, so 65,535 ms is the longest it can state.
+    QCOMPARE(BmcG3xRespEventDurationSeconds(65535), 66);
+    // Not a duration: left at zero.
+    QCOMPARE(BmcG3xRespEventDurationSeconds(-5), 0);
 }
 
 void BmcG3xEvtSessionTests::testSampleCardNightsImportable()

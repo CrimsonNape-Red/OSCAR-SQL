@@ -41,6 +41,8 @@ private slots:
     void testStretchesAfterBetweenAndWhole();
     //! \brief A stretch shorter than the minimum is ignored
     void testShortStretchIgnored();
+    //! \brief An event keeps the duration the machine recorded, however short (#469)
+    void testEventDurationIsTheMachines();
     //! \brief Every night of a real card (OSCAR_BMC_G3X_CARD) gives an importable session
     void testSampleCardNightsImportable();
     //! \brief A real card's waveform packets fill their session's span (#460)
