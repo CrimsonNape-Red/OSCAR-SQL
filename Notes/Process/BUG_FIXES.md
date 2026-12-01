@@ -4,6 +4,37 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-11-30 - BMC: a disabled session was enabled again when its night was imported again (GitLab #466)
+
+**Files:** `oscar/SleepLib/loader_plugins/bmc_loader.{h,cpp}`,
+`oscar/tests/bmcsessionendstests.{h,cpp}`
+
+**Symptom:** A session disabled on the Daily page (Permissive Mode) came back enabled after the next
+import of the card. Both BMC loaders. Split from #455.
+
+**Root cause:** The loader imports the newest stored day again on every import. For each session it
+builds a new `Session`, removes the stored one with the same ID and saves the new one. A new session
+starts out enabled, and saving writes that over the stored row; the stored flag was not carried
+across.
+
+**Fix:** `BmcKeepUserChoices()` copies the stored session's enabled flag to its replacement, just
+before the stored one is unlinked.
+
+**Non-obvious:**
+- Only the newest stored day is affected, because only that day is imported again. After a purge
+  the import starts at the purged date, so every stored night from there on was affected, once.
+- The flag is read with `enabled(true)`. Without the argument Clinical Mode reports every session
+  as enabled, and an import in that mode would lose the flag.
+- A stored session that is removed because it overlaps the import window but has a different ID
+  (the night's sessions were numbered differently) still loses its flag. Not seen; left as is.
+- ResMed and Weinmann replace stored sessions only when a night is upgraded (summary-only to full
+  detail, week data to day data). The flag is lost there too; not changed.
+- Checked with the built program: a one-night G3X card imported into a scratch data folder, the
+  session's `enabled` set to 0, the card imported again. Before the fix the flag came back as 1;
+  with the fix it stayed 0 over two more imports.
+
+---
+
 ## 2026-11-30 - Respiratory Events report listed RERA as AHI-contributing (GitLab #464)
 
 **Files:** `oscar/SleepLib/session.cpp`, `oscar/SleepLib/profiles.{h,cpp}`,

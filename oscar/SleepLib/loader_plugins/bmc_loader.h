@@ -53,6 +53,18 @@ struct BmcReplacementPlan {
     \param incoming The night's sessions as read from the card.
     \param stored   The device's stored sessions around the same time.
  */
+/*! \brief Carries what the user set on a stored session over to the session that replaces it.
+
+    An import reads the newest stored night again and replaces each of its sessions with a
+    newly built one of the same ID. A new session starts out enabled, so without this a
+    session the user had disabled on the Daily page came back enabled (GitLab #466). The
+    enabled flag is the only thing a user sets on a session.
+
+    \param stored      The session about to be removed; may be null, then nothing is done.
+    \param replacement The newly built session that takes its place.
+ */
+void BmcKeepUserChoices(const Session *stored, Session *replacement);
+
 BmcReplacementPlan BmcPlanNightReplacement(const QList<BmcSessionSpan> & incoming,
                                            const QList<BmcSessionSpan> & stored);
 
