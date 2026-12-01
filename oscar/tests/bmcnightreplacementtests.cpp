@@ -2,7 +2,8 @@
  *
  * Tests the rule that decides whether a night read from a BMC card may replace what is
  * already stored for the same hours: a night the card holds as events only must not
- * replace a stored night that has waveform (#419).
+ * replace a stored night that has waveform (#419), and a night the card holds with less
+ * waveform than is stored must not replace it either (#472).
  *
  * Copyright (c) 2026 The OSCAR Team
  *
@@ -89,4 +90,65 @@ void BmcNightReplacementTests::testStoredWaveformBetweenSessionsIsKept()
         { span(150, 3.0, 5.0, true), span(90, 0.0, 2.0, false) });
     QCOMPARE(plan.keepStored, QSet<SessionID>({150}));
     QVERIFY(plan.skipIncoming.isEmpty());
+}
+
+void BmcNightReplacementTests::testLessWaveformKeepsStoredNight()
+{
+    // Stored: the whole night with waveform. On the card now: only its first three hours
+    // of waveform, the rest as a session without waveform (#467). The stored night stays
+    // whole and nothing of the card's copy is imported.
+    BmcReplacementPlan plan = BmcPlanNightReplacement(
+        { span(100, 0.0, 3.0, true), span(200, 3.0, 7.5, false) },
+        { span(100, 0.0, 7.5, true) });
+    QCOMPARE(plan.keepStored, QSet<SessionID>({100}));
+    QCOMPARE(plan.skipIncoming, QSet<SessionID>({100, 200}));
+
+    // The ring has wrapped: only the tail of the waveform is left. A stored session
+    // without waveform belongs to the stored night and stays with it.
+    plan = BmcPlanNightReplacement(
+        { span(100, 0.0, 5.5, false), span(300, 5.5, 6.4, true) },
+        { span(100, 0.0, 6.4, true), span(400, 6.5, 7.0, false) });
+    QCOMPARE(plan.keepStored, QSet<SessionID>({100, 400}));
+    QCOMPARE(plan.skipIncoming, QSet<SessionID>({100, 300}));
+}
+
+void BmcNightReplacementTests::testMoreOrEqualWaveformReplacesStored()
+{
+    // The night was in progress when it was imported; the card now holds more of it.
+    BmcReplacementPlan plan = BmcPlanNightReplacement(
+        { span(100, 0.0, 4.0, true), span(200, 4.2, 8.0, true) },
+        { span(100, 0.0, 4.0, true) });
+    QVERIFY(plan.keepStored.isEmpty());
+    QVERIFY(plan.skipIncoming.isEmpty());
+
+    // The same night read again a little shorter (half a minute, inside the margin): the
+    // card's copy still replaces the stored one.
+    plan = BmcPlanNightReplacement(
+        { span(100, 0.0, 7.99, true) },
+        { span(100, 0.0, 8.0, true) });
+    QVERIFY(plan.keepStored.isEmpty());
+    QVERIFY(plan.skipIncoming.isEmpty());
+
+    // Nothing stored has waveform: the card's copy is the better one.
+    plan = BmcPlanNightReplacement(
+        { span(100, 0.0, 1.0, true) },
+        { span(101, 0.0, 8.0, false) });
+    QVERIFY(plan.keepStored.isEmpty());
+    QVERIFY(plan.skipIncoming.isEmpty());
+}
+
+void BmcNightReplacementTests::testMarginIsOneMinute()
+{
+    const qint64 start = kEvening;
+    const qint64 hour = kHour;
+    const auto night = [&](qint64 lengthMs) {
+        BmcSessionSpan s;
+        s.id = 100; s.startMs = start; s.endMs = start + lengthMs; s.hasWaveform = true;
+        return QList<BmcSessionSpan>({ s });
+    };
+    // Exactly the margin shorter: replaced. One second more: the stored night is kept.
+    QVERIFY(BmcPlanNightReplacement(night(8 * hour - kBmcKeepStoredNightMarginMs),
+                                    night(8 * hour)).keepStored.isEmpty());
+    QCOMPARE(BmcPlanNightReplacement(night(8 * hour - kBmcKeepStoredNightMarginMs - 1000),
+                                     night(8 * hour)).keepStored, QSet<SessionID>({100}));
 }

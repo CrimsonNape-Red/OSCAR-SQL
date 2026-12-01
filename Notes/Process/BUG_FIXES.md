@@ -4,6 +4,41 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-12-01 - BMC: a copy of a night with less waveform no longer replaces the stored night (GitLab #472)
+
+**Files:** `oscar/SleepLib/loader_plugins/bmc_loader.{h,cpp}`,
+`oscar/tests/bmcnightreplacementtests.{h,cpp}`
+
+**Symptom:** A night imported with its full waveform lost part of it when the night was imported
+again from a card (or a copy of one) that held less: 7.5 h of flow became 3 h of flow and 4.5 h
+without. Split from #455, where it was shown with a waveform file cut short. It also happens
+without edited files: after a purge, every later night is read again, and a card whose waveform
+ring has wrapped since holds only the tail of the night at the wrap point.
+
+**Root cause:** `BmcPlanNightReplacement()` (#419) kept a stored night only when the incoming night
+had no waveform at all. Any incoming waveform, however short, replaced the stored sessions.
+
+**Fix:** a whole-night rule. When the stored sessions that have waveform are longer in total than
+the incoming ones, by more than a minute (`kBmcKeepStoredNightMarginMs`), every stored session of
+the night is kept and no incoming session is imported.
+
+**Non-obvious:**
+- The two copies are never combined: OSCAR has no "additive" import and this is not one. The
+  price: if each copy holds something the other lacks, the copy with more waveform wins and the
+  rest is not imported.
+- A night still in progress is not affected, because its later copy always holds more.
+- The measure is the length of the sessions that have waveform, not a sample count. Since #467 a
+  stretch without waveform is a session of its own, so the two agree.
+- The margin lets the same night, read again a few seconds shorter after a change to the
+  decoding, still replace the stored one. A change that shortens a night's waveform by more than a
+  minute does not reach stored nights through a re-import; purge those days first.
+- The rule runs for every night an import reads, not only the newest stored one.
+- Verified with the built program in scratch data folders: full night then the cut copy leaves the
+  night as it was (one session, 7.50 h, flow, 20 events); the cut copy then the full night ends
+  with the full night.
+
+---
+
 ## 2026-12-01 - respiratory_events: the depth of an SpO2 drop is now stored (GitLab #470)
 
 **Files:** `oscar/SleepLib/session.{h,cpp}`, `oscar/SleepLib/profiles.{h,cpp}`,

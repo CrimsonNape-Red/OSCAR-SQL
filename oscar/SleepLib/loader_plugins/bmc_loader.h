@@ -38,21 +38,15 @@ struct BmcReplacementPlan {
     QSet<SessionID> skipIncoming;   //!< sessions on the card that are not imported
 };
 
-/*! \brief Decides whether a night on the card may replace what is stored for the same hours.
+/*! \brief How much more waveform the stored night must hold than the incoming copy before
+           the stored night is kept (GitLab #472).
 
-    An import re-reads the last imported day and replaces what is stored for it. That is
-    right when the card still holds the night's waveform. A card that was formatted has the
-    device's recent nights written back to it as events only; importing one of those must
-    not replace a stored night that has waveform (GitLab #419).
-
-    When any session in \a incoming has waveform the plan is empty and the night is replaced
-    as before. Otherwise every session in \a stored that has waveform is kept, and each
-    session in \a incoming that overlaps one of them is skipped. A session on the card that
-    overlaps none of them (a later one, recorded after the stored ones) is still imported.
-
-    \param incoming The night's sessions as read from the card.
-    \param stored   The device's stored sessions around the same time.
+    The same night read twice can differ by some seconds, for instance after a change to how
+    its packets are decoded. A minute is well above that and well below any loss worth
+    guarding against.
  */
+constexpr qint64 kBmcKeepStoredNightMarginMs = 60 * 1000;
+
 /*! \brief Carries what the user set on a stored session over to the session that replaces it.
 
     An import reads the newest stored night again and replaces each of its sessions with a
@@ -65,6 +59,30 @@ struct BmcReplacementPlan {
  */
 void BmcKeepUserChoices(const Session *stored, Session *replacement);
 
+/*! \brief Decides whether a night on the card may replace what is stored for the same hours.
+
+    An import reads again the last imported day, and after a purge every day from the purged
+    one on, and replaces what is stored for each. That is right when the card holds at least
+    as much of the night as was stored. Two cases where it does not:
+
+    - **The card has less waveform than is stored** (GitLab #472): the card's waveform ring
+      has wrapped since the night was imported, so only the tail of its waveform is left, or
+      the copy of the card is cut short. When the stored sessions that have waveform are
+      longer in total than the incoming ones, by more than kBmcKeepStoredNightMarginMs,
+      the whole stored night is kept and nothing of the incoming night is imported. The two
+      copies are never combined. A night still in progress is not affected: its later copy
+      always holds more.
+    - **The card has no waveform at all** (GitLab #419): a card that was formatted has the
+      device's recent nights written back to it as events only. Every session in \a stored
+      that has waveform is kept, and each session in \a incoming that overlaps one of them
+      is skipped. A session on the card that overlaps none of them (a later one, recorded
+      after the stored ones) is still imported.
+
+    Otherwise the plan is empty and the night is replaced.
+
+    \param incoming The night's sessions as read from the card.
+    \param stored   The device's stored sessions around the same time.
+ */
 BmcReplacementPlan BmcPlanNightReplacement(const QList<BmcSessionSpan> & incoming,
                                            const QList<BmcSessionSpan> & stored);
 

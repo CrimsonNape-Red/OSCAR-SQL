@@ -56,13 +56,34 @@ BmcReplacementPlan BmcPlanNightReplacement(const QList<BmcSessionSpan> & incomin
 {
     BmcReplacementPlan plan;
 
-    // A night that arrives with waveform is the better copy: replace as before.
-    for (const BmcSessionSpan & in : incoming) {
-        if (in.hasWaveform) {
-            return plan;
+    // How long the sessions that have waveform are, in each copy of the night.
+    const auto waveformMs = [](const QList<BmcSessionSpan> & spans) {
+        qint64 total = 0;
+        for (const BmcSessionSpan & span : spans) {
+            if (span.hasWaveform && span.endMs > span.startMs) {
+                total += span.endMs - span.startMs;
+            }
         }
+        return total;
+    };
+    const qint64 incomingWaveformMs = waveformMs(incoming);
+
+    if (incomingWaveformMs > 0) {
+        // The card has waveform for this night. It replaces the stored night unless the
+        // stored one clearly holds more (#472); then the stored night stays as it is,
+        // whole, and nothing of the card's copy is imported.
+        if (waveformMs(stored) > incomingWaveformMs + kBmcKeepStoredNightMarginMs) {
+            for (const BmcSessionSpan & have : stored) {
+                plan.keepStored.insert(have.id);
+            }
+            for (const BmcSessionSpan & in : incoming) {
+                plan.skipIncoming.insert(in.id);
+            }
+        }
+        return plan;
     }
 
+    // The card has the night as events only (#419).
     for (const BmcSessionSpan & have : stored) {
         if (!have.hasWaveform) {
             continue;
@@ -119,9 +140,11 @@ void BmcLoaderTask::run()
             return (baseDate.daysTo(this->bmcLink->UsrSession.StartTimestamp.date()) * 64) + index;
         };
 
-        // A card that was formatted holds the device's recent nights as events only. Such a
-        // night must not replace a stored night that has waveform (GitLab #419): work out
-        // which stored sessions stay and which sessions on the card are left out.
+        // The night on the card must not replace a stored night that holds more of it: a
+        // card that was formatted has the device's recent nights as events only (GitLab
+        // #419), and a card whose ring has wrapped, or a copy cut short, has less waveform
+        // than was imported before (GitLab #472). Work out which stored sessions stay and
+        // which sessions on the card are left out.
         QList<BmcSessionSpan> incomingSpans;
         bool incomingHasWaveform = false;
         for (int j = 0; j < bmcDateSession.Sessions.length(); ++j) {
@@ -142,7 +165,7 @@ void BmcLoaderTask::run()
         }
 
         BmcReplacementPlan replacementPlan;
-        if (!incomingSpans.isEmpty() && !incomingHasWaveform) {
+        if (!incomingSpans.isEmpty()) {
             qint64 nightStartMs = std::numeric_limits<qint64>::max();
             qint64 nightEndMs = std::numeric_limits<qint64>::min();
             for (const BmcSessionSpan & span : incomingSpans) {
@@ -173,8 +196,10 @@ void BmcLoaderTask::run()
             if (!replacementPlan.keepStored.isEmpty()) {
                 qDebug() << "BmcLoaderTask::run() -"
                          << this->bmcLink->UsrSession.StartTimestamp.date().toString(Qt::ISODate)
-                         << "is on the card as events only; kept" << replacementPlan.keepStored.size()
-                         << "stored session(s) that have waveform, left out"
+                         << (incomingHasWaveform ? "has less waveform on the card than is stored;"
+                                                 : "is on the card as events only;")
+                         << "kept" << replacementPlan.keepStored.size()
+                         << "stored session(s), left out"
                          << replacementPlan.skipIncoming.size() << "session(s) from the card";
             }
         }
@@ -222,7 +247,7 @@ void BmcLoaderTask::run()
                         continue;
                     }
                     if (replacementPlan.keepStored.contains(existingSessionId)) {
-                        continue;   // has waveform; the card has this night as events only
+                        continue;   // the stored night holds more than the card (#419, #472)
                     }
 
                     if (sessionRepo.remove(dbSession.id)) {
@@ -259,7 +284,7 @@ void BmcLoaderTask::run()
                         continue;
                     }
                     if (replacementPlan.keepStored.contains(existingSession->session())) {
-                        continue;   // has waveform; the card has this night as events only
+                        continue;   // the stored night holds more than the card (#419, #472)
                     }
 
                     const qint64 existingStartMs = existingSession->realFirst();
@@ -312,7 +337,7 @@ void BmcLoaderTask::run()
                 bmcSession->PressureSnapshots.isEmpty())
                 continue;
 
-            // Events only on the card, and a stored session with waveform covers it.
+            // The stored night holds more than the card does (#419, #472).
             if (replacementPlan.skipIncoming.contains(sessionID))
                 continue;
 

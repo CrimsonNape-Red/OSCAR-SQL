@@ -30,6 +30,12 @@ private slots:
     void testLaterEventsOnlySessionIsImported();
     //! \brief A stored waveform session in a gap between the card's sessions is kept too
     void testStoredWaveformBetweenSessionsIsKept();
+    //! \brief A stored night with more waveform than the card's copy is kept whole (#472)
+    void testLessWaveformKeepsStoredNight();
+    //! \brief A copy with as much or more waveform replaces the stored night
+    void testMoreOrEqualWaveformReplacesStored();
+    //! \brief The stored night is kept only when it is longer by more than the margin
+    void testMarginIsOneMinute();
 };
 
 DECLARE_TEST(BmcNightReplacementTests)
