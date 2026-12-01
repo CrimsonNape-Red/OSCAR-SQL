@@ -46,7 +46,7 @@ static bool matchesName(const QString &name, const char *prefix)
 }
 
 // EMAY's names (its Android app matches them by prefix alone). EMO-80 has EMAY's own
-// protocol; the others use Contec's, which OSCAR can't download from yet. "SleepO2" is
+// protocol; the others use Contec's (see ContecDownloader). "SleepO2" is
 // also a Viatom name, so it is handled in deviceFamily().
 static const char *const EMAY_CONTEC_NAMES[] = {
     "SleepO2-2", "EMO-100", "EM90", "EM60", "EMAY BT Oximeter", "EMAY Oximeter",
@@ -68,13 +68,13 @@ DeviceFamily deviceFamilyFromName(const QString &rawName)
     }
     for (const char *prefix : EMAY_CONTEC_NAMES) {
         if (name.startsWith(QLatin1String(prefix), Qt::CaseInsensitive)) {
-            return DeviceFamily::Unsupported;
+            return DeviceFamily::Contec;
         }
     }
     // Contec's SDK: "SpO2" and a two-digit model code, e.g. "SpO202" for a CMS50F.
     static const QRegularExpression contec(QStringLiteral("^SpO2\\d\\d"));
     if (contec.match(name).hasMatch()) {
-        return DeviceFamily::Unsupported;
+        return DeviceFamily::Contec;
     }
     // The O2Ring S names overlap the classic "O2Ring" and "PO2", so check them first.
     for (const char *prefix : O2RING_S_NAMES) {
@@ -89,7 +89,7 @@ DeviceFamily deviceFamilyFromName(const QString &rawName)
     }
     // EMAY's SleepO2 names need no space after "SleepO2", unlike Viatom's.
     if (isSleepO2(name)) {
-        return DeviceFamily::Unsupported;
+        return DeviceFamily::Contec;
     }
     return DeviceFamily::NotViatom;
 }
@@ -110,7 +110,7 @@ DeviceFamily deviceFamily(const QString &rawName, const QStringList &services, b
     }
     if (isSleepO2(name)) {
         // Viatom's or EMAY's: EMAY's service says EMAY, and so does the user's choice.
-        return (has(EMAY_SERVICE) || preferEmay) ? DeviceFamily::Unsupported : DeviceFamily::Classic;
+        return (has(EMAY_SERVICE) || preferEmay) ? DeviceFamily::Contec : DeviceFamily::Classic;
     }
     return deviceFamilyFromName(name);
 }
@@ -132,6 +132,7 @@ QString brandName(const QString &rawName, DeviceFamily family)
         return QStringLiteral("Viatom/Wellue");
     case DeviceFamily::Emay:
         return QStringLiteral("EMAY");
+    case DeviceFamily::Contec:
     case DeviceFamily::Unsupported:
         return rawName.trimmed().startsWith(QLatin1String("SpO2"), Qt::CaseInsensitive)
             ? QStringLiteral("Contec") : QStringLiteral("EMAY");
@@ -232,6 +233,7 @@ void Scanner::consider(const QBluetoothDeviceInfo &info)
                            << (family == DeviceFamily::O2RingS ? "-> O2Ring S family"
                                : family == DeviceFamily::Classic ? "-> classic Viatom"
                                : family == DeviceFamily::Emay ? "-> EMAY"
+                               : family == DeviceFamily::Contec ? "-> Contec protocol"
                                : family == DeviceFamily::Unsupported ? "-> not supported yet" : "")
                            << (maker.isEmpty() ? QString() : QStringLiteral("maker data [ %1 ]").arg(maker.join(QLatin1Char(' '))));
     }

@@ -70,8 +70,8 @@ void Device::connectToDevice(const QBluetoothDeviceInfo &info, DeviceFamily fami
 {
     disconnectFromDevice();
     m_info = info;
-    // EMAY's app writes with response; Viatom's devices take the faster writes without.
-    m_acknowledgedWrites = (family == DeviceFamily::Emay);
+    // EMAY's and Contec's apps write with response; Viatom's devices take the faster writes without.
+    m_acknowledgedWrites = (family == DeviceFamily::Emay || family == DeviceFamily::Contec);
 #ifdef OSCAR_BLE_BLUEZ_DBUS
     m_dbusWriteType = m_acknowledgedWrites ? QStringLiteral("request") : QStringLiteral("command");
 #endif
@@ -85,7 +85,7 @@ void Device::connectToDevice(const QBluetoothDeviceInfo &info, DeviceFamily fami
     const ServiceSpec emay{QString::fromLatin1(Emay::SERVICE_UUID), QString::fromLatin1(Emay::WRITE_UUID),
                            QString::fromLatin1(Emay::NOTIFY_UUID)};
     m_candidates = (family == DeviceFamily::O2RingS) ? QList<ServiceSpec>{o2ringS, classic}
-                 : (family == DeviceFamily::Emay)    ? QList<ServiceSpec>{emay}
+                 : (family == DeviceFamily::Emay || family == DeviceFamily::Contec) ? QList<ServiceSpec>{emay}
                                                      : QList<ServiceSpec>{classic};
 
     m_controller = QLowEnergyController::createCentral(info, this);

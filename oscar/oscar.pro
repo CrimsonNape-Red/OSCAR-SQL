@@ -473,6 +473,7 @@ SOURCES += \
     SleepLib/viatomble/viatomble_protocol.cpp \
     SleepLib/viatomble/viatomble_usb.cpp \
     SleepLib/viatomble/emay.cpp \
+    SleepLib/viatomble/contec.cpp \
     viatomimportpanel.cpp \
     SleepLib/loader_plugins/weinmann_loader.cpp \
     SleepLib/loader_plugins/yuwell_loader.cpp \
@@ -687,6 +688,7 @@ HEADERS  += \
     SleepLib/viatomble/viatomble_protocol.h \
     SleepLib/viatomble/viatomble_usb.h \
     SleepLib/viatomble/emay.h \
+    SleepLib/viatomble/contec.h \
     SleepLib/viatomble/viatomble_downloaderbase.h \
     SleepLib/viatomble/viatomble_family.h \
     viatomimportpanel.h \
@@ -969,10 +971,12 @@ no_bluetooth {
     DEFINES += OSCAR_HAVE_BLUETOOTH
     SOURCES += \
         SleepLib/viatomble/viatomble_device.cpp \
-        SleepLib/viatomble/viatomble_scanner.cpp
+        SleepLib/viatomble/viatomble_scanner.cpp \
+        SleepLib/viatomble/viatomble_probe.cpp
     HEADERS += \
         SleepLib/viatomble/viatomble_device.h \
-        SleepLib/viatomble/viatomble_scanner.h
+        SleepLib/viatomble/viatomble_scanner.h \
+        SleepLib/viatomble/viatomble_probe.h
     # Qt's BlueZ backend drops write-without-response; the device writes through BlueZ over D-Bus.
     unix:!macx {
         QT += dbus
@@ -1013,6 +1017,7 @@ test {
         tests/viatomtests.cpp \
         tests/viatombletests.cpp \
         tests/emaytests.cpp \
+        tests/contectests.cpp \
         tests/csvoximetrytests.cpp \
         tests/deviceconnectiontests.cpp \
         tests/cryptotests.cpp \
@@ -1084,6 +1089,7 @@ test {
         tests/viatomtests.h \
         tests/viatombletests.h \
         tests/emaytests.h \
+        tests/contectests.h \
         tests/csvoximetrytests.h \
         tests/deviceconnectiontests.h \
         tests/cryptotests.h \

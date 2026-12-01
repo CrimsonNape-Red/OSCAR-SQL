@@ -11,9 +11,9 @@ https://github.com/albertcbraun/CMS50FW).
 | Card | Methods | Notes |
 |---|---|---|
 | Viatom/Wellue | USB cable (`1a86:e010`, `1915:f33d`), Bluetooth LE, data files | see `VIATOM_USB.md`, `VIATOM_BLE_TESTING.md` |
-| EMAY | Bluetooth LE (EMO-80 only), files OSCAR saved | see `EMAY_EMO80_BLE.md`; untested on a device |
-| Contec CMS50F v3.7+ | serial cable, data files | Contec's V7.0 protocol, below |
-| Contec CMS50D+/E/F | serial cable, data files | the older CMS50 protocol |
+| EMAY | Bluetooth LE, files OSCAR saved | EMO-80: `EMAY_EMO80_BLE.md`; the others: `CONTEC_BLE.md`; untested on a device |
+| Contec CMS50 Series, Current Models | USB cable of Version 2 models (HID `28e9:028a`; `CONTEC_BLE.md`), serial cable, Bluetooth LE, data files | Contec's V7.0 protocol, below; Bluetooth: `CONTEC_BLE.md`, untested on a device |
+| Contec CMS50 Series, Older/Obsolete Models | serial cable, Bluetooth LE, data files | the older CMS50 protocol; Bluetooth as above |
 | ChoiceMMed MD300W1 | data files | |
 | Other (CSV) | data files | see `CSV_OXIMETRY.md` |
 
@@ -48,9 +48,10 @@ OSCAR ignores these in a search.
 
 The app picks the model from the name's start: `EMO-80` (EMAY's own protocol: supported),
 and `SleepO2`, `SleepO2-2`, `EM90` (the EMO-90), `EMO-100`, `EMAY BT Oximeter`, `EMAY
-Oximeter` (classic Bluetooth) and `EM60`, which OSCAR lists greyed out as not supported.
-All but the EM60 use Contec's Bluetooth LE protocol (`CONTEC_BLE.md`), so the EMO-90 needs
-that protocol in OSCAR, including its application-level encryption on newer firmware.
+Oximeter` (classic Bluetooth) and `EM60`. All but the EM60 use Contec's Bluetooth LE
+protocol (`CONTEC_BLE.md`), which OSCAR has had since 2026-12-01 (`ContecDownloader`),
+including its application-level encryption on newer firmware; none of it is tested on a
+device.
 
 ## Contec
 
@@ -64,11 +65,10 @@ From the Smart Device Assistant 3.1.0.1 installer (unpacked with innoextract, no
 | STM32 virtual COM port, `0483:5740` | driver `stmcdc.inf` | tried when no CP210x is found (since this review; untested, and a generic ID other STM32 devices use too) |
 | TI wireless USB dongle, `0451:16aa` ("HMDongle") | driver `HMDongle.inf` | no |
 | Classic Bluetooth (serial port profile, a COM port) | Bluetooth pairing code in `SpO2.exe`, the manual's "wireless connection" | only on Linux, where the CMS50F v3.7 loader also tries `rfcomm` ports |
-| USB HID | `SpO2.exe` imports `HidD_GetAttributes` etc. | no |
+| USB HID | `SpO2.exe` imports `HidD_GetAttributes` etc. | yes, since 2026-12-01 (`CONTEC_BLE.md`, "The USB cable of Version 2 models") |
 
-The HID cable of hardware-2.0 models (`28e9:028a`, 64-byte reports; see
-https://codeberg.org/klimd/pulseoxdl) was not found as a constant in `SpO2.exe`; its
-protocol was not traced. A contributor offered on 2026-11-17 to add it using HIDAPI.
+The HID cable of hardware-2.0 ("Version 2") models (`28e9:028a`, 64-byte reports) carries
+Contec's Bluetooth LE protocol; see `CONTEC_BLE.md` and https://codeberg.org/klimd/pulseoxdl.
 
 ### Contec's V7.0 protocol and the CMS50F v3.7 loader
 
@@ -114,12 +114,19 @@ Added in this review, so a tester's `debug.txt` is enough to work from:
 - **Serial (CMS50):** the list of other serial ports whenever it changes (before: once per
   run), with the IDs in hex, and a port that could not be opened.
 
-Not logged: what a Bluetooth oximeter that isn't supported yet (Contec's, EMAY's other
-models) offers once connected, because OSCAR doesn't connect to those.
+- **Contec's protocol** (`ContecDownloader`): every command and reply in hex, decrypted
+  too when encrypted, with the step number.
+- **Bluetooth oximeters not supported yet** (`DeviceFamily::Unsupported`; no name maps to
+  it since Contec's protocol was added, so this is for future models): they are
+  listed greyed in the search and can be chosen; the wizard's button then reads "Read
+  details". `ViatomBle::Probe` connects, writes every service, characteristic (with its
+  properties) and descriptor to the log, and disconnects. It writes nothing to the device
+  and enables no notifications. The wizard then asks the user to send the log (Help >
+  Troubleshooting > Create zip of OSCAR diagnostic logs).
 
 ## Open
 
-- Contec Bluetooth LE protocol (EMO-90, SleepO2, EMO-100, Bluetooth CMS50s): not started.
-- Contec HID cable: waiting for the contributor's plan.
+- Contec Bluetooth LE protocol (EMO-90, SleepO2, EMO-100, Bluetooth CMS50s): written, needs a tester.
+- Contec HID cable (Version 2): written on 2026-12-01 with OSCAR's own USB code; needs a tester. (A contributor had offered it with HIDAPI.)
 - Classic-Bluetooth Contec serial ports on Windows and macOS.
 - A tester for the STM32 virtual COM port.

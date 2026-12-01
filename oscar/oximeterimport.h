@@ -133,6 +133,8 @@ private:
     QList<QLabel *> m_stepTitles;
     QButtonGroup *m_devices = nullptr;
     QLabel *m_cableBadge = nullptr;
+    QLabel *m_usbDetail = nullptr;
+    QLabel *m_contecCableBadge = nullptr;   // on the Contec "Current Models" card
     class QScrollArea *m_pageScroll = nullptr;
     QWidget *m_devicePage = nullptr;
     QWidget *m_methodPage = nullptr;
