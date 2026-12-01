@@ -13,6 +13,7 @@
 #include <QList>
 #include <QTime>
 #include <QMap>
+#include <QStringList>
 #include <QVector>
 
 class Day;
@@ -63,6 +64,30 @@ const double kMinAhiChange = 1.0;
 RxComparison compareRxPeriods(const QVector<NightCount> &before,
                               const QVector<NightCount> &after,
                               int minNights = kRxMinNights);
+
+//! \brief One CPAP night with the settings and device it was used on.
+struct SettingsNight {
+    QDate date;
+    QStringList settings;       //!< mode, pressure and relief
+    QString device;             //!< nights with the same text are on one device
+    NightCount count;
+};
+
+//! \brief The latest settings change on the device of the newest night.
+struct LatestChange {
+    bool changed = false;           //!< the settings changed on that device
+    bool otherDevices = false;      //!< some nights are on other devices; they are left out
+    QStringList settingsBefore;
+    QVector<SettingsNight> before;  //!< up to maxNights nearest the change, oldest first
+    QVector<SettingsNight> after;   //!< up to maxNights from the change on
+};
+
+//! \brief Finds the latest settings change in \a nights (oldest first) on the device of the
+//! newest night. Nights on other devices are left out, since devices score events
+//! differently: someone who switches between two devices still gets their latest real
+//! change, and a switch of device alone is not a change. "Before" is the run of nights on
+//! the earlier settings just before the change.
+LatestChange latestSettingsChange(const QVector<SettingsNight> &nights, int maxNights);
 
 //! \brief The two-sided 95 % point of Student's t with \a df degrees of freedom (df >= 2).
 //! A series around the normal value; within 0.01 of the tables from df = 4 up.

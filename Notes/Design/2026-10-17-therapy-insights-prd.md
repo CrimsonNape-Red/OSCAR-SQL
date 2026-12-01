@@ -228,7 +228,11 @@ are suggestions; the data-driven test in §8.1 replaces most of them.
   - The comparison describes what happened after the change. It can't show the change
     caused it: mask, weight, position and illness change too, and people often change
     settings after bad nights. The card says so.
-  - A change of device is not compared, since devices score events differently.
+  - Only nights on the device of the newest night are used, since devices score events
+    differently (`Insights::latestSettingsChange`). A switch of device is not a settings
+    change: someone who alternates between two devices (Guy, on !53) gets the latest change of
+    mode, pressure or relief on the device in use, and "before" is the run of nights on the
+    earlier settings on that device. With no change on that device, the card says so.
   - No comparison when either side has fewer nights than the minimum-days pref in §6.
 - **Gate:** CPAP days with event data.
 - **Surface:** Insights page, "Since the latest settings change": what changed, a bar chart
@@ -238,7 +242,7 @@ are suggestions; the data-driven test in §8.1 replaces most of them.
   Halving the rate across 30 + 30 nights → "lower". A period of 3 nights → no comparison.
   5 + 5 short nights at the same rate → "unclear".
 - **Test:** `InsightsTests::testRxComparisonNoise`, `testRxComparisonRealDrop`,
-  `testRxComparisonTooFewNights`.
+  `testRxComparisonTooFewNights`, `testLatestSettingsChange`.
 
 #### F2. APAP pressure-range hints — [x]
 - **Value:** shows when the maximum is too low (time pinned at max) or the minimum is too low

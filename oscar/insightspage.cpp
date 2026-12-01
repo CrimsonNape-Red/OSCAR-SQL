@@ -100,11 +100,11 @@ QString date(const QDate &d)
     return QLocale().toString(d, MedDateFormat);
 }
 
-//! \brief Whether Statistics treats \a a and \a b as one device when it splits the periods
-bool sameDevice(Machine *a, Machine *b)
+//! \brief Nights with the same key are on one device, as Statistics groups them
+QString deviceKey(Machine *m)
 {
-    if (!a || !b) return a == b;
-    return AppSetting->combineSimilarMachines() ? a->brand() == b->brand() : a == b;
+    if (!m) return QString();
+    return AppSetting->combineSimilarMachines() ? m->brand() : m->loaderName() + m->serial();
 }
 
 QString deviceName(Machine *m)
@@ -112,20 +112,15 @@ QString deviceName(Machine *m)
     return m ? (m->brand() + " " + m->model()).trimmed() : QString();
 }
 
-//! \brief One settings period, with the nights that count towards its AHI.
-struct Period {
-    RXItem rx;
-    QVector<Insights::NightCount> nights;
-    QVector<QDate> dates;       //!< the date of each entry in nights
-};
-
-QList<Period> settingsPeriods()
+//! \brief Every CPAP night with event data, oldest first, with its settings and device.
+QVector<Insights::SettingsNight> settingsNights(QMap<QString, Machine *> *devices)
 {
     const bool rdi = p_profile->general->calculateRDI();
-    QList<Period> periods;
+    QVector<Insights::SettingsNight> out;
     const QMap<QDate, RXItem> items = Statistics().settingsPeriods();
     for (const RXItem &rx : items) {
-        Period p{rx, {}, {}};
+        const QString dev = deviceKey(rx.machine);
+        devices->insert(dev, rx.machine);
         for (auto it = rx.dates.cbegin(); it != rx.dates.cend(); ++it) {
             Day *day = it.value();
             // RXChanges.cache can hold dates whose day was since deleted or purged
@@ -134,13 +129,12 @@ QList<Period> settingsPeriods()
             if (h <= 0) continue;
             double e = day->count(AllAhiChannels);
             if (rdi) e += day->count(CPAP_RERA);
-            p.nights.append({e, h});
-            p.dates.append(it.key());
+            out.append({it.key(), {rx.mode, rx.pressure, rx.relief}, dev, {e, h}});
         }
-        if (p.nights.isEmpty()) continue;
-        periods.append(p);
     }
-    return periods;
+    std::sort(out.begin(), out.end(), [](const Insights::SettingsNight &a,
+                                         const Insights::SettingsNight &b) { return a.date < b.date; });
+    return out;
 }
 
 QWidget *header(const QDate &first, const QDate &last)
@@ -281,26 +275,30 @@ void addLegend(QHBoxLayout *row, Role colour, const QString &text, QWidget *pare
 
     Only the latest change is judged. Earlier ones are on the Statistics page; a verdict on
     every row of a long history would be wrong somewhere by chance alone. */
-QWidget *lastChangeCard(const QList<Period> &periods, const QString &ahiText)
+QWidget *lastChangeCard(const QVector<Insights::SettingsNight> &all,
+                        const QMap<QString, Machine *> &devices, const QString &ahiText)
 {
     QVBoxLayout *col;
     Panel *c = card(InsightsPage::tr("Since the latest settings change"), &col);
-    const Period &now = periods.last();
-    if (periods.size() < 2) {
-        col->addWidget(body(InsightsPage::tr("The settings have not changed in the data OSCAR holds."),
-                            c, Role::Ink2));
+    const Insights::LatestChange lc = Insights::latestSettingsChange(all, kRangeDays);
+    const QString device = deviceName(devices.value(all.last().device));
+    if (!lc.changed) {
+        col->addWidget(body(lc.otherDevices
+            ? InsightsPage::tr("The settings have not changed on the %1. Nights on other devices "
+                               "are not compared with it, since devices may score events "
+                               "differently.").arg(device)
+            : InsightsPage::tr("The settings have not changed in the data OSCAR holds."),
+            c, Role::Ink2));
         return c;
     }
-    const Period &then = periods[periods.size() - 2];
 
     // What changed
     auto *what = new QHBoxLayout();
     what->setSpacing(8);
-    what->addWidget(bold(InsightsPage::tr("Changed on %1").arg(date(now.rx.start)), c));
+    what->addWidget(bold(InsightsPage::tr("Changed on %1").arg(date(lc.after.first().date)), c));
     const QStringList names = { InsightsPage::tr("Mode"), InsightsPage::tr("Pressure"),
                                 InsightsPage::tr("Relief") };
-    const QStringList is = { now.rx.mode, now.rx.pressure, now.rx.relief };
-    const QStringList was = { then.rx.mode, then.rx.pressure, then.rx.relief };
+    const QStringList &is = lc.after.first().settings, &was = lc.settingsBefore;
     for (int i = 0; i < is.size(); ++i) {
         if (is[i] == was[i]) continue;
         //: A setting's name, its old value and its new value, e.g. "Pressure: 7-12 → 8-14"
@@ -310,26 +308,18 @@ QWidget *lastChangeCard(const QList<Period> &periods, const QString &ahiText)
     what->addStretch(1);
     col->addLayout(what);
 
-    if (!sameDevice(then.rx.machine, now.rx.machine)) {
-        // Devices score events differently, so their AHIs aren't compared
-        col->addWidget(body(InsightsPage::tr("New device: %1. Not compared with the previous device, "
-                                             "which may score events differently.")
-                            .arg(deviceName(now.rx.machine)), c));
-        return c;
-    }
-
-    // The nights nearest the change, so that a long history doesn't stand in for "before"
-    const QVector<Insights::NightCount> before = then.nights.mid(qMax(0, then.nights.size() - kRangeDays));
-    const QVector<Insights::NightCount> after = now.nights.mid(0, kRangeDays);
+    QVector<Insights::NightCount> before, after;
+    for (const Insights::SettingsNight &n : lc.before) before.append(n.count);
+    for (const Insights::SettingsNight &n : lc.after) after.append(n.count);
     const Insights::RxComparison cmp = Insights::compareRxPeriods(before, after);
 
     auto *chart = new BarChart(c);
     for (const Insights::NightCount &n : before) chart->bars.append({n.events / n.hours, Role::Ink3});
     for (const Insights::NightCount &n : after) chart->bars.append({n.events / n.hours, Role::AccentInk});
     chart->marker = before.size();
-    chart->ticks = { { before.size(), date(now.rx.start) },
-                     { 0, date(then.dates[then.dates.size() - before.size()]) },
-                     { before.size() + after.size() - 1, date(now.dates[after.size() - 1]) } };
+    chart->ticks = { { before.size(), date(lc.after.first().date) },
+                     { 0, date(lc.before.first().date) },
+                     { before.size() + after.size() - 1, date(lc.after.last().date) } };
     if (cmp.valid) {
         chart->levels = { { 0, int(before.size()) - 1, cmp.ahiBefore },
                           { int(before.size()), int(before.size() + after.size()) - 1, cmp.ahiAfter } };
@@ -383,7 +373,7 @@ QWidget *lastChangeCard(const QList<Period> &periods, const QString &ahiText)
             tag = InsightsPage::tr("Can't say yet");
             text = InsightsPage::tr("%1 was %2 before and %3 after, but the nights vary too much to "
                                     "say whether that is a real difference.").arg(ahiText, from, to);
-            if (after.size() < kRangeDays && now.rx.end >= p_profile->LastDay(MT_CPAP)) {
+            if (after.size() < kRangeDays) {
                 text += " " + InsightsPage::tr("More nights on these settings may settle it.");
             }
             break;
@@ -411,12 +401,16 @@ QWidget *lastChangeCard(const QList<Period> &periods, const QString &ahiText)
     chart->setAccessibleName(InsightsPage::tr("%1 of each night before and after the change").arg(ahiText));
     chart->setAccessibleDescription(text + " " + detail);
 
-    QLabel *note = makeLabel(InsightsPage::tr("Up to %1 nights on each side of the change. Other things may "
-                                              "have changed at the same time (mask, weight, sleeping "
-                                              "position, illness), so this shows what happened after the "
-                                              "change, not what caused it. Earlier changes are listed in "
-                                              "<a href='#'>Statistics</a>.").arg(kRangeDays),
-                             Theme::font(0.95), Role::Ink3, c, true);
+    QString noteText = InsightsPage::tr("Up to %1 nights on each side of the change.").arg(kRangeDays);
+    if (lc.otherDevices) {
+        noteText += " " + InsightsPage::tr("Only nights on the %1 are used, since devices may score "
+                                           "events differently.").arg(device);
+    }
+    noteText += " " + InsightsPage::tr("Other things may have changed at the same time (mask, weight, "
+                                       "sleeping position, illness), so this shows what happened "
+                                       "after the change, not what caused it. Earlier changes are "
+                                       "listed in <a href='#'>Statistics</a>.");
+    QLabel *note = makeLabel(noteText, Theme::font(0.95), Role::Ink3, c, true);
     note->setTextFormat(Qt::RichText);
     QObject::connect(note, &QLabel::linkActivated, note, [] { mainwin->JumpStatistics(); });
     col->addWidget(note);
@@ -634,10 +628,11 @@ void InsightsPage::rebuild()
         column->addWidget(new Callout(Callout::Kind::Info, QString(),
             tr("Insights describes what happened. It doesn't tell you what to change: talk to your "
                "clinician before changing settings.")));
-        const QList<Period> periods = settingsPeriods();
-        if (!periods.isEmpty()) {
+        QMap<QString, Machine *> devices;
+        const QVector<Insights::SettingsNight> nights = settingsNights(&devices);
+        if (!nights.isEmpty()) {
             column->addWidget(new SectionHeader(tr("Settings")));
-            column->addWidget(lastChangeCard(periods, ahiText));
+            column->addWidget(lastChangeCard(nights, devices, ahiText));
         }
         if (QWidget *pressure = pressureCards(days)) {
             column->addWidget(new SectionHeader(tr("Pressure (automatic modes), last %1 days")

@@ -267,6 +267,29 @@ QList<int> topPressureBins(const EventsAtPressure &eap, int n)
     return keys.mid(0, n);
 }
 
+LatestChange latestSettingsChange(const QVector<SettingsNight> &nights, int maxNights)
+{
+    LatestChange r;
+    if (nights.isEmpty()) return r;
+    const QString device = nights.last().device;
+    QVector<SettingsNight> mine;
+    for (const SettingsNight &n : nights) {
+        if (n.device == device) mine.append(n);
+        else r.otherDevices = true;
+    }
+    const QStringList now = mine.last().settings;
+    int i = mine.size() - 1;
+    while (i >= 0 && mine[i].settings == now) --i;
+    if (i < 0) return r;
+    r.changed = true;
+    r.settingsBefore = mine[i].settings;
+    int first = i;
+    while (first > 0 && mine[first - 1].settings == r.settingsBefore) --first;
+    r.before = mine.mid(qMax(first, i + 1 - maxNights), qMin(i + 1 - first, maxNights));
+    r.after = mine.mid(i + 1, maxNights);
+    return r;
+}
+
 double tCritical95(double df)
 {
     // Cornish-Fisher series: the normal value plus corrections in 1/df

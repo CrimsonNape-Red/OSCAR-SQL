@@ -593,6 +593,57 @@ void InsightsTests::testIntervalByHand()
     QVERIFY(!Insights::compareRxPeriods({{1, 1}}, flat, 1).valid);
 }
 
+void InsightsTests::testLatestSettingsChange()
+{
+    const QDate d0(2026, 1, 1);
+    const QStringList x = {"APAP", "6-12", "EPR 2"}, y = {"APAP", "8-12", "EPR 2"};
+    auto night = [&](int day, const QStringList &s, const QString &dev) {
+        return Insights::SettingsNight{d0.addDays(day), s, dev, {2, 7}};
+    };
+
+    // One device: X for 10 nights, then Y for 4. Before is capped at maxNights.
+    QVector<Insights::SettingsNight> n;
+    for (int i = 0; i < 10; ++i) n.append(night(i, x, "A"));
+    for (int i = 10; i < 14; ++i) n.append(night(i, y, "A"));
+    Insights::LatestChange lc = Insights::latestSettingsChange(n, 6);
+    QVERIFY(lc.changed);
+    QVERIFY(!lc.otherDevices);
+    QCOMPARE(lc.settingsBefore, x);
+    QCOMPARE(lc.before.size(), 6);
+    QCOMPARE(lc.before.first().date, d0.addDays(4));
+    QCOMPARE(lc.before.last().date, d0.addDays(9));
+    QCOMPARE(lc.after.size(), 4);
+    QCOMPARE(lc.after.first().date, d0.addDays(10));
+
+    // Two devices on alternate nights, same settings, then Y on A only: B's nights are left
+    // out and the switches between devices are not changes.
+    n.clear();
+    for (int i = 0; i < 21; ++i) n.append(night(i, i < 12 ? x : (i % 2 ? x : y), i % 2 ? "B" : "A"));
+    lc = Insights::latestSettingsChange(n, 90);
+    QVERIFY(lc.changed);
+    QVERIFY(lc.otherDevices);
+    QCOMPARE(lc.before.size(), 6);      // A on days 0, 2, ..., 10
+    QCOMPARE(lc.after.size(), 5);       // A on days 12, 14, ..., 20
+    QCOMPARE(lc.after.first().date, d0.addDays(12));
+    for (const auto &s : lc.before + lc.after) QCOMPARE(s.device, QString("A"));
+
+    // The newest night is on B, whose settings never changed: no change
+    n.append(night(21, x, "B"));
+    lc = Insights::latestSettingsChange(n, 90);
+    QVERIFY(!lc.changed);
+    QVERIFY(lc.otherDevices);
+
+    // Before is only the run just before the change: X, Y, X gives Y before, not Y and X
+    n.clear();
+    for (int i = 0; i < 9; ++i) n.append(night(i, i < 3 ? x : (i < 6 ? y : x), "A"));
+    lc = Insights::latestSettingsChange(n, 90);
+    QCOMPARE(lc.settingsBefore, y);
+    QCOMPARE(lc.before.size(), 3);
+    QCOMPARE(lc.before.first().date, d0.addDays(3));
+
+    QVERIFY(!Insights::latestSettingsChange({}, 90).changed);
+}
+
 void InsightsTests::testRealDataSnapshot()
 {
     const QString realDir = TESTDATA_PATH "insights/real/";
