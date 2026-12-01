@@ -4,6 +4,46 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-11-30 - BMC G3X: the part of a session without waveform was dropped (GitLab #467)
+
+**Files:** `oscar/SleepLib/loader_plugins/bmcG3xDataParsing.{h,cpp}`,
+`oscar/tests/bmcg3xevtsessiontests.{h,cpp}`
+
+**Symptom:** A night whose waveform covers only part of a session was imported as that part alone.
+On the reported night the event file holds a session of 6 h 25 min with 38 AHI events; only the last
+53 minutes of waveform were left, so OSCAR showed 53 minutes, 16 events and an AHI of 18.0 where the
+full session gives 5.9. Split from #455.
+
+**Root cause:** On a night with any waveform, `ReadDateSession()` built its sessions from the
+waveform packets alone and gave events only to those. The waveform's earlier part had been
+overwritten when the card's ring wrapped; the event stream still held the session's start, stop,
+events and pressure.
+
+**Fix:** Phase 7 of `ReadDateSession()`: `BmcG3xUncoveredStretches()` finds each stretch of an
+event-stream session that the waveform sessions do not cover. A stretch of a minute or more becomes
+a session without waveform, with its events and pressure records, as on a night that has no
+waveform. The reported night now has two sessions.
+
+**Non-obvious:**
+- The user chose two sessions over one session with a partial waveform; the latter would have
+  changed the loader code that legacy BMC machines share.
+- On about 250 waveform nights of other sample cards the waveform covers the event stream's
+  sessions to within 10 s, except three nights on two cards (stretches up to 3 h 43 min). The one
+  minute limit lies far from both, and leaves out the few-second sessions of #465.
+- An event in the second where a stretch borders on a waveform session goes to the waveform
+  session only.
+- The index record of the reported night already points at the surviving tail: the device keeps the
+  index in step with what the ring still holds.
+- The pressure code of the events-only path moved into a lambda that both paths use.
+- Only the newest stored night is read again on import, so an older night imported before keeps its
+  short session until it is purged and imported again.
+- Checked with the built program: the reporter's three files imported into a scratch data folder
+  give two sessions for the night (02:49:00 to 08:20:39 without flow, 22 events; 08:21:09 to
+  09:13:58 with flow, 16 events), 6.41 h and an AHI of 5.9. Two other real cards still give one
+  session per waveform night.
+
+---
+
 ## 2026-11-30 - BMC: a disabled session was enabled again when its night was imported again (GitLab #466)
 
 **Files:** `oscar/SleepLib/loader_plugins/bmc_loader.{h,cpp}`,

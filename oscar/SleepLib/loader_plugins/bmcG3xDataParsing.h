@@ -107,6 +107,31 @@ QList<BmcG3xEvtSessionWindow> BmcG3xPairEvtSessionMarkers(QVector<QDateTime> sta
                                                           QVector<QDateTime> ends,
                                                           const QVector<QDateTime>& recordTimes);
 
+/// @brief Shortest stretch of a session without waveform that gets a session of its own.
+///
+/// On a normal night the waveform starts a second or two after the session's start marker.
+/// A minute is far above that, and far below the stretches seen on cards whose waveform
+/// ring had wrapped (hours).  It also leaves out a session of a few seconds, recorded when
+/// the machine is switched on and off.
+constexpr int kBmcG3xMinEventsOnlyStretchSeconds = 60;
+
+/// @brief Finds the stretches of a night's EVT sessions that its waveform does not cover.
+///
+/// A night with waveform gets its sessions from the waveform packets.  When the card's
+/// waveform ring has wrapped, the oldest nights keep only the tail of their waveform, while
+/// the event stream still holds each session's start, stop, events and pressure.  The part
+/// before the tail used to be dropped with its usage and events (GitLab #467).  Each stretch
+/// returned here becomes a session without waveform, as on a night that has none.
+///
+/// @param evtSessions  The night's sessions from the EVT start and stop markers, as
+///                     BmcG3xPairEvtSessionMarkers() returns them.
+/// @param covered      The sessions built from waveform packets, in any order.
+/// @param minSeconds   Stretches shorter than this are left out.
+/// @return The uncovered stretches in time order.
+QList<BmcG3xEvtSessionWindow> BmcG3xUncoveredStretches(const QList<BmcG3xEvtSessionWindow>& evtSessions,
+                                                      QList<BmcG3xEvtSessionWindow> covered,
+                                                      int minSeconds);
+
 class BmcG3xData : public BmcDataParser
 {
 public:

@@ -1,7 +1,8 @@
 /* BMC G3X Session Unit Tests
  *
  * Tests BmcG3xPairEvtSessionMarkers(): how the start and stop markers of a night without
- * waveform become sessions, including a start whose stop marker is missing (#459).  With
+ * waveform become sessions, including a start whose stop marker is missing (#459), and
+ * BmcG3xUncoveredStretches(): the parts of a session that the waveform does not cover (#467).  With
  * OSCAR_BMC_G3X_CARD set, also checks a real card: every night importable, and every
  * waveform packet kept in place (#460).
  *
@@ -101,6 +102,62 @@ void BmcG3xEvtSessionTests::testStopPairsOnce()
     QCOMPARE(sessions.size(), 2);
     QCOMPARE(sessions.at(0).End, morning(2, 0, 0));
     QCOMPARE(sessions.at(1).End, morning(2, 30, 0));
+}
+
+void BmcG3xEvtSessionTests::testCoveredSessionHasNoStretch()
+{
+    // A normal night: the waveform starts a second or two after the start marker and ends
+    // with the stop marker.
+    const QList<BmcG3xEvtSessionWindow> evt = { { morning(3, 21, 4, 689), morning(10, 32, 17, 38) } };
+    const QList<BmcG3xEvtSessionWindow> wave = { { morning(3, 21, 6), morning(10, 32, 17) } };
+
+    QVERIFY(BmcG3xUncoveredStretches(evt, wave, 60).isEmpty());
+}
+
+void BmcG3xEvtSessionTests::testStretchBeforeWaveformTail()
+{
+    // The #467 night: the session ran from 02:49:00 to 09:13:59, but the ring had wrapped
+    // and only the waveform from 08:20:40 on was left.  OSCAR imported those 53 minutes
+    // alone and dropped 5 h 32 min with 22 of the night's 38 events.
+    const QList<BmcG3xEvtSessionWindow> evt = { { morning(2, 49, 0, 30), morning(9, 13, 59, 480) } };
+    const QList<BmcG3xEvtSessionWindow> wave = { { morning(8, 20, 40), morning(9, 13, 59) } };
+
+    const auto stretches = BmcG3xUncoveredStretches(evt, wave, 60);
+
+    QCOMPARE(stretches.size(), 1);
+    QCOMPARE(stretches.at(0).Start, morning(2, 49, 0, 30));
+    QCOMPARE(stretches.at(0).End,   morning(8, 20, 40));
+}
+
+void BmcG3xEvtSessionTests::testStretchesAfterBetweenAndWhole()
+{
+    const QList<BmcG3xEvtSessionWindow> evt = {
+        { morning(0, 10, 0), morning(0, 40, 0) },       // no waveform at all
+        { morning(1, 0, 0),  morning(6, 0, 0) }         // waveform 1:00-2:00 and 3:00-5:00
+    };
+    // Given out of order on purpose.
+    const QList<BmcG3xEvtSessionWindow> wave = { { morning(3, 0, 0), morning(5, 0, 0) },
+                                                 { morning(1, 0, 0), morning(2, 0, 0) } };
+
+    const auto stretches = BmcG3xUncoveredStretches(evt, wave, 60);
+
+    QCOMPARE(stretches.size(), 3);
+    QCOMPARE(stretches.at(0).Start, morning(0, 10, 0));
+    QCOMPARE(stretches.at(0).End,   morning(0, 40, 0));
+    QCOMPARE(stretches.at(1).Start, morning(2, 0, 0));
+    QCOMPARE(stretches.at(1).End,   morning(3, 0, 0));
+    QCOMPARE(stretches.at(2).Start, morning(5, 0, 0));
+    QCOMPARE(stretches.at(2).End,   morning(6, 0, 0));
+}
+
+void BmcG3xEvtSessionTests::testShortStretchIgnored()
+{
+    // 59 s before the waveform is left alone, 60 s is not.  A session of a few seconds
+    // with no waveform (the machine switched on and off, #465) is left alone too.
+    const QList<BmcG3xEvtSessionWindow> wave = { { morning(1, 0, 59), morning(2, 0, 0) } };
+    QVERIFY(BmcG3xUncoveredStretches({ { morning(1, 0, 0), morning(2, 0, 0) } }, wave, 60).isEmpty());
+    QCOMPARE(BmcG3xUncoveredStretches({ { morning(0, 59, 59), morning(2, 0, 0) } }, wave, 60).size(), 1);
+    QVERIFY(BmcG3xUncoveredStretches({ { morning(0, 30, 0), morning(0, 30, 11) } }, wave, 60).isEmpty());
 }
 
 void BmcG3xEvtSessionTests::testSampleCardNightsImportable()

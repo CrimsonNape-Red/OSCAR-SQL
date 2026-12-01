@@ -854,6 +854,38 @@ QList<BmcG3xEvtSessionWindow> BmcG3xPairEvtSessionMarkers(QVector<QDateTime> sta
     return sessions;
 }
 
+QList<BmcG3xEvtSessionWindow> BmcG3xUncoveredStretches(const QList<BmcG3xEvtSessionWindow>& evtSessions,
+                                                      QList<BmcG3xEvtSessionWindow> covered,
+                                                      int minSeconds)
+{
+    std::sort(covered.begin(), covered.end(),
+              [](const BmcG3xEvtSessionWindow& a, const BmcG3xEvtSessionWindow& b) { return a.Start < b.Start; });
+
+    QList<BmcG3xEvtSessionWindow> stretches;
+    const auto add = [&stretches, minSeconds](const QDateTime& from, const QDateTime& to) {
+        if (from.msecsTo(to) >= minSeconds * 1000LL) {
+            stretches.append(BmcG3xEvtSessionWindow{from, to});
+        }
+    };
+
+    for (const BmcG3xEvtSessionWindow& session : evtSessions) {
+        QDateTime uncoveredFrom = session.Start;
+        for (const BmcG3xEvtSessionWindow& wave : covered) {
+            if (wave.End <= uncoveredFrom || wave.Start >= session.End) {
+                continue;       // this run of waveform lies outside what is left of the session
+            }
+            if (wave.Start > uncoveredFrom) {
+                add(uncoveredFrom, wave.Start);
+            }
+            uncoveredFrom = qMax(uncoveredFrom, wave.End);
+        }
+        if (session.End > uncoveredFrom) {
+            add(uncoveredFrom, session.End);
+        }
+    }
+    return stretches;
+}
+
 // ============================================================
 // BmcG3xData — public interface
 // ============================================================
@@ -1406,23 +1438,44 @@ BmcDateSession BmcG3xData::ReadDateSession(QDate aDate)
 #endif // BMCDEBUG
     }
 
-    // ---- EVT-only path (no waveform data on card) ----
-    if (dayEntry->WaveLength == 0) {
-        // Build BmcPressureSnapshot list from the 0x42 updates already collected in Phase 1.
-        // timedSampleUpdates is sorted chronologically (sorted after Phase 1).
-        QVector<BmcPressureSnapshot> evtPressureSnapshots;
-        for (const G3xTimedSampleUpdate& u : timedSampleUpdates) {
-            const int epap = u.Values.hasEPAP ? u.Values.epapHundredths
-                                              : (u.Values.hasIPAP ? u.Values.ipapHundredths : 0);
-            const int ipap = u.Values.hasIPAP ? u.Values.ipapHundredths : epap;
-            if (epap > 0 || ipap > 0) {
-                BmcPressureSnapshot snap;
-                snap.Timestamp       = QDateTime::fromSecsSinceEpoch(u.TimestampSec);
-                snap.EpapHundredths  = epap;
-                snap.IpapHundredths  = ipap;
-                evtPressureSnapshots.append(snap);
+    // The pressure records of the event stream, for sessions without waveform: every
+    // session of a night that has none, and the part of a session that the waveform does
+    // not cover (Phase 7).  Built from the 0x42 updates collected in Phase 1, which are
+    // sorted chronologically.
+    QVector<BmcPressureSnapshot> evtPressureSnapshots;
+    for (const G3xTimedSampleUpdate& u : timedSampleUpdates) {
+        const int epap = u.Values.hasEPAP ? u.Values.epapHundredths
+                                          : (u.Values.hasIPAP ? u.Values.ipapHundredths : 0);
+        const int ipap = u.Values.hasIPAP ? u.Values.ipapHundredths : epap;
+        if (epap > 0 || ipap > 0) {
+            BmcPressureSnapshot snap;
+            snap.Timestamp       = QDateTime::fromSecsSinceEpoch(u.TimestampSec);
+            snap.EpapHundredths  = epap;
+            snap.IpapHundredths  = ipap;
+            evtPressureSnapshots.append(snap);
+        }
+    }
+
+    // Gives a session without waveform the pressure records inside its time window.
+    const auto attachEvtPressure = [&evtPressureSnapshots](BmcSession* s) {
+        // Snapshots carry whole seconds (G3xTimedSampleUpdate::TimestampSec) while the
+        // 0x40 marker keeps its milliseconds, so the window opens at the start of the
+        // marker's second.  The firmware writes the first pressure in the same
+        // millisecond as the marker; compared exactly it fell before the session, which
+        // lost every session's opening pressure and left short sessions with none at
+        // all, so they were not imported.
+        const QDateTime windowStart = s->StartTimestamp.addMSecs(-s->StartTimestamp.time().msec());
+        for (const BmcPressureSnapshot& snap : evtPressureSnapshots) {
+            if (snap.Timestamp >= windowStart &&
+                snap.Timestamp <= s->EndTimestamp) {
+                s->PressureSnapshots.append(snap);
             }
         }
+        BmcG3xHoldLastPressureToEnd(s->PressureSnapshots, s->EndTimestamp);
+    };
+
+    // ---- EVT-only path (no waveform data on card) ----
+    if (dayEntry->WaveLength == 0) {
 
         if (!evtSessionStarts.isEmpty()) {
             // Build one BmcSession per 0x40 marker, ended by its 0x41 marker.  A start
@@ -1442,21 +1495,7 @@ BmcDateSession BmcG3xData::ReadDateSession(QDate aDate)
                 BmcSession* s      = new BmcSession();
                 s->StartTimestamp  = window.Start;
                 s->EndTimestamp    = window.End;
-
-                // Snapshots carry whole seconds (G3xTimedSampleUpdate::TimestampSec) while the
-                // 0x40 marker keeps its milliseconds, so the window opens at the start of the
-                // marker's second.  The firmware writes the first pressure in the same
-                // millisecond as the marker; compared exactly it fell before the session, which
-                // lost every session's opening pressure and left short sessions with none at
-                // all, so they were not imported.
-                const QDateTime windowStart = s->StartTimestamp.addMSecs(-s->StartTimestamp.time().msec());
-                for (const BmcPressureSnapshot& snap : evtPressureSnapshots) {
-                    if (snap.Timestamp >= windowStart &&
-                        snap.Timestamp <= s->EndTimestamp) {
-                        s->PressureSnapshots.append(snap);
-                    }
-                }
-                BmcG3xHoldLastPressureToEnd(s->PressureSnapshots, s->EndTimestamp);
+                attachEvtPressure(s);
                 dateSession.Sessions.append(s);
             }
         } else {
@@ -1988,6 +2027,69 @@ BmcDateSession BmcG3xData::ReadDateSession(QDate aDate)
             if (evt.Timestamp >= s->StartTimestamp && evt.Timestamp <= windowEnd) {
                 s->FlowLimitEvents.append(evt);
             }
+        }
+    }
+
+    // ---- Phase 7: session time the event stream has but the waveform does not (#467) ----
+    // The sessions above come from waveform packets.  When the ring has wrapped, an old
+    // night keeps only the tail of its waveform, while the event stream still holds the
+    // whole session.  Each stretch of a minute or more that the waveform does not cover
+    // becomes a session without waveform, with the stretch's events and pressure, as on a
+    // night that has no waveform at all.
+    if (!evtSessionStarts.isEmpty()) {
+        QList<BmcG3xEvtSessionWindow> covered;
+        for (const BmcSession* s : dateSession.Sessions) {
+            covered.append(BmcG3xEvtSessionWindow{s->StartTimestamp, s->EndTimestamp});
+        }
+        // As in the EVT-only path: an event's end counts as a record, for a session whose
+        // stop marker is missing.
+        for (const BmcRespiratoryEvent& evt : dateSession.RespiratoryEvents) {
+            evtRecordTimes.append(evt.EndTime);
+        }
+        const QList<BmcG3xEvtSessionWindow> stretches = BmcG3xUncoveredStretches(
+            BmcG3xPairEvtSessionMarkers(evtSessionStarts, evtSessionEnds, evtRecordTimes),
+            covered, kBmcG3xMinEventsOnlyStretchSeconds);
+
+        // An event that a waveform session has taken (its window runs to the end of its
+        // closing second) is not given to a stretch that borders on that session as well.
+        const auto takenByWaveform = [&covered](const QDateTime& when) {
+            for (const BmcG3xEvtSessionWindow& wave : covered) {
+                if (when >= wave.Start && when <= wave.End.addMSecs(999)) {
+                    return true;
+                }
+            }
+            return false;
+        };
+
+        for (const BmcG3xEvtSessionWindow& stretch : stretches) {
+            BmcSession* s     = new BmcSession();
+            s->StartTimestamp = stretch.Start;
+            s->EndTimestamp   = stretch.End;
+            attachEvtPressure(s);
+
+            const QDateTime windowEnd = s->EndTimestamp.addMSecs(999);
+            for (const BmcRespiratoryEvent& evt : dateSession.RespiratoryEvents) {
+                if (evt.StartTime >= s->StartTimestamp && evt.StartTime <= windowEnd &&
+                    !takenByWaveform(evt.StartTime)) {
+                    s->RespiratoryEvents.append(evt);
+                }
+            }
+            for (const BmcFlowLimitEvent& evt : dateSession.FlowLimitEvents) {
+                if (evt.Timestamp >= s->StartTimestamp && evt.Timestamp <= windowEnd &&
+                    !takenByWaveform(evt.Timestamp)) {
+                    s->FlowLimitEvents.append(evt);
+                }
+            }
+            qDebug().noquote() << "BmcG3xData:" << aDate.toString(Qt::ISODate)
+                               << "no waveform from" << s->StartTimestamp.toString(Qt::ISODate)
+                               << "to" << s->EndTimestamp.toString(Qt::ISODate)
+                               << "- imported as a session without waveform,"
+                               << s->RespiratoryEvents.size() << "events";
+            dateSession.Sessions.append(s);
+        }
+        if (!stretches.isEmpty()) {
+            std::sort(dateSession.Sessions.begin(), dateSession.Sessions.end(),
+                      [](const BmcSession* a, const BmcSession* b) { return a->StartTimestamp < b->StartTimestamp; });
         }
     }
 
