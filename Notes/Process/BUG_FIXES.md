@@ -4,6 +4,35 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-12-01 - BMC G3X: a night whose waveform start cannot be read is imported anyway (GitLab #473)
+
+**Files:** `oscar/SleepLib/loader_plugins/bmcG3xDataParsing.cpp`,
+`oscar/tests/bmcarchivetests.{h,cpp}`
+
+**Symptom:** With a waveform ring file missing or damaged (an incomplete copy of a card), every
+night whose waveform starts in that file dropped out of the import, although the index and the
+event file still held its sessions and events. Split from #455.
+
+**Root cause:** `BmcG3xData::ParseIdxRecords()` takes a night's time span from its first waveform
+packet and skipped the record when that packet had no valid timestamp.
+
+**Fix:** an unreadable start is handled like a start the ring has overwritten: look for the first
+packet of that night further on and keep the waveform from there; if there is none, list the night
+without waveform, so it is imported from its events.
+
+**Non-obvious:**
+- The search is the binary search already used for an overwritten start. It assumes the unreadable
+  part is at the front of the night's range, which is what a missing first file gives.
+- A night that keeps part of its waveform this way is marked as a tail, so the night archive does
+  not record it as complete. The stretch without waveform becomes a session of its own (#467).
+- The warning is still logged in every build, now with what was done about it.
+- Verified with the built program on a real card copied without its first ring file: of the two
+  nights that had been left out, one is imported from its events (7.19 h, 21 AHI events) and one
+  as two sessions, 1.9 h without flow and 5.5 h with (35 AHI events). A full import of the same
+  card gives 21 and 35 events for those nights.
+
+---
+
 ## 2026-12-01 - BMC: a copy of a night with less waveform no longer replaces the stored night (GitLab #472)
 
 **Files:** `oscar/SleepLib/loader_plugins/bmc_loader.{h,cpp}`,

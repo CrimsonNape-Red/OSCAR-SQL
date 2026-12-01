@@ -32,6 +32,8 @@ private slots:
     void testG3xBytesMatchImport();
     void testG3xWrappedNight();
     void testG3xTailOnly();
+    //! \brief A night whose first ring file is missing is still imported (#473)
+    void testG3xUnreadableStart();
     //! \brief Two packets stamped with the same second are both kept; an exact copy is not (#460)
     void testG3xSameSecondPacketsKept();
     void testG3xArchiveRoundTrip();

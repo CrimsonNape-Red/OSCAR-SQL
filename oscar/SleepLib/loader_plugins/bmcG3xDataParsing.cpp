@@ -2333,12 +2333,26 @@ void BmcG3xData::ParseIdxRecords(const QByteArray& idxBytes)
             // Once the ring has wrapped, the oldest records point at space that a later
             // night has since overwritten.  Overwriting runs forward from the record's
             // start, so the surviving part (if any) is a tail: find where it begins.
-            if (startTs.isValid() && !IsInG3xDayWindow(startTs, dayEntry.Date)) {
+            //
+            // A start that cannot be read at all (its ring file is missing or damaged, as
+            // in an incomplete copy of the card) is treated the same way: keep what can be
+            // read further on, or else import the night from its events alone.  Such a
+            // night used to be left out entirely (GitLab #473).
+            if (!IsInG3xDayWindow(startTs, dayEntry.Date)) {
                 const quint64 survivingStart = FindFirstPacketInDayWindow(waveStartV, waveEndV, dayEntry.Date);
-                qDebug() << "BmcG3xData IDX:" << dayEntry.Date.toString(Qt::ISODate)
-                         << "waveform overwritten by a later night -"
-                         << (survivingStart < waveEndV ? "keeping the surviving tail"
-                                                       : "none survives, using event data only");
+                const char* const outcome = (survivingStart < waveEndV) ? "keeping the part that can be read"
+                                                                        : "using event data only";
+                if (startTs.isValid()) {
+                    qDebug() << "BmcG3xData IDX:" << dayEntry.Date.toString(Qt::ISODate)
+                             << "waveform overwritten by a later night -" << outcome;
+                } else {
+                    // Logged in every build: a damaged or missing waveform file (.000,
+                    // .001, ...) is the usual cause, and the user should be able to find out.
+                    ++idxBadTs;
+                    qWarning().noquote() << "BmcG3xData IDX: the waveform of" << dayEntry.Date.toString(Qt::ISODate)
+                                         << "cannot be read at its start (damaged or missing waveform file?), offset"
+                                         << QString::number(waveStartV, 16) << "-" << outcome;
+                }
                 dayEntry.WaveTailOnly = true;
                 if (survivingStart < waveEndV) {
                     dayEntry.WaveStartOffset = survivingStart;
@@ -2363,14 +2377,10 @@ void BmcG3xData::ParseIdxRecords(const QByteArray& idxBytes)
             QDateTime endTs = ReadWaveformPacketTimestamp(endPacketOffset);
 
             if (!startTs.isValid()) {
-                ++idxBadTs;
-                // Logged in every build, not only BMCDEBUG: the whole night is left out, and
-                // a damaged or missing waveform file (.000, .001, ...) is the usual cause.
-                // The night's events may still be on the card; importing them alone is not
-                // attempted here.
+                // A guard only: the check above has already moved the start to a packet
+                // that could be read, or dropped the waveform.
                 qWarning().noquote() << "BmcG3xData IDX: the night of" << QDate(year, month, day).toString(Qt::ISODate)
-                                     << "is not imported: its waveform data has no valid timestamp"
-                                     << "(damaged or missing waveform file?) at offset"
+                                     << "is not imported: its waveform data has no valid timestamp at offset"
                                      << QString::number(dayEntry.WaveStartOffset, 16);
                 continue;
             }

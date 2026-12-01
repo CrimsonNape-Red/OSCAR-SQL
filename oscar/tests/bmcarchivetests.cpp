@@ -747,6 +747,48 @@ void BmcArchiveTests::testG3xTailOnly()
     QVERIFY(recordFor(card.ArchiveRecords(), kG3xNights.at(1)).info.complete);
 }
 
+void BmcArchiveTests::testG3xUnreadableStart()
+{
+    // A copy of the card that lacks its first ring file (#473). One night lies wholly in
+    // that file; the next starts in it and runs on into the second file. Neither may drop
+    // out of the import: the first is listed without waveform (so it is imported from its
+    // events), the second keeps the part of its waveform that can be read.
+    QTemporaryDir dir;
+    const QDate inMissingFile(2026, 3, 10);
+    const QDate acrossFiles(2026, 3, 11);
+    const quint32 p = kG3xPacket;
+    const quint32 span = static_cast<quint32>(kG3xFileSpan);
+
+    QList<G3xNight> nights;
+    nights.append({ inMissingFile, 0, 30 * p, 30 * p });
+    nights.append({ acrossFiles, span - 10 * p, span + 20 * p, 30 * p });
+    QVERIFY(writeRing(dir.path(), 1, 0, g3xRun(nightStart(acrossFiles).addSecs(10), 20)));
+    QVERIFY(makeG3xIndex(dir.path(), nights, 2));
+    QVERIFY(!QFile::exists(dir.filePath(kG3xBase + ".000")));
+
+    BmcG3xData card(dir.path());
+    card.ReadData();
+
+    QList<QDate> listed;
+    for (const BmcDataLink &link : card.GetSessionLinks()) {
+        listed.append(link.UsrSession.StartTimestamp.date());
+    }
+    QCOMPARE(listed, QList<QDate>() << inMissingFile << acrossFiles);
+
+    QVERIFY(card.ReadDateSession(inMissingFile).Waveforms.isEmpty());
+
+    const QList<QDateTime> times = waveformTimes(card.ReadDateSession(acrossFiles));
+    QCOMPARE(times.size(), 20);
+    QCOMPARE(times.first(), nightStart(acrossFiles).addSecs(10));
+
+    // What is left of the second night is not the whole night, and the archive must know.
+    const QList<BmcArchiveRecord> records = card.ArchiveRecords();
+    QCOMPARE(records.size(), 1);
+    QCOMPARE(records.first().info.date, acrossFiles);
+    QCOMPARE(records.first().info.bytes, qint64(20 * kG3xPacket));
+    QVERIFY(!records.first().info.complete);
+}
+
 void BmcArchiveTests::testG3xSameSecondPacketsKept()
 {
     // The device writes one packet a second, but now and then stamps one a second late,
