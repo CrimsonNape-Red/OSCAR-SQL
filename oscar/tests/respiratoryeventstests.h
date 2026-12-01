@@ -4,7 +4,8 @@
  * appending another copy, and that the load-time repair rebuilds rows written before
  * that was fixed (#335).  Also tests that a row's start and end are those of the event,
  * whose flag marks its end, and the repair of rows written with the two the wrong way
- * round (#461), and that event_type marks the channels counted toward AHI (#464).
+ * round (#461), that event_type marks the channels counted toward AHI (#464), and that an
+ * SpO2 drop's depth is stored (#470).
  *
  * Copyright (c) 2026 The OSCAR Team
  *
@@ -38,6 +39,8 @@ private slots:
     void testRepairRebuildsRowTimes();
     //! \brief The repair can run again without changing anything
     void testRepairRowTimesTwice();
+    //! \brief The depth of an SpO2 drop is stored with its row, also by the rebuild (#470)
+    void testSpO2DropDepthIsStored();
     void cleanupTestCase();
 
 private:

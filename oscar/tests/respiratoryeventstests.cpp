@@ -4,7 +4,8 @@
  * appending another copy, and that the load-time repair rebuilds rows written before
  * that was fixed (#335).  Also tests that a row's start and end are those of the event,
  * whose flag marks its end, and the repair of rows written with the two the wrong way
- * round (#461), and that event_type marks the channels counted toward AHI (#464).
+ * round (#461), that event_type marks the channels counted toward AHI (#464), and that an
+ * SpO2 drop's depth is stored (#470).
  *
  * Copyright (c) 2026 The OSCAR Team
  *
@@ -255,6 +256,56 @@ void RespiratoryEventsTests::testRepairRowTimesTwice()
     // crash before the preference was saved, say) leaves them as they are.
     QVERIFY(p_profile->repairRespiratoryEventTimes(m_machine->getProfileId(), nullptr));
     QCOMPARE(rows(m_session), expectedRows());
+}
+
+void RespiratoryEventsTests::testSpO2DropDepthIsStored()
+{
+    // A calculated SpO2 drop is flagged with two values: how long it lasted and how deep it
+    // went, in SpO2 points from the baseline to the lowest reading.  The depth used to stay
+    // in the compressed event data only; the table's desaturation column was never filled.
+    const qint64 startMs = QDateTime(QDate(2026, 10, 3), QTime(23, 0)).toMSecsSinceEpoch();
+    Session *sess = new Session(m_machine, static_cast<SessionID>(startMs / 1000L));
+    EventList *drops = sess->AddEventList(OXI_SPO2Drop, EVL_Event, 1.0, 0.0, 0.0, 0.0, 0.0, true);
+    drops->AddEvent(startMs + 10 * 60000LL, 24.0f, 5.0f);   // 24 s long, 5 points deep
+    drops->AddEvent(startMs + 20 * 60000LL, 30.0f, 0.0f);   // flagged before depths were recorded
+    EventList *pulse = sess->AddEventList(OXI_PulseChange, EVL_Event, 1.0, 0.0, 0.0, 0.0, 0.0, true);
+    pulse->AddEvent(startMs + 30 * 60000LL, 12.0f, 9.0f);   // its second value is a pulse change
+    sess->really_set_first(startMs);
+    sess->really_set_last(startMs + 60 * 60000LL);
+    sess->SetChanged(true);
+    QVERIFY(m_machine->AddSession(sess));
+    QVERIFY(m_machine->SaveSession(sess));
+
+    const auto depths = [sess]() {
+        QStringList result;
+        QSqlQuery query(DatabaseManager::instance().database());
+        query.prepare(QStringLiteral(
+            "SELECT channel_id, duration, desaturation FROM respiratory_events "
+            "WHERE session_id = ? ORDER BY end_time"));
+        query.addBindValue(sess->sessionRowId());
+        if (!query.exec()) return result;
+        while (query.next()) {
+            result << QStringLiteral("%1 %2 %3").arg(query.value(0).toLongLong()).arg(query.value(1).toInt())
+                          .arg(query.value(2).isNull() ? QStringLiteral("none") : QString::number(query.value(2).toDouble()));
+        }
+        return result;
+    };
+    const QStringList expected = {
+        QStringLiteral("%1 24 5").arg(OXI_SPO2Drop),
+        QStringLiteral("%1 30 none").arg(OXI_SPO2Drop),      // no depth known: left empty, not 0
+        QStringLiteral("%1 12 none").arg(OXI_PulseChange),   // not a desaturation
+    };
+    QCOMPARE(depths(), expected);
+
+    // Rows written by an earlier build have no depth; the rebuild reads it from the stored
+    // event list.
+    QSqlQuery query(DatabaseManager::instance().database());
+    query.prepare(QStringLiteral("UPDATE respiratory_events SET desaturation = NULL WHERE session_id = ?"));
+    query.addBindValue(sess->sessionRowId());
+    QVERIFY(query.exec());
+    sess->TrashEvents();
+    QVERIFY(p_profile->repairRespiratoryEventTimes(m_machine->getProfileId(), nullptr));
+    QCOMPARE(depths(), expected);
 }
 
 void RespiratoryEventsTests::cleanupTestCase()

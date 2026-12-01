@@ -171,7 +171,7 @@ Re-import is required to repair pre-fix rows; the discontinuity is accepted.
 | start_time | INTEGER | | NO | Start of the event: end_time minus the duration (Unix timestamp, ms) |
 | end_time | INTEGER | | NO | End of the event: the flag time shown in Daily (Unix timestamp, ms) |
 | duration | INTEGER | | NO | Duration (seconds): the flag's value |
-| desaturation | REAL | | YES | O₂ desaturation (%) |
+| desaturation | REAL | | YES | Depth of a calculated SpO2 drop, in SpO2 points from baseline to lowest reading; empty for all other rows |
 | severity | INTEGER | | YES | Severity rating |
 | created_at | TEXT | | NO | Creation timestamp |
 

@@ -4,6 +4,33 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-12-01 - respiratory_events: the depth of an SpO2 drop is now stored (GitLab #470)
+
+**Files:** `oscar/SleepLib/session.{h,cpp}`, `oscar/SleepLib/profiles.{h,cpp}`,
+`oscar/tests/respiratoryeventstests.{h,cpp}`, `Notes/Database/` (four schema documents)
+
+**What was missing:** The table's `desaturation` column was never filled. OSCAR calculates the depth
+of each SpO2 drop and keeps it as the flag's second value, but only in the compressed event data.
+Split from #455; not a fault, a column nobody had wired up.
+
+**Change:** `Session::appendRespiratoryEvents()` writes the second value of an SpO2 Drop flag to
+`desaturation`.
+
+**Non-obvious:**
+- Depths have been recorded since 2026-10-21 (e76d92a9). An older flag holds 0 there, and its row
+  stays empty (NULL, not 0) until the oximetry is recalculated. On one development database that
+  was 686 of 1,827 drops.
+- A Pulse Change flag also has a second value, the size of the change. It is not a desaturation
+  and is not written.
+- The rows already stored are rebuilt once more. The marker for that is now a version number,
+  `RespiratoryEventRowsVersion` against `kRespiratoryEventRowsVersion` (3), so the next change only
+  has to raise the number. The two earlier marker names (#461, #464) are no longer read.
+- No built-in report shows the column.
+- `CardArchiveTests::testConversionCompleteFlag` failed once in a full run started straight after
+  two builds, then passed three times alone and in the next full run. Unrelated; it writes files.
+
+---
+
 ## 2026-12-01 - BMC G3X: events shorter than 10 s were shown as 10 s long (GitLab #469)
 
 **Files:** `oscar/SleepLib/loader_plugins/bmcG3xDataParsing.{h,cpp}`,

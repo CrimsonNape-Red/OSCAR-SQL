@@ -141,7 +141,8 @@ class Session
         Does nothing unless \a channelId is a flag or span channel and \a eventList is an
         event (not waveform) list.  An event is flagged at its end and the flag's value is
         its duration in seconds, so a row runs from the flag time minus the duration to the
-        flag time (#461).  Shared by extractRespiratoryEvents() and
+        flag time (#461).  The row of a calculated SpO2 drop also gets the drop's depth, the
+        flag's second value (#470).  Shared by extractRespiratoryEvents() and
         Profile::repairRespiratoryEventTimes(), which reads the lists straight from the database.
 
         \param events       The rows collected so far

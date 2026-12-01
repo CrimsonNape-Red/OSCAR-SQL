@@ -3408,6 +3408,7 @@ void Session::appendRespiratoryEvents(QList<RespiratoryEventData> &events, qint6
     const quint32 *timePtr = eventList->rawTime();
     const EventStoreType *dataPtr = eventList->rawData();
     const double gain = eventList->gain();
+    const bool isSpO2Drop = (channelId == OXI_SPO2Drop) && eventList->hasSecondField();
 
     for (quint32 i = 0; i < eventList->count(); i++) {
         const qint64 flagTime = base + timePtr[i];
@@ -3429,7 +3430,11 @@ void Session::appendRespiratoryEvents(QList<RespiratoryEventData> &events, qint6
         event.duration = qRound(seconds);
         event.endTime = flagTime;
         event.startTime = flagTime - qRound64(seconds * 1000.0);
-        event.desaturation = 0.0;  // TODO: Link to SpO2 data in future
+        // A calculated SpO2 drop carries its depth as the flag's second value, in SpO2 points
+        // from the baseline to the lowest reading (calcSPO2Drop()).  Zero means the drop was
+        // flagged before depths were recorded; the row's column then stays empty (#470).  No
+        // other channel's second value is a desaturation.
+        event.desaturation = isSpO2Drop ? static_cast<double>(eventList->raw2(i)) : 0.0;
         event.severity = 0;
         events.append(event);
     }

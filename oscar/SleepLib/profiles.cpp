@@ -1166,13 +1166,13 @@ void Profile::LoadMachineData(ProgressDialog *progress)
             }
         }
 
-        // One-time rebuild of the respiratory_events rows, which stored an event's end as its
-        // start until #461 and marked RERA as counting toward AHI until #464; retried only if
-        // it failed. It comes before the #335 repair, which then finds nothing left to do,
-        // because every row has just been rebuilt.
-        if (!(*this)[STR_PREF_RespiratoryEventRowsRebuilt].toBool()
+        // Rebuild of the respiratory_events rows when what they hold has changed (see
+        // kRespiratoryEventRowsVersion: event times #461, event_type #464, SpO2 drop depth
+        // #470); retried only if it failed. It comes before the #335 repair, which then finds
+        // nothing left to do, because every row has just been rebuilt.
+        if ((*this)[STR_PREF_RespiratoryEventRowsVersion].toInt() < kRespiratoryEventRowsVersion
                 && repairRespiratoryEventTimes(profileData.id, progress)) {
-            Set(STR_PREF_RespiratoryEventRowsRebuilt, true);
+            Set(STR_PREF_RespiratoryEventRowsVersion, kRespiratoryEventRowsVersion);
         }
 
         // One-time repair of rows duplicated before #335 was fixed. The flag is only set once
@@ -3129,10 +3129,10 @@ void Profile::calculateDailySummaries()
  * duration as end_time. The flag marks the END of an event, so both were one duration
  * late. The rows are derived data: this deletes them and writes them again from the event
  * lists in the database, with Session::appendRespiratoryEvents(). The same rebuild corrects
- * event_type, which was 1 for RERA until #464.
+ * event_type, which was 1 for RERA until #464, and fills in the depth of SpO2 drops (#470).
  *
  * The rows are rebuilt, not shifted in SQL, so that running twice does no harm: the
- * preference STR_PREF_RespiratoryEventRowsRebuilt is saved with the profile, later than
+ * preference STR_PREF_RespiratoryEventRowsVersion is saved with the profile, later than
  * this commit, and a crash in between makes the next load repeat the repair. Only the
  * event lists of flag and span channels are read (no waveform), straight from the database,
  * so no session has to be opened. Restoring a backup made before the fix restores its
