@@ -517,6 +517,12 @@ private:
     QString m_bookmarksBody;        //!< Bookmarks panel content as built, without colours
     QString m_sidebarThemeKey;      //!< Palette colours and page look applySidebarTheme() last used
 
+    /*! \brief Draws the main tabs as buttons with the Modern pages, or as the platform's tabs
+        with the Classic pages, in the current colours. Does nothing if neither the palette
+        nor the page look has changed since the last call. */
+    void applyTabBarTheme();
+    QString m_tabBarThemeKey;       //!< Palette colours and page look applyTabBarTheme() last used
+
     /*! \brief Adds the Classic/Modern button and the moon/sun button at the right end of the main
         tabs (moon/sun on Qt 6.8+ only; older Qt can't switch the colour scheme while OSCAR runs) */
     void setupColorSchemeButton();

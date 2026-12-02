@@ -44,6 +44,7 @@
 #include "SleepLib/common.h"
 
 #include "daily.h"
+#include "uikit/buttontabs.h"
 
 extern QFont *defaultfont;
 extern QFont *mediumfont;
@@ -194,6 +195,10 @@ PreferencesDialog::PreferencesDialog(QWidget *parent, Profile *_profile) :
     }
 
 
+
+    // Buttons for tabs with the Modern pages, like the main window. The dialog is modal and a
+    // new colour scheme is applied only when it closes, so the colours are set once here.
+    UiKit::setButtonTabs(ui->tabWidget, AppSetting->useNewPages());
 
     if (profile == nullptr) {
         qCritical() << "Preferences dialog created without legit profile object";

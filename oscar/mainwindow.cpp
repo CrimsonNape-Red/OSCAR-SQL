@@ -138,6 +138,7 @@
 #include "speedcheck.h"
 #include "tooltipcolors.h"
 #include "colorscheme.h"
+#include "uikit/buttontabs.h"
 #include "uikit/iconbutton.h"
 #include "uikit/theme.h"
 #include "Graphs/tallcapture.h"
@@ -357,7 +358,8 @@ void MainWindow::SetupGUI(bool batchMode)
     insights = new InsightsPage(ui->tabWidget);
     ui->tabWidget->insertTab(statisticsIndex + 1, insights, tr("Insights"));
     updateInsightsAccess();
-    setupColorSchemeButton();
+    setupColorSchemeButton();   // sizes its buttons from the platform's tab bar, so before
+    applyTabBarTheme();         // the tabs are turned into buttons
 
     applySidebarTheme();
     // sidebarTabs is the right sidebar that holds the Bookmarks and Records panels. The saved
@@ -501,6 +503,7 @@ void MainWindow::changeEvent(QEvent *event)
         || event->type() == QEvent::PaletteChange) {
         applyStatisticsTheme();
         applySidebarTheme();
+        applyTabBarTheme();
         updateColorSchemeButton();
     }
     QMainWindow::changeEvent(event);
@@ -1969,6 +1972,7 @@ void MainWindow::applySidebarTheme()
     m_sidebarThemeKey = key;
 
     ui->sidebarTabs->setStyleSheet(SidebarStyle::styleSheet(QGuiApplication::palette(), modern));
+    UiKit::setButtonTabs(ui->sidebarTabs, modern);  // buttons for tabs, like the main tabs
     // The Modern cards stand clear of the sidebar's edge; the Classic boxes fill it
     const int margin = SidebarStyle::panelMargin(modern);
     for (QWidget *page : { ui->bookmarksPage, ui->recordsPage }) {
@@ -1976,6 +1980,16 @@ void MainWindow::applySidebarTheme()
         page->layout()->setSpacing(margin);
     }
     showSidebarHtml();      // the text and link colours are written into the HTML
+}
+
+void MainWindow::applyTabBarTheme()
+{
+    if (!AppSetting) return;    // as applySidebarTheme()
+    const bool modern = AppSetting->useNewPages();
+    const QString key = paletteKey() + (modern ? "modern" : "classic");
+    if (key == m_tabBarThemeKey) return;
+    m_tabBarThemeKey = key;
+    UiKit::setButtonTabs(ui->tabWidget, modern);
 }
 
 void MainWindow::setStatsHTML(QString html)
@@ -2063,6 +2077,7 @@ void MainWindow::togglePageLook()
     rebuildDailyPage();
     updatePageLookButton();
     applySidebarTheme();
+    applyTabBarTheme();
 }
 
 void MainWindow::updateColorSchemeButton()
@@ -2346,6 +2361,8 @@ void MainWindow::on_action_Preferences_triggered()
         if (pagesChanged) {
             rebuildDailyPage();
             updatePageLookButton();
+            applySidebarTheme();
+            applyTabBarTheme();
         }
 
 

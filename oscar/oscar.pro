@@ -370,6 +370,7 @@ SOURCES += \
     uikit/actiontile.cpp \
     uikit/eventbar.cpp \
     uikit/label.cpp \
+    uikit/buttontabs.cpp \
     uikit/lineicons.cpp \
     uikit/metriccard.cpp \
     uikit/panel.cpp \
@@ -743,6 +744,7 @@ HEADERS  += \
     uikit/buttonkeys.h \
     uikit/eventbar.h \
     uikit/label.h \
+    uikit/buttontabs.h \
     uikit/lineicons.h \
     uikit/metriccard.h \
     uikit/panel.h \
@@ -1058,6 +1060,7 @@ test {
         tests/profileimporttests.cpp \
         tests/statisticsstyletests.cpp \
         tests/sidebarstyletests.cpp \
+        tests/buttontabstests.cpp \
         tests/overviewbarstests.cpp \
         tests/graphcardtests.cpp \
         tests/tallcapturetests.cpp \
@@ -1130,6 +1133,7 @@ test {
         tests/profileimporttests.h \
         tests/statisticsstyletests.h \
         tests/sidebarstyletests.h \
+        tests/buttontabstests.h \
         tests/overviewbarstests.h \
         tests/graphcardtests.h \
         tests/tallcapturetests.h \
