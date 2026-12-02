@@ -12222,8 +12222,8 @@
   "ahi_after": 2.4786,
   "label": "within",
   "oracle_ci95_of_difference": [
-   0.233,
-   0.59
+   0.2248,
+   0.5904
   ]
  }
 }

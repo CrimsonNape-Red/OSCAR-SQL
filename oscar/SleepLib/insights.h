@@ -13,6 +13,7 @@
 #include <QList>
 #include <QTime>
 #include <QMap>
+#include <QStringList>
 #include <QVector>
 
 class Day;
@@ -27,10 +28,12 @@ struct NightCount {
     double hours;
 };
 
-//! \brief Outcome of comparing a prescription period with an earlier one.
-enum class ChangeLabel { NoComparison, Within, Lower, Higher };
+//! \brief Outcome of comparing a prescription period with an earlier one, from the 95 %
+//! interval of the difference. Within: the whole interval is inside +/- kMinAhiChange.
+//! Lower, Higher: the interval is clear of 0. Unclear: it includes 0 and reaches kMinAhiChange.
+enum class ChangeLabel { NoComparison, Within, Lower, Higher, Unclear };
 
-//! \brief Pooled AHI before and after a settings change, with a bootstrap interval.
+//! \brief Pooled AHI before and after a settings change, with a 95 % interval.
 struct RxComparison {
     bool valid = false;         //!< false when either period is too short
     double ahiBefore = 0;       //!< pooled: total events / total hours
@@ -44,21 +47,55 @@ struct RxComparison {
 // (statistics.cpp has only the commented-out rxthresh = 5). Could become one.
 const int kRxMinNights = 5;
 
-// Smallest change in AHI (events/h) labelled Lower or Higher. With long periods the interval
-// is narrow enough to call a tiny difference real; this keeps such rows "Within". A fixed
-// value for now; could become a preference.
+// A difference in AHI (events/h) smaller than this either way is reported as little or no
+// change, however sure it is. A fixed value for now; could become a preference.
 const double kMinAhiChange = 1.0;
 
 //! \brief Compares the pooled AHI of \a after with \a before.
 //!
-//! The interval comes from 1,000 bootstrap resamples of nights with a fixed \a seed, so
-//! output is deterministic and nights noisier than a Poisson count are handled. The label
-//! is Lower or Higher only when the interval excludes 0 and the change is at least
-//! kMinAhiChange; otherwise Within. No comparison when either period has fewer than
-//! \a minNights nights.
+//! The interval treats the nights of each period as a sample: the standard error of a
+//! pooled AHI comes from how far each night's events are from that AHI times its hours (a
+//! ratio estimator). Each period's AHI gets t limits on the log scale, and the two are
+//! combined into limits of the difference (MOVER). Nights noisier than a Poisson count are
+//! handled, and short periods get the wider interval they need. It assumes the nights are
+//! independent and says nothing about why the AHI changed.
+//!
+//! No comparison when either period has fewer than \a minNights nights (at least 3).
 RxComparison compareRxPeriods(const QVector<NightCount> &before,
                               const QVector<NightCount> &after,
-                              int minNights = kRxMinNights, quint32 seed = 1);
+                              int minNights = kRxMinNights);
+
+//! \brief One CPAP night with the settings and device it was used on.
+struct SettingsNight {
+    QDate date;
+    QStringList settings;       //!< mode, pressure and relief
+    QString device;             //!< nights with the same text are on one device
+    NightCount count;
+};
+
+//! \brief The latest settings change on the device of the newest night.
+struct LatestChange {
+    bool changed = false;           //!< the settings changed on that device
+    bool otherDevices = false;      //!< some nights are on other devices; they are left out
+    QStringList settingsBefore;
+    QVector<SettingsNight> before;  //!< up to maxNights nearest the change, oldest first
+    QVector<SettingsNight> after;   //!< up to maxNights from the change on
+};
+
+//! \brief Finds the latest settings change in \a nights (oldest first) on the device of the
+//! newest night. Nights on other devices are left out, since devices score events
+//! differently: someone who switches between two devices still gets their latest real
+//! change, and a switch of device alone is not a change. Runs of equal settings shorter
+//! than kRxMinNights are skipped, except the newest one, as the old settings table did:
+//! "before" is the last run on the earlier settings, and a run of the same settings on both
+//! sides of a skipped one counts as one run.
+LatestChange latestSettingsChange(const QVector<SettingsNight> &nights, int maxNights);
+
+//! \brief The two-sided 95 % point of Student's t with \a df degrees of freedom (df >= 2).
+//! A series around the normal value; within 0.01 of the tables from df = 4 up. It is
+//! slightly low below that (4.17 against 4.30 at df = 2), which only matters with
+//! minNights 3.
+double tCritical95(double df);
 
 // Covers device pressure quantization when comparing with the max setting. A fixed value
 // for now; could become a preference if a device needs a different tolerance.
@@ -98,10 +135,6 @@ EventsAtPressure eventsAtPressure(const QList<Day *> &days);
 // A bin needs this much time before its rate is ranked, so a pressure visited for a few
 // minutes doesn't top the list. A fixed value for now; could become a preference.
 const double kMinBinHours = 0.5;
-
-//! \brief Pressures of the \a n bins with the most events per hour, highest first, among
-//! bins with at least kMinBinHours of data.
-QList<int> topPressureBins(const EventsAtPressure &eap, int n = 3);
 
 // Data-quality thresholds. Fixed values for now; could become preferences.
 const double kLargeLeakPct = 5.0;       //!< % of mask-on time in large leak

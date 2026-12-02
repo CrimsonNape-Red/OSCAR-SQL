@@ -24,6 +24,8 @@ private slots:
     void testScenarioLoader();
     void testScenario_data();
     void testScenario();
+    void testIntervalByHand();
+    void testLatestSettingsChange();
     void testRealDataSnapshot();
 
 private:

@@ -267,7 +267,8 @@ QString labelName(Insights::ChangeLabel label)
         {Insights::ChangeLabel::NoComparison, "no comparison"},
         {Insights::ChangeLabel::Within, "within"},
         {Insights::ChangeLabel::Lower, "lower"},
-        {Insights::ChangeLabel::Higher, "higher"}};
+        {Insights::ChangeLabel::Higher, "higher"},
+        {Insights::ChangeLabel::Unclear, "unclear"}};
     return names[label];
 }
 
@@ -283,7 +284,10 @@ void checkF1(const Scenario &sc)
     if (!c.valid) { return; }
     checkValue(sc, "ahi_before", c.ahiBefore);
     checkValue(sc, "ahi_after", c.ahiAfter);
-    QVERIFY(c.ciLow <= c.ahiAfter - c.ahiBefore && c.ahiAfter - c.ahiBefore <= c.ciHigh);
+    // The generator works the interval out with the same formula
+    const QJsonArray ci = sc.json["expected"]["oracle_ci95_of_difference"].toArray();
+    checkNear(sc, "ci95 low", c.ciLow, ci[0].toDouble(), "oracle_ci95_of_difference");
+    checkNear(sc, "ci95 high", c.ciHigh, ci[1].toDouble(), "oracle_ci95_of_difference");
 }
 
 //! \brief F2: APAP pressure-range hints.
@@ -539,6 +543,118 @@ void InsightsTests::testScenario()
     QSKIP(qPrintable(feature + " is not implemented yet"));
 }
 
+//! \brief The settings-change interval on numbers small enough to check by hand.
+void InsightsTests::testIntervalByHand()
+{
+    // Student's t tables, two-sided 95 %
+    QVERIFY(qAbs(Insights::tCritical95(4) - 2.776) < 0.01);
+    QVERIFY(qAbs(Insights::tCritical95(10) - 2.228) < 0.001);
+    QVERIFY(qAbs(Insights::tCritical95(30) - 2.042) < 0.001);
+    QVERIFY(qAbs(Insights::tCritical95(1e9) - 1.960) < 0.001);
+
+    // Before: 2, 4, 6, 4, 4 events in 1 h nights: AHI 4, residuals -2, 0, 2, 0, 0, so the
+    // standard error is sqrt(8 / 4 / 5) = 0.632 and the limits are 4 / f and 4 x f with
+    // f = exp(2.776 x 0.632 / 4) = 1.551: 2.579 and 6.204. After: always 1 event, so limits
+    // of 1 and 1. Interval of the difference: -3 - (6.204 - 4) to -3 + (4 - 2.579).
+    const QVector<Insights::NightCount> before = {{2, 1}, {4, 1}, {6, 1}, {4, 1}, {4, 1}};
+    const QVector<Insights::NightCount> flat(5, {1, 1});
+    Insights::RxComparison c = Insights::compareRxPeriods(before, flat);
+    QVERIFY(c.valid);
+    QCOMPARE(c.ahiBefore, 4.0);
+    QCOMPARE(c.ahiAfter, 1.0);
+    QVERIFY(qAbs(c.ciLow - -5.204) < 0.01);
+    QVERIFY(qAbs(c.ciHigh - -1.579) < 0.01);
+    QCOMPARE(c.label, Insights::ChangeLabel::Lower);
+
+    // Same spread, change of -0.5: the interval -2.70 to 0.92 includes 0 and passes
+    // -kMinAhiChange, so a change can't be ruled out
+    c = Insights::compareRxPeriods(before, QVector<Insights::NightCount>(5, {3.5, 1}));
+    QVERIFY(qAbs(c.ciLow - -2.704) < 0.01);
+    QVERIFY(qAbs(c.ciHigh - 0.921) < 0.01);
+    QCOMPARE(c.label, Insights::ChangeLabel::Unclear);
+
+    // The other way round: the interval 1.58 to 5.20 is clear of 0
+    QCOMPARE(Insights::compareRxPeriods(flat, before).label, Insights::ChangeLabel::Higher);
+
+    // No spread at all: the interval is the change itself. A sure change of 0.5 is still
+    // inside +/- kMinAhiChange.
+    c = Insights::compareRxPeriods(flat, flat);
+    QCOMPARE(c.ciLow, 0.0);
+    QCOMPARE(c.ciHigh, 0.0);
+    QCOMPARE(c.label, Insights::ChangeLabel::Within);
+    c = Insights::compareRxPeriods(flat, QVector<Insights::NightCount>(5, {1.5, 1}));
+    QCOMPARE(c.label, Insights::ChangeLabel::Within);
+
+    // One night has no spread to measure, whatever minimum is asked for
+    QVERIFY(!Insights::compareRxPeriods({{1, 1}}, flat, 1).valid);
+}
+
+void InsightsTests::testLatestSettingsChange()
+{
+    const QDate d0(2026, 1, 1);
+    const QStringList x = {"APAP", "6-12", "EPR 2"}, y = {"APAP", "8-12", "EPR 2"};
+    auto night = [&](int day, const QStringList &s, const QString &dev) {
+        return Insights::SettingsNight{d0.addDays(day), s, dev, {2, 7}};
+    };
+
+    // One device: X for 10 nights, then Y for 4. Before is capped at maxNights.
+    QVector<Insights::SettingsNight> n;
+    for (int i = 0; i < 10; ++i) n.append(night(i, x, "A"));
+    for (int i = 10; i < 14; ++i) n.append(night(i, y, "A"));
+    Insights::LatestChange lc = Insights::latestSettingsChange(n, 6);
+    QVERIFY(lc.changed);
+    QVERIFY(!lc.otherDevices);
+    QCOMPARE(lc.settingsBefore, x);
+    QCOMPARE(lc.before.size(), 6);
+    QCOMPARE(lc.before.first().date, d0.addDays(4));
+    QCOMPARE(lc.before.last().date, d0.addDays(9));
+    QCOMPARE(lc.after.size(), 4);
+    QCOMPARE(lc.after.first().date, d0.addDays(10));
+
+    // Two devices on alternate nights, same settings, then Y on A only: B's nights are left
+    // out and the switches between devices are not changes.
+    n.clear();
+    for (int i = 0; i < 21; ++i) n.append(night(i, i < 12 ? x : (i % 2 ? x : y), i % 2 ? "B" : "A"));
+    lc = Insights::latestSettingsChange(n, 90);
+    QVERIFY(lc.changed);
+    QVERIFY(lc.otherDevices);
+    QCOMPARE(lc.before.size(), 6);      // A on days 0, 2, ..., 10
+    QCOMPARE(lc.after.size(), 5);       // A on days 12, 14, ..., 20
+    QCOMPARE(lc.after.first().date, d0.addDays(12));
+    for (const auto &s : lc.before + lc.after) QCOMPARE(s.device, QString("A"));
+
+    // The newest night is on B, whose settings never changed: no change
+    n.append(night(21, x, "B"));
+    lc = Insights::latestSettingsChange(n, 90);
+    QVERIFY(!lc.changed);
+    QVERIFY(lc.otherDevices);
+
+    // Short runs before the newest are skipped, as the old table did: X, Y for 3 nights,
+    // X again is nothing new on X, so there is no change
+    n.clear();
+    for (int i = 0; i < 12; ++i) n.append(night(i, i < 6 ? x : (i < 9 ? y : x), "A"));
+    lc = Insights::latestSettingsChange(n, 90);
+    QVERIFY(!lc.changed);
+
+    // Y's 3 nights are skipped, so X is compared with Z, not with Y
+    const QStringList z = {"APAP", "9-12", "EPR 2"};
+    n.clear();
+    for (int i = 0; i < 13; ++i) n.append(night(i, i < 6 ? x : (i < 9 ? y : z), "A"));
+    lc = Insights::latestSettingsChange(n, 90);
+    QVERIFY(lc.changed);
+    QCOMPARE(lc.settingsBefore, x);
+    QCOMPARE(lc.before.size(), 6);
+    QCOMPARE(lc.after.size(), 4);
+    QCOMPARE(lc.after.first().date, d0.addDays(9));
+
+    // A short first run leaves nothing to compare with
+    n.clear();
+    for (int i = 0; i < 9; ++i) n.append(night(i, i < 3 ? x : y, "A"));
+    QVERIFY(!Insights::latestSettingsChange(n, 90).changed);
+
+    QVERIFY(!Insights::latestSettingsChange({}, 90).changed);
+}
+
 // Opens a temporary copy of testdata/insights/real/ (see Tools/insights_testdata/README.md)
 // and compares one YAML file per night with testdata/insights/output/. A missing file is
 // written instead: review those nights against the Daily view before trusting them. Delete
@@ -613,7 +729,9 @@ void InsightsTests::testRealDataSnapshot()
         const QJsonObject events = c["events"].toObject();
         for (auto ev = events.begin(); ev != events.end(); ++ev) {
             QVERIFY2(channelId(ev.key()), qPrintable("unknown event " + ev.key()));
-            QCOMPARE(day->count(channelId(ev.key())), EventDataType(ev.value().toInt()));
+            // Summary-only sessions have fractional counts (index x hours, since 6f683eee).
+            QVERIFY2(qAbs(day->count(channelId(ev.key())) - ev.value().toDouble()) < 0.01,
+                     qPrintable(it.key() + " " + ev.key()));
         }
     }
 

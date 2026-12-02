@@ -132,8 +132,8 @@ oscar/oscar.pro                  EDIT add the new files
   page, not in Statistics or Daily. Statistics is regenerated whenever Daily opens a day, and
   events by pressure loads every session's events in its range, so it must never run from
   there. The page calculates only when it is shown, and again only after the data changes.
-  Settings changes cover the whole history; pressure, data quality and usage cover the last
-  90 days to the last CPAP night.
+  The settings card covers up to 90 nights on each side of the latest settings change;
+  pressure, data quality and usage cover the last 90 days to the last CPAP night.
 
 - `insights.h` exposes free functions in `namespace Insights` (this matches the free functions
   in `calcs.h`; there is one implementation, so no class hierarchy). Each function returns a
@@ -202,27 +202,50 @@ are suggestions; the data-driven test in §8.1 replaces most of them.
 - **Definition:**
   - Periods are the prescription periods `Statistics::updateRXChanges()` already builds
     (`RXItem`). Read them; don't modify `updateRXChanges`.
-  - For each period and the one before it, the pooled AHI is total events ÷ total hours.
-  - The 95 % interval of the difference comes from a **bootstrap over nights**: 1,000
-    resamples with a fixed seed, so output is deterministic. A bootstrap handles nights being
-    noisier than a plain Poisson count (overdispersion).
-  - Label: "lower" or "higher" only when the interval excludes 0 **and** the change is at
-    least `Insights::kMinAhiChange` (1 event/h; added after review on !85, since long periods
-    make the interval narrow enough to flag a tiny difference). Otherwise "within" (the page
-    tags it "Small change", "a change of less than 1 events/h", when the interval
-    excludes 0), or "no comparison".
-  - A period that starts on a different device is not compared: the page marks "Device
-    changed", since devices score events differently.
-  - No comparison when either period has fewer days than the minimum-days pref in §6. The
-    page leaves out periods shorter than that, except the newest, and compares each row
-    with the row below it, so one short period doesn't leave the next one without a verdict.
+  - Only the latest change is compared (2026-11, after the first test builds): the last
+    period against the one before it, using up to 90 nights nearest the change on each side.
+    A verdict on every row of a long history was the page's largest and least reliable part:
+    with 20 rows, about two times in three at least one verdict is wrong by chance alone,
+    and a period two years long is a poor "before". Earlier changes stay in Statistics,
+    "Changes to Device Settings".
+  - The pooled AHI of each side is total events ÷ total hours.
+  - The 95 % interval of the difference treats the nights of each side as a sample. The
+    standard error of a pooled AHI comes from each night's residual (its events minus the
+    side's AHI × its hours), as for a ratio estimator. Each AHI gets t limits on the log
+    scale, and the two are combined into limits of the difference (MOVER, Zou and Donner).
+    This handles nights being noisier than a plain Poisson count (overdispersion) and widens
+    the interval for short periods. In a simulation (negative-binomial nights, 20,000 runs
+    per case) it held the true difference 93–97 % of the time, including 5 nights against 90.
+    The methods it replaced were too narrow: a bootstrap over nights (87–88 % with 5 nights
+    per side) and then Welch's t on the difference (87 % with 5 nights against 90).
+    Nights that depend on each other still make any such interval too narrow.
+  - Label, from the interval alone: "within" when the whole interval is inside
+    ± `Insights::kMinAhiChange` (1 event/h; the page tags it "Little or no change");
+    otherwise "lower" or "higher" when it is clear of 0; otherwise "unclear" (the page tags
+    it "Can't say yet"). In the simulation a real fall from 5 to 3 is labelled "lower" 73 %
+    of the time with 30 nights a side and 40 % with 14, and with no real change "lower" or
+    "higher" appears about 5 % of the time.
+  - The comparison describes what happened after the change. It can't show the change
+    caused it: mask, weight, position and illness change too, and people often change
+    settings after bad nights. The card says so.
+  - Only nights on the device of the newest night are used, since devices score events
+    differently (`Insights::latestSettingsChange`). A switch of device is not a settings
+    change: someone who alternates between two devices (on !53) gets the latest change of
+    mode, pressure or relief on the device in use, and "before" is the last run of at least
+    `Insights::kRxMinNights` nights on the earlier settings there; shorter runs before the
+    newest are skipped, as the old table did. With no change on that device, the card says so.
+  - "After" is the first up-to-90 nights from the change, and the card says when that stops
+    before the newest night.
+  - No comparison when either side has fewer nights than the minimum-days pref in §6.
 - **Gate:** CPAP days with event data.
-- **Surface:** Insights page, "Settings changes": one row per "Changes to Device Settings"
-  period, newest first, with the changed setting marked, a verdict and the interval.
+- **Surface:** Insights page, "Since the latest settings change": what changed, a bar chart
+  of each night's AHI on both sides of the change with each side's AHI as a line, the
+  label, the difference and its interval, and a link to Statistics for earlier changes.
 - **Accept:** synthetic data with identical distributions → label is "within variation".
   Halving the rate across 30 + 30 nights → "lower". A period of 3 nights → no comparison.
+  5 + 5 short nights at the same rate → "unclear".
 - **Test:** `InsightsTests::testRxComparisonNoise`, `testRxComparisonRealDrop`,
-  `testRxComparisonTooFewNights`.
+  `testRxComparisonTooFewNights`, `testLatestSettingsChange`.
 
 #### F2. APAP pressure-range hints — [x]
 - **Value:** shows when the maximum is too low (time pinned at max) or the minimum is too low
@@ -395,7 +418,7 @@ data.
 
   Loop over the files with one data-driven QTest (`_data()` rows keyed by scenario `id`), so
   adding a scenario needs no new C++.
-- **One small test per definition branch** (listed per feature). Use fixed bootstrap seeds so
+- **One small test per definition branch** (listed per feature). Nothing in the calculations is random, so
   results are deterministic.
 - **Scenarios that real data rarely covers, so synthetic tests must:**
 

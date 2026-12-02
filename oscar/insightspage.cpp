@@ -16,11 +16,13 @@
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QLocale>
+#include <QPainter>
 #include <QVBoxLayout>
 
 #include "SleepLib/day.h"
 #include "SleepLib/insights.h"
 #include "SleepLib/profiles.h"
+#include "mainwindow.h"
 #include "statistics.h"
 #include "uikit/callout.h"
 #include "uikit/label.h"
@@ -31,11 +33,17 @@
 using namespace UiKit;
 using Role = Theme::Role;
 
+extern MainWindow *mainwin;
+
 namespace {
 
 // Pressure, quality and usage cover this many days up to the last CPAP night. The settings
-// table always covers the whole history.
+// card takes up to this many nights on each side of the latest settings change.
 const int kRangeDays = 90;
+
+// Events by pressure: a bar that stands for fewer events than this is drawn muted.
+// shortcut: a fixed count, not an interval per bar; replace if the bars get error ranges.
+const int kFewEvents = 10;
 
 QLabel *body(const QString &text, QWidget *parent, Role role = Role::Ink, bool wrap = true)
 {
@@ -92,11 +100,11 @@ QString date(const QDate &d)
     return QLocale().toString(d, MedDateFormat);
 }
 
-//! \brief Whether Statistics treats \a a and \a b as one device when it splits the periods
-bool sameDevice(Machine *a, Machine *b)
+//! \brief Nights with the same key are on one device, as Statistics groups them
+QString deviceKey(Machine *m)
 {
-    if (!a || !b) return a == b;
-    return AppSetting->combineSimilarMachines() ? a->brand() == b->brand() : a == b;
+    if (!m) return QString();
+    return AppSetting->combineSimilarMachines() ? m->brand() : m->loaderName() + m->serial();
 }
 
 QString deviceName(Machine *m)
@@ -104,37 +112,29 @@ QString deviceName(Machine *m)
     return m ? (m->brand() + " " + m->model()).trimmed() : QString();
 }
 
-//! \brief One settings period, with the nights that count towards its AHI.
-struct Period {
-    RXItem rx;
-    QVector<Insights::NightCount> nights;
-    double ahi = 0;
-};
-
-QList<Period> settingsPeriods()
+//! \brief Every CPAP night with event data, oldest first, with its settings and device.
+QVector<Insights::SettingsNight> settingsNights(QMap<QString, Machine *> *devices)
 {
     const bool rdi = p_profile->general->calculateRDI();
-    QList<Period> periods;
+    QVector<Insights::SettingsNight> out;
     const QMap<QDate, RXItem> items = Statistics().settingsPeriods();
     for (const RXItem &rx : items) {
-        Period p{rx, {}, 0};
-        double events = 0, hours = 0;
-        for (Day *day : rx.dates) {
+        const QString dev = deviceKey(rx.machine);
+        devices->insert(dev, rx.machine);
+        for (auto it = rx.dates.cbegin(); it != rx.dates.cend(); ++it) {
+            Day *day = it.value();
             // RXChanges.cache can hold dates whose day was since deleted or purged
             if (!day) continue;
             const double h = day->hours(MT_CPAP);
             if (h <= 0) continue;
             double e = day->count(AllAhiChannels);
             if (rdi) e += day->count(CPAP_RERA);
-            p.nights.append({e, h});
-            events += e;
-            hours += h;
+            out.append({it.key(), {rx.mode, rx.pressure, rx.relief}, dev, {e, h}});
         }
-        if (p.nights.isEmpty()) continue;
-        p.ahi = events / hours;
-        periods.append(p);
     }
-    return periods;
+    std::sort(out.begin(), out.end(), [](const Insights::SettingsNight &a,
+                                         const Insights::SettingsNight &b) { return a.date < b.date; });
+    return out;
 }
 
 QWidget *header(const QDate &first, const QDate &last)
@@ -166,133 +166,263 @@ QWidget *experimentalNotice()
                                         "that matters against Daily and Statistics."));
 }
 
-QWidget *settingsCard(const QList<Period> &periods, const QString &ahiText)
+//! \brief A small bar chart in the theme's colours, with a scale from 0 to its highest value.
+class BarChart : public QWidget
+{
+public:
+    struct Bar { double value; Role colour; };
+    struct Level { int first, last; double value; };    //!< a line across bars first..last
+
+    QVector<Bar> bars;
+    QVector<Level> levels;
+    QVector<QPair<int, QString>> ticks;     //!< text under a bar; an earlier one wins the space
+    int tickLines = 1;                      //!< lines of text in a tick
+    int marker = -1;                        //!< a dashed line before this bar
+    bool showValues = false;                //!< print each bar's value above it
+
+    explicit BarChart(QWidget *parent) : QWidget(parent)
+    {
+        setMinimumHeight(170);
+        setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+    }
+
+protected:
+    void paintEvent(QPaintEvent *) override
+    {
+        if (bars.isEmpty()) return;
+        QPainter p(this);
+        p.setFont(Theme::font(0.9));
+        const QFontMetricsF fm(p.font());
+        double top = 0;
+        for (const Bar &b : bars) top = qMax(top, b.value);
+        for (const Level &l : levels) top = qMax(top, l.value);
+        if (top <= 0) top = 1;
+
+        const QString topText = num(top);
+        const double left = fm.horizontalAdvance(topText) + 8;
+        const QRectF plot(left, fm.height() + 4, width() - left - 2,
+                          height() - fm.height() * (tickLines + 1) - 10);
+        const double slot = plot.width() / bars.size();
+        const double barWidth = qBound(1.0, slot * 0.7, 30.0);
+        auto y = [&](double v) { return plot.bottom() - v / top * plot.height(); };
+
+        // Scale: the highest value and 0
+        p.setPen(Theme::color(Role::Line));
+        p.drawLine(QPointF(plot.left(), plot.top()), QPointF(plot.right(), plot.top()));
+        p.drawLine(QPointF(plot.left(), plot.bottom()), QPointF(plot.right(), plot.bottom()));
+        p.setPen(Theme::color(Role::Ink3));
+        p.drawText(QRectF(0, plot.top() - fm.height() / 2, left - 6, fm.height()),
+                   Qt::AlignRight | Qt::AlignVCenter, topText);
+        p.drawText(QRectF(0, plot.bottom() - fm.height() / 2, left - 6, fm.height()),
+                   Qt::AlignRight | Qt::AlignVCenter, num(0, 0));
+
+        for (int i = 0; i < bars.size(); ++i) {
+            const double x = plot.left() + slot * i + (slot - barWidth) / 2;
+            const double h = bars[i].value / top * plot.height();
+            // A night with events still shows when its bar would round to nothing
+            p.fillRect(QRectF(x, plot.bottom() - qMax(h, bars[i].value > 0 ? 1.0 : 0.0), barWidth,
+                              qMax(h, bars[i].value > 0 ? 1.0 : 0.0)), Theme::color(bars[i].colour));
+            const QString v = num(bars[i].value);
+            if (showValues && fm.horizontalAdvance(v) < slot) {
+                p.setPen(Theme::color(Role::Ink2));
+                p.drawText(QRectF(plot.left() + slot * i, plot.bottom() - h - fm.height() - 1, slot,
+                                  fm.height()), Qt::AlignCenter, v);
+            }
+        }
+
+        p.setRenderHint(QPainter::Antialiasing);
+        p.setPen(QPen(Theme::color(Role::Ink), 2));
+        for (const Level &l : levels) {
+            p.drawLine(QPointF(plot.left() + slot * l.first, y(l.value)),
+                       QPointF(plot.left() + slot * (l.last + 1), y(l.value)));
+        }
+        if (marker >= 0) {
+            p.setPen(QPen(Theme::color(Role::Ink2), 1, Qt::DashLine));
+            const double x = plot.left() + slot * marker;
+            p.drawLine(QPointF(x, plot.top()), QPointF(x, plot.bottom() + 4));
+        }
+
+        p.setPen(Theme::color(Role::Ink2));
+        QVector<QRectF> used;
+        for (const auto &tick : ticks) {
+            double w = 0;
+            const QStringList lines = tick.second.split('\n');
+            for (const QString &line : lines) w = qMax(w, fm.horizontalAdvance(line));
+            // Under the bar, or under the marker line when the tick is the marker's
+            const double centre = plot.left() + slot * (tick.first == marker ? tick.first
+                                                                             : tick.first + 0.5);
+            const QRectF r(qBound(0.0, centre - w / 2, width() - w), plot.bottom() + 6, w,
+                           fm.height() * tickLines);
+            bool free = true;
+            for (const QRectF &u : used) free = free && !u.adjusted(-8, 0, 8, 0).intersects(r);
+            if (!free) continue;
+            used.append(r);
+            p.drawText(r, Qt::AlignHCenter | Qt::AlignTop, tick.second);
+        }
+    }
+};
+
+//! \brief A swatch and its meaning, for a chart's legend
+void addLegend(QHBoxLayout *row, Role colour, const QString &text, QWidget *parent)
+{
+    row->addWidget(makeSwatch(colour, parent));
+    row->addWidget(makeLabel(text, Theme::font(0.95), Role::Ink2, parent));
+    row->addSpacing(10);
+}
+
+/*! \brief The latest settings change: each night's AHI on both sides of it, and whether the
+           difference between the two periods is more than their night-to-night variation.
+
+    Only the latest change is judged. Earlier ones are on the Statistics page; a verdict on
+    every row of a long history would be wrong somewhere by chance alone. */
+QWidget *lastChangeCard(const QVector<Insights::SettingsNight> &all,
+                        const QMap<QString, Machine *> &devices, const QString &ahiText)
 {
     QVBoxLayout *col;
-    Panel *c = card(InsightsPage::tr("Settings changes"), &col);
-    col->addWidget(body(InsightsPage::tr("Each row is a period with the same settings, newest first. "
-                                         "Its %1 is compared with the row below, allowing for normal "
-                                         "night-to-night variation. Earlier periods of fewer than %2 "
-                                         "nights are left out.")
-                        .arg(ahiText).arg(Insights::kRxMinNights), c, Role::Ink2));
-
-    auto *table = new QWidget(c);
-    auto *g = new QGridLayout(table);
-    g->setContentsMargins(0, 6, 0, 0);
-    g->setHorizontalSpacing(18);
-    g->setVerticalSpacing(4);
-    const QStringList heads = { InsightsPage::tr("Period"), InsightsPage::tr("Nights"),
-                                InsightsPage::tr("Mode"), InsightsPage::tr("Pressure"),
-                                InsightsPage::tr("Relief"), ahiText };
-    for (int i = 0; i < heads.size(); ++i) {
-        g->addWidget(makeLabel(heads[i], Theme::font(0.95, QFont::DemiBold), Role::Ink2, table), 0, i);
+    Panel *c = card(InsightsPage::tr("Since the latest settings change"), &col);
+    const Insights::LatestChange lc = Insights::latestSettingsChange(all, kRangeDays);
+    const QString device = deviceName(devices.value(all.last().device));
+    if (!lc.changed) {
+        col->addWidget(body(lc.otherDevices
+            ? InsightsPage::tr("The settings have not changed on the %1. Nights on other devices "
+                               "are not compared with it, since devices may score events "
+                               "differently.").arg(device)
+            : InsightsPage::tr("The settings have not changed in the data OSCAR holds."),
+            c, Role::Ink2));
+        return c;
     }
 
-    int r = 1;
-    for (int i = periods.size() - 1; i >= 0; --i) {
-        const Period &p = periods[i];
-        // A period too short to compare has nothing to report, so it gets no row. The newest
-        // one stays: it is the change the user just made, and it is still filling up.
-        if (p.nights.size() < Insights::kRxMinNights && i < periods.size() - 1) continue;
-        // The row below this one: the nearest earlier period that is long enough
-        int j = i - 1;
-        while (j >= 0 && periods[j].nights.size() < Insights::kRxMinNights) --j;
-        const Period *before = j >= 0 ? &periods[j] : nullptr;
-
-        auto *line = new QFrame(table);
-        line->setFixedHeight(1);
-        line->setStyleSheet(QString("background: %1;").arg(Theme::css(Role::Line)));
-        g->addWidget(line, r++, 0, 1, heads.size());
-
-        g->addWidget(bold(date(p.rx.start) + " – " + date(p.rx.end), table), r, 0);
-        g->addWidget(body(QString::number(p.nights.size()), table, Role::Ink, false), r, 1);
-        const QStringList now = { p.rx.mode, p.rx.pressure, p.rx.relief };
-        const QStringList then = before ? QStringList{ before->rx.mode, before->rx.pressure,
-                                                       before->rx.relief } : now;
-        for (int s = 0; s < now.size(); ++s) {
-            QLabel *l = now[s] != then[s]
-                        ? makeChip(now[s], Role::AccentInk, Role::AccentSoft, table)
-                        : body(now[s], table, Role::Ink, false);
-            if (now[s] != then[s]) l->setToolTip(InsightsPage::tr("Different from the row below"));
-            g->addWidget(l, r, 2 + s, Qt::AlignLeft | Qt::AlignVCenter);
-        }
-        g->addWidget(bold(num(p.ahi, 2), table), r, 5);
-        ++r;
-
-        // The verdict, then the numbers behind it
-        QString tag, text, detail;
-        Role fg = Role::Ink3, bg = Role::Surface2;
-        if (!before) {
-            text = InsightsPage::tr("First period: nothing to compare with.");
-        } else if (!sameDevice(before->rx.machine, p.rx.machine)) {
-            // Devices score events differently, so their AHIs aren't compared
-            tag = InsightsPage::tr("Device changed");
-            fg = Role::AccentInk; bg = Role::AccentSoft;
-            text = InsightsPage::tr("New device: %1. Not compared with the previous device, which "
-                                    "may score events differently.").arg(deviceName(p.rx.machine));
-        } else if (p.nights.size() < Insights::kRxMinNights) {
-            tag = InsightsPage::tr("Too few nights");
-            fg = Role::Warn; bg = Role::WarnSoft;
-            text = InsightsPage::tr("This period has %1. A comparison needs at least %2.")
-                   .arg(nights(p.nights.size())).arg(Insights::kRxMinNights);
-        } else {
-            const Insights::RxComparison cmp = Insights::compareRxPeriods(before->nights, p.nights);
-            const QString from = num(before->ahi, 2), to = num(p.ahi, 2);
-            switch (cmp.label) {
-            case Insights::ChangeLabel::NoComparison:
-                break;
-            case Insights::ChangeLabel::Lower:
-                tag = InsightsPage::tr("Lower");
-                fg = Role::Good; bg = Role::GoodSoft;
-                text = InsightsPage::tr("%1 fell from %2 to %3, more than normal night-to-night variation.")
-                       .arg(ahiText, from, to);
-                break;
-            case Insights::ChangeLabel::Higher:
-                tag = InsightsPage::tr("Higher");
-                fg = Role::Bad; bg = Role::BadSoft;
-                text = InsightsPage::tr("%1 rose from %2 to %3, more than normal night-to-night variation.")
-                       .arg(ahiText, from, to);
-                break;
-            case Insights::ChangeLabel::Within:
-                fg = Role::Neutral; bg = Role::NeutralSoft;
-                if (cmp.ciLow > 0 || cmp.ciHigh < 0) {
-                    // Real, but smaller than the minimum change worth reporting
-                    tag = InsightsPage::tr("Small change");
-                    text = InsightsPage::tr("%1 %2 then %3: a change of less than %4 events/h.")
-                           .arg(ahiText, from, to, num(Insights::kMinAhiChange));
-                } else {
-                    tag = InsightsPage::tr("No real change");
-                    text = InsightsPage::tr("%1 %2 then %3: within normal night-to-night variation.")
-                           .arg(ahiText, from, to);
-                }
-                break;
-            }
-            if (cmp.valid) {
-                detail = InsightsPage::tr("Change %1 events/h; 95% range %2 to %3")
-                         .arg(signedNum(cmp.ahiAfter - cmp.ahiBefore), signedNum(cmp.ciLow),
-                              signedNum(cmp.ciHigh));
-            }
-        }
-        auto *v = new QWidget(table);
-        auto *vr = new QHBoxLayout(v);
-        vr->setContentsMargins(0, 0, 0, 6);
-        vr->setSpacing(8);
-        if (!tag.isEmpty()) vr->addWidget(makeChip(tag, fg, bg, v), 0, Qt::AlignTop);
-        auto *texts = new QVBoxLayout();
-        texts->setSpacing(1);
-        texts->addWidget(body(text, v, tag.isEmpty() ? Role::Ink3 : Role::Ink));
-        if (!detail.isEmpty()) {
-            QLabel *d = makeLabel(detail, Theme::font(0.95), Role::Ink3, v, true);
-            d->setToolTip(InsightsPage::tr("The range comes from redrawing the nights of both periods "
-                                           "1,000 times. If it includes 0, the change is within normal "
-                                           "variation."));
-            texts->addWidget(d);
-        }
-        vr->addLayout(texts, 1);
-        g->addWidget(v, r++, 0, 1, heads.size());
+    // What changed
+    auto *what = new QHBoxLayout();
+    what->setSpacing(8);
+    what->addWidget(bold(InsightsPage::tr("Changed on %1").arg(date(lc.after.first().date)), c));
+    const QStringList names = { InsightsPage::tr("Mode"), InsightsPage::tr("Pressure"),
+                                InsightsPage::tr("Relief") };
+    const QStringList &is = lc.after.first().settings, &was = lc.settingsBefore;
+    for (int i = 0; i < is.size(); ++i) {
+        if (is[i] == was[i]) continue;
+        //: A setting's name, its old value and its new value, e.g. "Pressure: 7-12 → 8-14"
+        what->addWidget(makeChip(InsightsPage::tr("%1: %2 → %3").arg(names[i], was[i], is[i]),
+                                 Role::AccentInk, Role::AccentSoft, c));
     }
-    g->setColumnStretch(0, 1);
-    col->addWidget(table);
+    what->addStretch(1);
+    col->addLayout(what);
+
+    QVector<Insights::NightCount> before, after;
+    for (const Insights::SettingsNight &n : lc.before) before.append(n.count);
+    for (const Insights::SettingsNight &n : lc.after) after.append(n.count);
+    const Insights::RxComparison cmp = Insights::compareRxPeriods(before, after);
+
+    auto *chart = new BarChart(c);
+    for (const Insights::NightCount &n : before) chart->bars.append({n.events / n.hours, Role::Ink3});
+    for (const Insights::NightCount &n : after) chart->bars.append({n.events / n.hours, Role::AccentInk});
+    chart->marker = before.size();
+    chart->ticks = { { before.size(), date(lc.after.first().date) },
+                     { 0, date(lc.before.first().date) },
+                     { before.size() + after.size() - 1, date(lc.after.last().date) } };
+    if (cmp.valid) {
+        chart->levels = { { 0, int(before.size()) - 1, cmp.ahiBefore },
+                          { int(before.size()), int(before.size() + after.size()) - 1, cmp.ahiAfter } };
+    }
+    col->addWidget(chart);
+
+    auto *legend = new QHBoxLayout();
+    legend->setSpacing(6);
+    addLegend(legend, Role::Ink3, InsightsPage::tr("%1 of a night before the change").arg(ahiText), c);
+    addLegend(legend, Role::AccentInk, InsightsPage::tr("after it"), c);
+    if (cmp.valid) {
+        addLegend(legend, Role::Ink, InsightsPage::tr("%1 of all the nights on that side").arg(ahiText), c);
+    }
+    legend->addStretch(1);
+    col->addLayout(legend);
+
+    // The result, then the numbers behind it
+    QString tag, text, detail;
+    Role fg = Role::Warn, bg = Role::WarnSoft;
+    const QString from = num(cmp.ahiBefore, 2), to = num(cmp.ahiAfter, 2);
+    if (after.size() < Insights::kRxMinNights) {
+        tag = InsightsPage::tr("Too early");
+        text = InsightsPage::tr("%1 since the change. A comparison needs at least %2.")
+               .arg(nights(after.size())).arg(Insights::kRxMinNights);
+    } else if (!cmp.valid) {
+        tag = InsightsPage::tr("No comparison");
+        text = InsightsPage::tr("The settings before the change were used for only %1. A comparison "
+                                "needs at least %2.").arg(nights(before.size())).arg(Insights::kRxMinNights);
+    } else {
+        switch (cmp.label) {
+        case Insights::ChangeLabel::NoComparison:
+            break;
+        case Insights::ChangeLabel::Lower:
+            tag = InsightsPage::tr("Lower");
+            fg = Role::Good; bg = Role::GoodSoft;
+            text = InsightsPage::tr("%1 was lower after the change: %2 before, %3 after. The difference "
+                                    "is more than the nights vary among themselves.").arg(ahiText, from, to);
+            break;
+        case Insights::ChangeLabel::Higher:
+            tag = InsightsPage::tr("Higher");
+            fg = Role::Bad; bg = Role::BadSoft;
+            text = InsightsPage::tr("%1 was higher after the change: %2 before, %3 after. The difference "
+                                    "is more than the nights vary among themselves.").arg(ahiText, from, to);
+            break;
+        case Insights::ChangeLabel::Within:
+            tag = InsightsPage::tr("Little or no change");
+            fg = Role::Neutral; bg = Role::NeutralSoft;
+            text = InsightsPage::tr("%1 was %2 before and %3 after: a difference of less than %4 "
+                                    "events/h either way.")
+                   .arg(ahiText, from, to, num(Insights::kMinAhiChange));
+            break;
+        case Insights::ChangeLabel::Unclear:
+            tag = InsightsPage::tr("Can't say yet");
+            text = InsightsPage::tr("%1 was %2 before and %3 after, but the nights vary too much to "
+                                    "say whether that is a real difference.").arg(ahiText, from, to);
+            if (after.size() < kRangeDays && after.size() < before.size()) {
+                text += " " + InsightsPage::tr("More nights on these settings may settle it.");
+            }
+            break;
+        }
+        detail = InsightsPage::tr("Difference %1 events/h, likely between %2 and %3 (95% range). "
+                                  "%4 before, %5 after.")
+                 .arg(signedNum(cmp.ahiAfter - cmp.ahiBefore), signedNum(cmp.ciLow),
+                      signedNum(cmp.ciHigh), nights(before.size()), nights(after.size()));
+    }
+    auto *result = new QHBoxLayout();
+    result->setSpacing(8);
+    result->addWidget(makeChip(tag, fg, bg, c), 0, Qt::AlignTop);
+    auto *texts = new QVBoxLayout();
+    texts->setSpacing(1);
+    texts->addWidget(body(text, c));
+    if (!detail.isEmpty()) {
+        QLabel *d = makeLabel(detail, Theme::font(0.95), Role::Ink3, c, true);
+        d->setToolTip(InsightsPage::tr("The range allows for how much the nights on each side differ "
+                                       "from each other. If it includes 0, the difference could be "
+                                       "normal variation."));
+        texts->addWidget(d);
+    }
+    result->addLayout(texts, 1);
+    col->addLayout(result);
+    // After the first kRangeDays nights the newest ones are left out; say which nights are used
+    if (lc.after.last().date < all.last().date) {
+        col->addWidget(body(InsightsPage::tr("Only the first %1 after the change are used, up to %2, "
+                                            "so that both sides are close to the change.")
+                                .arg(nights(lc.after.size())).arg(date(lc.after.last().date)),
+                            c, Role::Ink2));
+    }
+    chart->setAccessibleName(InsightsPage::tr("%1 of each night before and after the change").arg(ahiText));
+    chart->setAccessibleDescription(text + " " + detail);
+
+    QString noteText = InsightsPage::tr("Up to %1 nights on each side of the change.").arg(kRangeDays);
+    if (lc.otherDevices) {
+        noteText += " " + InsightsPage::tr("Only nights on the %1 are used, since devices may score "
+                                           "events differently.").arg(device);
+    }
+    noteText += " " + InsightsPage::tr("Other things may have changed at the same time (mask, weight, "
+                                       "sleeping position, illness), so this shows what happened "
+                                       "after the change, not what caused it. Earlier changes are "
+                                       "listed in <a href='#'>Statistics</a>.");
+    QLabel *note = makeLabel(noteText, Theme::font(0.95), Role::Ink3, c, true);
+    note->setTextFormat(Qt::RichText);
+    QObject::connect(note, &QLabel::linkActivated, note, [] { mainwin->JumpStatistics(); });
+    col->addWidget(note);
     return c;
 }
 
@@ -314,39 +444,43 @@ QWidget *pressureCards(const QList<Day *> &days)
 
     // Loads each session's events: the slow part of the page
     const Insights::EventsAtPressure eap = Insights::eventsAtPressure(days);
-    const QList<int> top = Insights::topPressureBins(eap);
     Panel *b = card(InsightsPage::tr("Events by pressure"), &col);
-    col->addWidget(body(InsightsPage::tr("Obstructive apneas and hypopneas per hour, by the pressure "
-                                         "when each began (EPAP for automatic bilevel). The highest:"),
-                        b, Role::Ink2));
-    if (top.isEmpty()) {
+    col->addWidget(body(InsightsPage::tr("Obstructive apneas and hypopneas per hour at each pressure "
+                                         "(%1), by the pressure when each began (EPAP for automatic "
+                                         "bilevel). Under each pressure: the hours spent at it.")
+                        .arg(STR_UNIT_CMH2O), b, Role::Ink2));
+    auto *chart = new BarChart(b);
+    chart->showValues = true;
+    chart->tickLines = 2;
+    QStringList spoken;
+    bool few = false;
+    for (auto it = eap.bins.cbegin(); it != eap.bins.cend(); ++it) {
+        if (it->hours < Insights::kMinBinHours) continue;
+        const double rate = it->events / it->hours;
+        //: Under a bar: a pressure, and below it the hours spent at that pressure
+        chart->ticks.append({ int(chart->bars.size()), InsightsPage::tr("%1\n%2 h").arg(it.key())
+                                                        .arg(num(it->hours, 0)) });
+        // A rate from a handful of events can be far off, so its bar is drawn muted
+        if (it->events < kFewEvents) few = true;
+        chart->bars.append({ rate, it->events < kFewEvents ? Role::Ink3 : Role::AccentInk });
+        spoken << InsightsPage::tr("%1 %2: %3 events/h in %4 h").arg(it.key()).arg(STR_UNIT_CMH2O)
+                  .arg(num(rate), num(it->hours, 0));
+    }
+    if (chart->bars.isEmpty()) {
+        delete chart;
         col->addWidget(body(InsightsPage::tr("Not enough time at any one pressure yet."), b, Role::Ink3));
     } else {
-        auto *t = new QWidget(b);
-        auto *g = new QGridLayout(t);
-        g->setContentsMargins(0, 2, 0, 0);
-        g->setHorizontalSpacing(24);
-        g->setVerticalSpacing(3);
-        const QStringList h = { InsightsPage::tr("Pressure"), InsightsPage::tr("Time"),
-                                InsightsPage::tr("Events/h") };
-        for (int i = 0; i < h.size(); ++i) {
-            QLabel *l = makeLabel(h[i], Theme::font(0.95, QFont::DemiBold), Role::Ink2, t);
-            l->setAlignment(i ? Qt::AlignRight : Qt::AlignLeft);
-            g->addWidget(l, 0, i);
+        chart->setAccessibleName(InsightsPage::tr("Events per hour at each pressure"));
+        chart->setAccessibleDescription(spoken.join("; "));
+        col->addWidget(chart);
+        if (few) {
+            auto *legend = new QHBoxLayout();
+            legend->setSpacing(6);
+            addLegend(legend, Role::Ink3, InsightsPage::tr("Fewer than %1 events: too few to rely on")
+                                          .arg(kFewEvents), b);
+            legend->addStretch(1);
+            col->addLayout(legend);
         }
-        for (int r = 0; r < top.size(); ++r) {
-            const Insights::PressureBin &bin = eap.bins[top[r]];
-            const QStringList cells = { QString("%1 %2").arg(top[r]).arg(STR_UNIT_CMH2O),
-                                        InsightsPage::tr("%1 h").arg(num(bin.hours, 0)),
-                                        num(bin.events / bin.hours, 2) };
-            for (int i = 0; i < cells.size(); ++i) {
-                QLabel *l = body(cells[i], t, Role::Ink, false);
-                l->setAlignment(i ? Qt::AlignRight : Qt::AlignLeft);
-                g->addWidget(l, r + 1, i);
-            }
-        }
-        g->setColumnStretch(0, 1);
-        col->addWidget(t);
     }
     col->addWidget(makeLabel(InsightsPage::tr("Pressures used for less than %1 hours are left out.")
                              .arg(num(Insights::kMinBinHours)), Theme::font(0.95), Role::Ink3, b, true));
@@ -503,6 +637,12 @@ void InsightsPage::rebuild()
         column->addWidget(new Callout(Callout::Kind::Info, QString(),
             tr("Insights describes what happened. It doesn't tell you what to change: talk to your "
                "clinician before changing settings.")));
+        QMap<QString, Machine *> devices;
+        const QVector<Insights::SettingsNight> nights = settingsNights(&devices);
+        if (!nights.isEmpty()) {
+            column->addWidget(new SectionHeader(tr("Settings")));
+            column->addWidget(lastChangeCard(nights, devices, ahiText));
+        }
         if (QWidget *pressure = pressureCards(days)) {
             column->addWidget(new SectionHeader(tr("Pressure (automatic modes), last %1 days")
                                                 .arg(kRangeDays)));
@@ -510,12 +650,6 @@ void InsightsPage::rebuild()
         }
         column->addWidget(new SectionHeader(tr("Data and habits, last %1 days").arg(kRangeDays)));
         column->addWidget(cardRow(qualityCard(days, ahiText), usageCard(days)));
-        // Last: it covers the whole history and can be long
-        const QList<Period> periods = settingsPeriods();
-        if (!periods.isEmpty()) {
-            column->addWidget(new SectionHeader(tr("Settings, whole history")));
-            column->addWidget(settingsCard(periods, ahiText));
-        }
     }
     column->addStretch(1);
     setWidget(page);    // deletes the previous content
