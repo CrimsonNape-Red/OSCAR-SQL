@@ -59,7 +59,7 @@ class Daily : public QWidget
 
 friend class Journal;
 #ifdef UNITTEST_MODE
-friend class EventsTabTests;
+friend class EventsTreeTests;
 #endif
 public:
     /*! \fn Daily()
@@ -419,12 +419,16 @@ private:
         \param QDate date
         */
     void UpdateCalendarDay(QDate date);
-    /*! \fn UpdateEventsTree(QDate date)
-        \brief Populates the Events tree from the supplied Day object.
-        \param QTreeWidget * tree
-        \param Day *
+    /*! \brief Populates the Events tree from the supplied Day object.
+        \details One row per event type with its events, then the session start and end
+        times, then (with the "consolidate events" preference) a list of all events in time
+        order. Each row carries the time a click jumps to. Static, reading its preferences
+        from the current profile, so that tests/eventstreetests.cpp can call it without a
+        Daily page.
+        \param tree  tree to fill; cleared first
+        \param day   day to show, or null to leave the tree empty
         */
-    void UpdateEventsTree(QTreeWidget * tree,Day *day);
+    static void UpdateEventsTree(QTreeWidget * tree,Day *day);
 
     virtual bool eventFilter(QObject *object, QEvent *event);
 
@@ -492,8 +496,10 @@ private:
 
     gLineChart *leakchart;
 
-    const int eventTypeStart = QTreeWidgetItem::UserType+1;
-    const int eventTypeEnd   = QTreeWidgetItem::UserType+2;
+    //! Type of the Events tree's "Session Start Times" row; a click shows the time after it
+    static constexpr int eventTypeStart = QTreeWidgetItem::UserType+1;
+    //! Type of the Events tree's "Session End Times" row; a click shows the time before it
+    static constexpr int eventTypeEnd   = QTreeWidgetItem::UserType+2;
 
 #ifndef REMOVE_FITNESS
     double user_weight_kg;

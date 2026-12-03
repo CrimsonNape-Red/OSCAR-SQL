@@ -45,9 +45,8 @@
 #include "saveGraphLayoutSettings.h"
 
 /*! Trace of how Daily::UpdateEventsTree() built the Events tab. Off by default: it runs on
-    every Daily page load. tests/eventstabtests.cpp turns it on with
-    QLoggingCategory::setFilterRules("oscar.daily.eventstree.debug=true") because it checks
-    these lines. */
+    every Daily page load. Turn it on with
+    QLoggingCategory::setFilterRules("oscar.daily.eventstree.debug=true"). */
 Q_LOGGING_CATEGORY(lcEventsTree, "oscar.daily.eventstree", QtWarningMsg)
 #include "daily.h"
 #include "ui_daily.h"
@@ -1271,9 +1270,7 @@ void Daily::UpdateEventsTree(QTreeWidget *tree,Day *day)
     }
 
     // Add consolidated list
-    // Note: The test for consolidation is based on debugging output, so make
-    // sure changes here are reflected in tests/eventstabtests.cpp. In addition,
-    // mainwin is undefined during tests and access should be guarded elsewhere.
+    // Note: tests/eventstreetests.cpp checks the rows built here.
     qCDebug(lcEventsTree) << "Daily::UpdateEventsTree(): consolidate:" << p_profile->cpap->consolidateEvents();
     if (p_profile->cpap->consolidateEvents()) {
 
@@ -2487,7 +2484,7 @@ void Daily::Load(QDate date)
         m_detailsPanel->setPage(detailsPage(day, date, isBrick, oxi || posit));
     }
     
-#if defined(DEBUG_DAILY_HTML) || defined(UNITTEST_MODE)
+#ifdef DEBUG_DAILY_HTML
     QString name = GetAppData()+"/test.html";
     QFile file(name);
     if (file.open(QFile::WriteOnly)) {

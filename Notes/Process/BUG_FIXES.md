@@ -4,6 +4,35 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-12-03 - Unit tests: EventsTabTests replaced by EventsTreeTests (GitLab #332)
+
+**Files:** `oscar/tests/eventstreetests.cpp`, `oscar/tests/eventstreetests.h` (new),
+`oscar/tests/eventstabtests.cpp`, `oscar/tests/eventstabtests.h` (deleted), `oscar/daily.h`,
+`oscar/daily.cpp`, `oscar/oscar.pro`
+
+**Symptom:** The three `EventsTabTests` had been skipped since #332: they are the OSCAR 1.7 tests
+carried over unchanged and cannot pass on 2.0.
+
+**Root cause:** The tests needed a 1.7 file-format sample profile that is not in the repository,
+checked captured debug output instead of the tree, and built a whole `Daily` page with the
+application globals swapped out.
+
+**Fix:** #332 is closed as abandoned and the tests are deleted, not ported. `EventsTreeTests`
+covers the same code, `Daily::UpdateEventsTree()`, with nights built in memory and checks on the
+tree rows. The function became `static` for this (it used no page state), and its two row-type
+constants `static constexpr`.
+
+**Non-obvious:**
+- `testHtmlSummary` (values in the classic Details HTML) has no replacement. The dump of
+  `test.html` into the data folder in every test build is gone; `DEBUG_DAILY_HTML` still gives it.
+- The rows show local time, so the tests build their times from local clock times; the expected
+  texts are then the same in every time zone.
+- The session start and end rows list switched-off sessions too. The tests leave that unpinned.
+- Checked: each test fails when the behaviour it covers is broken on purpose (ten breaks in two
+  builds). Full suite on Windows, MSVC, Qt 6.12: 69 suites, 779 passed, 0 failed, 9 skipped.
+
+---
+
 ## 2026-12-01 - BMC G3X: a night whose waveform start cannot be read is imported anyway (GitLab #473)
 
 **Files:** `oscar/SleepLib/loader_plugins/bmcG3xDataParsing.cpp`,
