@@ -37,6 +37,7 @@ private slots:
     void testClassicOutlinesAreCrisp();
     void testDaySlot();
     void testDaySlotLineX();
+    void testDaySlotEdgeX();
     void testDaySlotAtTime();
 };
 DECLARE_TEST(OverviewBarsTests)

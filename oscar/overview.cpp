@@ -39,6 +39,8 @@
 #include "Graphs/gAHIChart.h"
 #include "Graphs/gUsageChart.h"
 #include "Graphs/gTTIAChart.h"
+#include "Graphs/gSettingsChangeLines.h"
+#include "statistics.h"
 #include "Graphs/summarylines.h"
 #include "uikit/theme.h"
 #include "overviewstats.h"
@@ -411,8 +413,41 @@ void Overview::CreateAllGraphs() {
     ZOMBIE->setTitleColor(schema::channel[Journal_ZombieMeter].defaultColor());
     #endif
 
+    addSettingsChangeLines();
     connectgSummaryCharts();
     loadDottedLines();
+}
+
+void Overview::addSettingsChangeLines()
+{
+    for (int i = 0; i < GraphView->size(); ++i) {
+        gGraph *graph = (*GraphView)[i];
+        // A clone already has the layer, copied from the graph it was made from
+        if (graph->isSnapshot()) continue;
+        graph->AddLayer(new gSettingsChangeLines(m_settingsChanges));
+    }
+}
+
+void Overview::refreshSettingsChanges()
+{
+    // Worked out whether or not the lines are turned on (the graph menu's Show settings
+    // changes), so that turning them on from any graph, a pop-out included, shows them at once
+    m_settingsChangesStale = false;
+    QVector<QDate> changes;
+    // As the Insights page: nothing to work out, and no progress bar, without CPAP data
+    if (p_profile && p_profile->LastDay(MT_CPAP).isValid()) {
+        // Only the periods' start dates are used. The periods themselves can name days that
+        // have since been purged (RXChanges.cache), so their Day pointers are left alone.
+        changes = SettingsChanges::changeDates(Statistics().settingsPeriods().keys());
+    }
+    *m_settingsChanges = changes;
+    GraphView->timedRedraw(0);
+}
+
+void Overview::showEvent(QShowEvent *event)
+{
+    if (m_settingsChangesStale) refreshSettingsChanges();
+    QWidget::showEvent(event);
 }
 
 void Overview::buildRangeStrip()
@@ -681,6 +716,10 @@ void Overview::RebuildGraphs(bool reset)
     GraphView->LoadSettings("Overview");
     settingsLoaded = true;
     if (m_statsRow) m_statsRow->refresh();      // preferences the figures depend on may have changed
+
+    // So may the grouping of the settings periods; worked out now only if the page is on screen
+    m_settingsChangesStale = true;
+    if (isVisible()) refreshSettingsChanges();
 }
 
 // Create an overview graph, adding it to the overview gGraphView object
@@ -828,6 +867,11 @@ void Overview::ReloadGraphs()
         m_statsRow->refresh();
     }
     if (m_dateAxis) m_dateAxis->setVisible(hasData);
+
+    // The settings-change lines follow the data; worked out now only if the page is on screen,
+    // otherwise when it is next shown (a reload also follows every journal edit)
+    m_settingsChangesStale = true;
+    if (isVisible()) refreshSettingsChanges();
 
     // A reload keeps the same range (it follows a journal edit or an import), so the details
     // popups stay open

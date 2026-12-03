@@ -322,6 +322,22 @@ void OverviewBarsTests::testDaySlotLineX()
     }
 }
 
+void OverviewBarsTests::testDaySlotEdgeX()
+{
+    // The line between two days, on a pixel centre
+    QCOMPARE(daySlotEdgeX(20, 100, 10, 1), 30.5);
+    QCOMPARE(daySlotEdgeX(20, 100, 10, 9), 110.5);
+    QCOMPARE(daySlotEdgeX(0, 100, 3, 1), 33.5);     // edge at 33.33
+    QCOMPARE(daySlotEdgeX(0, 100, 3, 2), 66.5);     // edge at 66.67
+    QCOMPARE(daySlotEdgeX(20, 100, 0, 3), 20.0);    // nothing to mark, as daySlotLineX()
+    // The edge lies between the day-cursor lines of the days on either side
+    for (int slot = 1; slot < 90; ++slot) {
+        const double e = daySlotEdgeX(80, 1380, 90, slot);
+        QVERIFY(daySlotLineX(80, 1380, 90, slot - 1) < e);
+        QVERIFY(e < daySlotLineX(80, 1380, 90, slot));
+    }
+}
+
 void OverviewBarsTests::testDaySlotAtTime()
 {
     // 90 days from a local midnight, across a plot 1380 pixels wide starting at x = 80

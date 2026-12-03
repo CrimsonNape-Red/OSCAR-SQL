@@ -50,6 +50,7 @@
 #endif
 #include "Graphs/gSummaryChart.h"
 #include "Graphs/gSessionTimesChart.h"
+#include "Graphs/gSettingsChangeLines.h"
 #include "Graphs/gYAxis.h"
 #include "Graphs/gFlagsLine.h"
 #include "SleepLib/profiles.h"
@@ -487,6 +488,19 @@ gGraphView::gGraphView(QWidget *parent, gGraphView *shared, QWidget *caller)
     reset_action = context_menu->addAction(tr("Reset Graph Heights"), this, SLOT(resetLayout()));
     reset_action->setToolTip(tr("Resets all graphs to a uniform height."));
 
+    m_settingsChangesAction = context_menu->addAction(tr("Show Settings Changes"));
+    m_settingsChangesAction->setCheckable(true);
+    m_settingsChangesAction->setToolTip(tr("Marks each change of device settings with a dashed line in the Overview graphs."));
+    connect(m_settingsChangesAction, &QAction::triggered, this, [](bool on) {
+        AppSetting->setShowSettingsChanges(on);
+        // One setting for every Overview graph, so each view of them is redrawn: the page and
+        // any pop-out, whichever of them the menu was opened in
+        const QWidgetList widgets = QApplication::allWidgets();
+        for (QWidget *widget : widgets) {
+            if (auto *view = qobject_cast<gGraphView *>(widget)) view->timedRedraw(0);
+        }
+    });
+
     context_menu->addSeparator();
     limits_menu = context_menu->addMenu(tr("Y-Axis"));
     plots_menu = context_menu->addMenu(tr("Plots"));
@@ -720,6 +734,7 @@ void gGraphView::arrangeCardMenu()
 
     context_menu->addAction(m_headDisplay = menuHeading(tr("Display")));
     context_menu->addAction(reset_action);
+    context_menu->addAction(m_settingsChangesAction);
     context_menu->addAction(pin_action);
     context_menu->addAction(popout_action);
     m_closeAction = context_menu->addAction(tr("Close"), this, SLOT(closePopout()));
@@ -781,8 +796,18 @@ void gGraphView::showGraphMenu(gGraph *g, const QPoint &globalPos)
     m_menuGraph = g;
     populateMenu(g);
 
+    // Show Settings Changes: only for a graph that can draw those lines, which is every graph
+    // of the Overview page and their clones and pop-outs, and none of the Daily page
+    bool hasChangeLines = false;
+    for (Layer *layer : g->m_layers) {
+        if (dynamic_cast<gSettingsChangeLines *>(layer)) { hasChangeLines = true; break; }
+    }
+    m_settingsChangesAction->setVisible(hasChangeLines);
+    m_settingsChangesAction->setChecked(AppSetting->showSettingsChanges());
+
     if (cardLook()) {
         arrangeCardMenu();
+        m_settingsChangesAction->setText(tr("Show settings changes"));
         // Colours from the theme, so the menu reads in light and dark mode
         context_menu->setStyleSheet(themedMenuSheet());
         const bool popout = isPopout();

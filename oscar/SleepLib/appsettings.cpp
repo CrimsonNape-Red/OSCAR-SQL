@@ -60,6 +60,7 @@ AppWideSetting::AppWideSetting(Preferences *pref) : PrefSettings(pref)
     m_lineThickness=initPref(STR_AS_LineThickness, 1.0).toFloat();
     m_gridLineOpacity=initPref(STR_AS_GridLineOpacity, 64).toInt();
     m_lineCursorMode = initPref(STR_AS_LineCursorMode, true).toBool();
+    m_showSettingsChanges = initPref(STR_AS_ShowSettingsChanges, true).toBool();
     initPref(STR_AS_RightSidebarVisible, false);
     initPref(STR_AS_RightSidebarPanel, 2);   // default to Records panel
     initPref(STR_AS_LeftSideBarEnable, -1);  // -1 = all bits set = all sections enabled

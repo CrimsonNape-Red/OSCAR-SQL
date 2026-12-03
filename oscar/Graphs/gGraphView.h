@@ -868,6 +868,10 @@ public:
 
     QAction * zoom100_action;
     QAction * reset_action;                 //!< "Reset Graph Heights"
+    /*! \brief "Show Settings Changes": ticked while the Overview graphs mark each change of
+        device settings with a dashed line (AppSetting->showSettingsChanges(), one setting for
+        all of them). Only in the menu of a graph that has those lines (gSettingsChangeLines). */
+    QAction * m_settingsChangesAction = nullptr;
 
     // Card look menu (built on first use by arrangeCardMenu)
     //! \brief Puts the menu's items in the card look's order, under its section headings (once)

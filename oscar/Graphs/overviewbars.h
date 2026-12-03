@@ -131,6 +131,11 @@ int daySlotAtTime(double plotLeft, double plotWidth, int days, qint64 minx, qint
     onto a pixel centre so that a one-pixel line stays sharp. Parameters as for daySlot(). */
 double daySlotLineX(double plotLeft, double plotWidth, int days, int slot);
 
+/*! \brief Where a vertical line between day \a slot - 1 and day \a slot is drawn: the left edge
+    of the slot, moved onto the centre of the pixel that holds it so that a one-pixel line stays
+    sharp. Parameters as for daySlot(). */
+double daySlotEdgeX(double plotLeft, double plotWidth, int days, int slot);
+
 /*! \brief Colour of the line that marks the day under the mouse in every graph when the line
     cursor is on: the green of the Daily page's line cursor */
 QColor dayCursorColour();

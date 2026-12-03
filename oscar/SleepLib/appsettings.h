@@ -77,6 +77,7 @@ const QString STR_AS_UseSystemTooltipColors = "UseSystemTooltipColors";
 const QString STR_AS_LineThickness = "LineThickness";
 const QString STR_AS_GridLineOpacity = "GridLineOpacity";
 const QString STR_AS_LineCursorMode = "LineCursorMode";
+const QString STR_AS_ShowSettingsChanges = "ShowSettingsChanges";
 const QString STR_AS_CalendarVisible = "CalendarVisible";
 const QString STR_AS_RightSidebarVisible = "RightSidebarVisible";
 const QString STR_AS_RightSidebarPanel = "RightSidebarPanel";
@@ -135,6 +136,7 @@ public:
 
   bool m_usePixmapCaching, m_antiAliasing, m_squareWavePlots,m_graphTooltips, m_lineCursorMode, m_animations, m_useFusionTheme, m_useSystemTooltipColors;
   bool m_showPerformance, m_showDebug;
+  bool m_showSettingsChanges;
   int m_tooltipTimeout, m_dailyGraphHeight, m_overviewGraphHeight, m_scrollDampening;
   int m_alternatingColorsCombo;
   bool m_multithreading, m_cacheSessions;
@@ -222,6 +224,8 @@ public:
   inline int gridLineOpacity() const { return m_gridLineOpacity; }
   //! \brief Whether to show line cursor
   inline bool lineCursorMode() const { return m_lineCursorMode; }
+  //! \brief Whether the Overview graphs mark each change of device settings with a dashed line
+  inline bool showSettingsChanges() const { return m_showSettingsChanges; }
   //! \brief Whether to show the right sidebar
   bool rightSidebarVisible() const { return getPref(STR_AS_RightSidebarVisible).toBool(); }
   //! \brief Index of the last-selected right sidebar panel (1=Bookmarks, 2=Records; 0 was the
@@ -322,6 +326,8 @@ public:
   void setGridLineOpacity(int v) { setPref(STR_AS_GridLineOpacity, m_gridLineOpacity=v); }
   //! \brief Sets whether to display Line Cursor
   void setLineCursorMode(bool b) { setPref(STR_AS_LineCursorMode, m_lineCursorMode=b); }
+  //! \brief Sets whether the Overview graphs mark each change of device settings (their graph menu)
+  void setShowSettingsChanges(bool b) { setPref(STR_AS_ShowSettingsChanges, m_showSettingsChanges=b); }
   //! \brief Sets whether to display the right sidebar
   void setRightSidebarVisible(bool b) { setPref(STR_AS_RightSidebarVisible, b); }
   //! \brief Saves the index of the active right sidebar panel

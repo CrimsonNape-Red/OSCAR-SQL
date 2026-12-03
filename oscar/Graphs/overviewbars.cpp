@@ -228,6 +228,12 @@ double daySlotLineX(double plotLeft, double plotWidth, int days, int slot)
     return std::floor(plotLeft + (2 * slot + 1) * plotWidth / (2.0 * days)) + 0.5;
 }
 
+double daySlotEdgeX(double plotLeft, double plotWidth, int days, int slot)
+{
+    if (days <= 0) return plotLeft;
+    return std::floor(plotLeft + slot * plotWidth / days) + 0.5;
+}
+
 QColor dayCursorColour()
 {
     return QColor(0, 255, 0);

@@ -413,6 +413,7 @@ SOURCES += \
     Graphs/gPressureChart.cpp \
     Graphs/gSegmentChart.cpp \
     Graphs/gSessionTimesChart.cpp \
+    Graphs/gSettingsChangeLines.cpp \
     Graphs/gSleepStageChart.cpp \
     Graphs/gspacer.cpp \
     Graphs/gStatsLine.cpp \
@@ -631,6 +632,7 @@ HEADERS  += \
     Graphs/gTTIAChart.h \
     Graphs/gUsageChart.h \
     Graphs/gSessionTimesChart.h \
+    Graphs/gSettingsChangeLines.h \
     Graphs/gSleepStageChart.h \
     Graphs/gPressureChart.h \
     Graphs/gOverviewGraph.h \
@@ -1062,6 +1064,7 @@ test {
         tests/sidebarstyletests.cpp \
         tests/buttontabstests.cpp \
         tests/overviewbarstests.cpp \
+        tests/settingschangelinestests.cpp \
         tests/graphcardtests.cpp \
         tests/tallcapturetests.cpp \
         tests/summarylinestests.cpp \
@@ -1135,6 +1138,7 @@ test {
         tests/sidebarstyletests.h \
         tests/buttontabstests.h \
         tests/overviewbarstests.h \
+        tests/settingschangelinestests.h \
         tests/graphcardtests.h \
         tests/tallcapturetests.h \
         tests/summarylinestests.h \
