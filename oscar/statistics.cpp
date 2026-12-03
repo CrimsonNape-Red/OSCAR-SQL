@@ -488,12 +488,10 @@ void Statistics::updateRXChanges()
                     rx1.machine = mach;
                     rx1.dates[date] = day;
 
-                    // Insert new entry into rx cache
-                    rxitems.insert(date, rx1);
+                    // rx1 is inserted after the split below: inserting it here would
+                    // overwrite rx itself when rx starts on this date (GitLab #447).
 
-                    // now zonk it so we can reuse the variable later
-
-                    // Now that's out of the way, we need to splitting the old rx into two,
+                    // Now we need to split the old rx into two,
                     // and recalculate everything before and after today
 
                     // Copy the old rx.dates, which contains the list of Day records
@@ -520,10 +518,16 @@ void Statistics::updateRXChanges()
                     // Now go through day list and recalculate according to split
                     for (di = datecopy.begin(); di != datecopy.end(); ++di) {
 
+                        // The cache can name dates that no longer have a CPAP day (sessions
+                        // purged or moved to another day since it was written): leave them out
+                        // rather than dereference the missing day (GitLab #447).
+                        Day * dy = p_profile->GetDay(di.key(), MT_CPAP);
+                        if (dy == nullptr)
+                            continue;
+
                         // Split everything before date
                         if (di.key() < date) {
-                            // Get the day record for this date
-                            Day * dy = rx.dates[di.key()] = p_profile->GetDay(di.key(), MT_CPAP);
+                            rx.dates[di.key()] = dy;
 
                             // Update AHI/RDI counts
                             tmp = dy->count(AllAhiChannels);
@@ -550,8 +554,7 @@ void Statistics::updateRXChanges()
 
                         // Split everything after date
                         if (di.key() > date) {
-                            // Get the day record for this date
-                            Day * dy = rx2.dates[di.key()] = p_profile->GetDay(di.key(), MT_CPAP);
+                            rx2.dates[di.key()] = dy;
 
                             // Update AHI/RDI counts
                             tmp = dy->count(AllAhiChannels);
@@ -589,8 +592,16 @@ void Statistics::updateRXChanges()
                     rx2.relief = rx.relief;
                     rx2.machine = rx.machine;
 
-                    // Insert the newly split rx record
-                    rxitems.insert(rx2.start, rx2);  // hmmm. this was previously set to the end date.. that was a silly plan.
+                    // A part left with no days (all its dates on one side of this one, or
+                    // gone from the profile) is dropped rather than kept as an empty record
+                    // with zero hours. ri is not used after this, as the loop ends below.
+                    if (rx.dates.isEmpty())
+                        rxitems.erase(ri);
+
+                    // Insert this day's record, then the part after it
+                    rxitems.insert(date, rx1);
+                    if (!rx2.dates.isEmpty())
+                        rxitems.insert(rx2.start, rx2);
                     fnd = true;
 
                     break;

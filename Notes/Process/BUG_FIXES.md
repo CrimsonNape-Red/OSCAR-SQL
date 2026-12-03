@@ -33,6 +33,37 @@ constants `static constexpr`.
 
 ---
 
+## 2026-12-02 - Statistics: a stale device-settings cache no longer crashes profile open (GitLab #447)
+
+**Files:** `oscar/statistics.cpp`
+
+**Symptom:** OSCAR 2.1.1 crashed every time it opened one profile, right after logging
+`Statistics::GenerateRXChanges: entered`. The profile had three PRS1 devices; a new one had just
+been imported, some of its nights inside the date range of an older device's cached settings
+period. A fresh profile with the new device alone opened fine.
+
+**Root cause (probable):** `Statistics::updateRXChanges()` splits a cached settings period when a
+night inside its range has other settings or another device. The split re-reads every cached date
+with `GetDay(date, MT_CPAP)` and dereferenced the result without a null check, though
+`RXChanges.cache` can name dates that no longer have a CPAP day (already handled in
+`insightspage.cpp`). The reporter's cache decoded cleanly and held no entry for the new device,
+so each crashing run died before the cache was saved, i.e. inside the update loop; the split is the
+only branch a fresh profile never takes.
+
+**Fix:** the split skips dates with no CPAP day. Two faults in the same block are fixed with it:
+the new night's record was inserted before the split, overwriting the old period when it started
+on that date; and a part left with no days was kept as an empty record with zero hours (0/0 AHI).
+Such parts are now dropped.
+
+**Non-obvious:**
+- Not reproduced: the reporter's database was not available. Verification is the reporter's
+  run of the fixed build. Deleting `RXChanges.cache` also works around it, since a rebuilt cache
+  never takes the split branch.
+- The `std::sort(..., rxAHILessThan)` at the end of `updateRXChanges()` is dead code (the sorted
+  list is discarded); left in place.
+
+---
+
 ## 2026-12-01 - BMC G3X: a night whose waveform start cannot be read is imported anyway (GitLab #473)
 
 **Files:** `oscar/SleepLib/loader_plugins/bmcG3xDataParsing.cpp`,
