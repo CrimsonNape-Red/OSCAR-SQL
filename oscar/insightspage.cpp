@@ -17,6 +17,7 @@
 #include <QLabel>
 #include <QLocale>
 #include <QPainter>
+#include <QTimer>
 #include <QVBoxLayout>
 
 #include "SleepLib/day.h"
@@ -44,6 +45,9 @@ const int kRangeDays = 90;
 // Events by pressure: a bar that stands for fewer events than this is drawn muted.
 // shortcut: a fixed count, not an interval per bar; replace if the bars get error ranges.
 const int kFewEvents = 10;
+
+// Nights to read with care: dates listed per reason before "Show all".
+const int kDatesShown = 6;
 
 QLabel *body(const QString &text, QWidget *parent, Role role = Role::Ink, bool wrap = true)
 {
@@ -490,38 +494,72 @@ QWidget *pressureCards(const QList<Day *> &days)
 
 QWidget *qualityCard(const QList<Day *> &days, const QString &ahiText)
 {
-    int leak = 0, shortNights = 0, fragmented = 0, summary = 0, any = 0;
-    for (Day *day : days) {
-        const Insights::QualityFlags f = Insights::qualityFlags(day);
-        leak += f.largeLeak;
-        shortNights += f.shortNight;
-        fragmented += f.fragmented;
-        summary += f.summaryOnly;
+    QList<QDate> leak, shortNights, fragmented, summary;
+    int any = 0;
+    for (auto it = days.crbegin(); it != days.crend(); ++it) {
+        const Insights::QualityFlags f = Insights::qualityFlags(*it);
+        const QDate d = (*it)->date();
+        if (f.largeLeak) leak << d;
+        if (f.shortNight) shortNights << d;
+        if (f.fragmented) fragmented << d;
+        if (f.summaryOnly) summary << d;
         any += f.any();
     }
 
     QVBoxLayout *col;
     Panel *c = card(InsightsPage::tr("Nights to read with care"), &col);
-    col->addWidget(body(InsightsPage::tr("%1 of %2 nights have a reason their %3 may be less reliable "
-                                         "than it looks.").arg(any).arg(days.size()).arg(ahiText),
-                        c, Role::Ink2));
+    QString intro = InsightsPage::tr("%1 of %2 nights have a reason their %3 may be less reliable "
+                                     "than it looks.").arg(any).arg(days.size()).arg(ahiText);
+    if (any > 0) intro += " " + InsightsPage::tr("Click a date to open that night in Daily.");
+    col->addWidget(body(intro, c, Role::Ink2));
     auto *t = new QWidget(c);
     auto *g = new QGridLayout(t);
     g->setContentsMargins(0, 2, 0, 0);
     g->setVerticalSpacing(3);
-    const QList<QPair<QString, int>> rows = {
+    const QList<QPair<QString, QList<QDate>>> rows = {
         { InsightsPage::tr("Large leak over %1% of the night").arg(num(Insights::kLargeLeakPct, 0)), leak },
         { InsightsPage::tr("Used less than %1 hours").arg(num(p_profile->cpap->complianceHours())),
           shortNights },
         { InsightsPage::tr("More than %1 sessions").arg(Insights::kMaxSessions), fragmented },
         { InsightsPage::tr("Summary data only"), summary },
     };
-    for (int r = 0; r < rows.size(); ++r) {
-        g->addWidget(body(rows[r].first, t, Role::Ink, false), r, 0);
-        QLabel *n = bold(nights(rows[r].second), t,
-                         rows[r].second ? Role::Ink : Role::Ink3);
+    int r = 0;
+    for (const auto &row : rows) {
+        const QList<QDate> &dates = row.second;
+        g->addWidget(body(row.first, t, Role::Ink, false), r, 0);
+        QLabel *n = bold(nights(dates.size()), t, dates.isEmpty() ? Role::Ink3 : Role::Ink);
         n->setAlignment(Qt::AlignRight);
-        g->addWidget(n, r, 1);
+        g->addWidget(n, r++, 1);
+        if (dates.isEmpty()) continue;
+
+        auto text = [dates](bool all) {
+            // Lines wrap only between links, never inside a date
+            auto unbroken = [](const QString &s) { return s.toHtmlEscaped().replace(' ', "&nbsp;"); };
+            QStringList links;
+            for (int i = 0; i < dates.size() && (all || i < kDatesShown); ++i) {
+                links << QString("<a href='daily=%1'>%2</a>").arg(dates[i].toString(Qt::ISODate),
+                                                                  unbroken(date(dates[i])));
+            }
+            QString s = links.join(", ");
+            if (dates.size() > kDatesShown) {
+                s += " " + (all ? "<a href='less'>" + unbroken(InsightsPage::tr("Show fewer")) + "</a>"
+                                : "<a href='more'>" + unbroken(InsightsPage::tr("Show all %1")
+                                                               .arg(dates.size())) + "</a>");
+            }
+            return s;
+        };
+        QLabel *list = makeLabel(text(false), Theme::font(0.95), Role::Ink3, t, true);
+        list->setTextFormat(Qt::RichText);
+        list->setTextInteractionFlags(Qt::LinksAccessibleByMouse | Qt::LinksAccessibleByKeyboard);
+        list->setContentsMargins(0, 0, 0, 5);
+        QObject::connect(list, &QLabel::linkActivated, list, [list, text](const QString &link) {
+            if (link == "more" || link == "less") {
+                list->setText(text(link == "more"));
+            } else {
+                QTimer::singleShot(0, mainwin, [link] { mainwin->sendStatsUrl(link); });
+            }
+        });
+        g->addWidget(list, r++, 0, 1, 2);
     }
     g->setColumnStretch(0, 1);
     col->addWidget(t);

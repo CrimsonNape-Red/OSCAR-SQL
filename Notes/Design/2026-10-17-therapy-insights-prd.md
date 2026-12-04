@@ -281,7 +281,8 @@ are suggestions; the data-driven test in §8.1 replaces most of them.
   Keep the thresholds as named constants that could become preferences.
 - **Gate:** each flag only where its channel exists.
 - **Surface:** Insights page, "Nights to read with care": nights with each flag over the
-  page's 90 days.
+  page's 90 days. Each reason lists its nights, newest first, as links that open the night in
+  Daily; at most 6 are shown until "Show all".
 - **Accept:** each flag fires on its synthetic case and stays silent on a clean night.
 - **Test:** `testQualityFlags*`.
 
