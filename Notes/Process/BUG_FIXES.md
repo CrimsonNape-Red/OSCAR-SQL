@@ -4,6 +4,39 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-12-05 - Daily and Overview: the green line cursor goes when the mouse leaves the graphs (GitLab #476)
+
+**Files:** `oscar/Graphs/gGraphView.cpp` (`leaveEvent()`, end of `paintView()`),
+`oscar/Graphs/gGraphView.h`, `oscar/Graphs/gLineChart.cpp`; comments in `gSummaryChart.cpp`,
+`gSummaryChart.h`, `overviewbars.h`
+
+**Symptom:** The green line stayed in the graphs when the mouse left them at the top or bottom,
+but went when it left towards a sidebar.
+
+**Root cause:** Nothing ever removed the line: the graphs draw it at the view's cursor time
+(`gGraphView::currentTime()`), which only `gGraph::mouseMoveEvent()` sets. Left and right of the
+plot that time is held at the first or last time shown, and the painters draw the line only
+strictly between the two, so it went there by accident. Same in 1.7.1.
+
+**Fix:** `leaveEvent()` clears the cursor time (`clearCurrentTime()`, time 0, which is in no
+plot), on both pages. This takes back the "or leaves" half of #426; the line still stays when the
+mouse stops.
+
+**Non-obvious:**
+- With no cursor time the view now sends `updateRange` instead of `updateCurrentTime(0)`, so the
+  page's status text shows the range, as with Line Cursor off. `updateCurrentTime(0)` makes the
+  pages show the view's empty text ("No Data Available"). By the code that is also what a page
+  was sent before the mouse had been over a graph; not looked at in the running application.
+- `gLineChart` leaves the cursor values out of the graph header while there is no cursor time;
+  at time 0 `Day::lookupValue()` gives 0.00 for every channel.
+- The line does not come back until the mouse moves: a context menu sends a leave event, and
+  closing it sends an enter event but no move.
+- Still stays: while the mouse is inside the view but on no graph (below the last one).
+- Checked: compiles on Windows, MSVC, Qt 6.12. Not checked: in the running application (the
+  mouse cannot be driven from here), macOS, Linux.
+
+---
+
 ## 2026-12-04 - Daily and Overview: the Graphs and Event Types lists stay open while rows are switched
 
 **Files:** `oscar/combostayopen.h` (new), `oscar/daily.cpp`, `oscar/overview.cpp`,

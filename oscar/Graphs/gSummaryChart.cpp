@@ -317,8 +317,9 @@ void gSummaryChart::paintDayCursor(QPainter &painter, gGraph &graph, const QRect
 {
     if (graph.printing() || !AppSetting->lineCursorMode()) return;
     // From the view's cursor time, not the mouse position: as on the Daily page the line then
-    // stays where it was put when the mouse stops or leaves (the mouse position is forgotten
-    // when the tooltip times out), and a clone, which keeps its own dates, marks the same day
+    // stays where it was put when the mouse stops (the mouse position is forgotten when the
+    // tooltip times out) and goes when the mouse leaves the view, and a clone, which keeps its
+    // own dates, marks the same day
     const int slot = OverviewBars::daySlotAtTime(plot.left(), plot.width(), days, graph.min_x, graph.max_x,
                                                  graph.currentTime());
     if (slot < 0) return;

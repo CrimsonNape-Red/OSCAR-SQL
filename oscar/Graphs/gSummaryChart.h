@@ -282,7 +282,8 @@ protected:
     void clearHover(gGraph &graph);
     /*! \brief The line cursor in a graph the mouse is not pointing at a day of: a green line
         through the day of the view's cursor time (gGraphView::currentTime()), so that one day
-        lines up down all the graphs. As on the Daily page it stays where the mouse last put it.
+        lines up down all the graphs. As on the Daily page it stays where the mouse last put it
+        until the mouse leaves the view.
         Drawn only when the line cursor is on and that day is in \a plot; never on paper. */
     void paintDayCursor(QPainter &painter, gGraph &graph, const QRectF &plot, int days);
     //! \brief No day of this graph is under the mouse: paintDayCursor(), then clearHover()

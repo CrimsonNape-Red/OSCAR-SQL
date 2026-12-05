@@ -1817,7 +1817,9 @@ bool gGraphView::paintView(QPainter &painter)
         painter.drawText(rec, Qt::AlignCenter, txt);
     }
 
-    if (AppSetting->lineCursorMode()) {
+    // The page's status text: the line cursor's time, or the range shown while there is no line
+    // cursor (it is switched off, or the mouse is not over the graphs)
+    if (AppSetting->lineCursorMode() && hasCurrentTime()) {
        emit updateCurrentTime(graphs_drawn ? m_currenttime : 0.0F);
     } else {
        emit updateRange(graphs_drawn ? m_minx : 0.0F, m_maxx);
@@ -1979,6 +1981,14 @@ void gGraphView::leaveEvent(QEvent * event)
     // shown by whatever widget the mouse moves to next.
     if (m_tooltip->visible()) {
         m_tooltip->cancel();
+        timedRedraw(0);
+    }
+
+    // The line cursor goes with the mouse, whichever side it leaves by. Before, it went only at
+    // the left and right, where the time held for a position outside the plot is not drawn, and
+    // stayed when the mouse left at the top or bottom (GitLab #476).
+    if (hasCurrentTime()) {
+        clearCurrentTime();
         timedRedraw(0);
     }
 
