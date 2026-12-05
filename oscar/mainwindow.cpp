@@ -2820,15 +2820,35 @@ void MainWindow::DelayedScreenshot()
 
     QString default_filename = "/screenshot-" + QDateTime::currentDateTime().toString("yyyyMMdd-hhmmss") + ".png";
 
+    // Where the screenshot goes is set in Preferences > General: the clipboard alone, a file
+    // the user names each time, or a file in the OSCAR Data folder or in a folder of the
+    // user's choice. A saved screenshot can be copied to the clipboard as well.
+    const ScreenshotSaveMode mode = AppSetting->screenshotSaveMode();
+    bool toClipboard = (mode == SSM_ClipboardOnly) || AppSetting->screenshotToClipboard();
+    bool askForFile = (mode == SSM_Ask);
+
     QString png_filepath;
-    if (AppSetting->dontAskWhenSavingScreenshots()) {
+    if (mode == SSM_DataFolder) {
         png_filepath = p_pref->Get("{home}/Screenshots");
         QDir dir(png_filepath);
         if (!dir.exists()) {
             dir.mkdir(png_filepath);
         }
         png_filepath += default_filename;
-    } else {
+    } else if (mode == SSM_CustomFolder) {
+        // The folder may be missing (a removable drive, say) or read-only, or none was ever
+        // picked. The user is then asked where to save, so the screenshot is not lost.
+        const QString folder = AppSetting->screenshotFolder();
+        if (!folder.isEmpty() && QDir().mkpath(folder) && QFileInfo(folder).isWritable()) {
+            png_filepath = QDir(folder).absolutePath() + default_filename;
+        } else {
+            if (!folder.isEmpty()) {
+                Notify(tr("The screenshot folder \"%1\" cannot be used. Choose where to save this screenshot.").arg(QDir::toNativeSeparators(folder)));
+            }
+            askForFile = true;
+        }
+    }
+    if (askForFile) {
         QString folder = profilePath(STR_PREF_LastScreenShotPath);  // Added to store the last screenshot path =- Crimson Nape 26/02/05
         if (folder.isEmpty() == true) {
             folder = QStandardPaths::writableLocation(QStandardPaths::PicturesLocation);
@@ -2838,22 +2858,44 @@ void MainWindow::DelayedScreenshot()
         if (png_filepath.isEmpty() == false && png_filepath.toLower().endsWith(".png") == false) {
             png_filepath += ".png";
         }
+        // Canceling the dialog cancels the screenshot, the copy to the clipboard included.
+        if (png_filepath.isEmpty()) {
+            toClipboard = false;
+        }
     }
 
-    // png_filepath will be empty if the user canceled the file selection above.
-    if (png_filepath.isEmpty() == false) {
+    if (toClipboard || png_filepath.isEmpty() == false) {
         // Saved as an 8-bit indexed PNG (PNG/8) with a palette picked for this image, which
         // is much smaller than a full-colour PNG - screenshots are mostly posted to forums.
         // OSCAR's screens are flat colours, lines and text, so 256 colours are enough (#390).
         const QImage indexed = quantizeToIndexed8(pixmap.toImage());
-        qDebug() << "Saving screenshot to" << png_filepath
-                 << "with" << indexed.colorCount() << "palette entries";
-        if (!indexed.save(png_filepath, "PNG")) {
-            Notify(tr("There was an error saving screenshot to file \"%1\"").arg(QDir::toNativeSeparators(png_filepath)));
+
+        if (toClipboard) {
+            // The clipboard gets the same picture as the file, in a format every program
+            // takes (not all of them accept a palette image).
+            QApplication::clipboard()->setImage(indexed.convertToFormat(QImage::Format_RGB32));
+            qDebug() << "Screenshot copied to the clipboard";
+        }
+
+        // png_filepath is empty when the screenshot goes to the clipboard only.
+        if (png_filepath.isEmpty()) {
+            Notify(tr("Screenshot copied to the clipboard"));
         } else {
-            Notify(tr("Screenshot saved to file \"%1\"").arg(QDir::toNativeSeparators(png_filepath)));
-            QFileInfo fileInfo(png_filepath);  // Added to store the last screenshot path =- Crimson Nape 26/02/05
-            saveProfilePath(STR_PREF_LastScreenShotPath,fileInfo.absolutePath());
+            qDebug() << "Saving screenshot to" << png_filepath
+                     << "with" << indexed.colorCount() << "palette entries";
+            if (!indexed.save(png_filepath, "PNG")) {
+                Notify(tr("There was an error saving screenshot to file \"%1\"").arg(QDir::toNativeSeparators(png_filepath)));
+            } else {
+                if (toClipboard) {
+                    Notify(tr("Screenshot saved to file \"%1\" and copied to the clipboard").arg(QDir::toNativeSeparators(png_filepath)));
+                } else {
+                    Notify(tr("Screenshot saved to file \"%1\"").arg(QDir::toNativeSeparators(png_filepath)));
+                }
+                if (askForFile) {
+                    QFileInfo fileInfo(png_filepath);  // Added to store the last screenshot path =- Crimson Nape 26/02/05
+                    saveProfilePath(STR_PREF_LastScreenShotPath,fileInfo.absolutePath());
+                }
+            }
         }
     }
 

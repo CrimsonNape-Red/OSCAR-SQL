@@ -75,7 +75,14 @@ AppWideSetting::AppWideSetting(Preferences *pref) : PrefSettings(pref)
     initPref(STR_US_RemoveCardReminder, true);
     initPref(STR_US_HasSDCardImport, false);
     initPref(STR_US_NotifyMessagBoxOption, false);
-    initPref(STR_US_DontAskWhenSavingScreenshots, false);
+    // The screenshot location used to be an on/off setting (OSCAR Data folder, or ask).
+    // The first run with the newer setting takes its value from the old one.
+    const bool screenshotsInDataFolder = initPref(STR_US_DontAskWhenSavingScreenshots, false).toBool();
+    if (initPref(STR_US_ScreenshotSaveMode, -1).toInt() < 0) {
+        setPref(STR_US_ScreenshotSaveMode, int(screenshotsInDataFolder ? SSM_DataFolder : SSM_Ask));
+    }
+    initPref(STR_US_ScreenshotFolder, QString());
+    initPref(STR_US_ScreenshotToClipboard, false);
     // ShowDatabaseMenu is stored in QSettings (not the DB) so it persists across database switches.
     m_profileName = initPref(STR_GEN_Profile, "").toString();
     initPref(STR_GEN_AutoOpenLastUsed, true);

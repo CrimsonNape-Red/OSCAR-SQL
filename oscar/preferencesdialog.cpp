@@ -17,6 +17,8 @@
 #include <QProcess>
 #include <QDesktopServices>
 #include <QFileDialog>
+#include <QStandardPaths>
+#include <QDir>
 #include <QGuiApplication>
 #include <QTextStream>
 #include <QCalendarWidget>
@@ -40,6 +42,7 @@
 #include <Graphs/gGraphView.h>
 #include <mainwindow.h>
 #include "ui_preferencesdialog.h"
+#include "translation.h"
 #include "SleepLib/machine_common.h"
 #include "SleepLib/common.h"
 
@@ -370,7 +373,38 @@ PreferencesDialog::PreferencesDialog(QWidget *parent, Profile *_profile) :
     ui->enableMultithreading->setVisible(false);
     ui->removeCardNotificationCheckbox->setChecked(AppSetting->removeCardReminder());
     ui->notifyMessageBoxCheckbox->setChecked(AppSetting->notifyMessagBoxOption());
-    ui->dontAskWhenSavingScreenshotsCheckbox->setChecked(AppSetting->dontAskWhenSavingScreenshots());
+    // Screenshot location. The combo box rows are in ScreenshotSaveMode order.
+    ui->screenshotSaveMode->setCurrentIndex(int(AppSetting->screenshotSaveMode()));
+    ui->screenshotFolder->setText(QDir::toNativeSeparators(AppSetting->screenshotFolder()));
+    ui->screenshotToClipboard->setChecked(AppSetting->screenshotToClipboard());
+#ifdef Q_OS_LINUX
+    // On Linux the clipboard's contents belong to the program that copied them: without a
+    // clipboard manager (most desktops run one) they are gone once OSCAR closes.
+    const QString clipboardNote = "\n" + tr("On Linux, paste the screenshot before closing OSCAR: on some desktops the clipboard is emptied when OSCAR closes.");
+    ui->screenshotSaveMode->setToolTip(ui->screenshotSaveMode->toolTip() + clipboardNote);
+    ui->screenshotToClipboard->setToolTip(ui->screenshotToClipboard->toolTip() + clipboardNote);
+#endif
+    const auto screenshotModeChanged = [this](int mode) {
+        const bool custom = (mode == SSM_CustomFolder);
+        ui->screenshotFolderLabel->setEnabled(custom);
+        ui->screenshotFolder->setEnabled(custom);
+        ui->screenshotFolderBrowse->setEnabled(custom);
+        // "Clipboard only" copies to the clipboard by definition
+        ui->screenshotToClipboard->setEnabled(mode != SSM_ClipboardOnly);
+    };
+    connect(ui->screenshotSaveMode, QOverload<int>::of(&QComboBox::currentIndexChanged), this, screenshotModeChanged);
+    screenshotModeChanged(ui->screenshotSaveMode->currentIndex());
+    connect(ui->screenshotFolderBrowse, &QPushButton::clicked, this, [this]() {
+        QString start = QDir::fromNativeSeparators(ui->screenshotFolder->text().trimmed());
+        if (start.isEmpty() || !QDir(start).exists()) {
+            start = QStandardPaths::writableLocation(QStandardPaths::PicturesLocation);
+        }
+        const QString folder = QFileDialog::getExistingDirectory(this, tr("Choose the folder for screenshots"),
+                                                                 start, QFileDialog::ShowDirsOnly | nativeDialogOption());
+        if (!folder.isEmpty()) {
+            ui->screenshotFolder->setText(QDir::toNativeSeparators(folder));
+        }
+    });
     ui->showDatabaseMenuCheckbox->setChecked(AppSetting->showDatabaseMenu());
     ui->showInsights->setChecked(AppSetting->showInsights());
     ui->cacheSessionData->setChecked(AppSetting->cacheSessions());
@@ -1140,7 +1174,9 @@ bool PreferencesDialog::Save()
     AppSetting->setMultithreading(ui->enableMultithreading->isChecked());
     AppSetting->setRemoveCardReminder(ui->removeCardNotificationCheckbox->isChecked());
     AppSetting->setNotifyMessagBoxOption(ui->notifyMessageBoxCheckbox->isChecked());
-    AppSetting->setDontAskWhenSavingScreenshots(ui->dontAskWhenSavingScreenshotsCheckbox->isChecked());
+    AppSetting->setScreenshotSaveMode(ScreenshotSaveMode(ui->screenshotSaveMode->currentIndex()));
+    AppSetting->setScreenshotFolder(QDir::fromNativeSeparators(ui->screenshotFolder->text().trimmed()));
+    AppSetting->setScreenshotToClipboard(ui->screenshotToClipboard->isChecked());
     AppSetting->setShowDatabaseMenu(ui->showDatabaseMenuCheckbox->isChecked());
     // MainWindow shows or hides the Insights tab, tile and menu entry when this changes.
     AppSetting->setShowInsights(ui->showInsights->isChecked());

@@ -98,6 +98,17 @@ const QString STR_US_RemoveCardReminder = "RemoveCardReminder";
 const QString STR_US_HasSDCardImport = "HasSDCardImport";
 const QString STR_US_NotifyMessagBoxOption = "NotifyMessagBoxOption";
 const QString STR_US_DontAskWhenSavingScreenshots = "DontAskWhenSavingScreenshots";
+const QString STR_US_ScreenshotSaveMode = "ScreenshotSaveMode";
+const QString STR_US_ScreenshotFolder = "ScreenshotFolder";
+const QString STR_US_ScreenshotToClipboard = "ScreenshotToClipboard";
+
+//! \brief Where a screenshot goes. The values are stored in the preferences, so they must not change.
+enum ScreenshotSaveMode {
+    SSM_ClipboardOnly = 0,  //!< Copied to the clipboard, no file written
+    SSM_Ask = 1,            //!< A save dialog is shown each time
+    SSM_DataFolder = 2,     //!< Saved in the Screenshots folder of the OSCAR Data folder
+    SSM_CustomFolder = 3    //!< Saved in the folder the user picked (screenshotFolder())
+};
 const QString STR_US_ShowPersonalData = "ShowPersonalData";
 const QString STR_IS_CacheSessions = "MemoryHog";
 
@@ -255,6 +266,15 @@ public:
   bool hasSDCardImport() const { return getPref(STR_US_HasSDCardImport).toBool(); }
   bool notifyMessagBoxOption() const { return getPref(STR_US_NotifyMessagBoxOption).toBool(); }
   bool dontAskWhenSavingScreenshots() const { return getPref(STR_US_DontAskWhenSavingScreenshots).toBool(); }
+  //! \brief Where screenshots go, see ScreenshotSaveMode
+  ScreenshotSaveMode screenshotSaveMode() const {
+      int mode = getPref(STR_US_ScreenshotSaveMode).toInt();
+      return (mode < SSM_ClipboardOnly || mode > SSM_CustomFolder) ? SSM_Ask : ScreenshotSaveMode(mode);
+  }
+  //! \brief The folder screenshots are saved in when the mode is SSM_CustomFolder
+  QString screenshotFolder() const { return getPref(STR_US_ScreenshotFolder).toString(); }
+  //! \brief Whether a saved screenshot is copied to the clipboard as well
+  bool screenshotToClipboard() const { return getPref(STR_US_ScreenshotToClipboard).toBool(); }
   bool autoOpenLastUsed() const { return getPref(STR_GEN_AutoOpenLastUsed).toBool(); }
   //! \brief Whether to show the Database submenu. Stored in QSettings so it survives DB switches.
   bool showDatabaseMenu() const { QSettings s; return s.value("ShowDatabaseMenu", false).toBool(); }
@@ -341,6 +361,14 @@ public:
   void setHasSDCardImport(bool b) { setPref(STR_US_HasSDCardImport, b); }
   void setNotifyMessagBoxOption(bool b) { setPref(STR_US_NotifyMessagBoxOption, b); }
   void setDontAskWhenSavingScreenshots(bool b) { setPref(STR_US_DontAskWhenSavingScreenshots, b); }
+  //! \brief Sets where screenshots go. The older on/off setting is kept in step, for
+  //! earlier versions of OSCAR that open the same data folder.
+  void setScreenshotSaveMode(ScreenshotSaveMode mode) {
+      setPref(STR_US_ScreenshotSaveMode, int(mode));
+      setPref(STR_US_DontAskWhenSavingScreenshots, mode == SSM_DataFolder);
+  }
+  void setScreenshotFolder(const QString &folder) { setPref(STR_US_ScreenshotFolder, folder); }
+  void setScreenshotToClipboard(bool b) { setPref(STR_US_ScreenshotToClipboard, b); }
   void setShowPersonalData(bool b) { setPref(STR_US_ShowPersonalData, b); }
   //! \brief Sets whether to show the Database submenu. Stored in QSettings so it survives DB switches.
   void setShowDatabaseMenu(bool b) { QSettings s; s.setValue("ShowDatabaseMenu", b); }
