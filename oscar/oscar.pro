@@ -571,6 +571,7 @@ HEADERS  += \
     dailySearchTab.h \
     daily.h \
     combocheckdelegate.h \
+    combostayopen.h \
     saveGraphLayoutSettings.h \
     overview.h \
     common_gui.h \
@@ -1063,6 +1064,7 @@ test {
         tests/statisticsstyletests.cpp \
         tests/sidebarstyletests.cpp \
         tests/buttontabstests.cpp \
+        tests/combostayopentests.cpp \
         tests/overviewbarstests.cpp \
         tests/settingschangelinestests.cpp \
         tests/graphcardtests.cpp \
@@ -1137,6 +1139,7 @@ test {
         tests/statisticsstyletests.h \
         tests/sidebarstyletests.h \
         tests/buttontabstests.h \
+        tests/combostayopentests.h \
         tests/overviewbarstests.h \
         tests/settingschangelinestests.h \
         tests/graphcardtests.h \

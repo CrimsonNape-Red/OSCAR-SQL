@@ -4,6 +4,40 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-12-04 - Daily and Overview: the Graphs and Event Types lists stay open while rows are switched
+
+**Files:** `oscar/combostayopen.h` (new), `oscar/daily.cpp`, `oscar/overview.cpp`,
+`oscar/tests/combostayopentests.cpp`, `oscar/tests/combostayopentests.h` (new), `oscar/oscar.pro`
+
+**Symptom:** Switching a graph or an event type on or off made the pull-down close and open
+again, every time.
+
+**Root cause:** The pull-downs are `QComboBox`es used as lists of switches. `QComboBox` closes its
+popup when a row is chosen, and the `activated` handlers called `showPopup()` to bring it back.
+The page redraw had nothing to do with it.
+
+**Fix:** `ComboStayOpenFilter`, an event filter on the popup list, reports a click (or Enter,
+Return, Space) on a check row as `activated(row)` and keeps the event from `QComboBox`, so the
+popup is never closed. The handlers are unchanged apart from calling `showPopup()` only when the
+list is not already open.
+
+**Non-obvious:**
+- The filter must be installed after `QComboBox`'s own popup filter (the one installed last sees
+  an event first). `QComboBox::view()` has installed that one; a later `setView()` drops ours.
+- The guarded `showPopup()` stays because the mouse wheel and the arrow keys on the *closed* combo
+  box also reach `activated` and switch a row; opening the list shows which, as before.
+- The caption row (no check state) is left to `QComboBox` and still closes the list. F4 and
+  Alt+Down now close without switching the highlighted row.
+- A release that has no press on the same row does nothing, so the press that opens the list
+  cannot switch a row that appears under the pointer.
+- `QTest::mouseDClick()` on a widget sends only the double-click event, not the presses and
+  releases around it.
+- Checked: unit tests on Windows, MSVC, Qt 6.12 (71 suites, 795 passed, 0 failed, 9 skipped); the
+  click and key tests first show a plain `QComboBox` closing. Not clicked through in the running application,
+  and not tried on macOS or Linux, where the popup is drawn by another style.
+
+---
+
 ## 2026-12-03 - Unit tests: EventsTabTests replaced by EventsTreeTests (GitLab #332)
 
 **Files:** `oscar/tests/eventstreetests.cpp`, `oscar/tests/eventstreetests.h` (new),

@@ -194,6 +194,7 @@ void Daily::setSidebarVisible(bool visible)
 }
 
 #include "combocheckdelegate.h"
+#include "combostayopen.h"
 
 Daily::Daily(QWidget *parent,gGraphView * shared)
     :QWidget(parent), ui(new Ui::Daily)
@@ -658,6 +659,9 @@ Daily::Daily(QWidget *parent,gGraphView * shared)
     auto *comboDelegate = new ComboCheckDelegate(this);
     ui->graphCombo->view()->setItemDelegate(comboDelegate);
     ui->eventsCombo->view()->setItemDelegate(new ComboCheckDelegate(this));
+    // Switching a row leaves the list open; each combo box owns its filter
+    new ComboStayOpenFilter(ui->graphCombo);
+    new ComboStayOpenFilter(ui->eventsCombo);
 
     ui->splitter->setVisible(false);
 
@@ -3532,7 +3536,9 @@ void Daily::on_graphCombo_activated(int index)
         } else {
             showGraph(index,nextOn,true);
         }
-        ui->graphCombo->showPopup();
+        // A click in the open list leaves it open (ComboStayOpenFilter). The wheel and arrow
+        // keys on the closed combo box also switch a row: open the list to show which.
+        if (!ui->graphCombo->view()->isVisible()) ui->graphCombo->showPopup();
     }
     ui->graphCombo->setCurrentIndex(0);
     setGraphText();
@@ -3665,7 +3671,8 @@ void Daily::on_eventsCombo_activated(int index)
                 ui->eventsCombo->model()->index(index, 0),
                 b ? Qt::Checked : Qt::Unchecked, Qt::CheckStateRole);
         }
-        ui->eventsCombo->showPopup();
+        // As for the Graphs list: only open the list when the row was switched with it closed
+        if (!ui->eventsCombo->view()->isVisible()) ui->eventsCombo->showPopup();
     }
 
     ui->eventsCombo->setCurrentIndex(0);
