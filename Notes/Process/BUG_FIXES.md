@@ -4,6 +4,46 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-12-06 - Four small display faults: purge prompt date, long flag labels, a tooltip left in English, flow limitation unit (GitLab #477)
+
+**Files:** `oscar/mainwindow.cpp` (`on_actionPurgeCurrentDaysOximetry_triggered()`),
+`oscar/Graphs/gFlagsLine.cpp` (`gFlagsLine::paint()`), `oscar/Graphs/MinutesAtPressure.cpp`
+(`timeString()`), `oscar/SleepLib/common.cpp` (`STR_UNIT_Severity`)
+
+**Symptoms and causes:**
+- Data → Advanced → Purge Oximetry Data → Current Days asked "Are you sure you want to delete oximetry data
+  for" today's date, whichever day Daily showed. The Qt 6 half of a `#if QT_VERSION` pair formatted
+  `QDate::currentDate()`; the day that is deleted was always the one Daily shows.
+- Event Flags: a label wider than the label area ran out of it to the left. The area is
+  `gYAxis::Margin` (60) wide and the label was drawn right-aligned in it without a limit; labels
+  can be changed in Preferences.
+- Time at Pressure: the "hours, minutes and seconds" text stayed in English in every language.
+  `timeString()` gave `QObject::tr()` its strings in variables, which lupdate cannot read. The two
+  short strings were translated all the same because `gFlagsLine.cpp` has them as literals in the
+  same context; the long one exists only in the `Welcome` context.
+- Flow Limitation: the unit read "Severity (0-1)" for every device, while the BMC loader stores
+  grades 1 to 3 (and sets the axis to 0-3).
+
+**Fix:** The prompt formats the date that is deleted, and the `#if` is gone. The flag label is cut
+to the label area with an ellipsis (`GraphCard::elideSummary()`). `timeString()` has its strings as
+literals. The unit is "Severity".
+
+**Non-obvious:**
+- The tooltip of the label area gives the channel's full name, so a cut label can still be read.
+- Two new strings, untranslated until the next lupdate round: "Severity", and "%1 hours, %2 minutes
+  and %3 seconds" in the `QObject` context (the Welcome page's copy of that text is in its own
+  context and was deliberately not shared, to keep the two independent). So the Time at Pressure
+  text of an hour or more stays in English until then, as before.
+- "Severity (0-1)" stays in `shipped_channel_names.txt`, which lists what was shipped before.
+- No loader was changed; BMC grades are stored as before.
+- Not changed (also reported in #477): Statistics shows dates in the system's formats, as Daily,
+  Overview and Welcome do (`MedDateFormat`, `QLocale::system()` short format). That is the
+  application's convention, not a fault of Statistics.
+- Checked: compiles on Windows, MSVC, Qt 6.12. Not checked: any of the four in the running
+  application; macOS, Linux.
+
+---
+
 ## 2026-12-05 - Daily and Overview: the green line cursor goes when the mouse leaves the graphs (GitLab #476)
 
 **Files:** `oscar/Graphs/gGraphView.cpp` (`leaveEvent()`, end of `paintView()`),
@@ -32,8 +72,8 @@ mouse stops.
 - The line does not come back until the mouse moves: a context menu sends a leave event, and
   closing it sends an enter event but no move.
 - Still stays: while the mouse is inside the view but on no graph (below the last one).
-- Checked: compiles on Windows, MSVC, Qt 6.12. Not checked: in the running application (the
-  mouse cannot be driven from here), macOS, Linux.
+- Checked: on Windows, MSVC, Qt 6.12; the developer tried the line cursor in the running
+  application and found its behaviour correct. Not checked: macOS, Linux.
 
 ---
 

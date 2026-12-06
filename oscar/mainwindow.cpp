@@ -5127,16 +5127,10 @@ void MainWindow::on_actionPurgeCurrentDaysOximetry_triggered()
     QDate date = daily->getDate();
     Day * day = p_profile->GetDay(date, MT_OXIMETER);
     if (day) {
-        QLocale locale;
+        // Name the day that is deleted (the one Daily shows), not today.
         if (staticQMessageBox::question(this, STR_MessageBox_Warning,
             tr("Are you sure you want to delete oximetry data for %1").
-                arg(
-                    #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-                        daily->getDate().toString(Qt::DefaultLocaleLongDate)
-                    #else
-                        locale.toString(QDate::currentDate(), QLocale::LongFormat)
-                    #endif
-                    ) +"<br/><br/>"
+                arg(QLocale().toString(date, QLocale::LongFormat)) +"<br/><br/>"
                 +
             tr("<b>Please be aware you can not undo this operation!</b>"),
             QMessageBox::Yes | QMessageBox::No, QMessageBox::No) == QMessageBox::No) {
