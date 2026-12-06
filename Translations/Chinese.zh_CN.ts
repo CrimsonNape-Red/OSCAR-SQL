@@ -1286,13 +1286,18 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <source>Show All Graphs</source>
         <translation>显示所有图表</translation>
     </message>
+    <message>
+        <location filename="../oscar/daily.cpp" line="509"/>
+        <source>Time spent at each pressure during the part of the day shown in the graphs</source>
+        <translation>图表所示时段内各压力下的使用时长</translation>
+    </message>
 </context>
 <context>
     <name>DailyDetailsPanel</name>
     <message>
         <location filename="../oscar/dailydetailspanel.cpp" line="243"/>
         <source>events per hour</source>
-        <translation>每小时事件数</translation>
+        <translation>次/小时</translation>
     </message>
     <message>
         <location filename="../oscar/dailydetailspanel.cpp" line="254"/>
@@ -2315,17 +2320,17 @@ Hint: Change the start date first</source>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.ui" line="293"/>
         <source>List every saved correction, not only those in force on the day shown in Daily.</source>
-        <translation>列出每条已保存的校正，而不仅是在日常页面显示的日期生效的校正。</translation>
+        <translation>列出每条已保存的校正，而不仅是在每日详情页显示的日期生效的校正。</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.ui" line="299"/>
         <source>Show in Daily</source>
-        <translation>在日常中显示</translation>
+        <translation>在每日详情中显示</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.ui" line="300"/>
         <source>Show the first day the selected correction applies to in the Daily view</source>
-        <translation>在日常视图中显示所选校正适用的第一天</translation>
+        <translation>在每日详情中显示所选校正适用的第一天</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.ui" line="305"/>
@@ -2342,7 +2347,7 @@ Hint: Change the start date first</source>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.ui" line="316"/>
         <source>Click a correction to edit it. Double-click it to show its first day in the Daily view.</source>
-        <translation>单击校正可进行编辑。双击可在日常视图中显示其第一天。</translation>
+        <translation>单击校正可进行编辑。双击可在每日详情中显示其第一天。</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.ui" line="322"/>
@@ -2445,7 +2450,7 @@ Hint: Change the start date first</source>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="334"/>
         <source>This device has no data on %1, the day shown in Daily. You can still add corrections for other dates.</source>
-        <translation>此设备在 %1（日常中显示的日期）没有数据。您仍可以为其他日期添加校正。</translation>
+        <translation>此设备在 %1（每日详情中显示的日期）没有数据。您仍可以为其他日期添加校正。</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="387"/>
@@ -2495,22 +2500,22 @@ Hint: Change the start date first</source>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="634"/>
         <source>No corrections for the selected device on %1, the day shown in Daily.</source>
-        <translation>所选设备在 %1（日常中显示的日期）没有校正。</translation>
+        <translation>所选设备在 %1（每日详情中显示的日期）没有校正。</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="635"/>
         <source>No corrections on %1, the day shown in Daily.</source>
-        <translation>%1（日常中显示的日期）没有校正。</translation>
+        <translation>%1（每日详情中显示的日期）没有校正。</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="637"/>
         <source>Corrections for the selected device on %1, the day shown in Daily.</source>
-        <translation>所选设备在 %1（日常中显示的日期）的校正。</translation>
+        <translation>所选设备在 %1（每日详情中显示的日期）的校正。</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="638"/>
         <source>Corrections on %1, the day shown in Daily.</source>
-        <translation>%1（日常中显示的日期）的校正。</translation>
+        <translation>%1（每日详情中显示的日期）的校正。</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="641"/>
@@ -2530,7 +2535,7 @@ Hint: Change the start date first</source>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="645"/>
         <source>Highlighted rows apply to %1, the day shown in Daily.</source>
-        <translation>突出显示的行适用于 %1（日常中显示的日期）。</translation>
+        <translation>突出显示的行适用于 %1（每日详情中显示的日期）。</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="652"/>
@@ -2560,7 +2565,7 @@ Hint: Change the start date first</source>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="753"/>
         <source>These dates do not include %1, the day shown in Daily, so the graphs will not change.</source>
-        <translation>这些日期不包括 %1（日常中显示的日期），因此图表不会改变。</translation>
+        <translation>这些日期不包括 %1（每日详情中显示的日期），因此图表不会改变。</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="756"/>
@@ -2610,7 +2615,7 @@ Hint: Change the start date first</source>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="940"/>
         <source>It does not apply to %1, the day shown in Daily, so the graphs have not changed.</source>
-        <translation>它不适用于 %1（日常中显示的日期），因此图表没有改变。</translation>
+        <translation>它不适用于 %1（每日详情中显示的日期），因此图表没有改变。</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="943"/>
@@ -2694,12 +2699,12 @@ Hint: Change the start date first</source>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="1252"/>
         <source>%1 has no data on the dates this correction covers, so there is nothing to show in Daily.</source>
-        <translation>%1 在此校正涵盖的日期内没有数据，因此日常中没有可显示的内容。</translation>
+        <translation>%1 在此校正涵盖的日期内没有数据，因此每日详情中没有可显示的内容。</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="1259"/>
         <source>Daily already shows %1.</source>
-        <translation>日常已在显示 %1。</translation>
+        <translation>每日详情已在显示 %1。</translation>
     </message>
 </context>
 <context>
@@ -2979,7 +2984,7 @@ Hint: Change the start date first</source>
     <message>
         <location filename="../oscar/exports/exportcsv.ui" line="60"/>
         <source>Daily</source>
-        <translation>日常</translation>
+        <translation>按日</translation>
     </message>
     <message>
         <location filename="../oscar/exports/exportcsv.cpp" line="192"/>
@@ -3522,283 +3527,462 @@ Do you want to continue?</source>
     <message>
         <location filename="../oscar/insightspage.cpp" line="87"/>
         <source>1 night</source>
-        <translation type="unfinished">1 晚</translation>
+        <translation>1 晚</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="87"/>
         <source>%1 nights</source>
-        <translation type="unfinished">%1 晚</translation>
+        <translation>%1 晚</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="147"/>
         <source>Insights</source>
-        <translation type="unfinished">洞察</translation>
+        <translation>洞察</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="149"/>
         <source>Patterns across many nights. For one night, use Daily.</source>
-        <translation type="unfinished">跨多个夜晚的规律。如需查看某一晚，请使用“日常”。</translation>
+        <translation>跨多个夜晚的规律。如需查看某一晚，请使用“每日详情”。</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="153"/>
         <source>Last %1 days: %2 – %3</source>
-        <translation type="unfinished">最近 %1 天：%2 – %3</translation>
+        <translation>最近 %1 天：%2 – %3</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="163"/>
         <source>EXPERIMENTAL FEATURE</source>
-        <translation type="unfinished">实验性功能</translation>
+        <translation>实验性功能</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="164"/>
         <source>Insights is new and still being tested. What it shows and how it is worked out may change in later versions. Check anything that matters against Daily and Statistics.</source>
-        <translation type="unfinished">“洞察”是新功能，仍在测试中。它显示的内容及其计算方式可能会在以后的版本中更改。任何重要内容请对照“日常”和“统计”进行核实。</translation>
+        <translation>“洞察”是新功能，仍在测试中。它显示的内容及其计算方式可能会在以后的版本中更改。任何重要内容请对照“每日详情”和“统计”进行核实。</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="172"/>
         <source>Settings changes</source>
-        <translation type="unfinished">设置变更</translation>
+        <translation type="vanished">设置变更</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="173"/>
         <source>Each row is a period with the same settings, newest first. Its %1 is compared with the row below, allowing for normal night-to-night variation. Earlier periods of fewer than %2 nights are left out.</source>
-        <translation type="unfinished">每一行是设置相同的一个时段，最新的在最前。其 %1 会与下一行进行比较，并考虑正常的逐夜波动。早期少于 %2 晚的时段不予列出。</translation>
+        <translation type="vanished">每一行是设置相同的一个时段，最新的在最前。其 %1 会与下一行进行比较，并考虑正常的逐夜波动。早期少于 %2 晚的时段不予列出。</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="184"/>
         <source>Period</source>
-        <translation type="unfinished">时段</translation>
+        <translation type="vanished">时段</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="184"/>
         <source>Nights</source>
-        <translation type="unfinished">晚数</translation>
+        <translation type="vanished">晚数</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="185"/>
         <source>Mode</source>
-        <translation type="unfinished">模式</translation>
+        <translation>模式</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="185"/>
         <location filename="../oscar/insightspage.cpp" line="330"/>
         <source>Pressure</source>
-        <translation type="unfinished">压力</translation>
+        <translation>压力</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="186"/>
         <source>Relief</source>
-        <translation type="unfinished">压力释放</translation>
+        <translation>压力释放</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="216"/>
         <source>Different from the row below</source>
-        <translation type="unfinished">与下一行不同</translation>
+        <translation type="vanished">与下一行不同</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="226"/>
         <source>First period: nothing to compare with.</source>
-        <translation type="unfinished">第一个时段：没有可比较的对象。</translation>
+        <translation type="vanished">第一个时段：没有可比较的对象。</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="229"/>
         <source>Device changed</source>
-        <translation type="unfinished">设备已更换</translation>
+        <translation type="vanished">设备已更换</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="231"/>
         <source>New device: %1. Not compared with the previous device, which may score events differently.</source>
-        <translation type="unfinished">新设备：%1。未与之前的设备比较，因为两者对事件的判定可能不同。</translation>
+        <translation type="vanished">新设备：%1。未与之前的设备比较，因为两者对事件的判定可能不同。</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="234"/>
         <source>Too few nights</source>
-        <translation type="unfinished">晚数太少</translation>
+        <translation type="vanished">晚数太少</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="236"/>
         <source>This period has %1. A comparison needs at least %2.</source>
-        <translation type="unfinished">此时段有 %1。比较至少需要 %2 晚。</translation>
+        <translation type="vanished">此时段有 %1。比较至少需要 %2 晚。</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="245"/>
         <source>Lower</source>
-        <translation type="unfinished">降低</translation>
+        <translation>降低</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="247"/>
         <source>%1 fell from %2 to %3, more than normal night-to-night variation.</source>
-        <translation type="unfinished">%1 从 %2 降至 %3，超出正常的逐夜波动。</translation>
+        <translation type="vanished">%1 从 %2 降至 %3，超出正常的逐夜波动。</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="251"/>
         <source>Higher</source>
-        <translation type="unfinished">升高</translation>
+        <translation>升高</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="253"/>
         <source>%1 rose from %2 to %3, more than normal night-to-night variation.</source>
-        <translation type="unfinished">%1 从 %2 升至 %3，超出正常的逐夜波动。</translation>
+        <translation type="vanished">%1 从 %2 升至 %3，超出正常的逐夜波动。</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="260"/>
         <source>Small change</source>
-        <translation type="unfinished">变化较小</translation>
+        <translation type="vanished">变化较小</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="261"/>
         <source>%1 %2 then %3: a change of less than %4 events/h.</source>
-        <translation type="unfinished">%1 先为 %2，后为 %3：变化小于 %4 事件/小时。</translation>
+        <translation type="vanished">%1 先为 %2，后为 %3：变化小于 %4 事件/小时。</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="264"/>
         <source>No real change</source>
-        <translation type="unfinished">无实质变化</translation>
+        <translation type="vanished">无实质变化</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="265"/>
         <source>%1 %2 then %3: within normal night-to-night variation.</source>
-        <translation type="unfinished">%1 先为 %2，后为 %3：在正常的逐夜波动范围内。</translation>
+        <translation type="vanished">%1 先为 %2，后为 %3：在正常的逐夜波动范围内。</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="271"/>
         <source>Change %1 events/h; 95% range %2 to %3</source>
-        <translation type="unfinished">变化 %1 事件/小时；95% 范围：%2 至 %3</translation>
+        <translation type="vanished">变化 %1 事件/小时；95% 范围：%2 至 %3</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="286"/>
         <source>The range comes from redrawing the nights of both periods 1,000 times. If it includes 0, the change is within normal variation.</source>
-        <translation type="unfinished">该范围是通过对两个时段的夜晚重新抽样 1,000 次得出的。如果其中包含 0，则变化在正常波动范围内。</translation>
+        <translation type="vanished">该范围是通过对两个时段的夜晚重新抽样 1,000 次得出的。如果其中包含 0，则变化在正常波动范围内。</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="305"/>
         <source>Time at maximum pressure</source>
-        <translation type="unfinished">处于最高压力的时间</translation>
+        <translation>接近最高设定压力的时长</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="308"/>
         <source>of mask-on time</source>
-        <translation type="unfinished">的面罩佩戴时间</translation>
+        <translation>面罩佩戴时长占比</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="310"/>
         <source>Time within %1 %2 of the maximum pressure setting (IPAP for automatic bilevel).</source>
-        <translation type="unfinished">与最高压力设置相差不超过 %1 %2 的时间（自动双水平时为 IPAP）。</translation>
+        <translation>统计与最高设定压力相差不超过 %1 %2 的时长。自动双水平模式下使用吸气压力（IPAP）。</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="318"/>
         <source>Events by pressure</source>
-        <translation type="unfinished">各压力下的事件</translation>
+        <translation>各压力下的事件</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="319"/>
         <source>Obstructive apneas and hypopneas per hour, by the pressure when each began (EPAP for automatic bilevel). The highest:</source>
-        <translation type="unfinished">每小时阻塞性呼吸暂停和低通气次数，按每次事件开始时的压力统计（自动双水平时为 EPAP）。最高的几项：</translation>
+        <translation type="vanished">每小时阻塞性呼吸暂停和低通气次数，按每次事件开始时的压力统计（自动双水平时为 EPAP）。最高的几项：</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="323"/>
         <source>Not enough time at any one pressure yet.</source>
-        <translation type="unfinished">任何单一压力下的时间都还不够。</translation>
+        <translation>各压力下的使用时长均不足，暂无法统计。</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="330"/>
         <source>Time</source>
-        <translation type="unfinished">时长</translation>
+        <translation type="vanished">时长</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="331"/>
         <source>Events/h</source>
-        <translation type="unfinished">事件/小时</translation>
+        <translation type="vanished">事件/小时</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="340"/>
         <source>%1 h</source>
-        <translation type="unfinished">%1 小时</translation>
+        <translation type="vanished">%1 小时</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="351"/>
         <source>Pressures used for less than %1 hours are left out.</source>
-        <translation type="unfinished">使用时间少于 %1 小时的压力不予列出。</translation>
+        <translation>仅统计使用时长达到 %1 小时的压力。</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="370"/>
         <source>Nights to read with care</source>
-        <translation type="unfinished">需谨慎解读的夜晚</translation>
+        <translation>需谨慎解读的夜晚</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="371"/>
         <source>%1 of %2 nights have a reason their %3 may be less reliable than it looks.</source>
-        <translation type="unfinished">%2 晚中有 %1 晚存在某种原因，使其 %3 可能不如看上去可靠。</translation>
+        <translation>%2 晚中有 %1 晚的 %3 需谨慎解读。</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="379"/>
         <source>Large leak over %1% of the night</source>
-        <translation type="unfinished">大量漏气时间超过当晚的 %1%</translation>
+        <translation>大量漏气超过当晚使用时长的 %1%</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="380"/>
         <source>Used less than %1 hours</source>
-        <translation type="unfinished">使用不足 %1 小时</translation>
+        <translation>使用不足 %1 小时</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="382"/>
         <source>More than %1 sessions</source>
-        <translation type="unfinished">超过 %1 个会话</translation>
+        <translation>会话数超过 %1</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="383"/>
         <source>Summary data only</source>
-        <translation type="unfinished">仅摘要数据</translation>
+        <translation>只有摘要数据</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="404"/>
         <source>Usage pattern</source>
-        <translation type="unfinished">使用规律</translation>
+        <translation>使用规律</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="408"/>
         <source>Mask usually comes off</source>
-        <translation type="unfinished">通常摘下面罩的时间</translation>
+        <translation>通常摘下面罩的时间</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="410"/>
         <source>Spread, middle half of nights</source>
-        <translation type="unfinished">波动范围（中间一半的夜晚）</translation>
+        <translation>摘面罩时间的波动（中间 50% 的夜晚）</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="411"/>
         <source>%1 min</source>
-        <translation type="unfinished">%1 分钟</translation>
+        <translation>%1 分钟</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="412"/>
         <source>Sessions a night</source>
-        <translation type="unfinished">每晚会话数</translation>
+        <translation>每晚会话数中位数</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="491"/>
         <source>Insights needs CPAP data. Import a night to see it here.</source>
-        <translation type="unfinished">“洞察”需要 CPAP 数据。导入一晚的数据后即可在此查看。</translation>
+        <translation>导入至少一晚的 CPAP 数据后，即可查看洞察。</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="504"/>
         <source>Insights describes what happened. It doesn&apos;t tell you what to change: talk to your clinician before changing settings.</source>
-        <translation type="unfinished">“洞察”描述的是已发生的情况，并不告诉您应更改什么：更改设置前请咨询您的临床医生。</translation>
+        <translation>“洞察”汇总已发生的情况。调整设置前，请先咨询您的临床医生。</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="507"/>
         <source>Pressure (automatic modes), last %1 days</source>
-        <translation type="unfinished">压力（自动模式），最近 %1 天</translation>
+        <translation>最近 %1 天的压力（自动模式）</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="511"/>
         <source>Data and habits, last %1 days</source>
-        <translation type="unfinished">数据与习惯，最近 %1 天</translation>
+        <translation>最近 %1 天的数据与使用习惯</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="516"/>
         <source>Settings, whole history</source>
-        <translation type="unfinished">设置，全部历史</translation>
+        <translation type="vanished">设置，全部历史</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="286"/>
+        <source>Since the latest settings change</source>
+        <translation>最近一次设置变更前后</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="291"/>
+        <source>The settings have not changed on the %1. Nights on other devices are not compared with it, since devices may score events differently.</source>
+        <translation>%1 的设置未发生变化。不同设备判定事件的方式可能不同，因此这里仅比较同一设备的记录。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="294"/>
+        <source>The settings have not changed in the data OSCAR holds.</source>
+        <translation>OSCAR 已保存的数据中没有设置变更记录。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="302"/>
+        <source>Changed on %1</source>
+        <translation>变更日期：%1</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="309"/>
+        <source>%1: %2 → %3</source>
+        <extracomment>A setting's name, its old value and its new value, e.g. "Pressure: 7-12 → 8-14"</extracomment>
+        <translation>%1：%2 → %3</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="335"/>
+        <source>%1 of a night before the change</source>
+        <translation>变更前单晚的 %1</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="336"/>
+        <source>after it</source>
+        <translation>变更后单晚</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="338"/>
+        <source>%1 of all the nights on that side</source>
+        <translation>变更前后各时段的整体 %1</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="348"/>
+        <source>Too early</source>
+        <translation>数据尚少</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="349"/>
+        <source>%1 since the change. A comparison needs at least %2.</source>
+        <translation>变更后已有 %1。至少需要 %2 晚才能比较。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="352"/>
+        <source>No comparison</source>
+        <translation>无法比较</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="353"/>
+        <source>The settings before the change were used for only %1. A comparison needs at least %2.</source>
+        <translation>变更前的设置仅使用了 %1。至少需要 %2 晚才能比较。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="362"/>
+        <source>%1 was lower after the change: %2 before, %3 after. The difference is more than the nights vary among themselves.</source>
+        <translation>变更后 %1 下降，从 %2 降至 %3。降幅超出了夜间波动。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="368"/>
+        <source>%1 was higher after the change: %2 before, %3 after. The difference is more than the nights vary among themselves.</source>
+        <translation>变更后 %1 上升，从 %2 升至 %3。升幅超出了夜间波动。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="372"/>
+        <source>Little or no change</source>
+        <translation>变化很小或无变化</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="374"/>
+        <source>%1 was %2 before and %3 after: a difference of less than %4 events/h either way.</source>
+        <translation>变更前 %1 为 %2，变更后为 %3，差值不足 %4 次/小时。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="379"/>
+        <source>Can't say yet</source>
+        <translation>暂无法判断</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="380"/>
+        <source>%1 was %2 before and %3 after, but the nights vary too much to say whether that is a real difference.</source>
+        <translation>变更前 %1 为 %2，变更后为 %3。各晚波动较大，目前无法判断是否确有变化。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="383"/>
+        <source>More nights on these settings may settle it.</source>
+        <translation>再积累几晚使用同一设置的数据，有助于判断。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="387"/>
+        <source>Difference %1 events/h, likely between %2 and %3 (95% range). %4 before, %5 after.</source>
+        <translation>差值为 %1 次/小时（95% 估计范围：%2 至 %3）。变更前 %4，变更后 %5。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="400"/>
+        <source>The range allows for how much the nights on each side differ from each other. If it includes 0, the difference could be normal variation.</source>
+        <translation>此范围考虑了变更前后各自的夜间波动。若包含 0，观测差值可能来自正常波动。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="409"/>
+        <source>Only the first %1 after the change are used, up to %2, so that both sides are close to the change.</source>
+        <translation>为使两组数据都尽量接近变更日期，仅纳入变更后最初的 %1，统计截至 %2。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="414"/>
+        <source>%1 of each night before and after the change</source>
+        <translation>变更前后各晚的 %1</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="417"/>
+        <source>Up to %1 nights on each side of the change.</source>
+        <translation>变更前后各纳入最多 %1 晚。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="419"/>
+        <source>Only nights on the %1 are used, since devices may score events differently.</source>
+        <translation>不同设备判定事件的方式可能不同，因此仅使用 %1 的记录。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="422"/>
+        <source>Other things may have changed at the same time (mask, weight, sleeping position, illness), so this shows what happened after the change, not what caused it. Earlier changes are listed in &lt;a href='#'&gt;Statistics&lt;/a&gt;.</source>
+        <translation>面罩、体重、睡姿或身体状况也可能同时变化，因此结果仅描述设置变更后的情况，无法据此确定原因。更早的变更请见&lt;a href='#'&gt;统计&lt;/a&gt;。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="452"/>
+        <source>Obstructive apneas and hypopneas per hour at each pressure (%1), by the pressure when each began (EPAP for automatic bilevel). Under each pressure: the hours spent at it.</source>
+        <translation>按事件开始时的压力（%1），统计各压力下每小时的阻塞性呼吸暂停和低通气次数（自动双水平模式使用 EPAP）。每个压力下方显示使用时长。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="465"/>
+        <source>%1
+%2 h</source>
+        <extracomment>Under a bar: a pressure, and below it the hours spent at that pressure</extracomment>
+        <translation>%1
+%2 小时</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="470"/>
+        <source>%1 %2: %3 events/h in %4 h</source>
+        <translation>%1 %2：%3 次/小时，使用 %4 小时</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="477"/>
+        <source>Events per hour at each pressure</source>
+        <translation>各压力下的每小时事件数</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="483"/>
+        <source>Fewer than %1 events: too few to rely on</source>
+        <translation>事件少于 %1 次，结果仅供参考</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="513"/>
+        <source>Click a date to open that night in Daily.</source>
+        <translation>点击日期，可在“每日详情”中查看当晚数据。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="545"/>
+        <source>Show fewer</source>
+        <translation>收起</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="546"/>
+        <source>Show all %1</source>
+        <translation>显示全部 %1 晚</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="681"/>
+        <source>Settings</source>
+        <translation>设置变更</translation>
     </message>
 </context>
 <context>
@@ -4126,7 +4310,7 @@ Do you want to continue?</source>
     <message>
         <location filename="../oscar/mainwindow.ui" line="940"/>
         <source>Current Days</source>
-        <translation>当前天数</translation>
+        <translation>当前选定日期</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="1309"/>
@@ -4186,7 +4370,7 @@ You can now select it from the profile selector.</source>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="358"/>
         <source>Insights</source>
-        <translation type="unfinished">洞察</translation>
+        <translation>洞察</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="808"/>
@@ -4330,7 +4514,7 @@ Are you sure you want to import from this card into this profile?</source>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="2172"/>
         <source>No bookmarks yet. Add them on the Daily page.</source>
-        <translation>还没有书签。请在日常页面中添加。</translation>
+        <translation>还没有书签。请在每日详情页中添加。</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="2173"/>
@@ -4719,7 +4903,7 @@ Data File: %2</source>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="5113"/>
         <source>Select the day with valid oximetry data in daily view first.</source>
-        <translation>请先在日常视图中选择包含有效血氧仪数据的日期。</translation>
+        <translation>请先在每日详情中选择包含有效血氧仪数据的日期。</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="5486"/>
@@ -4997,7 +5181,7 @@ OSCAR will restart when you press OK.</source>
     <message>
         <location filename="../oscar/mainwindow.ui" line="696"/>
         <source>View Daily</source>
-        <translation>查看日常</translation>
+        <translation>查看每日详情</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.ui" line="707"/>
@@ -5037,7 +5221,7 @@ OSCAR will restart when you press OK.</source>
     <message>
         <location filename="../oscar/mainwindow.ui" line="794"/>
         <source>Oximetry Wizard</source>
-        <translation>血氧仪向导</translation>
+        <translation>血氧仪导入向导</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.ui" line="802"/>
@@ -5076,12 +5260,12 @@ OSCAR will restart when you press OK.</source>
     <message>
         <location filename="../oscar/mainwindow.ui" line="868"/>
         <source>View Insights</source>
-        <translation type="unfinished">查看洞察</translation>
+        <translation>查看洞察</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.ui" line="871"/>
         <source>Show Insights view</source>
-        <translation type="unfinished">显示洞察视图</translation>
+        <translation>显示洞察视图</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.ui" line="876"/>
@@ -5137,12 +5321,12 @@ OSCAR will restart when you press OK.</source>
     <message>
         <location filename="../oscar/mainwindow.ui" line="972"/>
         <source>Daily Sidebar</source>
-        <translation>日常侧边栏</translation>
+        <translation>每日详情侧边栏</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.ui" line="989"/>
         <source>Daily Calendar</source>
-        <translation>日常日历</translation>
+        <translation>每日详情日历</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.ui" line="1000"/>
@@ -5540,7 +5724,7 @@ No space was reclaimed — the database was already compact.</source>
     <message>
         <location filename="../oscar/mainwindow.ui" line="699"/>
         <source>Show Daily view</source>
-        <translation>显示日常视图</translation>
+        <translation>显示每日详情</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.ui" line="710"/>
@@ -5609,12 +5793,12 @@ No space was reclaimed — the database was already compact.</source>
     <message>
         <location filename="../oscar/mainwindow.ui" line="975"/>
         <source>Show Daily Left Sidebar</source>
-        <translation>显示日常左侧边栏</translation>
+        <translation>显示每日详情左侧边栏</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.ui" line="992"/>
         <source>Show Daily Calendar</source>
-        <translation>显示日常日历</translation>
+        <translation>显示每日详情日历</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.ui" line="1109"/>
@@ -5624,7 +5808,7 @@ No space was reclaimed — the database was already compact.</source>
     <message>
         <location filename="../oscar/mainwindow.ui" line="1123"/>
         <source>Show Pie Chart on Daily page</source>
-        <translation>在日常页面显示饼图</translation>
+        <translation>在每日详情页显示饼图</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="1862"/>
@@ -5650,17 +5834,17 @@ No space was reclaimed — the database was already compact.</source>
     <message>
         <location filename="../oscar/mainwindow.ui" line="203"/>
         <source>Show 30, 60 and 90 Day Report</source>
-        <translation type="unfinished">显示 30、60 和 90 天报告</translation>
+        <translation>显示 30、60 和 90 天报告</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.ui" line="206"/>
         <source>90 Days</source>
-        <translation type="unfinished">90 天</translation>
+        <translation>90 天</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.ui" line="213"/>
         <source>Show Range Report</source>
-        <translation>显示范围报告</translation>
+        <translation>显示所选日期范围的报告</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.ui" line="244"/>
@@ -5680,7 +5864,7 @@ No space was reclaimed — the database was already compact.</source>
     <message>
         <location filename="../oscar/mainwindow.ui" line="817"/>
         <source>OSCAR 2 Reference Guide</source>
-        <translation type="unfinished">OSCAR 2 参考指南</translation>
+        <translation>OSCAR 2 参考指南</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.ui" line="1052"/>
@@ -5711,7 +5895,7 @@ No space was reclaimed — the database was already compact.</source>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="2972"/>
         <source>The OSCAR 2 Reference Guide will open in your default browser</source>
-        <translation type="unfinished">OSCAR 2 参考指南将在默认浏览器中打开</translation>
+        <translation>将在默认浏览器中打开《OSCAR 2 参考指南》</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="5154"/>
@@ -5761,7 +5945,7 @@ No space was reclaimed — the database was already compact.</source>
     <message>
         <location filename="../oscar/mainwindow.ui" line="1057"/>
         <source>Create zip of OSCAR diagnostic logs</source>
-        <translation>创建 OSCAR 诊断日志的压缩文件</translation>
+        <translation>打包 OSCAR 诊断日志</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="2491"/>
@@ -5832,6 +6016,21 @@ No space was reclaimed — the database was already compact.</source>
         <location filename="../oscar/mainwindow.cpp" line="3375"/>
         <source>Cancel</source>
         <translation>取消</translation>
+    </message>
+    <message>
+        <location filename="../oscar/mainwindow.cpp" line="2846"/>
+        <source>The screenshot folder "%1" cannot be used. Choose where to save this screenshot.</source>
+        <translation>无法使用截图文件夹“%1”。请选择本次截图的保存位置。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/mainwindow.cpp" line="2882"/>
+        <source>Screenshot copied to the clipboard</source>
+        <translation>截图已复制到剪贴板</translation>
+    </message>
+    <message>
+        <location filename="../oscar/mainwindow.cpp" line="2890"/>
+        <source>Screenshot saved to file "%1" and copied to the clipboard</source>
+        <translation>截图已保存到“%1”，并复制到剪贴板</translation>
     </message>
 </context>
 <context>
@@ -6042,7 +6241,7 @@ No space was reclaimed — the database was already compact.</source>
     <message>
         <location filename="../oscar/newprofile.cpp" line="339"/>
         <source>Could not store the new profile name in the database. The profile keeps its old name.</source>
-        <translation type="unfinished">无法将新的配置文件名称保存到数据库。配置文件保留原名称。</translation>
+        <translation>无法在数据库中保存新名称，此配置文件仍使用原名称。</translation>
     </message>
     <message>
         <location filename="../oscar/newprofile.cpp" line="344"/>
@@ -7161,7 +7360,7 @@ Index</source>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="478"/>
         <source>EMO-80 only. SleepO2, EMO-90 and EMO-100 are not supported yet</source>
-        <translation type="unfinished">仅支持 EMO-80。尚不支持 SleepO2、EMO-90 和 EMO-100</translation>
+        <translation type="vanished">仅支持 EMO-80。尚不支持 SleepO2、EMO-90 和 EMO-100</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="480"/>
@@ -7363,7 +7562,7 @@ Index</source>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="740"/>
         <source>OSCAR can set the oximeter&apos;s clock when it connects, and never deletes recordings from it. EMAY support was written from EMAY&apos;s app and hasn&apos;t been tried on a device yet: please report how it goes. Only the EMO-80 can be downloaded from; EMAY&apos;s SleepO2, EMO-90 and EMO-100 use a different Bluetooth protocol, which OSCAR doesn&apos;t have yet.</source>
-        <translation type="unfinished">OSCAR 可以在连接时设置血氧仪的时钟，并且从不删除其中的记录。EMAY 支持是根据 EMAY 的应用编写的，尚未在设备上测试过：请报告使用情况。只能从 EMO-80 下载；EMAY 的 SleepO2、EMO-90 和 EMO-100 使用另一种蓝牙协议，OSCAR 尚不支持。</translation>
+        <translation type="vanished">OSCAR 可以在连接时设置血氧仪的时钟，并且从不删除其中的记录。EMAY 支持是根据 EMAY 的应用编写的，尚未在设备上测试过：请报告使用情况。只能从 EMO-80 下载；EMAY 的 SleepO2、EMO-90 和 EMO-100 使用另一种蓝牙协议，OSCAR 尚不支持。</translation>
     </message>
     <message>
         <source>OSCAR can set the oximeter&apos;s clock when it connects, and never deletes recordings from it. EMAY support was written from EMAY&apos;s app and hasn&apos;t been tried on a device yet: please report how it goes.</source>
@@ -7397,7 +7596,7 @@ Index</source>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="759"/>
         <source>OSCAR can&apos;t download yet from Contec&apos;s Bluetooth models, or from newer models whose USB cable isn&apos;t a serial cable. For those, save the recording with Contec&apos;s software and import the file.</source>
-        <translation type="unfinished">OSCAR 尚无法从 Contec 的蓝牙型号下载，也无法从 USB 数据线不是串口线的较新型号下载。对于这些型号，请用 Contec 的软件保存记录，然后导入该文件。</translation>
+        <translation type="vanished">OSCAR 尚无法从 Contec 的蓝牙型号下载，也无法从 USB 数据线不是串口线的较新型号下载。对于这些型号，请用 Contec 的软件保存记录，然后导入该文件。</translation>
     </message>
     <message numerus="yes">
         <location filename="../oscar/oximeterimport.cpp" line="806"/>
@@ -7632,6 +7831,80 @@ Index</source>
         <source>Please connect your oximeter device, turn it on, and enter the menu</source>
         <translation type="obsolete">请连接您的血氧仪设备，将其开机并进入菜单</translation>
     </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="714"/>
+        <source>For Version 2 models (CMS50E/F, Pulox PO-400, Beurer PO 80 and others whose cable is a plain USB cable). Switch the oximeter on and close Contec's software first. New: please report how it goes.</source>
+        <translation>适用于使用普通 USB 数据线的第 2 版机型（如 CMS50E/F、Pulox PO-400、Beurer PO 80）。请先打开血氧仪并关闭 Contec 软件。此功能刚推出，欢迎反馈使用情况。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="289"/>
+        <source>Contec CMS50 Series (Current Models)</source>
+        <translation>Contec CMS50 系列（较新机型）</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="290"/>
+        <source>Contec CMS50 Series (Older/Obsolete Models)</source>
+        <translation>Contec CMS50 系列（较旧或已停产机型）</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="481"/>
+        <source>EMO-80, SleepO2, EMO-90, EMO-100</source>
+        <translation>EMO-80, SleepO2, EMO-90, EMO-100</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="483"/>
+        <source>CMS50F (including Version 2), CMS50H, CMS50I, CMS50D+ v4.6, Pulox PO-400/500</source>
+        <translation>CMS50F（含第 2 版）、CMS50H、CMS50I、CMS50D+ v4.6、Pulox PO-400/500</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="484"/>
+        <source>USB cable · Serial cable · Bluetooth · Data files</source>
+        <translation>USB 数据线 · 串口线 · 蓝牙 · 数据文件</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="485"/>
+        <source>CMS50D+, CMS50E, CMS50F (earlier models), Pulox PO-200/300</source>
+        <translation>CMS50D+、CMS50E、CMS50F（旧款）、Pulox PO-200/300</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="486"/>
+        <source>Serial cable · Bluetooth · Data files</source>
+        <translation>串口线 · 蓝牙 · 数据文件</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="526"/>
+        <source>Contec CMS50 Series
+Current Models</source>
+        <translation>Contec CMS50
+较新机型</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="527"/>
+        <source>Contec CMS50 Series
+Older/Obsolete Models</source>
+        <translation>Contec CMS50
+较旧或已停产机型</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="726"/>
+        <source>Download straight from the oximeter over the USB cable that came with it, for models whose cable is a USB-to-serial cable. Close Contec's software first. Version 2 models: use "Through the USB cable" instead.</source>
+        <translation>适用于随附 USB 转串口线的机型，可直接从血氧仪下载。请先关闭 Contec 软件。第 2 版机型请选择“通过 USB 数据线”。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="775"/>
+        <source>OSCAR can set the oximeter's clock when it connects, and never deletes recordings from it. EMAY support was written from EMAY's and Contec's apps and hasn't been tried on a device yet: please report how it goes, with OSCAR's debug log if it fails.</source>
+        <translation>OSCAR 可在连接时校准血氧仪时钟，且不会删除仪器中的记录。EMAY 支持功能依据 EMAY 和 Contec 的应用开发，尚未经真机验证。欢迎反馈使用情况，若遇到问题请附上 OSCAR 调试日志。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="790"/>
+        <source>For models with Bluetooth LE. Switch the oximeter on, turn on its wireless setting if it has one, and close Contec's app on your phone. This is new and hasn't been tried on a device yet: please report how it goes.</source>
+        <translation>适用于支持低功耗蓝牙的机型。请开启血氧仪及其无线功能（若有），并关闭手机上的 Contec 应用。这项功能刚推出，尚未经真机验证，欢迎反馈使用情况。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="796"/>
+        <source>Version 2 models, whose cable is a plain USB cable and not a USB-to-serial one, are read through the USB cable on the Current Models card. Over the USB cable and over Bluetooth, OSCAR never deletes recordings from the oximeter.</source>
+        <translation>第 2 版机型使用普通 USB 数据线，请在“较新机型”卡片中选择通过 USB 数据线导入。无论通过 USB 数据线还是蓝牙，OSCAR 都不会删除血氧仪中的记录。</translation>
+    </message>
 </context>
 <context>
     <name>Oximetry</name>
@@ -7739,7 +8012,7 @@ Index</source>
         <location filename="../oscar/preferencesdialog.ui" line="1091"/>
         <source>Percentage of restriction in airflow from the median value. 
 A value of 20% works well for detecting apneas. </source>
-        <translation>相对于中值的气流限制百分比。
+        <translation>相对于中位数的气流限制百分比。
 20% 的值适合用于检测呼吸暂停。 </translation>
     </message>
     <message>
@@ -7862,7 +8135,7 @@ Try it and see if you like it.</source>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="1370"/>
         <source>Median is recommended for ResMed users.</source>
-        <translation>建议瑞斯迈用户选择中值。</translation>
+        <translation>建议瑞斯迈用户选择中位数。</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3677"/>
@@ -7888,7 +8161,7 @@ Try it and see if you like it.</source>
         <location filename="../oscar/preferencesdialog.ui" line="1374"/>
         <location filename="../oscar/preferencesdialog.ui" line="1437"/>
         <source>Median</source>
-        <translation>中值</translation>
+        <translation>中位数</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2073"/>
@@ -7975,15 +8248,15 @@ Mainly affects the importer.</source>
 A copy is removed when the other copies hold all of its nights,
 so Rebuild CPAP Data still restores the same nights.
 Turn this off to keep every card.</source>
-        <translation type="unfinished">OSCAR 会为导入的每张 Weinmann 数据卡保留一份副本，每天约 1.6 MB。
-当其他副本已包含某份副本的所有夜晚时，该副本会被删除，
-因此“重建 CPAP 数据”仍可恢复相同的夜晚。
-关闭此选项可保留每一张数据卡。</translation>
+        <translation>OSCAR 会为导入的每张 Weinmann 数据卡保留一份备份，每晚数据约占 1.6 MB。
+其他备份已涵盖某份备份中的全部夜晚时，OSCAR 会删除该份备份。
+使用“重建 CPAP 数据”仍可恢复这些夜晚的数据。
+关闭此选项可保留每张数据卡的备份。</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="507"/>
         <source>Remove Weinmann card backups that other backups make redundant</source>
-        <translation type="unfinished">删除因其他备份而变得多余的 Weinmann 数据卡备份</translation>
+        <translation>删除已被其他备份完整覆盖的 Weinmann 数据卡备份</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="1013"/>
@@ -8082,7 +8355,7 @@ Higher percentiles cope better with nights spent mostly desaturated, but on stea
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="1940"/>
         <source>When running Data → Automatic Oximetry Cleanup, segments of oximetry data shorter than this are discarded.</source>
-        <translation>运行“数据 → 自动血氧清理”时，短于此值的血氧测定数据片段将被丢弃。</translation>
+        <translation>运行“数据 → 自动清理血氧仪数据”时，短于此值的血氧数据片段将被丢弃。</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="1963"/>
@@ -8112,50 +8385,50 @@ Higher percentiles cope better with nights spent mostly desaturated, but on stea
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2108"/>
         <source>Apply Changes To</source>
-        <translation type="unfinished">将更改应用于</translation>
+        <translation>将更改应用于</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2111"/>
         <source>SpO2 drop and pulse change flags are calculated when data is imported and are saved with it. Choose whether changes to the settings above also recalculate the data you already have.</source>
-        <translation type="unfinished">SpO2 下降和脉搏变化标记在导入数据时计算，并随数据一起保存。请选择更改上述设置时是否同时重新计算已有的数据。</translation>
+        <translation>导入时会计算 SpO2 下降和脉搏变化标记，并随数据一同保存。请选择是否用上述新设置重新计算已导入数据的标记。</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2117"/>
         <source>New data only</source>
-        <translation type="unfinished">仅新数据</translation>
+        <translation>仅新数据</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2120"/>
         <source>Existing data keeps the flags it has. The new settings are used for data imported from now on.</source>
-        <translation type="unfinished">现有数据保留其已有的标记。新设置将用于此后导入的数据。</translation>
+        <translation>已导入的数据保留原有标记。新设置用于此后导入的数据。</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2127"/>
         <source>Existing data too (recalculate)</source>
-        <translation type="unfinished">现有数据也应用（重新计算）</translation>
+        <translation>也应用于已有数据（重新计算）</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2130"/>
         <source>Recalculates the SpO2 drop and pulse change flags of all your existing oximetry data with the new settings.</source>
-        <translation type="unfinished">使用新设置重新计算所有现有血氧测定数据的 SpO2 下降和脉搏变化标记。</translation>
+        <translation>使用新设置重新计算所有已导入血氧数据的 SpO2 下降和脉搏变化标记。</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2140"/>
         <source>Note: depending on how much oximetry data you have, recalculating may take a while.</source>
-        <translation type="unfinished">注意：根据血氧测定数据量的多少，重新计算可能需要一些时间。</translation>
+        <translation>重新计算所需时间取决于已导入的血氧数据量。</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2244"/>
         <location filename="../oscar/preferencesdialog.ui" line="2343"/>
         <source>Show customized only</source>
-        <translation type="unfinished">仅显示已自定义的</translation>
+        <translation>仅显示已自定义的通道</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2271"/>
         <location filename="../oscar/preferencesdialog.ui" line="2370"/>
         <location filename="../oscar/preferencesdialog.cpp" line="1981"/>
         <source>Reset Channel</source>
-        <translation type="unfinished">重置通道</translation>
+        <translation>重置通道</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3029"/>
@@ -8170,7 +8443,7 @@ Higher percentiles cope better with nights spent mostly desaturated, but on stea
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="329"/>
         <source>Day Split Time</source>
-        <translation>日分割时间</translation>
+        <translation>每日分界时间</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3876"/>
@@ -8190,7 +8463,7 @@ Higher percentiles cope better with nights spent mostly desaturated, but on stea
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3295"/>
         <source>Daily view navigation buttons will skip over days without data records</source>
-        <translation>日常视图导航按钮将跳过没有数据记录的日期</translation>
+        <translation>每日详情导航按钮将跳过没有数据记录的日期</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="1209"/>
@@ -8259,7 +8532,7 @@ Defaults to 60 minutes.. Highly recommend it&apos;s left at this value.</source>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2941"/>
         <source>Tooltip Timeout</source>
-        <translation>工具提示超时</translation>
+        <translation>工具提示显示时长</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="29"/>
@@ -8709,12 +8982,12 @@ Are you sure you want to make these changes?</source>
     <message>
         <location filename="../oscar/preferencesdialog.cpp" line="1839"/>
         <source>(empty)</source>
-        <translation type="unfinished">（空）</translation>
+        <translation>（空）</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.cpp" line="1840"/>
         <source>Default: %1</source>
-        <translation type="unfinished">默认：%1</translation>
+        <translation>默认：%1</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2907"/>
@@ -8759,17 +9032,17 @@ Are you sure you want to make these changes?</source>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="433"/>
         <source>&lt;p&gt;Cut oximetry, sleep stage and position recordings at the day split time, so that the part recorded after it appears on the next day.&lt;/p&gt;&lt;p&gt;Use this with CPAP devices that end their sessions at the day split time, such as ResMed devices, which split at noon. Then the oximetry and CPAP graphs for a day cover the same hours. With other CPAP devices, a session that runs past the split time stays whole, so leave this off.&lt;/p&gt;&lt;p&gt;Applies to data imported after the option is turned on. Data already imported is not changed; to split it, delete those sessions and import the files again.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;在日分割时间处切分血氧测定、睡眠阶段和体位记录，使其后记录的部分显示在下一天。&lt;/p&gt;&lt;p&gt;请将此选项用于在日分割时间结束会话的 CPAP 设备，例如在中午分割的 ResMed 设备。这样一天的血氧测定图表和 CPAP 图表就会覆盖相同的时段。对于其他 CPAP 设备，跨越分割时间的会话会保持完整，因此请关闭此选项。&lt;/p&gt;&lt;p&gt;适用于启用此选项后导入的数据。已导入的数据不会更改；如需切分，请删除这些会话并重新导入文件。&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;在每日分界时间处切分血氧测定、睡眠阶段和体位记录，使其后记录的部分显示在下一天。&lt;/p&gt;&lt;p&gt;请将此选项用于在每日分界时间结束会话的 CPAP 设备，例如在中午分割的 ResMed 设备。这样一天的血氧测定图表和 CPAP 图表就会覆盖相同的时段。对于其他 CPAP 设备，跨越分割时间的会话会保持完整，因此请关闭此选项。&lt;/p&gt;&lt;p&gt;适用于启用此选项后导入的数据。已导入的数据不会更改；如需切分，请删除这些会话并重新导入文件。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="436"/>
         <source>Split recordings at the day split time</source>
-        <translation>在日分割时间处切分记录</translation>
+        <translation>在每日分界时间处切分记录</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="443"/>
         <source>For CPAP devices that end their sessions at the day split time (ResMed splits at noon), so both kinds of data appear on the same day. Applies only to data imported after it is turned on.</source>
-        <translation>适用于在日分割时间结束会话的 CPAP 设备（ResMed 在中午分割），使两类数据显示在同一天。仅适用于启用后导入的数据。</translation>
+        <translation>适用于在每日分界时间结束会话的 CPAP 设备（ResMed 在中午分割），使两类数据显示在同一天。仅适用于启用后导入的数据。</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="556"/>
@@ -8822,7 +9095,7 @@ The Unintentional Leak calculations used here are linear, they don&apos;t model 
 If you use a few different masks, pick average values instead. It should still be close enough.</source>
         <translation>此计算需要 CPAP 设备提供总漏气量数据。（例如 PRS1，但不包括 ResMed，因为 ResMed 已有这些数据）
 
-此处使用的非故意漏气计算是线性的，不模拟面罩排气曲线。
+此处使用的非预期漏气计算是线性的，不模拟面罩排气曲线。
 
 如果您使用几种不同的面罩，请改为取平均值。计算结果仍会相当接近。</translation>
     </message>
@@ -8896,7 +9169,7 @@ This option must be enabled before import, otherwise a purge is required.</sourc
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="1651"/>
         <source>Compliance defined as</source>
-        <translation>合规性定义为</translation>
+        <translation>每日使用达标时长</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="1238"/>
@@ -8971,7 +9244,7 @@ This option must be enabled before import, otherwise a purge is required.</sourc
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="804"/>
         <source>Calculate Unintentional Leaks When Not Present</source>
-        <translation>在未提供时计算非故意漏气量</translation>
+        <translation>设备未提供时，计算非预期漏气率</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="900"/>
@@ -9115,12 +9388,12 @@ Intended for support staff and developers.</source>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2487"/>
         <source>Show the Insights page: its tab, its Welcome tile and its View menu entry. Untick to hide Insights.</source>
-        <translation type="unfinished">显示“洞察”页面：其选项卡、“欢迎使用”卡片及“查看”菜单项。取消勾选可隐藏“洞察”。</translation>
+        <translation>在选项卡、欢迎页卡片和“查看”菜单中显示“洞察”入口。取消勾选即可隐藏。</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2490"/>
         <source>Show Insights page</source>
-        <translation type="unfinished">显示洞察页面</translation>
+        <translation>显示洞察页面</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2683"/>
@@ -9153,7 +9426,7 @@ Intended for support staff and developers.</source>
         <location filename="../oscar/preferencesdialog.ui" line="2788"/>
         <location filename="../oscar/preferencesdialog.ui" line="2827"/>
         <source>Daily</source>
-        <translation>日常</translation>
+        <translation>每日详情</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2798"/>
@@ -9180,22 +9453,22 @@ Intended for support staff and developers.</source>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2855"/>
         <source>Daily Graph Height</source>
-        <translation type="unfinished">日常图表高度</translation>
+        <translation>每日详情图表高度</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3048"/>
         <source>Default display height of Daily graphs in pixels</source>
-        <translation type="unfinished">日常图表的默认显示高度（像素）</translation>
+        <translation>每日详情图表的默认显示高度（像素）</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3067"/>
         <source>Overview Graph Height</source>
-        <translation type="unfinished">总览图表高度</translation>
+        <translation>总览图表高度</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3083"/>
         <source>Default display height of Overview graphs in pixels</source>
-        <translation type="unfinished">总览图表的默认显示高度（像素）</translation>
+        <translation>总览图表的默认显示高度（像素）</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3169"/>
@@ -9235,7 +9508,7 @@ Intended for support staff and developers.</source>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3358"/>
         <source>Disable daily graph titles</source>
-        <translation>禁用日常图表标题</translation>
+        <translation>禁用每日详情图表标题</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3368"/>
@@ -9286,7 +9559,7 @@ Follows high contrast themes, and dark mode if it was on when OSCAR started.</so
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3432"/>
         <source>Show the Modern Welcome, Daily and Overview pages. Untick to go back to the Classic pages.</source>
-        <translation>显示现代风格的“欢迎使用”、“日常”和“总览”页面。取消勾选可返回经典页面。</translation>
+        <translation>显示现代风格的“欢迎使用”、“每日详情”和“总览”页面。取消勾选可返回经典页面。</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3435"/>
@@ -9514,12 +9787,12 @@ Works only when Steady Breathing is enabled and CPAP data is (re)imported.  </so
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="1539"/>
         <source>Event postcontext size</source>
-        <translation>事件后置上下文大小</translation>
+        <translation>事件后额外显示时长</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="1546"/>
         <source>Extra context shown after occurrence under Daily view Events tab</source>
-        <translation>在日常视图的事件选项卡中，事件发生后显示的额外上下文</translation>
+        <translation>在每日详情的事件选项卡中，额外显示事件发生后的这段时间</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="1549"/>
@@ -9529,7 +9802,7 @@ Works only when Steady Breathing is enabled and CPAP data is (re)imported.  </so
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="1568"/>
         <source>Combine events into consolidated node in tree under Daily view Events tab</source>
-        <translation>在日常视图的事件选项卡中，将事件合并为树中的汇总节点</translation>
+        <translation>在每日详情的事件选项卡中，将事件合并为树中的汇总节点</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="1571"/>
@@ -9636,6 +9909,79 @@ p, li { white-space: pre-wrap; }
         <location filename="../oscar/preferencesdialog.ui" line="3338"/>
         <source>Print reports in black and white (monochrome)</source>
         <translation>以黑白（单色）方式打印报告</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.cpp" line="383"/>
+        <source>On Linux, paste the screenshot before closing OSCAR: on some desktops the clipboard is emptied when OSCAR closes.</source>
+        <translation>Linux 上请在关闭 OSCAR 前粘贴截图。某些桌面环境会在 OSCAR 关闭时清空剪贴板。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.cpp" line="402"/>
+        <source>Choose the folder for screenshots</source>
+        <translation>选择截图保存文件夹</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="2473"/>
+        <source>Save screenshots to:</source>
+        <translation>截图保存位置：</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="2483"/>
+        <source>Where a screenshot (F12) goes.
+Clipboard only: nothing is saved, paste the picture where you need it.
+Ask each time: choose the file name and folder for every screenshot.
+OSCAR Data folder: saved in the Screenshots folder of the OSCAR Data folder.
+A folder I choose: saved in the folder named below.</source>
+        <translation>选择按 F12 截图后的处理方式。
+仅复制到剪贴板：不保存文件，可将图像粘贴到需要的位置。
+每次询问：每次选择文件名和保存位置。
+OSCAR 数据文件夹：保存到其中的 Screenshots 文件夹。
+指定文件夹：保存到下方指定的文件夹。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="2491"/>
+        <source>Clipboard only</source>
+        <translation>仅复制到剪贴板</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="2496"/>
+        <source>Ask each time</source>
+        <translation>每次询问</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="2501"/>
+        <source>OSCAR Data folder</source>
+        <translation>OSCAR 数据文件夹</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="2506"/>
+        <source>A folder I choose</source>
+        <translation>指定文件夹</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="2531"/>
+        <source>Folder:</source>
+        <translation>文件夹：</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="2541"/>
+        <source>The folder screenshots are saved in. If it cannot be used when a screenshot is taken, OSCAR asks where to save instead.</source>
+        <translation>截图将保存在此文件夹。若截图时该文件夹不可用，OSCAR 会询问保存位置。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="2548"/>
+        <source>Browse...</source>
+        <translation>浏览…</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="2557"/>
+        <source>Copies each saved screenshot to the clipboard as well, ready to paste.</source>
+        <translation>保存截图时同时将截图复制到剪贴板，以便粘贴。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="2560"/>
+        <source>Also copy the screenshot to the clipboard</source>
+        <translation>同时复制截图到剪贴板</translation>
     </message>
 </context>
 <context>
@@ -10246,7 +10592,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../oscar/SleepLib/common.cpp" line="1020"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="182"/>
         <source>H</source>
-        <translation>低通气</translation>
+        <translation>H</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/common.cpp" line="1036"/>
@@ -10262,7 +10608,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../oscar/SleepLib/common.cpp" line="1026"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="178"/>
         <source>CA</source>
-        <translation>中枢性</translation>
+        <translation>CA</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/common.cpp" line="1030"/>
@@ -10295,7 +10641,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../oscar/SleepLib/common.cpp" line="1081"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="208"/>
         <source>LL</source>
-        <translation>大量漏气</translation>
+        <translation>LL</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/common.cpp" line="1040"/>
@@ -10306,7 +10652,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../oscar/SleepLib/common.cpp" line="1023"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="180"/>
         <source>OA</source>
-        <translation>阻塞性</translation>
+        <translation>OA</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/common.cpp" line="1038"/>
@@ -10318,13 +10664,13 @@ p, li { white-space: pre-wrap; }
         <location filename="../oscar/SleepLib/common.cpp" line="1060"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="176"/>
         <source>PB</source>
-        <translation>周期性呼吸</translation>
+        <translation>PB</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/common.cpp" line="1041"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="242"/>
         <source>PC</source>
-        <translation>脉搏变化</translation>
+        <translation>PC</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/common.cpp" line="332"/>
@@ -10449,13 +10795,13 @@ p, li { white-space: pre-wrap; }
         <location filename="../oscar/SleepLib/common.cpp" line="1025"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="191"/>
         <source>UA</source>
-        <translation>未分类呼吸暂停</translation>
+        <translation>UA</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/common.cpp" line="1031"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="199"/>
         <source>VS</source>
-        <translation>鼾声</translation>
+        <translation>VS</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/common.cpp" line="934"/>
@@ -10592,7 +10938,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../oscar/SleepLib/common.cpp" line="1134"/>
         <source>Med</source>
-        <translation>中值</translation>
+        <translation>中位数</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/common.cpp" line="1132"/>
@@ -10797,7 +11143,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../oscar/SleepLib/common.cpp" line="989"/>
         <source>Daily</source>
-        <translation>日常</translation>
+        <translation>每日详情</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/common.cpp" line="1111"/>
@@ -11061,7 +11407,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../oscar/SleepLib/common.cpp" line="1137"/>
         <source>Median</source>
-        <translation>中值</translation>
+        <translation>中位数</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/schema.cpp" line="162"/>
@@ -11093,7 +11439,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../oscar/SleepLib/schema.cpp" line="178"/>
         <source>Clear Airway (CA)</source>
-        <translation>气道通畅性呼吸暂停 (CA)</translation>
+        <translation>气道通畅时的呼吸暂停 (CA)</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/schema.cpp" line="180"/>
@@ -11252,7 +11598,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../oscar/SleepLib/schema.cpp" line="307"/>
         <source>Median Leaks</source>
-        <translation>漏气率中值</translation>
+        <translation>漏气率中位数</translation>
     </message>
     <message>
         <location filename="../oscar/reports.cpp" line="134"/>
@@ -11375,7 +11721,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../oscar/SleepLib/schema.cpp" line="307"/>
         <source>Median Leak Rate</source>
-        <translation>漏气率中值</translation>
+        <translation>漏气率中位数</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/schema.cpp" line="270"/>
@@ -11554,7 +11900,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../oscar/SleepLib/schema.cpp" line="307"/>
         <source>Median rate of detected mask leakage</source>
-        <translation>检测到的面罩漏气率中值</translation>
+        <translation>检测到的面罩漏气率中位数</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/schema.cpp" line="255"/>
@@ -14013,7 +14359,7 @@ TTIA: %1</source>
     <message>
         <location filename="../oscar/Graphs/gGraphView.cpp" line="1764"/>
         <source>Your machine doesn&apos;t record data to graph in Daily View</source>
-        <translation>您的设备未记录可在日常视图中绘制图表的数据</translation>
+        <translation>您的设备未记录可在每日详情中绘制图表的数据</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gGraphView.cpp" line="816"/>
@@ -16812,32 +17158,32 @@ Dreem 数据必须格式化为分号分隔的 CSV 文件。请确保您的数据
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="272"/>
         <source>This folder contains OSCAR 1.x data, not an OSCAR 2 database:</source>
-        <translation type="unfinished">此文件夹包含 OSCAR 1.x 数据，而非 OSCAR 2 数据库：</translation>
+        <translation>此文件夹中存放的是 OSCAR 1.x 数据。OSCAR 2 需要自己的数据库：</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="274"/>
         <source>OSCAR 1.x and 2.x cannot use the same data folder as the data structures are different.</source>
-        <translation type="unfinished">OSCAR 1.x 和 2.x 无法使用同一个数据文件夹，因为数据结构不同。</translation>
+        <translation>OSCAR 1.x 与 2.x 的数据结构不同，需要各自的数据文件夹。</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="275"/>
         <source>Choose Create to make a new OSCAR 2 data folder; you will then be offered to migrate your OSCAR 1.x data into it.</source>
-        <translation type="unfinished">选择“创建”以新建 OSCAR 2 数据文件夹；随后您可以选择将 OSCAR 1.x 数据迁移到其中。</translation>
+        <translation>选择“创建 OSCAR 2 数据文件夹”。创建后可选择将 OSCAR 1.x 数据迁移到新文件夹。</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="276"/>
         <source>If your OSCAR 2 data folder is somewhere else, choose Find.</source>
-        <translation type="unfinished">如果您的 OSCAR 2 数据文件夹在其他位置，请选择“查找”。</translation>
+        <translation>如果已有其他 OSCAR 2 数据文件夹，请选择“查找我的 OSCAR 2 数据文件夹”。</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="277"/>
         <source>Your OSCAR 1.x data folder will not be changed.</source>
-        <translation type="unfinished">您的 OSCAR 1.x 数据文件夹不会被更改。</translation>
+        <translation>您的 OSCAR 1.x 数据文件夹不会被更改。</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="279"/>
         <source>OSCAR 1.x Data Folder</source>
-        <translation type="unfinished">OSCAR 1.x 数据文件夹</translation>
+        <translation>OSCAR 1.x 数据文件夹</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="294"/>
@@ -17094,26 +17440,26 @@ Dreem 数据必须格式化为分号分隔的 CSV 文件。请确保您的数据
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1873"/>
         <source>OSCAR&apos;s backup of this device holds the nights from %1 on. Older nights cannot be restored from it.</source>
-        <translation type="unfinished">OSCAR 对此设备的备份包含自 %1 起的夜晚。更早的夜晚无法从中恢复。</translation>
+        <translation>OSCAR 为这台设备保存了从 %1 起的夜间数据。更早的数据无法从此备份恢复。</translation>
     </message>
     <message numerus="yes">
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1910"/>
         <source>%n night(s) are not in OSCAR&apos;s backup of this device (%1) and will be missing after rebuilding.</source>
-        <translation type="unfinished">
-            <numerusform>有 %n 晚不在 OSCAR 对此设备的备份（%1）中，重建后将会缺失。</numerusform>
+        <translation>
+            <numerusform>这台设备的备份中缺少 %n 晚的数据（%1），重建后将无法恢复这些数据。</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1914"/>
         <source>%n night(s) with detailed data are only in the summary data of the backup (%1). After rebuilding they will have no flow waveform, and pressure, leak and events only at low resolution.</source>
-        <translation type="unfinished">
-            <numerusform>有 %n 晚的详细数据仅存在于备份（%1）的摘要数据中。重建后，这些夜晚将没有流量波形，压力、漏气和事件也只有低分辨率数据。</numerusform>
+        <translation>
+            <numerusform>目前有 %n 晚含有详细数据（%1），而备份中只有这些夜晚的摘要。重建后将失去气流波形，只能恢复低分辨率的压力、漏气和事件数据。</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1918"/>
         <source>Before rebuilding, import saved copies of the cards that hold these nights, so they are added to the backup.</source>
-        <translation type="unfinished">重建之前，请先导入包含这些夜晚的数据卡的已保存副本，以便将其加入备份。</translation>
+        <translation>重建前，请导入包含这些夜晚数据的数据卡副本，将相关数据补入备份。</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1930"/>
@@ -17517,7 +17863,7 @@ Displayname</extracomment>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/icon_loader.cpp" line="1018"/>
         <source>Humidifier setting</source>
-        <translation type="unfinished">加湿器设置</translation>
+        <translation>加湿器设置</translation>
     </message>
 </context>
 <context>
@@ -19234,7 +19580,7 @@ Common tables: daily_summaries, session_summaries, sessions, machines, session_s
     <message>
         <location filename="../oscar/saveGraphLayoutSettings.cpp" line="270"/>
         <source>Daily:Double Click Y-axis label</source>
-        <translation>日常：双击 Y 轴标签</translation>
+        <translation>每日详情：双击 Y 轴标签</translation>
     </message>
     <message>
         <location filename="../oscar/saveGraphLayoutSettings.cpp" line="270"/>
@@ -19274,7 +19620,7 @@ Common tables: daily_summaries, session_summaries, sessions, machines, session_s
     <message>
         <location filename="../oscar/saveGraphLayoutSettings.cpp" line="276"/>
         <source>Daily Graph Hints</source>
-        <translation>日常图表提示</translation>
+        <translation>每日详情图表提示</translation>
     </message>
     <message>
         <location filename="../oscar/saveGraphLayoutSettings.cpp" line="279"/>
@@ -19349,12 +19695,12 @@ Common tables: daily_summaries, session_summaries, sessions, machines, session_s
     <message>
         <location filename="../oscar/saveGraphLayoutSettings.cpp" line="290"/>
         <source>Jumps to date in the Daily Tab</source>
-        <translation>跳转到日常标签页中的日期</translation>
+        <translation>跳转到每日详情标签页中的日期</translation>
     </message>
     <message>
         <location filename="../oscar/saveGraphLayoutSettings.cpp" line="291"/>
         <source>Daily: Event (bottom left corner) </source>
-        <translation>日常：事件（左下角） </translation>
+        <translation>每日详情：事件（左下角） </translation>
     </message>
     <message>
         <location filename="../oscar/saveGraphLayoutSettings.cpp" line="291"/>
@@ -19545,7 +19891,7 @@ Common tables: daily_summaries, session_summaries, sessions, machines, session_s
     <message>
         <location filename="../oscar/saveGraphLayoutSettings.cpp" line="392"/>
         <source>Layout Settings for daily and overview are managed independently.</source>
-        <translation>日常和总览的布局设置是独立管理的。</translation>
+        <translation>每日详情和总览的布局设置是独立管理的。</translation>
     </message>
     <message>
         <location filename="../oscar/saveGraphLayoutSettings.cpp" line="528"/>
@@ -20018,7 +20364,7 @@ Make sure you trust the recipient before sharing this data.</source>
         <location filename="../oscar/statistics.cpp" line="776"/>
         <location filename="../oscar/statistics.cpp" line="1958"/>
         <source>CPAP Usage</source>
-        <translation>CPAP使用情况</translation>
+        <translation>CPAP 使用情况</translation>
     </message>
     <message>
         <location filename="../oscar/statistics.cpp" line="888"/>
@@ -20049,7 +20395,7 @@ Make sure you trust the recipient before sharing this data.</source>
     <message>
         <location filename="../oscar/statistics.cpp" line="904"/>
         <source>%1 Median</source>
-        <translation>%1 中值</translation>
+        <translation>%1 中位数</translation>
     </message>
     <message>
         <location filename="../oscar/statistics.cpp" line="908"/>
@@ -20120,7 +20466,7 @@ Make sure you trust the recipient before sharing this data.</source>
     <message>
         <location filename="../oscar/statistics.cpp" line="761"/>
         <source>CPAP Statistics</source>
-        <translation>CPAP统计</translation>
+        <translation>CPAP 统计</translation>
     </message>
     <message>
         <location filename="../oscar/statistics.cpp" line="850"/>
@@ -20130,7 +20476,7 @@ Make sure you trust the recipient before sharing this data.</source>
     <message>
         <location filename="../oscar/statistics.cpp" line="788"/>
         <source>Average Hours per Night</source>
-        <translation>平均每晚的小时数</translation>
+        <translation>每晚平均使用时长</translation>
     </message>
     <message>
         <location filename="../oscar/statistics.cpp" line="912"/>
@@ -20168,17 +20514,17 @@ Make sure you trust the recipient before sharing this data.</source>
         <location filename="../oscar/statistics.cpp" line="782"/>
         <location filename="../oscar/statistics.cpp" line="783"/>
         <source>Used Days %1%2 hrs/day</source>
-        <translation>使用天数 %1%2 小时/天</translation>
+        <translation>每日使用时长 %1%2 小时的天数</translation>
     </message>
     <message>
         <location filename="../oscar/statistics.cpp" line="785"/>
         <source>Percent Total Days %1%2 hrs/day</source>
-        <translation>总天数百分比 %1%2 小时/天</translation>
+        <translation>达标天数占全部天数的比例（%1%2 小时/天）</translation>
     </message>
     <message>
         <location filename="../oscar/statistics.cpp" line="786"/>
         <source>Percent Used Days %1%2 hrs/day</source>
-        <translation>使用天数百分比 %1%2 小时/天</translation>
+        <translation>达标天数占实际使用天数的比例（%1%2 小时/天）</translation>
     </message>
     <message>
         <location filename="../oscar/statistics.cpp" line="781"/>
@@ -20189,7 +20535,7 @@ Make sure you trust the recipient before sharing this data.</source>
     <message>
         <location filename="../oscar/statistics.cpp" line="789"/>
         <source>Median Hours per Night</source>
-        <translation>每晚使用时间中位数</translation>
+        <translation>每晚使用时长中位数</translation>
     </message>
     <message>
         <location filename="../oscar/statistics.cpp" line="798"/>
@@ -20244,12 +20590,12 @@ Make sure you trust the recipient before sharing this data.</source>
     <message>
         <location filename="../oscar/statistics.cpp" line="1629"/>
         <source>Last 60 Days</source>
-        <translation type="unfinished">过去六十天</translation>
+        <translation>过去六十天</translation>
     </message>
     <message>
         <location filename="../oscar/statistics.cpp" line="1630"/>
         <source>Last 90 Days</source>
-        <translation type="unfinished">过去九十天</translation>
+        <translation>过去九十天</translation>
     </message>
     <message>
         <location filename="../oscar/statistics.cpp" line="1642"/>
@@ -20615,6 +20961,46 @@ Make sure you trust the recipient before sharing this data.</source>
         <source>Detailed per-session channel statistics (selected respiratory channels)</source>
         <translation>每次会话的详细通道统计信息（所选呼吸通道）</translation>
     </message>
+    <message>
+        <location filename="../oscar/exports/system_report_strings.cpp" line="59"/>
+        <source>Individual sessions, one row per session, no aggregation. Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.</source>
+        <translation>逐次列出治疗记录，每次一行，不做汇总。以中午为日期分界。若调整过每日分界、合并过使用记录或进行过时间校正，“每日详情”中该次记录的归属日期可能不同。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/exports/system_report_strings.cpp" line="60"/>
+        <source>Daily aggregation of session summaries. Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.</source>
+        <translation>按日汇总治疗记录摘要。以中午为日期分界。若调整过每日分界、合并过使用记录或进行过时间校正，“每日详情”中该次记录的归属日期可能不同。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/exports/system_report_strings.cpp" line="61"/>
+        <source>Weekly aggregation of session summaries. Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.</source>
+        <translation>按周汇总治疗记录摘要。以中午为日期分界。若调整过每日分界、合并过使用记录或进行过时间校正，“每日详情”中该次记录的归属日期可能不同。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/exports/system_report_strings.cpp" line="62"/>
+        <source>Monthly aggregation of session summaries. Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.</source>
+        <translation>按月汇总治疗记录摘要。以中午为日期分界。若调整过每日分界、合并过使用记录或进行过时间校正，“每日详情”中该次记录的归属日期可能不同。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/exports/system_report_strings.cpp" line="64"/>
+        <source>Machine configuration settings for all sessions. Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.</source>
+        <translation>列出各次治疗记录的设备设置。以中午为日期分界。若调整过每日分界、合并过使用记录或进行过时间校正，“每日详情”中该次记录的归属日期可能不同。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/exports/system_report_strings.cpp" line="66"/>
+        <source>Profiles that have imported CPAP data with date ranges. Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.</source>
+        <translation>列出已导入 CPAP 数据的配置文件及数据日期范围。以中午为日期分界。若调整过每日分界、合并过使用记录或进行过时间校正，“每日详情”中该次记录的归属日期可能不同。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/exports/system_report_strings.cpp" line="67"/>
+        <source>Individual respiratory events with timestamps (AHI-contributing only). Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.</source>
+        <translation>逐条列出呼吸事件及其时间（仅限计入 AHI 的事件）。以中午为日期分界。若调整过每日分界、合并过使用记录或进行过时间校正，“每日详情”中该次记录的归属日期可能不同。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/exports/system_report_strings.cpp" line="69"/>
+        <source>Detailed per-session channel statistics (selected respiratory channels). Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.</source>
+        <translation>列出各次治疗记录的详细通道统计（仅限指定呼吸通道）。以中午为日期分界。若调整过每日分界、合并过使用记录或进行过时间校正，“每日详情”中该次记录的归属日期可能不同。</translation>
+    </message>
 </context>
 <context>
     <name>TimeAlignmentWelcomeDialog</name>
@@ -20672,6 +21058,89 @@ Make sure you trust the recipient before sharing this data.</source>
     </message>
 </context>
 <context>
+    <name>UpdaterWindow</name>
+    <message>
+        <location filename="../oscar/UpdaterWindow.ui" line="14"/>
+        <source>OSCAR Updater</source>
+        <translation>OSCAR 更新</translation>
+    </message>
+    <message>
+        <location filename="../oscar/UpdaterWindow.ui" line="60"/>
+        <source>A new version of $APP is available</source>
+        <translation>$APP 有新版本</translation>
+    </message>
+    <message>
+        <location filename="../oscar/UpdaterWindow.ui" line="106"/>
+        <source>Version Information</source>
+        <translation>版本信息</translation>
+    </message>
+    <message>
+        <location filename="../oscar/UpdaterWindow.ui" line="117"/>
+        <source>Release Notes</source>
+        <translation>发行说明</translation>
+    </message>
+    <message>
+        <location filename="../oscar/UpdaterWindow.ui" line="142"/>
+        <source>Build Notes</source>
+        <translation>构建说明</translation>
+    </message>
+    <message>
+        <location filename="../oscar/UpdaterWindow.ui" line="195"/>
+        <source>Maybe Later</source>
+        <translation>稍后再说</translation>
+    </message>
+    <message>
+        <location filename="../oscar/UpdaterWindow.ui" line="215"/>
+        <source>Upgrade Now</source>
+        <translation>立即更新</translation>
+    </message>
+    <message>
+        <location filename="../oscar/UpdaterWindow.ui" line="250"/>
+        <source>Please wait while updates are downloaded and installed...</source>
+        <translation>正在下载并安装更新，请稍候…</translation>
+    </message>
+    <message>
+        <location filename="../oscar/UpdaterWindow.ui" line="264"/>
+        <source>Updates</source>
+        <translation>更新</translation>
+    </message>
+    <message>
+        <location filename="../oscar/UpdaterWindow.ui" line="304"/>
+        <source>Component</source>
+        <translation>组件</translation>
+    </message>
+    <message>
+        <location filename="../oscar/UpdaterWindow.ui" line="309"/>
+        <source>Version</source>
+        <translation>版本</translation>
+    </message>
+    <message>
+        <location filename="../oscar/UpdaterWindow.ui" line="314"/>
+        <source>Size</source>
+        <translation>大小</translation>
+    </message>
+    <message>
+        <location filename="../oscar/UpdaterWindow.ui" line="319"/>
+        <source>Progress</source>
+        <translation>进度</translation>
+    </message>
+    <message>
+        <location filename="../oscar/UpdaterWindow.ui" line="328"/>
+        <source>Log</source>
+        <translation>日志</translation>
+    </message>
+    <message>
+        <location filename="../oscar/UpdaterWindow.ui" line="374"/>
+        <source>Downloading  Installing Updates</source>
+        <translation>正在下载和安装更新</translation>
+    </message>
+    <message>
+        <location filename="../oscar/UpdaterWindow.ui" line="394"/>
+        <source>Finished</source>
+        <translation>已完成</translation>
+    </message>
+</context>
+<context>
     <name>ViatomBle</name>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_availability.cpp" line="72"/>
@@ -20718,6 +21187,67 @@ Make sure you trust the recipient before sharing this data.</source>
         <location filename="../oscar/SleepLib/viatomble/viatomble_dialect.cpp" line="85"/>
         <source>The device did not answer over USB. Check that the cable is plugged in firmly and that the oximeter is switched on.</source>
         <translation>设备没有通过 USB 应答。请检查数据线是否插牢，以及血氧仪是否已开机。</translation>
+    </message>
+</context>
+<context>
+    <name>ViatomBle::ContecDownloader</name>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="807"/>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="822"/>
+        <source>the oximeter refused</source>
+        <translation>血氧仪拒绝请求</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="824"/>
+        <source>The oximeter refused the request (step %1).</source>
+        <translation>血氧仪拒绝了请求（步骤 %1）。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="941"/>
+        <source>The oximeter stores its recordings in a form OSCAR doesn't know (%1).</source>
+        <translation>血氧仪以 OSCAR 尚不支持的格式保存记录（%1）。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1055"/>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1076"/>
+        <source>the oximeter didn't answer</source>
+        <translation>血氧仪未响应</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1058"/>
+        <source>the oximeter stopped sending</source>
+        <translation>血氧仪停止发送数据</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1088"/>
+        <source>The oximeter didn't answer (step %1). Check that it is switched on and close to the computer, and that its phone app isn't connected to it.</source>
+        <translation>血氧仪未响应（步骤 %1）。请确认血氧仪已开启并靠近电脑，且未与手机应用连接。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1134"/>
+        <source>not on the oximeter</source>
+        <translation>血氧仪中没有这条记录</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1229"/>
+        <source>the data did not arrive intact</source>
+        <translation>收到的数据不完整</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1286"/>
+        <source>the recording is empty</source>
+        <translation>记录为空</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1294"/>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1301"/>
+        <source>could not write %1</source>
+        <translation>无法写入 %1</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1336"/>
+        <source>cancelled</source>
+        <translation>已取消</translation>
     </message>
 </context>
 <context>
@@ -20936,6 +21466,29 @@ Make sure you trust the recipient before sharing this data.</source>
         <location filename="../oscar/SleepLib/viatomble/viatomble_dialect.cpp" line="210"/>
         <source>The device did not answer the request for its list of recordings.</source>
         <translation>设备没有应答获取其记录列表的请求。</translation>
+    </message>
+</context>
+<context>
+    <name>ViatomBle::Probe</name>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_probe.cpp" line="23"/>
+        <source>The oximeter took too long to answer.</source>
+        <translation>等待血氧仪响应超时。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_probe.cpp" line="58"/>
+        <source>Bluetooth error: %1</source>
+        <translation>蓝牙错误：%1</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_probe.cpp" line="61"/>
+        <source>The oximeter disconnected.</source>
+        <translation>血氧仪已断开。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_probe.cpp" line="123"/>
+        <source>One of its services could not be read (error %1).</source>
+        <translation>无法读取其中一项服务（错误 %1）。</translation>
     </message>
 </context>
 <context>
@@ -21451,6 +22004,51 @@ Make sure you trust the recipient before sharing this data.</source>
         <source>A download is in progress. Stop it?</source>
         <translation>正在下载。要停止吗？</translation>
     </message>
+    <message>
+        <location filename="../oscar/viatomimportpanel.cpp" line="292"/>
+        <source>Read details</source>
+        <translation>读取设备信息</translation>
+    </message>
+    <message>
+        <location filename="../oscar/viatomimportpanel.cpp" line="406"/>
+        <source>Contec oximeter on the USB cable   %1</source>
+        <translation>通过 USB 数据线连接的 Contec 血氧仪   %1</translation>
+    </message>
+    <message>
+        <location filename="../oscar/viatomimportpanel.cpp" line="544"/>
+        <source>This oximeter uses Contec's Bluetooth protocol, which OSCAR can't download from yet. Choose it and click "Read details" to record what it offers in OSCAR's log, which helps the developers add it. Nothing is changed on the oximeter.</source>
+        <translation>此血氧仪使用 Contec 蓝牙协议，OSCAR 暂时无法下载其中的记录。请选择该设备并点击“读取设备信息”，将设备信息记入日志，供开发者改进支持。此操作不会改动血氧仪。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/viatomimportpanel.cpp" line="593"/>
+        <source>No oximeter OSCAR can download from was found. To help the developers add one marked "not supported yet", select it and click "Read details".</source>
+        <translation>未找到可供 OSCAR 下载数据的血氧仪。若要帮助开发者支持该设备，请选择标有“尚不支持”的设备并点击“读取设备信息”。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/viatomimportpanel.cpp" line="773"/>
+        <source>This oximeter</source>
+        <translation>此血氧仪</translation>
+    </message>
+    <message>
+        <location filename="../oscar/viatomimportpanel.cpp" line="780"/>
+        <source>To help the developers add it, send them OSCAR's log: Help &gt; Troubleshooting &gt; Create zip of OSCAR diagnostic logs.</source>
+        <translation>要帮助开发者支持此设备，请通过“帮助 → 故障排除 → 打包 OSCAR 诊断日志”生成日志压缩包并发送给开发者。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/viatomimportpanel.cpp" line="783"/>
+        <source>%1 can't be downloaded from yet. OSCAR has recorded what it offers (%2 services, %3 characteristics) in its log.</source>
+        <translation>OSCAR 暂时无法从 %1 下载数据。已将设备提供的 %2 项服务和 %3 个特征记入日志。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/viatomimportpanel.cpp" line="789"/>
+        <source>%1 can't be downloaded from yet, and its details could not be read: %2 Check that it is switched on and not connected to a phone app, then try again.</source>
+        <translation>OSCAR 暂时无法从 %1 下载数据，且无法读取设备信息：%2 请确认血氧仪已开启且未连接手机应用，然后重试。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/viatomimportpanel.cpp" line="796"/>
+        <source>Reading the details of %1 for OSCAR's log...</source>
+        <translation>正在读取 %1 的设备信息用于 OSCAR 日志…</translation>
+    </message>
 </context>
 <context>
     <name>Welcome</name>
@@ -21467,12 +22065,12 @@ Make sure you trust the recipient before sharing this data.</source>
     <message>
         <location filename="../oscar/welcome.ui" line="223"/>
         <source>Oximetry Wizard</source>
-        <translation>血氧仪向导</translation>
+        <translation>血氧仪导入向导</translation>
     </message>
     <message>
         <location filename="../oscar/welcome.ui" line="261"/>
         <source>Daily View</source>
-        <translation>日常视图</translation>
+        <translation>每日详情</translation>
     </message>
     <message>
         <location filename="../oscar/welcome.ui" line="299"/>
@@ -21780,7 +22378,7 @@ Make sure you trust the recipient before sharing this data.</source>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="203"/>
         <source>Oximetry wizard</source>
-        <translation>血氧测定向导</translation>
+        <translation>血氧仪导入向导</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="203"/>
@@ -21790,12 +22388,12 @@ Make sure you trust the recipient before sharing this data.</source>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="206"/>
         <source>Daily view</source>
-        <translation>日常视图</translation>
+        <translation>每日详情</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="206"/>
         <source>One night in detail</source>
-        <translation>一晚的详细情况</translation>
+        <translation>查看单晚数据</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="211"/>
@@ -21805,7 +22403,7 @@ Make sure you trust the recipient before sharing this data.</source>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="211"/>
         <source>Trends across nights</source>
-        <translation>跨夜趋势</translation>
+        <translation>查看多晚趋势</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="216"/>
@@ -21890,12 +22488,12 @@ Make sure you trust the recipient before sharing this data.</source>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="368"/>
         <source>Worse than average</source>
-        <translation>差于平均水平</translation>
+        <translation>较平均水平更差</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="369"/>
         <source>Neither better nor worse</source>
-        <translation>既不更好也不更差</translation>
+        <translation>与平均表现接近</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="370"/>
@@ -22174,6 +22772,21 @@ Click and drag to reorder graphs</source>
         <location filename="../oscar/Graphs/gGraphView.cpp" line="485"/>
         <source>Restore X-axis zoom to 100% to view entire day&apos;s data.</source>
         <translation>将X轴缩放恢复至100%以查看全天数据。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="491"/>
+        <source>Show Settings Changes</source>
+        <translation>显示设置变更</translation>
+    </message>
+    <message>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="493"/>
+        <source>Marks each change of device settings with a dashed line in the Overview graphs.</source>
+        <translation>在总览图表中用虚线标出每次设备设置变更。</translation>
+    </message>
+    <message>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="810"/>
+        <source>Show settings changes</source>
+        <translation>显示设置变更</translation>
     </message>
 </context>
 <context>
