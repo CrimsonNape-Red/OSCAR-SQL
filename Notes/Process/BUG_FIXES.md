@@ -4,6 +4,35 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-12-06 - Import from OSCAR 1.x: the menu item names 1.x, and a wrong folder is explained (GitLab #479)
+
+**Files:** `oscar/profileimporter.cpp`, `.h` (`classifySourceFolder()`); `oscar/importprofile.cpp`,
+`.ui`; `oscar/mainwindow.ui`, `.cpp`; `oscar/tests/profileimporttests.cpp`, `.h`
+
+**Symptom:** File → Profiles → "Import from OSCAR..." did not say it reads OSCAR 1.x profiles only.
+A user who pointed it at OSCAR 2 data was told to "select a folder that contains machines.xml", a
+file OSCAR 2 never writes. The dialog's window title said "OSCAR 1.0", its heading "OSCAR 1.x".
+
+**Fix:** The menu item is "Import from OSCAR 1.x...", and the window title says 1.x. A folder
+without `machines.xml` is classified by `ProfileImporter::classifySourceFolder()` and the message
+says which it is:
+- OSCAR 2 data (`oscar.db` in the folder or up to two levels above it): this import cannot read it;
+  use Backup Profile / Restore Profile.
+- An OSCAR 1.x data folder or its `Profiles` folder: select the folder named after the profile. The
+  next Browse opens in that `Profiles` folder.
+- Anything else: not an OSCAR 1.x profile, and where a profile folder is found.
+
+**Non-obvious:**
+- The folders are looked at nearest first, so OSCAR 1.x data kept inside an OSCAR 2 data folder is
+  still taken for OSCAR 1.x data.
+- A `machines.xml` left in an OSCAR 2 profile folder by an import that did not finish still makes
+  that folder pass as an OSCAR 1.x profile, as before. The `Profiles` folder above it is reported
+  as OSCAR 2 data.
+- New and changed strings need translating; `Translations/*.ts` is not updated here.
+- Checked by unit tests (`ProfileImportTests`, 9 passed) and a build. Not seen in the dialog itself.
+
+---
+
 ## 2026-12-06 - CSV Export wizard: the User branch and copies of system reports stayed in English (GitLab #481)
 
 **Files:** `oscar/database/report_tree_model.cpp`, `.h`; `oscar/tests/reporttreenametests.cpp`, `.h`

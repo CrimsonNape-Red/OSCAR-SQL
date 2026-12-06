@@ -4351,7 +4351,7 @@ void MainWindow::on_actionDatabaseOpen_triggered()
     if (status == DataFolderStatus::Oscar1) {
         QMessageBox::warning(this, tr("Open Database"),
             tr("The selected folder contains OSCAR 1.x data, which OSCAR 2 cannot open directly.") + "\n\n" +
-            tr("To bring that data into OSCAR 2, use File ▸ Profiles ▸ Import from OSCAR..."));
+            tr("To bring that data into OSCAR 2, use File ▸ Profiles ▸ Import from OSCAR 1.x..."));
         return;
     }
     if (status != DataFolderStatus::Oscar2) {
