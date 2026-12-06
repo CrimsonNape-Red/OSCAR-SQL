@@ -187,6 +187,7 @@ void Scanner::start(int timeoutMs)
 #endif
     m_agent.stop();
     m_seen.clear();
+    m_notLeLogged.clear();
     m_viatomSeen = 0;
     qDebug().noquote() << "ViatomBle::Scanner: scanning for" << timeoutMs << "ms";
     m_agent.setLowEnergyDiscoveryTimeout(timeoutMs);
@@ -201,6 +202,18 @@ void Scanner::stop()
 void Scanner::consider(const QBluetoothDeviceInfo &info)
 {
     if (!(info.coreConfigurations() & QBluetoothDeviceInfo::LowEnergyCoreConfiguration)) {
+        // Not offered, but logged once a scan: a system that reports an oximeter without
+        // the Bluetooth LE flag would otherwise leave no trace of it in a tester's log.
+        const QString id = info.address().isNull() ? info.deviceUuid().toString() : info.address().toString();
+        if (!m_notLeLogged.contains(id)) {
+            m_notLeLogged.insert(id);
+            const DeviceFamily family = deviceFamily(info);
+            qDebug().noquote() << "ViatomBle::Scanner: passed over"
+                               << (info.name().isEmpty() ? QStringLiteral("(no name)") : info.name())
+                               << id << "rssi" << info.rssi() << "- not reported as Bluetooth LE (type"
+                               << int(info.coreConfigurations()) << ")"
+                               << (family != DeviceFamily::NotViatom ? "though its name is an oximeter's" : "");
+        }
         return;
     }
     const DeviceFamily family = deviceFamily(info);

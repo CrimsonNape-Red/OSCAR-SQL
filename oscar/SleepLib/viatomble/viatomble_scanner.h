@@ -13,6 +13,7 @@
 #include <QBluetoothDeviceInfo>
 #include <QHash>
 #include <QObject>
+#include <QSet>
 
 #include "viatomble_family.h"
 
@@ -54,6 +55,7 @@ class Scanner : public QObject
     //! Name last logged for each device seen in this scan, so the log shows every
     //! device once, and again if its name arrives later.
     QHash<QString, QString> m_seen;
+    QSet<QString> m_notLeLogged;   // devices passed over for not being Bluetooth LE, logged once a scan
     int m_viatomSeen = 0;
 };
 
