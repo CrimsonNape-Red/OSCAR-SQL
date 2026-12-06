@@ -4,6 +4,36 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-12-06 - CSV Export wizard: the User branch and copies of system reports stayed in English (GitLab #481)
+
+**Files:** `oscar/database/report_tree_model.cpp`, `.h`; `oscar/tests/reporttreenametests.cpp`, `.h`
+
+**Symptom:** In Export Data → CSV Export with OSCAR in French, everything under System was
+translated, but the tree read "User" and, under it, "by Week".
+
+**Causes:** two, both in how `ReportTreeModel` names a node.
+- `createNodeItem()` translated a node only when its `source` was "system". The User root is
+  stored with source "user", so its name was shown as stored, in English, in every language.
+  Its translation was in the catalogues all along (`SystemReports` / "User").
+- "Duplicate to User" copied the database row as it was. Names of system reports are stored in
+  English and translated when shown, and nodes of the User branch are shown as stored, so the copy
+  of "par semaine" read "by Week", with an English description.
+
+**Fix:** `displayName()` also translates the two root nodes. `nodeForCopy()` gives a copy that
+leaves the System branch the name and description the user sees. Both are static and have unit
+tests (`ReportTreeNameTests`).
+
+**Non-obvious:**
+- A copy made before this fix keeps its English name. It can be renamed, or deleted and copied
+  again.
+- A copy keeps the language it was made in if OSCAR's language is changed later. It is the user's
+  report from then on, as a report they typed a name for.
+- Names the user typed, and reports imported from an `.orf` file, are still shown as stored.
+- The `.orf` export still writes "System" / "User" in English; that is file content, not display.
+- Checked by unit tests and a build. Not seen in the wizard itself.
+
+---
+
 ## 2026-12-06 - Linux: the Print Report dialog and other text drawn by Qt stayed in English (GitLab #480)
 
 **Files:** `Tools/generate_qt_dialog_translations.py`, `Translations/qt/oscar_qt_*.ts`

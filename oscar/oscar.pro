@@ -1072,6 +1072,7 @@ test {
         tests/summarylinestests.cpp \
         tests/overviewstatstests.cpp \
         tests/daylabelstests.cpp \
+        tests/reporttreenametests.cpp \
         tests/sessiongaptests.cpp \
         tests/dailydetailstests.cpp \
         tests/bmcg3xsettingstests.cpp \
@@ -1147,6 +1148,7 @@ test {
         tests/summarylinestests.h \
         tests/overviewstatstests.h \
         tests/daylabelstests.h \
+        tests/reporttreenametests.h \
         tests/sessiongaptests.h \
         tests/dailydetailstests.h \
         tests/bmcg3xsettingstests.h \
