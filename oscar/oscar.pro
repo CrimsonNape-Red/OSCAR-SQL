@@ -343,6 +343,7 @@ SOURCES += \
     notifyMessageBox.cpp \
     overview.cpp \
     oximeterimport.cpp \
+    rs01page.cpp \
     preferencesdialog.cpp \
     profileselector.cpp \
     profileselectorstyle.cpp \
@@ -450,6 +451,10 @@ SOURCES += \
     SleepLib/loader_plugins/icon_loader.cpp \
     SleepLib/loader_plugins/intellipap_loader.cpp \
     SleepLib/loader_plugins/md300w1_loader.cpp \
+    SleepLib/loader_plugins/rs01_reader.cpp \
+    SleepLib/loader_plugins/rs01_import.cpp \
+    SleepLib/loader_plugins/rs01_clock.cpp \
+    SleepLib/loader_plugins/rs01_clocksetter.cpp \
     SleepLib/loader_plugins/mseries_loader.cpp \
     SleepLib/loader_plugins/prisma_loader.cpp \
     SleepLib/loader_plugins/prismavent_loader.cpp \
@@ -716,10 +721,15 @@ HEADERS  += \
     overviewdetailspopup.h \
     colorscheme.h \
     oximeterimport.h \
+    rs01page.h \
     SleepLib/deviceconnection.h \
     SleepLib/xmlreplay.h \
     SleepLib/serialoximeter.h \
     SleepLib/loader_plugins/md300w1_loader.h \
+    SleepLib/loader_plugins/rs01_reader.h \
+    SleepLib/loader_plugins/rs01_import.h \
+    SleepLib/loader_plugins/rs01_clock.h \
+    SleepLib/loader_plugins/rs01_clocksetter.h \
     SleepLib/loader_plugins/csvoximetry.h \
     importhandover.h \
     logger.h \
@@ -1083,6 +1093,9 @@ test {
         tests/bmcg3xleaktests.cpp \
         tests/minutesatpressuretests.cpp \
         tests/flowparsertests.cpp \
+        tests/rs01readertests.cpp \
+        tests/rs01importtests.cpp \
+        tests/rs01clocktests.cpp \
         tests/daytests.cpp
 
     HEADERS += \
@@ -1159,6 +1172,10 @@ test {
         tests/bmcg3xleaktests.h \
         tests/minutesatpressuretests.h \
         tests/flowparsertests.h \
+        tests/rs01readertests.h \
+        tests/rs01importtests.h \
+        tests/rs01clocktests.h \
+        tests/rs01_synth.h \
         tests/daytests.h
 }
 
