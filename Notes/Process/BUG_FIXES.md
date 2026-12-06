@@ -4,6 +4,67 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-12-06 - Linux: the Print Report dialog and other text drawn by Qt stayed in English (GitLab #480)
+
+**Files:** `Tools/generate_qt_dialog_translations.py`, `Translations/qt/oscar_qt_*.ts`
+
+**Symptom:** On Linux, File → Print Report opened a print dialog in English with OSCAR set to
+French. The same held for every language.
+
+**Cause:** Text that Qt's own widgets draw comes from Qt's catalogues, which OSCAR does not ship.
+OSCAR's substitute, `oscar_qt_<code>.qm`, held three contexts only: `QDialogButtonBox`,
+`QFileDialog` and `QPlatformTheme`. On Linux Qt draws the print dialog itself (`QPrintDialog`,
+`reports.cpp` and `statistics.cpp`); Windows and macOS show the system's dialog, so only Linux
+showed it. The same gap left other Qt text in English on every system.
+
+**Fix:** The generator copies more contexts from the Qt 6.10.2 sources, and all 31 catalogues were
+written again (65 → 666 strings each):
+- Print dialog (255): `QPrintDialog`, `QPrintWidget`, `QPrintSettingsOutput`,
+  `QPrintPropertiesDialog`, `QPrintPropertiesWidget`, `QPageSetupWidget`, `QCupsJobWidget`,
+  `QCupsPrinterSupport`, `QPageSize`, the two `Print Device` contexts.
+- `QGnomeTheme`: OK, Save, Cancel and Close on GNOME desktops (Ubuntu). There these four do not
+  come from `QPlatformTheme`, so they were in English in every message box.
+- `QFileSystemModel`: the column titles in Qt's own file dialog (Name, Size, Type, Date Modified).
+- Right-click menus: `QLineEdit`, `QWidgetTextControl`, `QUnicodeControlCharacterMenu`,
+  `QAbstractSpinBox`, `QScrollBar`.
+- `QColorDialog`, `QMessageBox` ("Show Details..."), `QProgressDialog` (Cancel), `QTabBar`,
+  `QDockWidget`.
+- `QShortcut`: the key names in the shortcuts that menus show ("Shift+F2" reads "Maj+F2" in
+  French, "Umschalt+F2" in German).
+- macOS: `MAC_APPLICATION_MENU` (Hide, Quit) and `QCocoaTheme` ("Don't Save").
+
+**Non-obvious:**
+- The generator used to write every file from scratch. `oscar_qt_uk.ts` was corrected by its
+  translator (25 strings differ from Qt's), so a plain run would have undone that. A translation
+  already in the file is now kept, and so is the file's indent.
+- For the new contexts only Qt's own translation is used. The older fallbacks (the manual table,
+  then any equal English text in OSCAR's catalogue) match by word alone and gave wrong senses: in
+  the print dialog "in" (inch) became the Norwegian preposition. They still apply to the three
+  older contexts, and to `QGnomeTheme` and `QProgressDialog`, which hold the same button labels.
+- So Afrikaans, Greek, Filipino, Norwegian, Romanian and Thai gain the GNOME buttons and the
+  progress Cancel only: Qt has no catalogue for them. Portuguese gains little (Qt's `pt_PT` is
+  thin: 17 of the 255 print strings, 65 of the 254 key names; `pt_BR` is not used for it).
+- Qt's translations were copied as they are, gaps and oddities included: French leaves
+  "&Options >>" in English; Turkish calls Alt "Seçenek".
+- Left out on purpose (the reasons are in the generator): `QGuiApplication` (its
+  `QT_LAYOUT_DIRECTION` would turn Arabic and Hebrew right-to-left), `QCocoaMenuItem` (macOS uses
+  it to decide which items move to the application menu), error text (it also goes to the debug
+  log), screen reader text, widgets OSCAR does not use.
+- Shortcuts in the `.ui` files are English text ("Shift+F2"). `QKeySequence` tries the translated
+  key names first and the English ones after, and no translation equals the English name of a
+  different key in any of the 31 files.
+- `reports.cpp` calls `setPrinterName("Print to File (PDF)")` on Linux. No printer has that name, so
+  the call does nothing; the PDF entry is chosen from the output format, and translating the entry
+  does not change that.
+- `oscar.pro` runs lrelease when qmake runs, not on each build. After a change to a `.ts` file an
+  incremental build keeps the old `.qm`; a build from scratch (nightly, release) has the new one.
+- Checked: all 31 files compile with lrelease without a warning; no existing string changed;
+  `ts_check_scripts.py` passes; a Windows test build in French loads the catalogue and its menus
+  keep all their shortcuts. Not seen: the Linux print dialog, GNOME buttons, macOS, and how a
+  translated shortcut looks in a menu.
+
+---
+
 ## 2026-12-06 - Four small display faults: purge prompt date, long flag labels, a tooltip left in English, flow limitation unit (GitLab #477)
 
 **Files:** `oscar/mainwindow.cpp` (`on_actionPurgeCurrentDaysOximetry_triggered()`),
