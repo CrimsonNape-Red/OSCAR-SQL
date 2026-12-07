@@ -1075,44 +1075,73 @@ bool ProfileBackup::createManifest(const QString& tempDir, QJsonObject& manifest
  *   database/machines.sql
  *   ... (one .sql per exported table)
  *
- * Writes to m_backupPath which must already be set by createBackup().
+ * Writes to m_backupPath which must already be set by createBackup().  The package is
+ * written to "<m_backupPath>.part" beside it and renamed only when complete, so a failed
+ * or cancelled backup never leaves a partial file under the backup's name, and a file
+ * already there keeps its contents until the new package is whole.
+ *
+ * Cancel is checked between the parts of the package and, through ZipFile's progress
+ * reports, after each file and every few MB of a large one.
  */
 bool ProfileBackup::createPackage(const QString& tempDir)
 {
+    const QString partPath = m_backupPath + QStringLiteral(".part");
+    QFile::remove(partPath);   // left by a backup that was interrupted
+
     ZipFile zip;
-    if (!zip.Open(m_backupPath)) {
-        m_errorMessage = QString("Cannot create backup package: %1").arg(m_backupPath);
+    connect(&zip, &ZipFile::setProgressValue, this, [this, &zip](int) {
+        if (m_cancelRequested.load()) {
+            zip.abort();
+        }
+    });
+
+    // Ends a failed or cancelled package: the partial file is removed.
+    auto fail = [this, &zip, &partPath](const QString& message) {
+        zip.Close();
+        QFile::remove(partPath);
+        m_errorMessage = m_cancelRequested.load() ? QStringLiteral("Operation cancelled.") : message;
         return false;
+    };
+
+    if (!zip.Open(partPath)) {
+        return fail(QString("Cannot create backup package: %1").arg(partPath));
     }
 
     const QString manifestPath = tempDir + QStringLiteral("/manifest.json");
-    if (!zip.AddFile(manifestPath, QStringLiteral("manifest.json"))) {
-        zip.Close();
-        m_errorMessage = QStringLiteral("Failed to add manifest.json to package");
-        return false;
+    if (!zip.AddFile(manifestPath, QStringLiteral("manifest.json")) || checkCancelled()) {
+        return fail(QStringLiteral("Failed to add manifest.json to package"));
     }
 
     const QString dbPath = tempDir + QStringLiteral("/database");
-    if (!zip.AddDirectory(dbPath, QStringLiteral("database"))) {
-        zip.Close();
-        m_errorMessage = QStringLiteral("Failed to add database directory to package");
-        return false;
+    if (!zip.AddDirectory(dbPath, QStringLiteral("database")) || zip.aborted() || checkCancelled()) {
+        return fail(QStringLiteral("Failed to add database directory to package"));
     }
 
     // Add the profile's on-disk SD card data (only for "Everything" backups).
     if (m_includeSDData && !m_profileDataDir.isEmpty() && QDir(m_profileDataDir).exists()) {
         emit progressChanged(92, QStringLiteral("Adding SD card data (may take several minutes)..."));
-        if (!zip.AddDirectory(m_profileDataDir, QStringLiteral("sddata"))) {
-            zip.Close();
-            m_errorMessage = QStringLiteral("Failed to add SD card data to package");
-            return false;
+        if (!zip.AddDirectory(m_profileDataDir, QStringLiteral("sddata")) || zip.aborted()
+            || checkCancelled()) {
+            return fail(QStringLiteral("Failed to add SD card data to package"));
         }
     }
 
     zip.Close();
 
-    if (!QFile::exists(m_backupPath)) {
-        m_errorMessage = QString("Package file was not created: %1").arg(m_backupPath);
+    if (!QFile::exists(partPath)) {
+        m_errorMessage = QString("Package file was not created: %1").arg(partPath);
+        return false;
+    }
+
+    // Put the finished package in place of any file of the same name.
+    if (QFile::exists(m_backupPath) && !QFile::remove(m_backupPath)) {
+        QFile::remove(partPath);
+        m_errorMessage = QString("Cannot replace the existing file: %1").arg(m_backupPath);
+        return false;
+    }
+    if (!QFile::rename(partPath, m_backupPath)) {
+        // The .part file is the complete backup; it is kept so that nothing is lost.
+        m_errorMessage = QString("Cannot rename the finished backup %1 to %2").arg(partPath, m_backupPath);
         return false;
     }
     return true;

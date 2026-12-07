@@ -4,6 +4,37 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-12-06 - Backup and Share: the package is written beside the destination and Cancel works while packaging (GitLab #485)
+
+**Files:** `oscar/database/backup/profile_backup.cpp`; `oscar/tests/backuppackagetests.cpp`, `.h`
+
+**Symptom:** From code reading and unit tests. `ProfileBackup::createPackage()` opened the zip
+directly under the backup's final name and did not remove it when a step failed, so a failed
+backup left a partial file that looked like a backup, and a file of the same name chosen by the
+user was overwritten from the start. Cancel was not checked while packaging: a Cancel click during
+"Packaging..." or "Adding SD card data (may take several minutes)..." was ignored and the backup
+ran to the end.
+
+**Fix:** The package is written to `<name>.part` beside the destination (not in the system temp
+folder) and renamed over the destination only when complete; on failure or Cancel the `.part`
+file is removed and an existing file keeps its contents. Cancel is checked between the parts of
+the package and, through `ZipFile`'s progress reports, after each file and every 4 MB of a large
+one, so it takes effect within seconds even while SD card data is packaged.
+
+**Non-obvious:**
+- `ZipFile` itself is unchanged: `ProfileBackup` connects to its `setProgressValue` signal and
+  calls `abort()`. `AddFiles()` resets the abort flag at its start, but emits a progress report
+  straight after, so a Cancel made between two parts still stops the next one.
+- If the old file is replaced but the rename then fails, the `.part` file is kept: it is the
+  complete backup, and the error names it.
+- The same code writes Share packages.
+- `ZipFile::Close()` does not report a failed finalize (for example a full disk); that is not
+  changed here.
+- Checked by unit tests (`BackupPackageTests`, 3 passed; full suite 867 passed, 0 failed) and a
+  build. Not seen in the Backup dialog itself.
+
+---
+
 ## 2026-12-06 - EDF reader: annotations read only inside their field; unreadable sample count rejected (GitLab #484)
 
 **Files:** `oscar/SleepLib/loader_plugins/edfparser.cpp`; `oscar/tests/edfreadertests.cpp`, `.h`
