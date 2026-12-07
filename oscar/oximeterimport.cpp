@@ -142,13 +142,16 @@ class PageStack : public QStackedWidget
     }
 };
 
-/*! The wizard's size: 1150 x 700 (seven device cards side by side), or less on a small
- *  screen: at most 95% of the width and 90% of the height the screen has free (the pages
- *  scroll if they need more height, and the device cards go on two rows). */
+/*! The wizard's size: 85% of the main window's width and height (1150 x 700 when there is
+ *  no main window), but not less than 760 x 520, and at most 95% of the width and 90% of
+ *  the height the screen has free. The pages scroll if they need more height, and the
+ *  device cards go on two rows when the wizard is too narrow for one. */
 static QSize wizardSize(const QWidget *parent)
 {
-    QSize size(1150, 700);
-    if (QScreen *screen = parent ? parent->screen() : QGuiApplication::primaryScreen()) {
+    const QWidget *win = parent ? parent->window() : nullptr;
+    QSize size = win ? QSize(win->width() * 85 / 100, win->height() * 85 / 100) : QSize(1150, 700);
+    size = size.expandedTo(QSize(760, 520));
+    if (QScreen *screen = win ? win->screen() : QGuiApplication::primaryScreen()) {
         const QRect free = screen->availableGeometry();
         size = size.boundedTo(QSize(free.width() * 95 / 100, free.height() * 90 / 100));
     }
@@ -523,7 +526,7 @@ QWidget *OximeterImport::buildDevicePage()
         auto *card = new QPushButton(page);
         card->setObjectName("wizardCard");
         card->setCheckable(true);
-        card->setMinimumSize(cardWidth, 320);   // seven side by side in the wizard's 1150 px
+        card->setMinimumSize(cardWidth, 320);   // seven side by side when the wizard is at least 1128 px wide
         card->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
         card->setAccessibleName(deviceName(c.type));
         auto *v = new QVBoxLayout(card);

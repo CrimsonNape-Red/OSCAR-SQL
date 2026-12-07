@@ -33,6 +33,9 @@ private slots:
     //! \brief Cancel while the SD card data is being packaged stops the backup, keeps an
     //!        existing file of the same name, and removes the .part file
     void testCancelWhilePackagingKeepsExistingFile();
+    //! \brief A backup with personal information blanked restores, and gives back unchanged
+    //!        a preference that holds a backslash and a line break
+    void testPrivacyBackupKeepsBackslashAndLineBreak();
 
     void cleanupTestCase();
 

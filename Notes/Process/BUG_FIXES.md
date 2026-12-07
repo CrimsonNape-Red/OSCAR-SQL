@@ -4,6 +4,71 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-12-07 - Build fails on Qt 6.4/6.5: QPalette::Accent (follow-up to GitLab #490)
+
+**Files:** `oscar/colorscheme.cpp` (`progressBarPalette()`), `.h`; `oscar/tests/colorschemetests.cpp`.
+
+**Symptom:** Linux packages built against Qt 6.4.2 failed: `'Accent' is not a member of
+'QPalette'` in `progressBarPalette()`. Only Qt 6.10 builds (Debian 13, Ubuntu 26.04) succeeded.
+
+**Root cause:** `QPalette::Accent` is new in Qt 6.6; the #490 fix used it unconditionally, and the
+minimum supported Qt is 6.4.
+
+**Fix:** Accent is in the role list only under `QT_VERSION >= 6.6`. Older Qt has no windows11
+style (6.7) and fills progress bars with Highlight, which is still copied. The tests use
+Accent or Highlight (`kFillRole`) to match.
+
+**Non-obvious:** Built and tested on Qt 6.12 only; no Qt 6.4 kit on the Windows machine, so the
+pre-6.6 branch is unverified until a Linux build.
+
+---
+
+## 2026-12-07 - Events tree: a click on a long span event shows only its last three minutes (GitLab #491)
+
+**Files:** `oscar/daily.cpp` (`UpdateEventsTree()`, `on_treeWidget_itemClicked()`,
+`eventJumpRange()`), `oscar/daily.h`; `oscar/tests/eventstreetests.cpp`, `.h`.
+
+**Symptom:** Clicking a Steady breathing event in the Daily sidebar zoomed to 180 s before the
+event's end and 18 s after (the "event window size" preference and a tenth of it), whatever its
+length. Steady breathing can last an hour; so can large leak, Cheyne-Stokes and the other spans.
+
+**Fix:** Rows of SPAN channels carry the span (`spanStartRole`, `spanEndRole`, also in the
+consolidated "All" list). `Daily::eventJumpRange()` keeps the old window, widened when needed to
+cover the whole span plus a margin each side of a tenth of the span or of the window, whichever
+is larger. Flags, session start/end rows and spans that already fit are unchanged.
+
+**Non-obvious:**
+- CSR and PB rows jump to the span's middle, so the old window cut off the second half of any
+  span longer than about 36 s; they now show whole too.
+- The graphs' Shift+click zoom (`gGraph.cpp`) uses the same window and is left alone.
+- Checked by unit test and by the developer in the app.
+
+---
+
+## 2026-12-07 - Progress bars nearly vanish when OSCAR loses the focus (GitLab #490)
+
+**Files:** `oscar/colorscheme.cpp`, `.h`; `oscar/mainwindow.cpp` (`changeEvent()`);
+`oscar/tests/colorschemetests.cpp`, `.h`.
+
+**Root cause:** Since Qt 6.7, Windows 11 gets Qt's `windows11` style, which fills a progress bar
+with the palette's Accent colour (Fusion uses Highlight). Qt's Windows palette sets the inactive
+Accent and Highlight to the window colour, which greys out list selections in an inactive window
+but also empties every progress bar while another window is active. 2.1.1 used the native
+`windowsvista` bar (green), which ignores the palette.
+
+**Fix:** `ColorScheme::applyProgressBarPalette()` gives the class `QProgressBar` the application
+palette with the inactive Highlight, HighlightedText and Accent set to the active ones. It runs at
+the end of `ColorScheme::apply()` and after each theme change in `MainWindow::changeEvent()`, since
+Qt drops class palettes when the theme changes or the whole application palette is set.
+
+**Non-obvious:**
+- Windows 10 still defaults to `windowsvista` (native green bar, unaffected). A blue bar there
+  means the Fusion theme preference is on.
+- A widget takes a class palette only when polished; tests must call `ensurePolished()`.
+- Checked by unit test with OSCAR's Windows application style sheet in place. Not checked by eye.
+
+---
+
 ## 2026-12-06 - Restore: package contents checked, profile names must be folder names, SD data swapped in only when complete (GitLab #487)
 
 **Files:** `oscar/database/backup/profile_restore.cpp`, `.h`; `oscar/SleepLib/profiles.cpp`, `.h`
@@ -11392,3 +11457,36 @@ marks the record as damaged, in `OpenCard()` and in `wmReadCardNights()`.
   cards: the 34 nights with day data are unchanged, and the 55 week-only nights match the device
   diary (AHI 1.79 against RDI 1.80 per hour, each night within 0.3). Not checked: other devices or
   firmware versions, Windows, macOS.
+
+---
+
+## 2026-12-07 - Share and privacy backup: a line break or backslash in a preference broke the package (GitLab #492)
+
+**Files:** `oscar/database/backup/profile_backup.cpp` (`exportPrivacyTable()`,
+`exportPrivacyPreferences()`), `oscar/database/backup/sql_exporter.h` (`escapeValue()` made public),
+`oscar/tests/backuppackagetests.cpp/.h`
+
+**Symptom:** A share, or a backup made with "Replace personal information with blanks", of a
+profile with a line break in a text value could not be restored: restore stops with "Line N of
+profile_preferences.sql could not be read; the package may be damaged." The usual case is two or
+more lines in the CPAP notes box of the profile (preference `CPAPNotes`). A backslash in a value
+would come back wrong instead (`\n` as a line break, `\\` as one backslash).
+
+**Root cause:** Privacy mode wrote `user_info`, `doctor_info` and `profile_preferences` with its own
+formatting code, which only doubled single quotes. An ordinary export goes through
+`SqlExporter::escapeValue()`, which also writes a backslash as `\\` and a line break as `\n`; restore
+undoes exactly that and reads one statement per line. So a privacy package held a statement split
+over two lines, which restore rejects.
+
+**Fix:** Both privacy writers format every value with `SqlExporter::escapeValue()`, as an ordinary
+export does.
+
+**Non-obvious:**
+- An ordinary backup was never affected; only the two privacy writers had their own formatting.
+- A share is always made in privacy mode, so every share went through them.
+- A package made before the fix cannot be repaired by restore; it has to be made again.
+- The old code wrote `profile_preferences.blob_value` as quoted text; it now goes out as a hex
+  literal, as in an ordinary export.
+- Checked: unit test `BackupPackageTests::testPrivacyBackupKeepsBackslashAndLineBreak` (privacy
+  backup, then restore). Before the fix restore failed with "Line 103 of profile_preferences.sql
+  could not be read"; after it the value comes back unchanged. Not checked: in the running app.

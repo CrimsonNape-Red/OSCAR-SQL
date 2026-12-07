@@ -422,7 +422,8 @@ private:
     /*! \brief Populates the Events tree from the supplied Day object.
         \details One row per event type with its events, then the session start and end
         times, then (with the "consolidate events" preference) a list of all events in time
-        order. Each row carries the time a click jumps to. Static, reading its preferences
+        order. Each row carries the time a click jumps to, and a span event's row its
+        span (spanStartRole, spanEndRole). Static, reading its preferences
         from the current profile, so that tests/eventstreetests.cpp can call it without a
         Daily page.
         \param tree  tree to fill; cleared first
@@ -500,6 +501,26 @@ private:
     static constexpr int eventTypeStart = QTreeWidgetItem::UserType+1;
     //! Type of the Events tree's "Session End Times" row; a click shows the time before it
     static constexpr int eventTypeEnd   = QTreeWidgetItem::UserType+2;
+    //! Data role of an Events tree row of a span event: the span's start, ms since the epoch
+    static constexpr int spanStartRole = Qt::UserRole+1;
+    //! Data role of an Events tree row of a span event: the span's end, ms since the epoch
+    static constexpr int spanEndRole   = Qt::UserRole+2;
+
+    /*! \brief The time range a click on an Events tree row zooms the graphs to
+        \details The event window (\a periodMs, the "event window size" preference) before
+        \a time with a tenth of it after, or for a session start the other way round. A span
+        event that does not fit is shown whole, with a margin each side of a tenth of the
+        span or of the window, whichever is larger: steady breathing, for one, can last an
+        hour. Static so that tests/eventstreetests.cpp can call it.
+        \param time       the time the row jumps to, ms since the epoch
+        \param afterTime  show the time after \a time (session start rows)
+        \param spanStart  the span's start, ms since the epoch; ignored unless before \a spanEnd
+        \param spanEnd    the span's end, ms since the epoch
+        \param periodMs   the event window, ms
+        \return the range's start and end, ms since the epoch
+        */
+    static QPair<qint64, qint64> eventJumpRange(qint64 time, bool afterTime,
+                                                qint64 spanStart, qint64 spanEnd, qint64 periodMs);
 
 #ifndef REMOVE_FITNESS
     double user_weight_kg;
