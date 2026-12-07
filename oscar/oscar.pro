@@ -1067,6 +1067,7 @@ test {
         tests/bmclegacyreadtests.cpp \
         tests/edfreadertests.cpp \
         tests/backuppackagetests.cpp \
+        tests/sharepackagetests.cpp \
         tests/resventloadertests.cpp \
         tests/restoresafetytests.cpp \
         tests/bmcpressurewavetests.cpp \
@@ -1153,6 +1154,7 @@ test {
         tests/bmclegacyreadtests.h \
         tests/edfreadertests.h \
         tests/backuppackagetests.h \
+        tests/sharepackagetests.h \
         tests/resventloadertests.h \
         tests/restoresafetytests.h \
         tests/bmcpressurewavetests.h \

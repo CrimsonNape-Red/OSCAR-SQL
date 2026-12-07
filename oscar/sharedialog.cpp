@@ -421,9 +421,33 @@ void ShareDialog::restoreSettings()
 //  Sharing warning
 // ---------------------------------------------------------------------------
 
+QString ShareDialog::sharingWarningText(bool journalIncluded, bool serialsReplaced)
+{
+    QStringList points;
+    points << tr("The file contains session data, events, and machine settings for the selected date range");
+    points << tr("Personal information (name, date of birth, contact and doctor details, folder paths) "
+                 "is removed, and the profile is given a neutral name");
+    points << (serialsReplaced ? tr("Device serial numbers are replaced with random values")
+                               : tr("Device serial numbers are included"));
+    if (journalIncluded) {
+        points << tr("Your journal (notes, bookmarks, weight) is included. Notes are shared exactly as "
+                     "you wrote them");
+    }
+
+    QString text = tr("You are about to share a file containing your sleep therapy data.") + QStringLiteral("\n\n");
+    for (const QString& point : points) {
+        text += QChar(0x2022) + QLatin1Char(' ') + point + QLatin1Char('\n');
+    }
+    return text + QLatin1Char('\n') + tr("Make sure you trust the recipient before sharing this data.");
+}
+
 bool ShareDialog::showSharingWarning()
 {
-    if (m_warningAcknowledged) return true;
+    // The warning says what this package will hold; once accepted it is not asked again
+    // until a tick box changes what it says.
+    const QString text = sharingWarningText(!ui->excludeJournalCheck->isChecked(),
+                                            ui->replaceSerialsCheck->isChecked());
+    if (m_acknowledgedWarning == text) return true;
 
     QDialog warn(this);
     warn.setWindowTitle(tr("Sharing Medical Data"));
@@ -434,13 +458,7 @@ bool ShareDialog::showSharingWarning()
     QLabel* title = new QLabel(tr("<b>Important: You are sharing medical data</b>"), &warn);
     layout->addWidget(title);
 
-    QLabel* body = new QLabel(
-        tr("You are about to share a file containing your sleep therapy data.\n\n"
-           "\u2022 The file contains session data, events, and machine settings\n"
-           "  for the selected date range\n"
-           "\u2022 Personal information (name, DOB, contact details) will be removed\n\n"
-           "Make sure you trust the recipient before sharing this data."),
-        &warn);
+    QLabel* body = new QLabel(text, &warn);
     body->setWordWrap(true);
     layout->addWidget(body);
 
@@ -461,7 +479,7 @@ bool ShareDialog::showSharingWarning()
 
     if (warn.exec() != QDialog::Accepted) return false;
 
-    m_warningAcknowledged = true;
+    m_acknowledgedWarning = text;
     return true;
 }
 
@@ -482,6 +500,8 @@ void ShareDialog::setUiLocked(bool locked)
     ui->destinationCombo->setEnabled(!locked);
     ui->shareButton->setEnabled(!locked);
     ui->browseButton->setEnabled(!locked);
+    ui->replaceSerialsCheck->setEnabled(!locked);
+    ui->excludeJournalCheck->setEnabled(!locked);
     ui->dropboxAuthButton->setEnabled(!locked);
     ui->googleDriveAuthButton->setEnabled(!locked);
     ui->oneDriveAuthButton->setEnabled(!locked);
@@ -669,6 +689,9 @@ void ShareDialog::on_shareButton_clicked()
 
     backup->setPackageType(QStringLiteral("share"));
     backup->setPrivacyMode(true);
+    backup->setNeutralProfileName(true);
+    backup->setReplaceSerials(ui->replaceSerialsCheck->isChecked());
+    backup->setExcludeJournal(ui->excludeJournalCheck->isChecked());
     backup->setIncludeSDData(false);
     backup->setDateRange(ui->fromDate->date(), ui->toDate->date());
 
