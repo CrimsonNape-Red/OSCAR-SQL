@@ -4,6 +4,49 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-12-06 - Resvent: later usages of a day imported, waveforms no longer padded with zeros, damaged files skipped (GitLab #486)
+
+**Files:** `oscar/SleepLib/loader_plugins/resvent_loader.cpp`, `.h`; `oscar/tests/resventloadertests.cpp`, `.h`
+
+**Symptom:** From code reading, unit tests and three local cards (two iBreeze 20A, one POINT 3
+AutoCPAP). A usage the device added to a day folder after an earlier import was never imported.
+Every session's waveforms were filled with zeros from the end of the card's data to the end of
+the usage, so 92 of 100 sessions showed a minimum pressure, tidal volume and respiratory rate of
+0. A non-numeric value in a STAT or EV file, or a folder name that is not a date, ended the
+import with an uncaught exception; a line without `=`, an unknown channel name or a waveform file
+with an unreadable header stopped a debug build at a `Q_ASSERT`.
+
+**Root cause:** `LoadSession()` stopped counting session ids at the first usage already stored,
+so every later usage of the folder was taken for that one. `LoadWaveForms()` and
+`LoadOtherWaveForms()` added zero samples up to the usage length and to the end of a partial
+chunk. Values were read with `std::stoi` and header fields without checks.
+
+**Fix:** A usage's session id is the day's base plus the position of its STAT file in the folder,
+the ids a first import already gave. Only the samples on the card are added. Numbers are read
+with checks and a damaged line, value or folder is skipped and logged; a usage without a
+readable start and length is skipped. The W and P files share one reader, which checks every
+file's header and skips an unreadable one in its place.
+
+**Non-obvious:**
+- No data version bump (ruled): sessions imported before keep their padded statistics until
+  they are imported again.
+- A skipped waveform file still advances the time by the whole chunks its size holds in the
+  layout of the usage's first readable file, so the files after it keep their times. Bytes 6-11
+  of a readable header hold the file's start time (year-2000, month, day, hour, minute, second,
+  device clock = `secStart` + 8 h); on the three cards all 1,007 readable files start exactly
+  where the loader places them, including those after skipped files. The loader does not use
+  that field.
+- One card has waveform files whose headers read as random values and 14 day folders without a
+  STAT file (not imported, as before). Master was not run on that card.
+- At most 64 usages per day folder (the id spacing); more are logged and skipped.
+- Checked: unit tests (`ResventLoaderTests`, 8 new, each failing on master first; full suite 877
+  passed, 0 failed) and a before/after import of the two readable cards (100 sessions): same
+  session ids, times, settings and events; only the padded waveform ends (1 to 28 s per session)
+  and the statistics they carried differ. Not seen in OSCAR's Daily page; not checked on
+  Hoffrichter Point/Trend beyond that one card.
+
+---
+
 ## 2026-12-06 - Backup and Share: the package is written beside the destination and Cancel works while packaging (GitLab #485)
 
 **Files:** `oscar/database/backup/profile_backup.cpp`; `oscar/tests/backuppackagetests.cpp`, `.h`
