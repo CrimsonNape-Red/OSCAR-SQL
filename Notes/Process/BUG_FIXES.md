@@ -4,6 +4,36 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-12-06 - EDF reader: annotations read only inside their field; unreadable sample count rejected (GitLab #484)
+
+**Files:** `oscar/SleepLib/loader_plugins/edfparser.cpp`; `oscar/tests/edfreadertests.cpp`, `.h`
+
+**Symptom:** From code reading and unit tests, none seen on a real card. In the shared EDF reader
+(ResMed, SleepStyle; Prisma uses the header part), `ReadAnnotations()` could read past the end of
+an annotation field: an onset with no separator was scanned until some later byte happened to be a
+separator, and a separator in the field's last byte took the next signal's bytes as annotation
+text. In the last record of a file the scan could run past the file's data. A signal's sample count
+that was blank or not a number was taken as 0, which put every later signal in the wrong place.
+
+**Fix:** Every read in `ReadAnnotations()` checks the field's end first; a record that runs to the
+end without a separator ends there. `EDFInfo::Parse()` rejects a file whose sample count does not
+read as a number.
+
+**Non-obvious:**
+- A well-formed annotation always ends with a separator and a NUL inside its field, so valid
+  annotations read as before.
+- The rejection also applies to Prisma WMEDF headers. Checked: the 1,437 local WMEDF headers and
+  the 35,404 local EDF headers all have numeric sample counts.
+- Checked on the local sample cards: the 9,617 EDF files with annotations (37,506 annotations)
+  read the same before and after the change.
+- From merge request !115 (annotation bounds and the sample-count check). Its rewrite of the
+  file-size check is not taken: master already does the same check in 64-bit arithmetic.
+- The onset and duration over-reads have no visible effect unless they run off the data, so the
+  unit tests cover the visible case (text taken from the next signal) and the rejection.
+- Checked by unit tests (`EdfReaderTests`, 3 passed; full suite 862 passed, 0 failed) and a build.
+
+---
+
 ## 2026-12-06 - BMC (legacy): a truncated card file no longer hangs the import (GitLab #483)
 
 **Files:** `oscar/SleepLib/loader_plugins/bmcDataParsing.cpp`, `.h`;

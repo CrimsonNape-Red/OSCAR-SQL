@@ -247,8 +247,15 @@ bool EDFInfo::Parse() {
     for (auto & sig : edfsignals) { 
         sig.prefiltering = ReadBytes(80); 
     }
-    for (auto & sig : edfsignals) { 
-        sig.sampleCnt = ReadBytes(8).toLong(&ok); 
+    for (auto & sig : edfsignals) {
+        sig.sampleCnt = ReadBytes(8).toLong(&ok);
+        // A count that is blank or not a number would be taken as 0 and put every signal
+        // after this one in the wrong place.
+        if (!ok) {
+            qWarning() << "EDFInfo::Parse()" << filename << "has an unreadable sample count for" << sig.label;
+            fileData.clear();
+            return false;
+        }
     }
     for (auto & sig : edfsignals) { 
         sig.reserved = ReadBytes(32); 
@@ -391,15 +398,23 @@ QVector<Annotation> EDFInfo::ReadAnnotations(const char * data, int charLen)
         if ((c != '+') && (c != '-'))       // Annotaion must start with a +/- sign
             break;
         sign = (data[pos++] == '+');
+        // Every read below stays inside the field: a damaged record that runs to the end of
+        // it without a separator ends the record, and nothing is read from the next field.
+        if (pos >= charLen)
+            break;
 
         text = "";
         c = data[pos];
 
-        do {            // collect the offset 
+        do {            // collect the offset
             text += c;
             pos++;
+            if (pos >= charLen)
+                break;
             c = data[pos];
         } while ((c != AnnoSep) && (c != AnnoDurMark)); // a duration is optional
+        if (pos >= charLen)     // an onset with no separator after it
+            break;
 
         offset = text.toDouble(&ok);
         if (!ok) {
@@ -416,12 +431,14 @@ QVector<Annotation> EDFInfo::ReadAnnotations(const char * data, int charLen)
         // First entry
         if (data[pos] == AnnoDurMark) { // get duration.(preceded by decimal 21 byte)
             pos++;
+            if (pos >= charLen)
+                break;
             text = "";
 
             do {        // collect the duration
                 text += data[pos];
                 pos++;
-            } while ((data[pos] != AnnoSep) && (pos < charLen)); // separator code
+            } while ((pos < charLen) && (data[pos] != AnnoSep)); // separator code
 
             duration = text.toDouble(&ok);
             if (!ok) {
@@ -432,9 +449,11 @@ QVector<Annotation> EDFInfo::ReadAnnotations(const char * data, int charLen)
             }
         }
 
-        while ((data[pos] == AnnoSep) && (pos < charLen)) {
+        while ((pos < charLen) && (data[pos] == AnnoSep)) {
             int textLen = 0;
             pos++;
+            if (pos >= charLen)     // a separator in the field's last byte
+                break;
             const char * textStart = &data[pos];
             if (data[pos] == AnnoEnd)
                 break;
@@ -445,7 +464,7 @@ QVector<Annotation> EDFInfo::ReadAnnotations(const char * data, int charLen)
             do {            // collect the annotation text
                 pos++;      // officially UTF-8 is allowed here, so don't mangle it
                 textLen++;
-            } while ((data[pos] != AnnoSep) && (pos < charLen)); // separator code
+            } while ((pos < charLen) && (data[pos] != AnnoSep)); // separator code
             text = QString::fromUtf8(textStart, textLen);
             annoVec.push_back( Annotation( offset, duration, text) );
             if (pos >= charLen) {

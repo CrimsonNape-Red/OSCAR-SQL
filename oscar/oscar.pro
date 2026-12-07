@@ -1062,6 +1062,7 @@ test {
         tests/profilescantests.cpp \
         tests/bmcusrsessionstests.cpp \
         tests/bmclegacyreadtests.cpp \
+        tests/edfreadertests.cpp \
         tests/bmcpressurewavetests.cpp \
         tests/steadybreathingsettingstests.cpp \
         tests/oximetryeventstests.cpp \
@@ -1142,6 +1143,7 @@ test {
         tests/profilescantests.h \
         tests/bmcusrsessionstests.h \
         tests/bmclegacyreadtests.h \
+        tests/edfreadertests.h \
         tests/bmcpressurewavetests.h \
         tests/steadybreathingsettingstests.h \
         tests/oximetryeventstests.h \
