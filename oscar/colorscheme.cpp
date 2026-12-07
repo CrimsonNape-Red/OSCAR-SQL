@@ -190,7 +190,15 @@ void applyScheme()
 QPalette progressBarPalette(const QPalette &palette)
 {
     QPalette result = palette;
-    for (QPalette::ColorRole role : { QPalette::Highlight, QPalette::HighlightedText, QPalette::Accent }) {
+    const QList<QPalette::ColorRole> roles = {
+        QPalette::Highlight, QPalette::HighlightedText,
+#if QT_VERSION >= QT_VERSION_CHECK(6, 6, 0)
+        // Accent is new in Qt 6.6; the windows11 style (Qt 6.7) fills progress bars with it.
+        // Older Qt fills them with Highlight.
+        QPalette::Accent,
+#endif
+    };
+    for (QPalette::ColorRole role : roles) {
         result.setBrush(QPalette::Inactive, role, palette.brush(QPalette::Active, role));
     }
     return result;

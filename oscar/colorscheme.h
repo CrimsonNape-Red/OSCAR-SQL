@@ -61,6 +61,8 @@ void reapplyAfterShow();
 /*! \brief Returns \a palette with its inactive Highlight, HighlightedText and Accent set to the
  *         active ones
  *
+ *  Accent only with Qt 6.6 and later, which introduced it.
+ *
  *  Qt's Windows palette gives inactive windows the window colour as Highlight and Accent, which
  *  greys out list selections but also empties the progress bar of the windows11 and Fusion
  *  styles whenever OSCAR loses the focus (GitLab #490).

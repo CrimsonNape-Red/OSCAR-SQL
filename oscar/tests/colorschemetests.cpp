@@ -25,6 +25,14 @@ const QColor kOnAccent("#ffffff");
 const QColor kWindow("#f0f0f0");
 const QColor kText("#000000");
 
+#if QT_VERSION >= QT_VERSION_CHECK(6, 6, 0)
+//! The role the windows11 style fills progress bars with; Accent is new in Qt 6.6
+const QPalette::ColorRole kFillRole = QPalette::Accent;
+#else
+//! The role older Qt fills progress bars with; Accent is new in Qt 6.6
+const QPalette::ColorRole kFillRole = QPalette::Highlight;
+#endif
+
 //! \brief A palette like Qt's Windows one: the inactive selection takes the window colour
 QPalette windowsLikePalette()
 {
@@ -33,10 +41,10 @@ QPalette windowsLikePalette()
     p.setColor(QPalette::Text, kText);
     p.setColor(QPalette::Highlight, kAccent);
     p.setColor(QPalette::HighlightedText, kOnAccent);
-    p.setColor(QPalette::Accent, kAccent);
+    p.setColor(kFillRole, kAccent);
     p.setColor(QPalette::Inactive, QPalette::Highlight, kWindow);
     p.setColor(QPalette::Inactive, QPalette::HighlightedText, kText);
-    p.setColor(QPalette::Inactive, QPalette::Accent, kWindow);
+    p.setColor(QPalette::Inactive, kFillRole, kWindow);
     p.setColor(QPalette::Disabled, QPalette::Highlight, QColor("#cccccc"));
     return p;
 }
@@ -64,7 +72,7 @@ void ColorSchemeTests::testProgressBarPaletteKeepsActiveColours()
 
     QCOMPARE(p.color(QPalette::Inactive, QPalette::Highlight), kAccent);
     QCOMPARE(p.color(QPalette::Inactive, QPalette::HighlightedText), kOnAccent);
-    QCOMPARE(p.color(QPalette::Inactive, QPalette::Accent), kAccent);
+    QCOMPARE(p.color(QPalette::Inactive, kFillRole), kAccent);
     // Nothing else changes
     QCOMPARE(p.color(QPalette::Disabled, QPalette::Highlight), source.color(QPalette::Disabled, QPalette::Highlight));
     QCOMPARE(p.color(QPalette::Inactive, QPalette::Window), kWindow);
@@ -84,7 +92,7 @@ void ColorSchemeTests::testProgressBarsKeepColourWhenInactive()
     auto *list = new QListView(&dialog);
     bar->ensurePolished();
     list->ensurePolished();
-    QCOMPARE(bar->palette().color(QPalette::Inactive, QPalette::Accent), kAccent);
+    QCOMPARE(bar->palette().color(QPalette::Inactive, kFillRole), kAccent);
     QCOMPARE(bar->palette().color(QPalette::Inactive, QPalette::Highlight), kAccent);
     // Selections elsewhere still grey out in an inactive window
     QCOMPARE(list->palette().color(QPalette::Inactive, QPalette::Highlight), kWindow);
@@ -96,11 +104,11 @@ void ColorSchemeTests::testProgressBarsKeepColourWhenInactive()
     QApplication::setPalette(changed);
     auto *dropped = new QProgressBar(&dialog);
     dropped->ensurePolished();
-    QCOMPARE(dropped->palette().color(QPalette::Inactive, QPalette::Accent), kWindow);
+    QCOMPARE(dropped->palette().color(QPalette::Inactive, kFillRole), kWindow);
     ColorScheme::applyProgressBarPalette();
     auto *restored = new QProgressBar(&dialog);
     restored->ensurePolished();
-    QCOMPARE(restored->palette().color(QPalette::Inactive, QPalette::Accent), kAccent);
+    QCOMPARE(restored->palette().color(QPalette::Inactive, kFillRole), kAccent);
 
     qApp->setStyleSheet(QString());
 }

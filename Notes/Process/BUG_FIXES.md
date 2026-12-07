@@ -4,6 +4,25 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-12-07 - Build fails on Qt 6.4/6.5: QPalette::Accent (follow-up to GitLab #490)
+
+**Files:** `oscar/colorscheme.cpp` (`progressBarPalette()`), `.h`; `oscar/tests/colorschemetests.cpp`.
+
+**Symptom:** Linux packages built against Qt 6.4.2 failed: `'Accent' is not a member of
+'QPalette'` in `progressBarPalette()`. Only Qt 6.10 builds (Debian 13, Ubuntu 26.04) succeeded.
+
+**Root cause:** `QPalette::Accent` is new in Qt 6.6; the #490 fix used it unconditionally, and the
+minimum supported Qt is 6.4.
+
+**Fix:** Accent is in the role list only under `QT_VERSION >= 6.6`. Older Qt has no windows11
+style (6.7) and fills progress bars with Highlight, which is still copied. The tests use
+Accent or Highlight (`kFillRole`) to match.
+
+**Non-obvious:** Built and tested on Qt 6.12 only; no Qt 6.4 kit on the Windows machine, so the
+pre-6.6 branch is unverified until a Linux build.
+
+---
+
 ## 2026-12-07 - Events tree: a click on a long span event shows only its last three minutes (GitLab #491)
 
 **Files:** `oscar/daily.cpp` (`UpdateEventsTree()`, `on_treeWidget_itemClicked()`,
@@ -22,7 +41,7 @@ is larger. Flags, session start/end rows and spans that already fit are unchange
 - CSR and PB rows jump to the span's middle, so the old window cut off the second half of any
   span longer than about 36 s; they now show whole too.
 - The graphs' Shift+click zoom (`gGraph.cpp`) uses the same window and is left alone.
-- Checked by unit test only. Not checked by eye.
+- Checked by unit test and by the developer in the app.
 
 ---
 
