@@ -4,6 +4,28 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-12-07 - Events tree: a click on a long span event shows only its last three minutes (GitLab #491)
+
+**Files:** `oscar/daily.cpp` (`UpdateEventsTree()`, `on_treeWidget_itemClicked()`,
+`eventJumpRange()`), `oscar/daily.h`; `oscar/tests/eventstreetests.cpp`, `.h`.
+
+**Symptom:** Clicking a Steady breathing event in the Daily sidebar zoomed to 180 s before the
+event's end and 18 s after (the "event window size" preference and a tenth of it), whatever its
+length. Steady breathing can last an hour; so can large leak, Cheyne-Stokes and the other spans.
+
+**Fix:** Rows of SPAN channels carry the span (`spanStartRole`, `spanEndRole`, also in the
+consolidated "All" list). `Daily::eventJumpRange()` keeps the old window, widened when needed to
+cover the whole span plus a margin each side of a tenth of the span or of the window, whichever
+is larger. Flags, session start/end rows and spans that already fit are unchanged.
+
+**Non-obvious:**
+- CSR and PB rows jump to the span's middle, so the old window cut off the second half of any
+  span longer than about 36 s; they now show whole too.
+- The graphs' Shift+click zoom (`gGraph.cpp`) uses the same window and is left alone.
+- Checked by unit test only. Not checked by eye.
+
+---
+
 ## 2026-12-07 - Progress bars nearly vanish when OSCAR loses the focus (GitLab #490)
 
 **Files:** `oscar/colorscheme.cpp`, `.h`; `oscar/mainwindow.cpp` (`changeEvent()`);
