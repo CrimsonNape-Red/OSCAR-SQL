@@ -612,6 +612,7 @@ HEADERS  += \
     Graphs/gFooBar.h \
     Graphs/gGraph.h \
     Graphs/gGraphView.h \
+    Graphs/stayopenmenu.h \
     Graphs/graphtheme.h \
     Graphs/overviewbars.h \
     Graphs/graphlook.h \
@@ -1080,6 +1081,7 @@ test {
         tests/sidebarstyletests.cpp \
         tests/buttontabstests.cpp \
         tests/combostayopentests.cpp \
+        tests/stayopenmenutests.cpp \
         tests/overviewbarstests.cpp \
         tests/settingschangelinestests.cpp \
         tests/graphcardtests.cpp \
@@ -1164,6 +1166,7 @@ test {
         tests/sidebarstyletests.h \
         tests/buttontabstests.h \
         tests/combostayopentests.h \
+        tests/stayopenmenutests.h \
         tests/overviewbarstests.h \
         tests/settingschangelinestests.h \
         tests/graphcardtests.h \

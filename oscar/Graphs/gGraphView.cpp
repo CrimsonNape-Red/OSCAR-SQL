@@ -19,6 +19,7 @@
 #include <QTimer>
 #include <QFontMetrics>
 #include <QWidgetAction>
+#include "Graphs/stayopenmenu.h"
 #include <QGridLayout>
 #include <QVBoxLayout>
 #include <QDockWidget>
@@ -503,17 +504,23 @@ gGraphView::gGraphView(QWidget *parent, gGraphView *shared, QWidget *caller)
 
     context_menu->addSeparator();
     limits_menu = context_menu->addMenu(tr("Y-Axis"));
-    plots_menu = context_menu->addMenu(tr("Plots"));
+
+    // The tick-box sub-menus stay open while rows are ticked (StayOpenMenu); their rows are
+    // wired with StayOpenMenu::reportClicks() in populateMenu()
+    plots_menu = new StayOpenMenu(tr("Plots"), context_menu);
+    context_menu->addMenu(plots_menu);
     connect(plots_menu, SIGNAL(triggered(QAction*)), this, SLOT(onPlotsClicked(QAction*)));
 
-
-    cpap_menu = context_menu->addMenu(tr("CPAP Overlays"));
+    cpap_menu = new StayOpenMenu(tr("CPAP Overlays"), context_menu);
+    context_menu->addMenu(cpap_menu);
     connect(cpap_menu, SIGNAL(triggered(QAction*)), this, SLOT(onOverlaysClicked(QAction*)));
 
-    oximeter_menu = context_menu->addMenu(tr("Oximeter Overlays"));
+    oximeter_menu = new StayOpenMenu(tr("Oximeter Overlays"), context_menu);
+    context_menu->addMenu(oximeter_menu);
     connect(oximeter_menu, SIGNAL(triggered(QAction*)), this, SLOT(onOverlaysClicked(QAction*)));
 
-    lines_menu = context_menu->addMenu(tr("Dotted Lines"));
+    lines_menu = new StayOpenMenu(tr("Dotted Lines"), context_menu);
+    context_menu->addMenu(lines_menu);
     connect(lines_menu, SIGNAL(triggered(QAction*)), this, SLOT(onLinesClicked(QAction*)));
 
     // The menu's colours are set each time it is shown (showGraphMenu), to follow light and dark
@@ -2637,7 +2644,7 @@ void gGraphView::populateMenu(gGraph * graph)
                 widget->setData(QString("%1|%2").arg(graph->name()).arg(i));
 
                 connect(chbox, SIGNAL(toggled(bool)), widget, SLOT(setChecked(bool)));
-                connect(chbox, SIGNAL(clicked()), widget, SLOT(trigger()));
+                StayOpenMenu::reportClicks(chbox, widget, lines_menu);
 
                 bool b = lc->m_dot_enabled[dot.code][dot.type]; //chan.calc[dot.type].enabled;
                 chbox->setChecked(b);
@@ -2684,7 +2691,7 @@ void gGraphView::populateMenu(gGraph * graph)
             widget->setData(QString("%1|%2").arg(graph->name()).arg(code));
 
             connect(chbox, SIGNAL(toggled(bool)), widget, SLOT(setChecked(bool)));
-            connect(chbox, SIGNAL(clicked()), widget, SLOT(trigger()));
+            StayOpenMenu::reportClicks(chbox, widget, plots_menu);
 
             bool b = lc->m_enabled[code];
             chbox->setChecked(b);
@@ -2738,7 +2745,7 @@ void gGraphView::populateMenu(gGraph * graph)
             widget->setData(QString("%1|%2").arg(graph->name()).arg(code));
 
             connect(chbox, SIGNAL(toggled(bool)), widget, SLOT(setChecked(bool)));
-            connect(chbox, SIGNAL(clicked()), widget, SLOT(trigger()));
+            StayOpenMenu::reportClicks(chbox, widget, chan.machtype() == MT_OXIMETER ? oximeter_menu : cpap_menu);
 
             bool b = lc->m_flags_enabled[code];
             chbox->setChecked(b);
@@ -2828,6 +2835,11 @@ void gGraphView::populateMenu(gGraph * graph)
             chbox->setIcon(QIcon(sample));
             chbox->setIconSize(sample.size());
             widget->setDefaultWidget(chbox);
+            // Checkable, so a click beside the box ticks it too and the menu stays open
+            // (StayOpenMenu); the box's toggled() below does the work, not onLinesClicked()
+            widget->setCheckable(true);
+            widget->setChecked(line.enabled);
+            connect(chbox, &QCheckBox::toggled, widget, &QAction::setChecked);
             const int id = line.id;
             connect(chbox, &QCheckBox::toggled, this, [this, stg, id](bool on) {
                 stg->setLineEnabled(id, on);
