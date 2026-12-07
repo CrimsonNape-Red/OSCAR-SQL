@@ -1061,6 +1061,7 @@ test {
         tests/clockdriftmigrationtests.cpp \
         tests/profilescantests.cpp \
         tests/bmcusrsessionstests.cpp \
+        tests/bmclegacyreadtests.cpp \
         tests/bmcpressurewavetests.cpp \
         tests/steadybreathingsettingstests.cpp \
         tests/oximetryeventstests.cpp \
@@ -1140,6 +1141,7 @@ test {
         tests/clockdriftmigrationtests.h \
         tests/profilescantests.h \
         tests/bmcusrsessionstests.h \
+        tests/bmclegacyreadtests.h \
         tests/bmcpressurewavetests.h \
         tests/steadybreathingsettingstests.h \
         tests/oximetryeventstests.h \

@@ -4,6 +4,37 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-12-06 - BMC (legacy): a truncated card file no longer hangs the import (GitLab #483)
+
+**Files:** `oscar/SleepLib/loader_plugins/bmcDataParsing.cpp`, `.h`;
+`oscar/tests/bmclegacyreadtests.cpp`, `.h`
+
+**Symptom:** From code reading, none seen on a real card. A `.USR` file cut off before the
+in-progress session's 0xFF terminator, or a historic record whose message list has no 0xFF, made
+the reader loop for ever: past the end of the file QDataStream returns zeros, never 0xFF (the
+historic case also grew a list without limit). A historic record cut inside an event or trend
+array gained a zero-filled item. A final `.idx` packet shorter than 512 bytes made the settings
+reader throw out of `ReadIdxFile()`, so the whole card was not read. Raw I:E ratio 100 or a
+negative value read outside the 100-entry lookup table. Serial and model were read with
+`QString(char*)` from a 32-byte buffer, past its end when the field has no NUL.
+
+**Fix:** The readers stop at the end of the data and keep only items read completely before it.
+An in-progress event record shorter than three bytes is not an event. `ReadIdxFile()` stops at a
+short packet or one whose settings cannot be read, keeping entries and settings in pairs. Only raw
+I:E values inside the table are looked up; others read as 0. Serial and model are read within the
+field, up to the first NUL, as Latin-1.
+
+**Non-obvious:**
+- Checked on the 14 local legacy cards: session dates, events, trends, index entries, settings,
+  serials and models read the same before and after the change.
+- A night read from a truncated file should not stay in that state: by the loader's comments, a
+  later card holding more of the night replaces it (night replacement). Not traced end to end.
+- From merge request !140 (BMC part only). The G3X mask-type line of that MR is not taken.
+- Checked by unit tests (`BmcLegacyReadTests`, 7 passed; full suite 857 passed, 0 failed) and a
+  build. Not seen in OSCAR on a damaged card.
+
+---
+
 ## 2026-12-06 - Import from OSCAR 1.x: the menu item names 1.x, and a wrong folder is explained (GitLab #479)
 
 **Files:** `oscar/profileimporter.cpp`, `.h` (`classifySourceFolder()`); `oscar/importprofile.cpp`,
