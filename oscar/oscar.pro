@@ -384,6 +384,7 @@ SOURCES += \
     uikit/commandbutton.cpp \
     uikit/tagdelegate.cpp \
     welcomemetrics.cpp \
+    preferencessearch.cpp \
     zip.cpp \
     Graphs/gAHIChart.cpp \
     Graphs/gdailysummary.cpp \
@@ -771,6 +772,7 @@ HEADERS  += \
     uikit/commandbutton.h \
     uikit/tagdelegate.h \
     welcomemetrics.h \
+    preferencessearch.h \
     mytextbrowser.h \
     staticQMessageBox.h \
     git_info.h \
@@ -1082,6 +1084,7 @@ test {
         tests/buttontabstests.cpp \
         tests/combostayopentests.cpp \
         tests/stayopenmenutests.cpp \
+        tests/preferencessearchtests.cpp \
         tests/overviewbarstests.cpp \
         tests/settingschangelinestests.cpp \
         tests/graphcardtests.cpp \
@@ -1167,6 +1170,7 @@ test {
         tests/buttontabstests.h \
         tests/combostayopentests.h \
         tests/stayopenmenutests.h \
+        tests/preferencessearchtests.h \
         tests/overviewbarstests.h \
         tests/settingschangelinestests.h \
         tests/graphcardtests.h \

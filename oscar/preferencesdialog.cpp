@@ -11,6 +11,7 @@
 #include <test_macros.h>
 
 #include <QLabel>
+#include <QLineEdit>
 #include <QColorDialog>
 #include <QMessageBox>
 #include <QStatusBar>
@@ -33,6 +34,7 @@
 #include <cmath>
 
 #include "preferencesdialog.h"
+#include "preferencessearch.h"
 #include "treecheckdelegate.h"
 #include "tooltipcolors.h"
 #include "colorscheme.h"
@@ -209,6 +211,10 @@ PreferencesDialog::PreferencesDialog(QWidget *parent, Profile *_profile) :
     }
     ui->tabWidget->setCurrentIndex(0);
 
+    // A search over every tab, above them; it takes the focus once the dialog is shown
+    auto *search = new PreferencesSearchBox(ui->tabWidget, this);
+    ui->mainlayout->insertWidget(0, search);
+    QTimer::singleShot(0, search->field(), [field = search->field()]() { field->setFocus(); });
 
     ui->showLeakRedline->setChecked(profile->cpap->showLeakRedline());
     ui->leakRedlineSpinbox->setValue(profile->cpap->leakRedline());
