@@ -1065,6 +1065,7 @@ test {
         tests/edfreadertests.cpp \
         tests/backuppackagetests.cpp \
         tests/resventloadertests.cpp \
+        tests/restoresafetytests.cpp \
         tests/bmcpressurewavetests.cpp \
         tests/steadybreathingsettingstests.cpp \
         tests/oximetryeventstests.cpp \
@@ -1148,6 +1149,7 @@ test {
         tests/edfreadertests.h \
         tests/backuppackagetests.h \
         tests/resventloadertests.h \
+        tests/restoresafetytests.h \
         tests/bmcpressurewavetests.h \
         tests/steadybreathingsettingstests.h \
         tests/oximetryeventstests.h \

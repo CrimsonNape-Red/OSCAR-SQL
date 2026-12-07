@@ -4,6 +4,51 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-12-06 - Restore: package contents checked, profile names must be folder names, SD data swapped in only when complete (GitLab #487)
+
+**Files:** `oscar/database/backup/profile_restore.cpp`, `.h`; `oscar/SleepLib/profiles.cpp`, `.h`
+(`Profiles::nameProblem()`); `oscar/restoredialog.cpp`, `.h`; `oscar/newprofile.cpp`;
+`oscar/tests/restoresafetytests.cpp`, `.h`. Based on merge request !144.
+
+**Symptom:** From code reading and unit tests. Restore inserted each line of a package into
+whatever table the line named and kept any literal `profile_id`, so a crafted package (a share
+link from someone else) could add rows to another profile; the tests put a `doctor_info` row on an
+existing profile that way. The package also chose the profile's `data_folder` (`%PROFDIR%/../x`
+was stored as is), and a profile name such as `../evil` was restored as a folder outside
+Profiles. An unreadable line was skipped, losing a row silently. With Replace and SD card data,
+the profile folder was emptied before the copy, so a failed copy lost the card backups; the
+failure was only logged. Extraction used a guessable temp folder name, and a package downloaded
+from a share link stayed in the temp folder.
+
+**Fix:** (from !144) Every line must be an INSERT into the file's own table and parse, or the
+whole restore is refused and rolled back; every `profile_id` is set to the restored profile;
+`data_folder` is always `%PROFDIR%/<name>`. `Profiles::nameProblem()` refuses names that are not
+one portable folder name, on restore and when a profile is created or renamed (an unchanged
+existing name is exempt). SD card data is copied to a hidden staging folder and swapped in only
+when complete; a failure is shown to the user. Extraction uses a private `QTemporaryDir`; the
+downloaded share package is deleted. Replacing the open profile is refused.
+
+**Non-obvious:**
+- !144 as submitted refused every backup made by OSCAR 2.0.x to 2.1.1: those hold
+  `channels.sql` with `INSERT INTO channels` lines, which restore redirects to `channels_legacy`,
+  and the table check compared against the redirected name. The check now compares against the
+  file's own table. Found by a restore of a real v2.1.1 package (`testRestoreReleasedPackage`,
+  run when `OSCAR_RESTORE_PACKAGE` names one) and by `ChannelBackupTests`.
+- Names now refused: ending in `.`, or containing `/ \ : * ? " < > |`, a control character,
+  leading or trailing spaces, or a Windows reserved name (`CON`, `LPT1.txt`, ...). Existing
+  profiles keep working; their backups need a different name in the Restore dialog.
+- Master's privacy-mode writer (`profile_backup.cpp`) does not escape newlines; a privacy
+  package with a newline in a kept value would now be refused. In the local test databases only
+  `Address` and `DoctorAddress` hold newlines, and privacy mode blanks both.
+- `nameProblem()` strings use `QObject::tr` (a namespace function has no class context).
+- Checked: unit tests (`RestoreSafetyTests` 8 + 20 name rows, each failing on master first except
+  the released-package test, which passes on master and caught the regression in !144; full suite
+  905 passed, 0 failed); a v2.1.1 package (5 devices, 13 sessions, 230 event lists) restores with
+  every row. Not tried in the dialogs: the name messages, the open-profile Replace refusal, the
+  SD warning and the downloaded-package removal.
+
+---
+
 ## 2026-12-06 - Resvent: later usages of a day imported, waveforms no longer padded with zeros, damaged files skipped (GitLab #486)
 
 **Files:** `oscar/SleepLib/loader_plugins/resvent_loader.cpp`, `.h`; `oscar/tests/resventloadertests.cpp`, `.h`
