@@ -491,6 +491,8 @@ void MainWindow::changeEvent(QEvent *event)
         // change has been handled.
         QTimer::singleShot(0, this, [this] {
             ToolTipColors::apply(true);
+            // Qt has also dropped the progress bars' own palette (GitLab #490)
+            ColorScheme::applyProgressBarPalette();
             // Restyling resets the menus, labels and buttons to the system's own (smaller) fonts:
             // Qt reloads them from the platform theme when the application style changes. Put
             // OSCAR's font back before anything is drawn, or the menu bar shrinks for a moment.

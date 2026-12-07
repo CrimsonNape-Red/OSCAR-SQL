@@ -4,6 +4,30 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-12-07 - Progress bars nearly vanish when OSCAR loses the focus (GitLab #490)
+
+**Files:** `oscar/colorscheme.cpp`, `.h`; `oscar/mainwindow.cpp` (`changeEvent()`);
+`oscar/tests/colorschemetests.cpp`, `.h`.
+
+**Root cause:** Since Qt 6.7, Windows 11 gets Qt's `windows11` style, which fills a progress bar
+with the palette's Accent colour (Fusion uses Highlight). Qt's Windows palette sets the inactive
+Accent and Highlight to the window colour, which greys out list selections in an inactive window
+but also empties every progress bar while another window is active. 2.1.1 used the native
+`windowsvista` bar (green), which ignores the palette.
+
+**Fix:** `ColorScheme::applyProgressBarPalette()` gives the class `QProgressBar` the application
+palette with the inactive Highlight, HighlightedText and Accent set to the active ones. It runs at
+the end of `ColorScheme::apply()` and after each theme change in `MainWindow::changeEvent()`, since
+Qt drops class palettes when the theme changes or the whole application palette is set.
+
+**Non-obvious:**
+- Windows 10 still defaults to `windowsvista` (native green bar, unaffected). A blue bar there
+  means the Fusion theme preference is on.
+- A widget takes a class palette only when polished; tests must call `ensurePolished()`.
+- Checked by unit test with OSCAR's Windows application style sheet in place. Not checked by eye.
+
+---
+
 ## 2026-12-06 - Restore: package contents checked, profile names must be folder names, SD data swapped in only when complete (GitLab #487)
 
 **Files:** `oscar/database/backup/profile_restore.cpp`, `.h`; `oscar/SleepLib/profiles.cpp`, `.h`
