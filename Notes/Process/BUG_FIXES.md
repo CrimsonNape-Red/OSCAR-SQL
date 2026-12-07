@@ -11457,3 +11457,36 @@ marks the record as damaged, in `OpenCard()` and in `wmReadCardNights()`.
   cards: the 34 nights with day data are unchanged, and the 55 week-only nights match the device
   diary (AHI 1.79 against RDI 1.80 per hour, each night within 0.3). Not checked: other devices or
   firmware versions, Windows, macOS.
+
+---
+
+## 2026-12-07 - Share and privacy backup: a line break or backslash in a preference broke the package (GitLab #492)
+
+**Files:** `oscar/database/backup/profile_backup.cpp` (`exportPrivacyTable()`,
+`exportPrivacyPreferences()`), `oscar/database/backup/sql_exporter.h` (`escapeValue()` made public),
+`oscar/tests/backuppackagetests.cpp/.h`
+
+**Symptom:** A share, or a backup made with "Replace personal information with blanks", of a
+profile with a line break in a text value could not be restored: restore stops with "Line N of
+profile_preferences.sql could not be read; the package may be damaged." The usual case is two or
+more lines in the CPAP notes box of the profile (preference `CPAPNotes`). A backslash in a value
+would come back wrong instead (`\n` as a line break, `\\` as one backslash).
+
+**Root cause:** Privacy mode wrote `user_info`, `doctor_info` and `profile_preferences` with its own
+formatting code, which only doubled single quotes. An ordinary export goes through
+`SqlExporter::escapeValue()`, which also writes a backslash as `\\` and a line break as `\n`; restore
+undoes exactly that and reads one statement per line. So a privacy package held a statement split
+over two lines, which restore rejects.
+
+**Fix:** Both privacy writers format every value with `SqlExporter::escapeValue()`, as an ordinary
+export does.
+
+**Non-obvious:**
+- An ordinary backup was never affected; only the two privacy writers had their own formatting.
+- A share is always made in privacy mode, so every share went through them.
+- A package made before the fix cannot be repaired by restore; it has to be made again.
+- The old code wrote `profile_preferences.blob_value` as quoted text; it now goes out as a hex
+  literal, as in an ordinary export.
+- Checked: unit test `BackupPackageTests::testPrivacyBackupKeepsBackslashAndLineBreak` (privacy
+  backup, then restore). Before the fix restore failed with "Line 103 of profile_preferences.sql
+  could not be read"; after it the value comes back unchanged. Not checked: in the running app.

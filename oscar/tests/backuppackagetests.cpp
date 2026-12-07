@@ -14,6 +14,8 @@
 
 #include <QDir>
 #include <QFile>
+#include <QSqlError>
+#include <QSqlQuery>
 #include <QTemporaryDir>
 
 #include "SleepLib/appsettings.h"
@@ -22,6 +24,7 @@
 #include "SleepLib/profiles.h"
 #include "SleepLib/schema.h"
 #include "database/backup/profile_backup.h"
+#include "database/backup/profile_restore.h"
 #include "database/database_manager.h"
 #include "database/profile_repository.h"
 #include "zip.h"
@@ -143,6 +146,35 @@ void BackupPackageTests::testCancelWhilePackagingKeepsExistingFile()
     QCOMPARE(error, QStringLiteral("Operation cancelled."));
     QCOMPARE(readFile(path), kOldContent);
     QVERIFY(!QFile::exists(path + QStringLiteral(".part")));
+}
+
+void BackupPackageTests::testPrivacyBackupKeepsBackslashAndLineBreak()
+{
+    // What two lines in the profile's CPAP notes box are stored as, plus a backslash.
+    const QString notes = QStringLiteral("first line\nsecond \\ line");
+    QSqlQuery q(DatabaseManager::instance().database());
+    q.prepare(QStringLiteral("INSERT OR REPLACE INTO profile_preferences (profile_id, category, key, value) "
+                             "VALUES (?, 'profile', 'ZzTestNotes', ?)"));
+    q.addBindValue(m_profileId);
+    q.addBindValue(notes);
+    QVERIFY2(q.exec(), qPrintable(q.lastError().text()));
+
+    ProfileBackup backup(m_profileId);
+    backup.setOutputPath(m_tempDir->path());
+    backup.setFilename(QStringLiteral("privacy.oscar"));
+    backup.setPrivacyMode(true);
+    QVERIFY2(backup.createBackup(), qPrintable(backup.getErrorMessage()));
+
+    ProfileRestore restore(backup.getBackupPath());
+    restore.setNewUsername(QStringLiteral("BackupPackageRestored"));
+    QVERIFY2(restore.validatePackage(), qPrintable(restore.getErrorMessage()));
+    QVERIFY2(restore.checkCompatibility(), qPrintable(restore.getErrorMessage()));
+    QVERIFY2(restore.restoreProfile(), qPrintable(restore.getErrorMessage()));
+
+    q.prepare(QStringLiteral("SELECT value FROM profile_preferences WHERE profile_id = ? AND key = 'ZzTestNotes'"));
+    q.addBindValue(restore.getRestoredProfileId());
+    QVERIFY2(q.exec() && q.next(), qPrintable(q.lastError().text()));
+    QCOMPARE(q.value(0).toString(), notes);
 }
 
 void BackupPackageTests::cleanupTestCase()

@@ -92,7 +92,7 @@ static QString hashSqlDirectory(const QString& dirPath)
  *
  * All columns listed in \a nullColumns are written as NULL.  The
  * \c profile_id column (if present) is written as the @PROFILE_ID@ placeholder.
- * All other columns are exported verbatim.
+ * All other columns are exported as SqlExporter::escapeValue() formats them.
  *
  * \param db          Live database connection.
  * \param tableName   Table to read.
@@ -135,6 +135,7 @@ static bool exportPrivacyTable(QSqlDatabase& db,
     for (const QString& s : nullColumns) nullSet.insert(s);
 #endif
 
+    const SqlExporter formatter;
     while (query.next()) {
         QStringList vals;
         for (int i = 0; i < colCount; ++i) {
@@ -145,26 +146,10 @@ static bool exportPrivacyTable(QSqlDatabase& db,
             } else if (nullSet.contains(col)) {
                 vals << QStringLiteral("NULL");
             } else {
-                const QVariant v = query.value(i);
-                if (v.isNull()) {
-                    vals << QStringLiteral("NULL");
-                } else {
-#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
-                    const int tid = v.typeId();
-#else
-                    const int tid = static_cast<int>(v.type());
-#endif
-                    if (tid == QMetaType::Int     || tid == QMetaType::LongLong ||
-                        tid == QMetaType::UInt    || tid == QMetaType::ULongLong) {
-                        vals << v.toString();
-                    } else if (tid == QMetaType::Double || tid == QMetaType::Float) {
-                        vals << QString::number(v.toDouble(), 'g', 17);
-                    } else {
-                        QString s = v.toString();
-                        s.replace(QLatin1Char('\''), QLatin1String("''"));
-                        vals << QLatin1Char('\'') + s + QLatin1Char('\'');
-                    }
-                }
+                // Formatted as an ordinary export formats it: a backslash or a line break
+                // in a text value is escaped, so the statement stays on one line and restore
+                // gives the value back unchanged.
+                vals << formatter.escapeValue(query.value(i), false);
             }
         }
         out << "INSERT INTO " << tableName
@@ -179,7 +164,8 @@ static bool exportPrivacyTable(QSqlDatabase& db,
  *
  * Rows whose \c key column matches a known personal-data key have their
  * \c value written as NULL.  The \c profile_id column is written as the
- * \@PROFILE_ID\@ placeholder.  All other rows and columns are exported verbatim.
+ * \@PROFILE_ID\@ placeholder.  All other rows and columns are exported as
+ * SqlExporter::escapeValue() formats them.
  *
  * \param db          Live database connection.
  * \param whereClause SQL WHERE body (no keyword).
@@ -242,6 +228,7 @@ static bool exportPrivacyPreferences(QSqlDatabase& db,
     const int keyCol = colNames.indexOf(QStringLiteral("key"));
     const int valCol = colNames.indexOf(QStringLiteral("value"));
 
+    const SqlExporter formatter;
     while (query.next()) {
         const QString rowKey    = (keyCol >= 0) ? query.value(keyCol).toString() : QString();
         const bool    blankThis = kPersonalKeys.contains(rowKey);
@@ -254,26 +241,10 @@ static bool exportPrivacyPreferences(QSqlDatabase& db,
             } else if (i == valCol && blankThis) {
                 vals << QStringLiteral("NULL");
             } else {
-                const QVariant v = query.value(i);
-                if (v.isNull()) {
-                    vals << QStringLiteral("NULL");
-                } else {
-#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
-                    const int tid = v.typeId();
-#else
-                    const int tid = static_cast<int>(v.type());
-#endif
-                    if (tid == QMetaType::Int     || tid == QMetaType::LongLong ||
-                        tid == QMetaType::UInt    || tid == QMetaType::ULongLong) {
-                        vals << v.toString();
-                    } else if (tid == QMetaType::Double || tid == QMetaType::Float) {
-                        vals << QString::number(v.toDouble(), 'g', 17);
-                    } else {
-                        QString s = v.toString();
-                        s.replace(QLatin1Char('\''), QLatin1String("''"));
-                        vals << QLatin1Char('\'') + s + QLatin1Char('\'');
-                    }
-                }
+                // Formatted as an ordinary export formats it: a backslash or a line break
+                // in a text value is escaped, so the statement stays on one line and restore
+                // gives the value back unchanged.
+                vals << formatter.escapeValue(query.value(i), false);
             }
         }
         out << "INSERT INTO profile_preferences"
