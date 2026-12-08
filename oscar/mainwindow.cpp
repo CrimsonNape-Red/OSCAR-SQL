@@ -1169,10 +1169,10 @@ QHash<Machine*, int> sessionsAddedBefore(Profile* profile)
     return counts;
 }
 
-// Stamp last_imported on the devices that accepted sessions since  before was taken,
+// Stamp last_imported on the devices that accepted sessions since \a before was taken,
 // and only those. Stamping every device the loader handles gave two devices of the same
 // brand the same time, so the Profiles screen showed whichever model sorted first
-// (GitLab #344). A device created by the import is missing from  before and counts
+// (GitLab #344). A device created by the import is missing from \a before and counts
 // from 0. Runs inside the import transaction so the stamp commits with the sessions.
 void stampImportedMachines(Profile* profile, const QHash<Machine*, int>& before)
 {

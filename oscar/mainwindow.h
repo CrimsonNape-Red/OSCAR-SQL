@@ -242,7 +242,7 @@ class MainWindow : public QMainWindow
     /// Rebuilds the profile selector list.
     void refreshProfileSelector();
 
-    /*! rief Shows a profile's new name after Profiles::Rename(): in the title bar when it
+    /*! \brief Shows a profile's new name after Profiles::Rename(): in the title bar when it
                is the open profile, and in the profile list, where its row stays selected. */
     void profileRenamed(Profile *profile);
 

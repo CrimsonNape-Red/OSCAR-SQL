@@ -66,8 +66,8 @@ bool touch(const QString & path)
     return file.open(QIODevice::WriteOnly);
 }
 
-/*! rief A folder two levels below  tmp to build test folders in, so that the folders
-    classifySourceFolder() looks at above them are all inside  tmp */
+/*! \brief A folder two levels below \a tmp to build test folders in, so that the folders
+    classifySourceFolder() looks at above them are all inside \a tmp */
 QString sandbox(const QTemporaryDir & tmp)
 {
     return tmp.path() + "/a/b";
