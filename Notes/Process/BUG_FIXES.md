@@ -11490,3 +11490,44 @@ export does.
 - Checked: unit test `BackupPackageTests::testPrivacyBackupKeepsBackslashAndLineBreak` (privacy
   backup, then restore). Before the fix restore failed with "Line 103 of profile_preferences.sql
   could not be read"; after it the value comes back unchanged. Not checked: in the running app.
+
+---
+
+## 2026-12-07 - "Time over leak redline" in the thousands of percent on some ResMed nights (GitLab #494)
+
+**Files:** `oscar/SleepLib/session.cpp` (`Session::first(ChannelID)`, `last(ChannelID)`,
+`timeAboveThreshold()`); `oscar/tests/thresholdtimetests.cpp`, `.h`.
+
+**Symptom:** One night's Daily page showed 6772.160 % of time over the leak redline, and the
+Statistics page (and a printed report) showed 233.75 % of time above the leak threshold for the
+30 days that held that night. The leak graph of the night was normal.
+
+**Root cause:** Two faults that needed each other.
+1. `Session::first(ChannelID)` took the lowest first time of the channel's event lists. An empty
+   list reports 0, so a channel with an empty list got 0 as its first time, and that was saved
+   (`session_channels.first_time`). The ResMed loader leaves an empty list when a session's data
+   ends on an out of range value (`buildEventList()` starts a new list that nothing is added to);
+   here the leak rate peaked at 118.8 L/min just before the end. Empty lists are not saved, so
+   after a restart only the 0 was left.
+2. `Session::timeAboveThreshold()` scales the share of readings above the threshold by the
+   channel's first-to-last span. With a first time of 0 the span was about 52 years, so a few
+   seconds of high leak became some 586 hours.
+
+**Fix:**
+- `first(ChannelID)` and `last(ChannelID)` skip empty lists.
+- `timeAboveThreshold()` keeps the channel's span inside the session's own start and end, so
+  sessions already saved with a first time of 0 give the right figure without a re-import.
+
+**Non-obvious:**
+- In a test database, 66 of 14,666 ResMed sessions had 0 as the first time of the leak
+  channel, from 2018 to 2024. Counting every channel with readings (event flags included),
+  421 ResMed sessions and 3 of 70 CMS50 sessions had one; no BMC or Viatom session did. The
+  session looked at had one stored leak list, with a correct first time.
+- The stored 0 is not repaired; nothing else uses it as a time (`Day::first()` and the graphs
+  treat 0 as "none").
+- The span scaling dates from the 2.1.0 fix for the 1000x leak percentage on waveform leak
+  channels, so 2.1.0 and 2.1.1 have this fault too.
+- The ResMed loader still leaves the empty list; it was not changed.
+- Checked: `ThresholdTimeTests` (4 cases; all failed before the fix, with 2,575,758 minutes
+  where 0.3 was expected). The night's stored time weights, put through the old and the new
+  calculation outside OSCAR, give 6772.159 % and 0.173 %. Not checked: in the running app.

@@ -1092,6 +1092,7 @@ test {
         tests/daylabelstests.cpp \
         tests/reporttreenametests.cpp \
         tests/sessiongaptests.cpp \
+        tests/thresholdtimetests.cpp \
         tests/dailydetailstests.cpp \
         tests/bmcg3xsettingstests.cpp \
         tests/dv6eventtimetests.cpp \
@@ -1178,6 +1179,7 @@ test {
         tests/daylabelstests.h \
         tests/reporttreenametests.h \
         tests/sessiongaptests.h \
+        tests/thresholdtimetests.h \
         tests/dailydetailstests.h \
         tests/bmcg3xsettingstests.h \
         tests/dv6eventtimetests.h \
