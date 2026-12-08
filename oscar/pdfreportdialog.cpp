@@ -275,7 +275,8 @@ void PdfReportDialog::create()
     progress.open();
     // the writer processes events: no second report, no closing, no changes meanwhile
     m_writing = true;
-    const QList<QWidget *> controls = findChildren<QWidget *>(Qt::FindDirectChildrenOnly);
+    // the name argument is spelled out: the overload that takes only the options is Qt 6.3+
+    const QList<QWidget *> controls = findChildren<QWidget *>(QString(), Qt::FindDirectChildrenOnly);
     for (QWidget *w : controls) if (!w->isWindow()) w->setEnabled(false);
     QString error;
     const bool written = writer.write(o, m_lastNight, path, &progress, &error);

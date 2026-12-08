@@ -4,6 +4,31 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-12-08 - Build failed on Qt 6.2.4 (Ubuntu 22.04) in the Combined PDF Report dialog
+
+**Files:** `oscar/pdfreportdialog.cpp` (`PdfReportDialog::create()`).
+
+**Symptom:** `no matching function for call to findChildren<QWidget*>(Qt::FindChildOption)` when
+compiling with Qt 6.2.4. Other Linux builds (newer Qt) were fine.
+
+**Root cause:** `QObject::findChildren<T>(Qt::FindChildOptions)`, the overload without a name,
+was added in Qt 6.3. Qt 6.2 only has the overloads that take a name or a regular expression
+first. The call came in with the Combined PDF Report (17ba4470), not with the commit the build
+was run on.
+
+**Fix:** The name is passed explicitly: `findChildren<QWidget *>(QString(), Qt::FindDirectChildrenOnly)`.
+Same result on every Qt 6 version; no version guard needed.
+
+**Non-obvious:**
+- The oldest Qt that OSCAR is built with is 6.2.4, not 6.4. Check the "since" version of a Qt
+  API against 6.2.
+- The code added since v2.2.0-beta-1 was searched for a list of known Qt 6.3+ APIs; this call was
+  the only hit. A search by name cannot be complete; only a Qt 6.2 build proves it.
+- Checked: compiles with Qt 6.12 (MSVC). Not checked: a Qt 6.2.4 build (none on the development
+  machine).
+
+---
+
 ## 2026-12-08 - A profile without its folder could not be opened; "Something went wrong" stuck on the Profiles page (GitLab #495)
 
 **Files:** `oscar/SleepLib/profiles.cpp` (`Profiles::Load()`, `folderOf()`, `Scan()`), `.h`;
@@ -47,9 +72,9 @@ with its unit; whole bytes have no decimals ("0 Bytes").
 - The row is marked "missing" before the folder is created, so a failed creation leaves the
   right status.
 - Design: `Notes/Design/2026-12-08-missing-profile-folder-prompt.md`.
-- Checked by unit tests (the question is answered by the test itself) and by batch runs on a
-  database-only copy. Edit on such a profile and the message for a folder that cannot be created
-  were not exercised.
+- Checked by unit tests (the question is answered by the test itself), by batch runs on a
+  database-only copy, and by the developer in the app (Open, Edit, a folder that cannot be
+  created, the look of the disk usage lines).
 
 ---
 
