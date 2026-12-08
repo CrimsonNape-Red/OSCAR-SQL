@@ -4,6 +4,55 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-12-08 - A profile without its folder could not be opened; "Something went wrong" stuck on the Profiles page (GitLab #495)
+
+**Files:** `oscar/SleepLib/profiles.cpp` (`Profiles::Load()`, `folderOf()`, `Scan()`), `.h`;
+`oscar/profileselector.cpp` (`ensureProfileLoaded()`, `on_selectionChanged()`,
+`getProfileDiskInfo()`, `updateDiskSpaceInfo()`), `.h`; `oscar/mainwindow.cpp` (`OpenProfile()`);
+`oscar/main.cpp`; `oscar/tests/profileloadtests.*`, `profileselectortests.*`.
+
+**Symptom:** With only `oscar.db` copied to a data folder (or a profile's folder deleted), the
+profile was listed but Open and Edit were disabled and a double-click did nothing. Selecting it
+put "Something went wrong" where the "Show disk usage information" link is, and the text then
+stayed for every profile until OSCAR was restarted.
+
+**Root cause:** `Profiles::Scan()` does not load a profile whose folder is missing, and nothing
+offered a way forward although the folder only holds card backups. The selection handler wrote
+its message into the label that holds the disk usage link and only rewrote that label for a
+loaded profile when disk usage was switched on, so the link never came back. It also left the
+previous profile's name and details in the panel.
+
+**Fix:** Open and Edit work for every listed profile. If the folder is still missing when one is
+clicked, OSCAR explains what the folder is for and offers to create an empty one; Cancel leaves
+everything as it was so the old folder can be copied in. A folder copied in while OSCAR runs is
+found at the next click, with no question and no restart. The panel is filled for every row
+(details from the database when the profile is not loaded); disk usage always gives the database
+size and shows the backups as "missing". The loading rules are in one function,
+`Profiles::Load()`, which `Scan()` calls for every row.
+
+Disk usage is no longer a table. The panel is only as wide as the buttons above it and the
+label did not wrap, so the right-hand column was cut off ("missi", "G." for "GB", "0.00 B" for
+"0.00 Bytes"). It is now one line per figure in a label that wraps, with the size kept together
+with its unit; whole bytes have no decimals ("0 Bytes").
+
+**Non-obvious:**
+- At start-up nothing is asked: a last-used profile without a folder leaves OSCAR on the Profiles
+  page. Batch mode never asks and never creates a folder; it fails with a log line that says the
+  folder is missing, with or without `--profile`.
+- The disk usage link is about the profile the panel shows (`m_panelProfile`), which is the open
+  profile, not the current row, right after the list is rebuilt.
+- A row without a name resolves to the `Profiles` directory itself. When that directory is
+  missing it is refused (`LoadBadFolder`), not offered for creation. When it exists such a row
+  loads as before.
+- The row is marked "missing" before the folder is created, so a failed creation leaves the
+  right status.
+- Design: `Notes/Design/2026-12-08-missing-profile-folder-prompt.md`.
+- Checked by unit tests (the question is answered by the test itself) and by batch runs on a
+  database-only copy. Edit on such a profile and the message for a folder that cannot be created
+  were not exercised.
+
+---
+
 ## 2026-12-07 - Build fails on Qt 6.4/6.5: QPalette::Accent (follow-up to GitLab #490)
 
 **Files:** `oscar/colorscheme.cpp` (`progressBarPalette()`), `.h`; `oscar/tests/colorschemetests.cpp`.

@@ -1063,6 +1063,8 @@ test {
         tests/channelconversiontests.cpp \
         tests/channelbackuptests.cpp \
         tests/profilerenametests.cpp \
+        tests/profileloadtests.cpp \
+        tests/profileselectortests.cpp \
         tests/machinepropertiestests.cpp \
         tests/portablemodetests.cpp \
         tests/sessionsplittests.cpp \
@@ -1156,6 +1158,8 @@ test {
         tests/channelconversiontests.h \
         tests/channelbackuptests.h \
         tests/profilerenametests.h \
+        tests/profileloadtests.h \
+        tests/profileselectortests.h \
         tests/machinepropertiestests.h \
         tests/portablemodetests.h \
         tests/sessionsplittests.h \

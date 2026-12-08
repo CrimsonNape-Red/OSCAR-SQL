@@ -1833,14 +1833,29 @@ int main(int argc, char *argv[]) {
         if (!load_profile.isEmpty()) {
             QString trimmed = load_profile.trimmed();
             if (trimmed.isEmpty() || !Profiles::profiles.contains(trimmed)) {
-                qCritical().noquote() << QString("Specified profile '%1' does not exist in OSCAR database.").arg(load_profile);
+                // A profile in the database whose folder is missing is not loaded, and a
+                // batch run has nobody to ask whether an empty folder will do (#495).
+                const QString folder = trimmed.isEmpty() ? QString() : Profiles::folderOf(trimmed);
+                if (!folder.isEmpty()) {
+                    qCritical().noquote() << QString("Profile '%1' cannot be opened: its folder is missing (%2).")
+                        .arg(trimmed, QDir::toNativeSeparators(folder));
+                } else {
+                    qCritical().noquote() << QString("Specified profile '%1' does not exist in OSCAR database.").arg(load_profile);
+                }
                 cleanupApp();
                 return 1;
             }
             profileToOpen = trimmed;
         } else {
             if (Profiles::profiles.isEmpty()) {
-                qCritical() << "No profiles found in OSCAR database.";
+                // Profiles whose folder is missing are in the database but not loaded (#495)
+                const int listed = ProfileRepository().count();
+                if (listed > 0) {
+                    qCritical().noquote() << QString("None of the %1 profile(s) in the OSCAR database can be opened: "
+                                                     "the profile folder is missing (see the warnings above).").arg(listed);
+                } else {
+                    qCritical() << "No profiles found in OSCAR database.";
+                }
                 cleanupApp();
                 return 1;
             } else if (Profiles::profiles.size() == 1) {

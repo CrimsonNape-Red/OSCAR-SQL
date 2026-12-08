@@ -709,12 +709,24 @@ bool MainWindow::OpenProfile(QString profileName)
     if (pit == Profiles::profiles.end()) {
         // The selector lists profiles straight from the database, so an entry can be
         // clicked that Profiles::Scan() declined to load - most often because its data
-        // folder could not be resolved or no longer exists. Without this the click
-        // simply does nothing and the log ends at "Opening profile".
-        qWarning() << "OpenProfile:" << profileName
-                   << "is listed but was not loaded by Profiles::Scan(); check earlier"
-                   << "log lines for a skipped profile directory";
-        return false;
+        // folder no longer exists. The folder only holds card backups, so the user is asked
+        // whether an empty one will do (GitLab #495). Nobody can answer in batch mode, and
+        // a folder is never created unasked.
+        if (m_batchMode || !profileSelector) {
+            qWarning() << "OpenProfile:" << profileName
+                       << "is listed but was not loaded by Profiles::Scan(); check earlier"
+                       << "log lines for a skipped profile directory";
+            return false;
+        }
+        if (!profileSelector->ensureProfileLoaded(profileName)) {
+            qDebug() << "OpenProfile:" << profileName << "is not loaded and was not opened";
+            return false;
+        }
+        pit = Profiles::profiles.find(profileName);
+        if (pit == Profiles::profiles.end()) {
+            qWarning() << "OpenProfile:" << profileName << "is still not loaded";
+            return false;
+        }
     }
 
     Profile * prof = pit.value();
