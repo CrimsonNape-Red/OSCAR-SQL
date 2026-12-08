@@ -65,7 +65,8 @@ struct ChannelMap { const char *label; ChannelID *code; };
 // The step a signal's values are stored in. OSCAR keeps a waveform as whole numbers of a gain
 // (and reads them back without an offset), so the gain is chosen to hold every value the header's
 // scaling can give exactly: the device's own step when its scale starts at 0 (SpO2, pulse, pleth),
-// half of it when the scale is centred on 0 (the flow: -511 to 511 Pa over 0 to 4095).
+// half of it when the scale is centred on 0 (the flow: -511 to 511 Pa over 0 to 4095; the reader
+// gives it from its resting level in whole steps, which half steps hold as well).
 double storageGain(const RS01Signal &sig)
 {
     const double step = (sig.physMax - sig.physMin) / (sig.digMax - sig.digMin);
@@ -125,6 +126,7 @@ RS01Importer::Result RS01Importer::import(const QString &recordingFolder, QStrin
 
     const RS01Recording rec = rs01ReadRecording(copy);
     if (!rec.valid) return fail(QObject::tr("%1: %2").arg(name, rec.error));
+    qDebug() << "RS01" << name << "flow resting level as recorded" << rec.flowRest << "Pa: shown from it, breathing in upwards";
 
     Machine *mach = p_profile->CreateMachine(rs01Info());
     const SessionID sid = sessionIdFor(h.start);

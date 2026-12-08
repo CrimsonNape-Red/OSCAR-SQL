@@ -76,15 +76,22 @@ missing second.
 - `SleepLib/loader_plugins/rs01_reader.*` reads a folder, `rs01_import.*` copies it to
   `<profile>/Backup/RS01/<start>/<name>` and makes one oximeter session of it
   (`MT_OXIMETER`, loader `ContecRS01`, serial `RS01`). `rs01page.*` is the wizard page.
-- **Values are the device's, scaled by the header and nothing else.** The flow is the cannula
-  pressure in Pa with the sensor's own zero and sign: on the sample night its resting level is
-  about 10 Pa below zero. Breathing in lowers it, going by the contributor's test recording of
-  long breaths (`10172127`), which is not at hand here. An earlier version moved the zero to the
-  recording's median and turned the sign over; that was taken out (OSCAR reports what the
-  device reports) and can be reconsidered if use shows a need.
+- **SpO2, pulse and pleth are the device's values, scaled by the header and nothing else.**
+- **The flow is shown as a CPAP's flow is: 0 at rest, breathing in upwards, not smoothed.** The
+  device records the cannula pressure as its sensor reads it, offset included, and leaves the
+  zeroing to Contec's software: on the sample night the resting level is about 10 Pa below
+  zero, against breaths of some 15 Pa either way, and it stays within 2 Pa of that all night
+  (half-hour medians). Breathing in lowers the pressure (the contributor's test recording of
+  long breaths, `10172127`, and the shape of the breaths in the sample: the steep crossing is
+  the upward one). So the reader takes the recording's median count as the resting level and
+  gives each sample as (rest − count) × the header's step. One whole count serves the whole
+  recording, so the shape and size of every breath are as recorded and
+  recorded = `flowRest` − value; the files in `Backup/RS01` stay untouched. Contec's ResMon
+  2.4.1 goes further on its own demo case (a low-pass filter and a moving baseline, no change of
+  sign); OSCAR does not filter, which would take out the ripple of snoring.
 - Stored exactly: a waveform is kept as whole steps of a gain, so the gain is the device's step
-  for SpO2, pulse and pleth, and half its step for the flow (raw *d* of 0 to 4095 is kept as
-  2*d* − 4095, each 511/4095 Pa).
+  for SpO2, pulse and pleth, and half its step for the flow (511/4095 Pa; the flow's values are
+  whole steps, so twice that).
 - SpO2 and pulse readings of 0 are gaps, as the device means them.
 - The wizard finds the disk by its name, or else by recording folders on a FAT volume; a copied
   folder can be chosen instead.

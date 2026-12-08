@@ -27,7 +27,7 @@ private slots:
     void testMissingSegmentIsGap();
     void testWipedSegmentNumberUsesFileName();
     void testCopiesAnyNameAnyCase();
-    void testFlowHeaderScaling();
+    void testFlowFromRestInhaleUp();
     void testNoSignalZeros();
     void testTruncatedSegment();
     void testFindRecordings();

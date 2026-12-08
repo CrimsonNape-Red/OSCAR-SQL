@@ -1465,8 +1465,9 @@ QWidget *OximeterImport::buildRs01Page()
     m_rs01Panel = new RS01Page(page);
     layout->addWidget(m_rs01Panel, 1);
     auto *help = new QLabel(tr("OSCAR copies each recording into your profile before reading it, and never writes to the "
-                               "RS01. Each recording carries its own start time. SpO2, pulse, the pleth wave and the "
-                               "nasal airflow are shown as the RS01 recorded them."), page);
+                               "RS01. Each recording carries its own start time. SpO2, pulse and the pleth wave are shown "
+                               "as the RS01 recorded them. The nasal airflow is shown from its resting level, with "
+                               "breathing in upwards, and is not smoothed."), page);
     help->setWordWrap(true);
     help->setForegroundRole(QPalette::PlaceholderText);
     layout->addWidget(help);

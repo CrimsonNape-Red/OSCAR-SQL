@@ -161,19 +161,26 @@ void RS01ReaderTests::testCopiesAnyNameAnyCase()
     QCOMPARE(rs01FindRecordings(dir), QStringList({ dir }));           // the recording itself
 }
 
-// The flow is scaled as the header says (0 to 4095 is -511 to 511 Pa) and not otherwise changed:
-// the device's own zero and sign, no re-zeroing on the recording.
-void RS01ReaderTests::testFlowHeaderScaling()
+// The flow is given as a CPAP gives its flow: from the recording's resting level (its median
+// count) and with breathing in, which lowers the cannula's pressure, upwards. The header's step
+// (0 to 4095 is -511 to 511 Pa) is kept and nothing is smoothed.
+void RS01ReaderTests::testFlowFromRestInhaleUp()
 {
     QTemporaryDir root;
     const QByteArray seg = segment(1, 9, [](int i) { return record(i, i == 5 ? 1908 : i == 6 ? 0 : i == 7 ? 4095 : 2008, 60, 96); });
     const RS01Recording r = rs01ReadRecording(recording(root.path(), QStringLiteral("10170150"), header(), { { 1, seg } }));
     const QVector<float> flow = r.runs.value(QStringLiteral("Flow")).first().samples;
-    auto pa = [](int raw) { return float(-511.0 + raw * 1022.0 / 4095.0); };
-    QVERIFY2(qAbs(flow.first() - pa(2008)) < 0.001f, qPrintable(QString::number(flow.first())));   // -9.86 Pa, not 0
-    QVERIFY(qAbs(flow[4 * 50] - pa(1908)) < 0.001f);                                               // a lower count is lower
-    QCOMPARE(flow[5 * 50], -511.0f);
-    QCOMPARE(flow[6 * 50], 511.0f);
+    const double step = 1022.0 / 4095.0;
+    QVERIFY2(qAbs(r.flowRest - (-511.0 + 2008 * step)) < 0.001, qPrintable(QString::number(r.flowRest)));   // -9.86 Pa as recorded
+    QCOMPARE(flow.first(), 0.0f);                                          // the resting level is 0
+    QVERIFY(qAbs(flow[4 * 50] - float(100 * step)) < 0.001f);              // a lower count (breathing in) is up: 24.96 Pa
+    QVERIFY(qAbs(flow[5 * 50] - float(2008 * step)) < 0.001f);             // the lowest count
+    QVERIFY(qAbs(flow[6 * 50] - float((2008 - 4095) * step)) < 0.001f);    // the highest count
+    // the recorded value is flowRest - value, to the last digit of a float
+    QVERIFY(qAbs((r.flowRest - flow[4 * 50]) - (-511.0 + 1908 * step)) < 0.001);
+    // nothing smoothed: the one-second step is there from its first sample to its last
+    QCOMPARE(flow[4 * 50 - 1], 0.0f);
+    QCOMPARE(flow[5 * 50 - 1], flow[4 * 50]);
 }
 
 // SpO2 or pulse 0: the finger is out, no sample (a gap), not a reading of 0.
@@ -256,14 +263,16 @@ void RS01ReaderTests::testRealRecordingsIfGiven()
     QCOMPARE(nadir, 73.0f);
     QVERIFY(qAbs(pr - 65) < 2);
 
-    // the flow as the device recorded it, scaled by the header alone: its resting level is the
-    // sensor's own (a little below 0 Pa on this night), not moved to 0
+    // the flow from its resting level: the sensor read about 10 Pa below 0 at rest all night, and
+    // that level is now 0
     const double flowMean = meanBetween(night, QStringLiteral("Flow"), QTime(1, 50), QTime(9, 37));
-    qInfo() << "night: flow mean" << flowMean << "Pa";
-    QVERIFY2(flowMean < -5 && flowMean > -20, qPrintable(QString::number(flowMean)));
+    qInfo() << "night: flow mean" << flowMean << "Pa, resting level as recorded" << night.flowRest << "Pa";
+    QVERIFY2(qAbs(flowMean) < 3, qPrintable(QString::number(flowMean)));
+    QVERIFY2(night.flowRest < -5 && night.flowRest > -20, qPrintable(QString::number(night.flowRest)));
 
-    // the device's own sign, kept: breathing out raises the cannula pressure, breathing in lowers it
-    // (the long exhales of 21:27, the long inhales of 21:28:22), if that recording is there too
+    // breathing in upwards, as on a CPAP's flow: the sensor's own sign is the reverse (breathing out
+    // raises the cannula pressure: the long exhales of 21:27, the long inhales of 21:28:22), if
+    // that recording is there too
     const QString polarityDir = QDir(root).filePath(QStringLiteral("10172127"));
     if (QDir(polarityDir).exists()) {
         const RS01Recording polarity = rs01ReadRecording(polarityDir);
@@ -272,8 +281,8 @@ void RS01ReaderTests::testRealRecordingsIfGiven()
         const double rest = meanBetween(polarity, QStringLiteral("Flow"), QTime(21, 28, 2), QTime(21, 28, 18));
         const double inhales = meanBetween(polarity, QStringLiteral("Flow"), QTime(21, 28, 22), QTime(21, 28, 45));
         qInfo() << "polarity: exhales" << exhales << "rest" << rest << "inhales" << inhales << "Pa";
-        QVERIFY(exhales - rest > 5);
-        QVERIFY(rest - inhales > 5);
+        QVERIFY(rest - exhales > 5);
+        QVERIFY(inhales - rest > 5);
     }
 
     // the damaged ones: no crash, the readable parts kept

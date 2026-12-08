@@ -122,9 +122,10 @@ void RS01ImportTests::testImportBuildsSession()
     QCOMPARE(s->first(), QDateTime(QDate(2026, 10, 17), QTime(1, 50, 53)).toMSecsSinceEpoch());
     for (ChannelID c : { OXI_SPO2, OXI_Pulse, OXI_Plethy, OXI_NasalFlow }) QVERIFY2(s->channelExists(c), qPrintable(QString::number(c, 16)));
     QCOMPARE(s->Min(OXI_SPO2), EventDataType(95));
-    // the waveforms as the header scales them, held exactly: flow counts 2008 and 1990 of 0 to 4095
-    // over -511 to 511 Pa; pleth 60 of 127 = 47.2 %
-    const float high = float(-511.0 + 2008 * 1022.0 / 4095.0), low = float(-511.0 + 1990 * 1022.0 / 4095.0);
+    // the waveforms held exactly. Flow counts 2008 (three seconds in four, so the resting level)
+    // and 1990, in the header's step of 1022 Pa over 4095 counts: 0 Pa, and 18 counts lower is
+    // breathing in, 4.49 Pa up. Pleth 60 of 127 = 47.2 %
+    const float high = float(18 * 1022.0 / 4095.0), low = 0.0f;
     QVERIFY2(qAbs(s->Max(OXI_NasalFlow) - high) < 0.001f, qPrintable(QString::number(s->Max(OXI_NasalFlow))));
     QVERIFY2(qAbs(s->Min(OXI_NasalFlow) - low) < 0.001f, qPrintable(QString::number(s->Min(OXI_NasalFlow))));
     QVERIFY2(qAbs(s->Max(OXI_Plethy) - 60.0f * 100.0f / 127.0f) < 0.001f, qPrintable(QString::number(s->Max(OXI_Plethy))));

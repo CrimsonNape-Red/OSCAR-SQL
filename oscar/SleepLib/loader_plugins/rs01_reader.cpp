@@ -204,6 +204,23 @@ RS01Recording rs01ReadRecording(const QString &folder)
         const bool zeroIsGap = sig.label.compare(QStringLiteral("SpO2"), Qt::CaseInsensitive) == 0
                             || sig.label.compare(QStringLiteral("PR"), Qt::CaseInsensitive) == 0;
         const double interval = 1000.0 * h.recordSeconds / sig.samplesPerRecord;
+        // The flow is the cannula's pressure as the sensor read it: its resting level is the
+        // sensor's own offset, not 0, and breathing in lowers it. It is given as a CPAP gives its
+        // flow: 0 at rest and breathing in upwards. The resting level is the recording's median
+        // count (one whole count for all of it, so each value stays a whole step of the header's
+        // scale and the recorded value is rest - value); nothing is smoothed.
+        const bool isFlow = sig.label.compare(QStringLiteral("Flow"), Qt::CaseInsensitive) == 0;
+        int rest = 0;
+        if (isFlow) {
+            QVector<int> all;
+            for (const RawRecord &rec : raw) all += rec.values[s];
+            if (!all.isEmpty()) {
+                auto mid = all.begin() + (all.size() - 1) / 2;
+                std::nth_element(all.begin(), mid, all.end());
+                rest = *mid;
+                r.flowRest = sig.physMin + (rest - sig.digMin) * scale;
+            }
+        }
         QVector<RS01Run> &runs = r.runs[sig.label];
         bool open = false;     // a run goes on while each sample comes when the last one said it would
         double expect = 0;
@@ -218,8 +235,8 @@ RS01Recording rs01ReadRecording(const QString &folder)
                 if (!open || qAbs(t - expect) > interval / 2) runs.append(RS01Run { qint64(t), interval, {} });
                 open = true;
                 expect = t + interval;
-                // the header's own scaling and nothing else: no re-zeroing, no change of sign
-                runs.last().samples << float(sig.physMin + (d - sig.digMin) * scale);
+                // the header's own scaling; the flow from its resting level, breathing in upwards
+                runs.last().samples << (isFlow ? float((rest - d) * scale) : float(sig.physMin + (d - sig.digMin) * scale));
             }
         }
     }
