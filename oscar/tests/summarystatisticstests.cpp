@@ -15,6 +15,9 @@
 #include "statistics.h"
 #include "pdfreportwriter.h"
 #include "pdfpaper.h"
+#include "Graphs/gSummaryChart.h"
+#include "Graphs/gOverviewGraph.h"
+#include "Graphs/gSessionTimesChart.h"
 #include <QRegularExpression>
 
 #include <QDateTime>
@@ -528,4 +531,78 @@ void SummaryStatisticsTests::testStatisticsPdf()
     QVERIFY(!writer.write(options, date, path, nullptr, &error));
     QVERIFY(file.open(QIODevice::ReadOnly));
     QCOMPARE(file.readAll(), pdf);
+}
+
+namespace {
+
+// The local-time range of whole days from \a from to \a to, as the Overview sets it
+qint64 dayStartMs(const QDate &date)
+{
+    return QDateTime(date, QTime(0, 0, 0)).toMSecsSinceEpoch();
+}
+
+qint64 dayEndMs(const QDate &date)
+{
+    return QDateTime(date, QTime(23, 59, 59)).toMSecsSinceEpoch();
+}
+
+} // namespace
+
+// A printed report leaves out the Overview graphs with nothing in its period. The fixture has
+// nights on 1 and 3 October 2026, both with pressure, neither with oximetry.
+void SummaryStatisticsTests::testOverviewChartHasDataOnlyInsideItsNights()
+{
+    const QDate first(2026, 10, 1), between(2026, 10, 2), third(2026, 10, 3);
+
+    gSummaryChart pressure(CPAP_Pressure, MT_CPAP);
+    pressure.SetDay(nullptr);
+    // not empty by its own account, whatever the period: nothing has been painted yet
+    QVERIFY(!pressure.isEmpty());
+
+    QVERIFY(pressure.hasDataBetween(dayStartMs(first), dayEndMs(first)));
+    QVERIFY(pressure.hasDataBetween(dayStartMs(first), dayEndMs(third)));
+    QVERIFY(pressure.hasDataBetween(dayStartMs(between), dayEndMs(third)));
+    // a day without a night, and periods before and after the profile's data
+    QVERIFY(!pressure.hasDataBetween(dayStartMs(between), dayEndMs(between)));
+    QVERIFY(!pressure.hasDataBetween(dayStartMs(first.addDays(-30)), dayEndMs(first.addDays(-1))));
+    QVERIFY(!pressure.hasDataBetween(dayStartMs(third.addDays(1)), dayEndMs(third.addDays(30))));
+    // asking must not make the chart call itself empty or filled
+    QVERIFY(!pressure.isEmpty());
+}
+
+void SummaryStatisticsTests::testOverviewChartWithoutItsChannelHasNoData()
+{
+    const QDate first(2026, 10, 1), third(2026, 10, 3);
+
+    gSummaryChart spo2(OXI_SPO2, MT_OXIMETER);
+    spo2.SetDay(nullptr);
+    QVERIFY(!spo2.isEmpty());
+    QVERIFY(!spo2.hasDataBetween(dayStartMs(first), dayEndMs(third)));
+}
+
+// The session times graph makes its bars while drawing, not beforehand like the others; it
+// has data wherever there is a night.
+void SummaryStatisticsTests::testSessionTimesChartHasDataOnNights()
+{
+    const QDate first(2026, 10, 1), between(2026, 10, 2), third(2026, 10, 3);
+
+    gSessionTimesChart times;
+    times.SetDay(nullptr);
+    QVERIFY(times.hasDataBetween(dayStartMs(first), dayEndMs(first)));
+    QVERIFY(times.hasDataBetween(dayStartMs(first), dayEndMs(third)));
+    QVERIFY(!times.hasDataBetween(dayStartMs(between), dayEndMs(between)));
+    QVERIFY(!times.hasDataBetween(dayStartMs(third.addDays(1)), dayEndMs(third.addDays(30))));
+}
+
+// The journal graphs (weight, BMI, feeling) keep their values under day numbers.
+void SummaryStatisticsTests::testJournalGraphDaysInsidePeriod()
+{
+    const QDate epoch(1970, 1, 1), day(2026, 10, 2);
+    const QList<int> days = { int(epoch.daysTo(day)) };
+
+    QVERIFY(gOverviewGraph::anyDayBetween(days, dayStartMs(day), dayEndMs(day)));
+    QVERIFY(gOverviewGraph::anyDayBetween(days, dayStartMs(day.addDays(-3)), dayEndMs(day.addDays(3))));
+    QVERIFY(!gOverviewGraph::anyDayBetween(days, dayStartMs(day.addDays(1)), dayEndMs(day.addDays(7))));
+    QVERIFY(!gOverviewGraph::anyDayBetween(days, dayStartMs(day.addDays(-7)), dayEndMs(day.addDays(-1))));
+    QVERIFY(!gOverviewGraph::anyDayBetween({}, dayStartMs(day), dayEndMs(day)));
 }

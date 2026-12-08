@@ -570,6 +570,10 @@ bool Report::paint(QPainter &painter, QPrinter &printer, gGraphView *gv, const Q
 
             if (!g->visible()) { continue; }
 
+            // An Overview graph holds every day of the profile, so it is hardly ever empty;
+            // leave it out when it has nothing in the period being printed
+            if (!g->hasDataBetween(st, et)) { continue; }
+
             start.push_back(st);
             end.push_back(et);
             graphs.push_back(g);
