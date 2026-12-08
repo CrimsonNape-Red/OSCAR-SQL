@@ -39,7 +39,10 @@ two dates.
   View → Show Personal Data, as in the other printed reports. The window says which way the
   setting is. Device serial numbers have their own tick box, off by default; Preferences →
   Include Serial Number is a formatting option of the Statistics page and does not apply.
-- **The Overview section prints what the Overview tab shows.** Choose the graphs there.
+- **The Overview section prints what the Overview tab shows**, less the graphs with nothing
+  in the period (`gGraph::hasDataBetween()`). Choose the graphs on the tab. A graph is kept
+  when at least one day of the period gives it a bar, even a bar of height zero. The Daily
+  report already left out graphs whose channel the night does not have.
 
 ## How it is built
 
@@ -91,8 +94,6 @@ Still to be tested by hand:
 ## Known limits
 
 - The Daily tab can be seen stepping through the nights while the report is written.
-- The Overview section prints every graph visible on the Overview tab, including graphs
-  with no data in the period, as File → Print Report does. Hide them on the tab first.
 - The file is large: about 0.9 MB a page of graphs (26 MB for the 30-page test report),
   because each graph is stored as an image, as in the existing printed reports.
 - "About n pages" in the window is an estimate.
