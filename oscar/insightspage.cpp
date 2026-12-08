@@ -14,10 +14,13 @@
 #include <QFrame>
 #include <QGridLayout>
 #include <QHBoxLayout>
+#include <QHelpEvent>
 #include <QLabel>
 #include <QLocale>
+#include <QMouseEvent>
 #include <QPainter>
 #include <QTimer>
+#include <QToolTip>
 #include <QVBoxLayout>
 
 #include "SleepLib/day.h"
@@ -183,29 +186,85 @@ public:
     int tickLines = 1;                      //!< lines of text in a tick
     int marker = -1;                        //!< a dashed line before this bar
     bool showValues = false;                //!< print each bar's value above it
+    int scaleDecimals = 1;                  //!< decimals of the scale's highest value
+    QVector<QDate> dates;                   //!< each bar's night: hover shows it, a click opens it in Daily
+    QString valueName;                      //!< the values' name in the hover text, e.g. "AHI"
 
     explicit BarChart(QWidget *parent) : QWidget(parent)
     {
         setMinimumHeight(170);
         setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+        setMouseTracking(true);
     }
 
 protected:
+    double scaleTop() const
+    {
+        double top = 0;
+        for (const Bar &b : bars) top = qMax(top, b.value);
+        for (const Level &l : levels) top = qMax(top, l.value);
+        return top <= 0 ? 1 : top;
+    }
+
+    //! \brief The bars' area; the scale's text and the ticks are outside it
+    QRectF plotRect(const QFontMetricsF &fm) const
+    {
+        const double left = fm.horizontalAdvance(num(scaleTop(), scaleDecimals)) + 8;
+        return QRectF(left, fm.height() + 4, width() - left - 2,
+                      height() - fm.height() * (tickLines + 1) - 10);
+    }
+
+    //! \brief The bar whose slot is under pos, or -1 when there is none or the bars have no dates
+    int barAt(const QPointF &pos) const
+    {
+        if (dates.size() != bars.size() || bars.isEmpty()) return -1;
+        const QRectF plot = plotRect(QFontMetricsF(Theme::font(0.9)));
+        if (!plot.contains(pos)) return -1;
+        return qMin(int((pos.x() - plot.left()) / (plot.width() / bars.size())), int(bars.size()) - 1);
+    }
+
+    bool event(QEvent *e) override
+    {
+        if (e->type() == QEvent::ToolTip) {
+            auto *help = static_cast<QHelpEvent *>(e);
+            const int i = barAt(help->pos());
+            if (i < 0) {
+                QToolTip::hideText();
+                e->ignore();
+            } else {
+                //: Hover text of a night's bar: its date, the value's name (AHI or RDI) and the value
+                QToolTip::showText(help->globalPos(), InsightsPage::tr("%1: %2 %3")
+                                   .arg(date(dates[i]), valueName, num(bars[i].value, 2)), this);
+            }
+            return true;
+        }
+        return QWidget::event(e);
+    }
+
+    void mouseMoveEvent(QMouseEvent *e) override
+    {
+        if (barAt(e->position()) >= 0) setCursor(Qt::PointingHandCursor);
+        else unsetCursor();
+    }
+
+    void mouseReleaseEvent(QMouseEvent *e) override
+    {
+        const int i = e->button() == Qt::LeftButton ? barAt(e->position()) : -1;
+        if (i < 0) return;
+        const QString link = "daily=" + dates[i].toString(Qt::ISODate);
+        QTimer::singleShot(0, mainwin, [link] { mainwin->sendStatsUrl(link); });
+    }
+
     void paintEvent(QPaintEvent *) override
     {
         if (bars.isEmpty()) return;
         QPainter p(this);
         p.setFont(Theme::font(0.9));
         const QFontMetricsF fm(p.font());
-        double top = 0;
-        for (const Bar &b : bars) top = qMax(top, b.value);
-        for (const Level &l : levels) top = qMax(top, l.value);
-        if (top <= 0) top = 1;
-
-        const QString topText = num(top);
-        const double left = fm.horizontalAdvance(topText) + 8;
-        const QRectF plot(left, fm.height() + 4, width() - left - 2,
-                          height() - fm.height() * (tickLines + 1) - 10);
+        const double top = scaleTop();
+        const QString topText = num(top, scaleDecimals);
+        const QRectF plot = plotRect(fm);
+        const double left = plot.left();
         const double slot = plot.width() / bars.size();
         const double barWidth = qBound(1.0, slot * 0.7, 30.0);
         auto y = [&](double v) { return plot.bottom() - v / top * plot.height(); };
@@ -266,10 +325,15 @@ protected:
     }
 };
 
-//! \brief A swatch and its meaning, for a chart's legend
-void addLegend(QHBoxLayout *row, Role colour, const QString &text, QWidget *parent)
+//! \brief A swatch and its meaning, for a chart's legend; line draws it as a level line
+void addLegend(QHBoxLayout *row, Role colour, const QString &text, QWidget *parent, bool line = false)
 {
-    row->addWidget(makeSwatch(colour, parent));
+    QLabel *swatch = makeSwatch(colour, parent);
+    if (line) {
+        swatch->setFixedSize(14, 2);
+        swatch->setStyleSheet(QString("QLabel { background: %1; }").arg(Theme::css(colour)));
+    }
+    row->addWidget(swatch, 0, Qt::AlignVCenter);
     row->addWidget(makeLabel(text, Theme::font(0.95), Role::Ink2, parent));
     row->addSpacing(10);
 }
@@ -321,6 +385,10 @@ QWidget *lastChangeCard(const QVector<Insights::SettingsNight> &all,
     for (const Insights::NightCount &n : before) chart->bars.append({n.events / n.hours, Role::Ink3});
     for (const Insights::NightCount &n : after) chart->bars.append({n.events / n.hours, Role::AccentInk});
     chart->marker = before.size();
+    for (const Insights::SettingsNight &n : lc.before) chart->dates.append(n.date);
+    for (const Insights::SettingsNight &n : lc.after) chart->dates.append(n.date);
+    chart->valueName = ahiText;
+    chart->scaleDecimals = 2;               // as Daily shows AHI
     chart->ticks = { { before.size(), date(lc.after.first().date) },
                      { 0, date(lc.before.first().date) },
                      { before.size() + after.size() - 1, date(lc.after.last().date) } };
@@ -335,7 +403,8 @@ QWidget *lastChangeCard(const QVector<Insights::SettingsNight> &all,
     addLegend(legend, Role::Ink3, InsightsPage::tr("%1 of a night before the change").arg(ahiText), c);
     addLegend(legend, Role::AccentInk, InsightsPage::tr("after it"), c);
     if (cmp.valid) {
-        addLegend(legend, Role::Ink, InsightsPage::tr("%1 of all the nights on that side").arg(ahiText), c);
+        addLegend(legend, Role::Ink, InsightsPage::tr("%1 of all the nights on that side").arg(ahiText), c,
+                  true);
     }
     legend->addStretch(1);
     col->addLayout(legend);

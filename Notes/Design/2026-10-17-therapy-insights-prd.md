@@ -239,8 +239,8 @@ are suggestions; the data-driven test in §8.1 replaces most of them.
   - No comparison when either side has fewer nights than the minimum-days pref in §6.
 - **Gate:** CPAP days with event data.
 - **Surface:** Insights page, "Since the latest settings change": what changed, a bar chart
-  of each night's AHI on both sides of the change with each side's AHI as a line, the
-  label, the difference and its interval, and a link to Statistics for earlier changes.
+  of each night's AHI on both sides of the change with each side's AHI as a line (hovering a
+  bar shows its date and AHI; clicking it opens that night in Daily), the label, the difference and its interval, and a link to Statistics for earlier changes.
 - **Accept:** synthetic data with identical distributions → label is "within variation".
   Halving the rate across 30 + 30 nights → "lower". A period of 3 nights → no comparison.
   5 + 5 short nights at the same rate → "unclear".
