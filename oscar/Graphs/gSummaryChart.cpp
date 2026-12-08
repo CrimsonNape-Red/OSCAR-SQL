@@ -593,6 +593,39 @@ void gSummaryChart::afterDraw(QPainter &painter, gGraph &graph, QRectF rect)
 
 }
 
+bool gSummaryChart::hasDataBetween(qint64 start, qint64 end)
+{
+    if (daylist.isEmpty() || !firstday.isValid() || !lastday.isValid()) return false;
+
+    // the dates as paint() reads them from the graph's range
+    QDate from = QDateTime::fromMSecsSinceEpoch(start, QTimeZone::systemTimeZone()).date();
+    QDate to = QDateTime::fromMSecsSinceEpoch(end, QTimeZone::systemTimeZone()).date();
+    if (from < firstday) from = firstday;
+    if (to > lastday) to = lastday;
+
+    for (QDate date = from; date <= to; date = date.addDays(1)) {
+        const auto di = dayindex.constFind(date);
+        if (di == dayindex.constEnd()) continue;
+        const int idx = di.value();
+        Day *day = daylist.value(idx, nullptr);
+        if (day && dayHasData(day, idx)) return true;
+    }
+    return false;
+}
+
+bool gSummaryChart::dayHasData(Day *day, int idx)
+{
+    // As paint() does: a day that gives nothing gets no cache entry, so an empty cache goes on
+    // meaning an empty chart
+    auto cit = cache.constFind(idx);
+    if (cit == cache.constEnd()) {
+        day->OpenSummary();
+        populate(day, idx);
+        cit = cache.constFind(idx);
+    }
+    return cit != cache.constEnd() && !cit.value().isEmpty();
+}
+
 const QVector<SummaryChartSlice> &gSummaryChart::slicesFor(Day *day, int idx)
 {
     if (!cache.contains(idx)) {
