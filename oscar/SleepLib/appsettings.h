@@ -56,6 +56,7 @@ const QString STR_AS_AllowYAxisScaling = "AllowYAxisScaling";
 const QString STR_AS_IncludeSerial = "IncludeSerial";
 const QString STR_AS_CombineSimilarMachines = "CombineSimilarMachines";
 const QString STR_AS_MonochromePrinting = "PrintBW";
+const QString STR_AS_PdfPageSize = "PdfPageSize";
 //const QString STR_AS_EventFlagSessionBar = "EventFlagSessionBar";
 const QString STR_AS_DisableDailyGraphTitles = "DisableDailyGraphTitles";
 #if defined(STEADY_BREATHING)
@@ -206,6 +207,8 @@ public:
   bool combineSimilarMachines() const { return getPref(STR_AS_CombineSimilarMachines).toBool(); }
   //! \brief Whether to print reports in black and white, which can be more legible on non-color printers
   bool monochromePrinting() const { return getPref(STR_AS_MonochromePrinting).toBool(); }
+  //! Page size of the PDF files OSCAR writes itself, a PdfPaper::Size (pdfpaper.h)
+  int pdfPageSize() const { return getPref(STR_AS_PdfPageSize).toInt(); }
   bool disableDailyGraphTitles() const { return getPref(STR_AS_DisableDailyGraphTitles).toBool(); }
   //! \Allow disabling of sessions
   //! \brief Whether to show graph tooltips
@@ -320,6 +323,7 @@ public:
   void setCombineSimilarMachines(bool b) { setPref(STR_AS_CombineSimilarMachines, b); }
   //! \brief Sets whether to print reports in black and white, which can be more legible on non-color printers
   void setMonochromePrinting(bool b) { setPref(STR_AS_MonochromePrinting, b); }
+  void setPdfPageSize(int size) { setPref(STR_AS_PdfPageSize, size); }
   void setDisableDailyGraphTitles(bool b) { setPref(STR_AS_DisableDailyGraphTitles, b); }
   //! \brief Sets whether to allow double clicking on Y-Axis labels to change vertical scaling mode
   void setGraphTooltips(bool b) { setPref(STR_AS_GraphTooltips, m_graphTooltips=b); }

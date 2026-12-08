@@ -43,6 +43,10 @@ private slots:
     void testSummaryOnlyCountKeepsFraction();
     void testRepairRewritesWholeNumberCounts();
     void testRefillLeavesUncomputedPercentileEmpty();
+    void testReportUsesRequestedSectionsAndPrivacy();
+    void testStatisticsPdf();
+    void testPdfPageSizeFollowsPreference();
+    void testCancelledPdfLeavesNoFile();
     void cleanupTestCase();
 
 private:

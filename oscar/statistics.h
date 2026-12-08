@@ -10,6 +10,8 @@
 #ifndef SUMMARY_H
 #define SUMMARY_H
 
+#include <optional>
+
 #include <QObject>
 #include <QMainWindow>
 #include <QPrinter>
@@ -206,6 +208,17 @@ public:
 
 
 
+/*! \brief What Statistics::periodHtml() puts into the Statistics of a period. The usage table
+    is always there; these are the parts that can be left out. */
+struct StatisticsSections
+{
+    bool settingsChanges = true;    //!< the "Changes to Device Settings" table
+    bool oximetry = true;           //!< the oximetry rows, and oximeters in the device list
+    bool devices = false;           //!< the device list
+    bool personalData = false;      //!< the user's name and contact details in the header
+    bool serialNumbers = false;     //!< device serial numbers, in both tables
+};
+
 class Statistics : public QObject
 {
     Q_OBJECT
@@ -213,6 +226,15 @@ class Statistics : public QObject
     explicit Statistics(QObject *parent = 0);
 
     QString GenerateHTML();
+
+    /*! \brief The Statistics of the days \a from to \a to as HTML for paper, with the parts
+        \a sections asks for. Unlike GenerateHTML() it neither reads nor changes the report mode
+        and dates saved for the Statistics page, and it takes personal data and serial numbers
+        from \a sections, not from the application's settings. The settings table counts only
+        the nights inside the period. Empty when the dates are invalid, reversed or outside
+        the profile's data. */
+    QString periodHtml(const QDate &from, const QDate &to, const StatisticsSections &sections);
+
 
     /*! \brief Returns the content of the right sidebar's Records panel as an HTML body
         fragment (usage totals and the best and worst days), without fonts or colours */
@@ -255,6 +277,22 @@ class Statistics : public QObject
 
     QList<QDate> record_best_ahi;
     QList<QDate> record_worst_ahi;
+
+private:
+    //! The period and parts of a periodHtml() call
+    struct ReportSelection {
+        QDate from;
+        QDate to;
+        StatisticsSections sections;
+    };
+    //! Set only while periodHtml() runs; empty for the Statistics page itself, which then
+    //! reads the profile's saved report mode and dates through the accessors below
+    std::optional<ReportSelection> m_report;
+
+    int reportMode() const;
+    QDate reportDate() const;
+    QDate reportRangeStart() const;
+    QDate reportRangeEnd() const;
 
   signals:
 

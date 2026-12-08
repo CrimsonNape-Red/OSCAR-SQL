@@ -38,6 +38,7 @@
 #include "treecheckdelegate.h"
 #include "tooltipcolors.h"
 #include "colorscheme.h"
+#include "pdfpaper.h"
 #include "uikit/theme.h"
 #include "version.h"
 
@@ -305,6 +306,7 @@ PreferencesDialog::PreferencesDialog(QWidget *parent, Profile *_profile) :
     ui->includeSerial->setChecked(AppSetting->includeSerial());
     ui->includeSerial->setEnabled(!AppSetting->combineSimilarMachines());
     ui->monochromePrinting->setChecked(AppSetting->monochromePrinting());
+    ui->pdfPageSize->setCurrentIndex(int(PdfPaper::fromInt(AppSetting->pdfPageSize())));
     ui->eventFlagSessionBar->setChecked(profile->appearance->eventFlagSessionBar());
     ui->disableDailyGraphTitles->setChecked(AppSetting->disableDailyGraphTitles());
     ui->useFusionTheme->setChecked(AppSetting->useFusionTheme());
@@ -1109,6 +1111,7 @@ bool PreferencesDialog::Save()
         mainwin->GenerateStatistics();
     }
     AppSetting->setMonochromePrinting(ui->monochromePrinting->isChecked());
+    AppSetting->setPdfPageSize(ui->pdfPageSize->currentIndex());
     p_profile->appearance->setEventFlagSessionBar(ui->eventFlagSessionBar->isChecked());
     AppSetting->setDisableDailyGraphTitles(ui->disableDailyGraphTitles->isChecked());
 

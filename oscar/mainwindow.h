@@ -334,6 +334,9 @@ class MainWindow : public QMainWindow
     //! \brief Passes the Daily, Overview & Oximetry object to Print Report, based on current tab
     void on_actionPrint_Report_triggered();
 
+    //! \brief File -> Combined PDF Report: opens the window that writes Statistics, Overview and Daily as one PDF
+    void on_actionPdf_Report_triggered();
+
     //! \brief Opens the Profile Editor
     void on_action_Edit_Profile_triggered();
 

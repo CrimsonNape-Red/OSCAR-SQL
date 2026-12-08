@@ -24,6 +24,8 @@
 #include <QApplication>
 #include <QSettings>
 #include <QRegularExpression>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <algorithm>
 #include <cmath>
 
@@ -4005,4 +4007,15 @@ bool Profile::loadProfilePreferencesFromDatabase()
     }
     
     return true;
+}
+
+QVariantMap UserSettings::pdfReportOptions() const
+{
+    return QJsonDocument::fromJson(getPref(STR_US_PdfReportOptions).toByteArray()).object().toVariantMap();
+}
+
+void UserSettings::setPdfReportOptions(const QVariantMap &options)
+{
+    const QJsonDocument document(QJsonObject::fromVariantMap(options));
+    setPref(STR_US_PdfReportOptions, QString::fromUtf8(document.toJson(QJsonDocument::Compact)));
 }

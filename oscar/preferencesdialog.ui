@@ -3433,6 +3433,50 @@ Try it and see if you like it.</string>
                     </widget>
                    </item>
                    <item>
+                    <layout class="QHBoxLayout" name="pdfPageSizeLayout">
+                     <item>
+                      <widget class="QLabel" name="pdfPageSizeLabel">
+                       <property name="text">
+                        <string>PDF page size</string>
+                       </property>
+                       <property name="buddy">
+                        <cstring>pdfPageSize</cstring>
+                       </property>
+                      </widget>
+                     </item>
+                     <item>
+                      <widget class="QComboBox" name="pdfPageSize">
+                       <property name="toolTip">
+                        <string>Page size of the PDF files OSCAR writes itself, such as the Combined PDF Report. A report sent to a printer uses the printer's own paper.</string>
+                       </property>
+                       <item>
+                        <property name="text">
+                         <string>A4</string>
+                        </property>
+                       </item>
+                       <item>
+                        <property name="text">
+                         <string>US Letter</string>
+                        </property>
+                       </item>
+                      </widget>
+                     </item>
+                     <item>
+                      <spacer name="pdfPageSizeSpacer">
+                       <property name="orientation">
+                        <enum>Qt::Horizontal</enum>
+                       </property>
+                       <property name="sizeHint" stdset="0">
+                        <size>
+                         <width>40</width>
+                         <height>20</height>
+                        </size>
+                       </property>
+                      </spacer>
+                     </item>
+                    </layout>
+                   </item>
+                   <item>
                     <widget class="QCheckBox" name="eventFlagSessionBar">
                      <property name="toolTip">
                       <string>For multiple sessions, displays a thin gray bar for each session at the top of the Event Flags, SpO2, Pulse, and Movement graphs.</string>

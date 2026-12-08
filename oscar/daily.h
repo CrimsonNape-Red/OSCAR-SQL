@@ -117,6 +117,11 @@ public:
         */
     void LoadDate(QDate date);
 
+    /*! \brief Shows \a date at once, where LoadDate() only asks for it to be shown when the
+        program is next idle. For a caller that goes on to use the Daily tab's graphs of that
+        night, as the Combined PDF Report does. An invalid date is ignored. */
+    void LoadDateNow(QDate date);
+
     /*! \fn getDate()
         \brief Returns the most recently loaded Date
         \return QDate

@@ -10,6 +10,7 @@
 
 #include "appsettings.h"
 #include "version.h"
+#include "pdfpaper.h"
 
 AppWideSetting::AppWideSetting(Preferences *pref) : PrefSettings(pref)
 {
@@ -38,6 +39,8 @@ AppWideSetting::AppWideSetting(Preferences *pref) : PrefSettings(pref)
     initPref(STR_AS_IncludeSerial, false);
     initPref(STR_AS_CombineSimilarMachines, true);
     initPref(STR_AS_MonochromePrinting, false);
+    // first run: the paper of the system's region; the user's choice from then on
+    initPref(STR_AS_PdfPageSize, int(PdfPaper::defaultFor(QLocale::system())));
     initPref(STR_AS_DisableDailyGraphTitles, false);
     initPref(STR_AS_ShowPieChart, false);
     m_animations = initPref(STR_AS_Animations, true).toBool();

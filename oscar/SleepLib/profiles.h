@@ -555,6 +555,7 @@ const QString STR_US_LastOverviewRange = "LastOverviewRange";
 const QString STR_US_CustomOverviewRangeStart = "CustomOverviewRangeStart";
 const QString STR_US_CustomOverviewRangeEnd = "CustomOverviewRangeEnd";
 const QString STR_US_SkipTimeAlignWelcome = "SkipTimeAlignWelcome";
+const QString STR_US_PdfReportOptions = "PdfReportOptions";
 
 // Values for StatReportMode
 const int STAT_MODE_STANDARD = 0;
@@ -1104,6 +1105,7 @@ class UserSettings : public PrefSettings
         m_showUnownFlags = initPref(STR_US_ShowUnknownFlags, false).toBool();
         initPref(STR_US_LastOverviewRange, 4);
         initPref(STR_US_SkipTimeAlignWelcome, false);
+        initPref(STR_US_PdfReportOptions, QString());
     }
 
     UnitSystem unitSystem() const { return (UnitSystem)getPref(STR_US_UnitSystem).toInt(); }
@@ -1123,6 +1125,9 @@ class UserSettings : public PrefSettings
     QDate customOverviewRangeStart () const { return getPref(STR_US_CustomOverviewRangeStart).toDate(); }
     QDate customOverviewRangeEnd () const { return getPref(STR_US_CustomOverviewRangeEnd).toDate(); }
     bool skipTimeAlignWelcome() const { return getPref(STR_US_SkipTimeAlignWelcome).toBool(); }
+    //! The choices last used for the Combined PDF Report (PdfReportOptions::toMap()), kept as one JSON text
+    QVariantMap pdfReportOptions() const;
+    void setPdfReportOptions(const QVariantMap &options);
 
     void setUnitSystem(UnitSystem us) { setPref(STR_US_UnitSystem, (int)us); }
     void setEventWindowSize(double size) { setPref(STR_US_EventWindowSize, size); }

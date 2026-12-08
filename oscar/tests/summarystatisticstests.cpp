@@ -11,8 +11,14 @@
  * for more details. */
 
 #include "summarystatisticstests.h"
+#include <QApplication>
+#include "statistics.h"
+#include "pdfreportwriter.h"
+#include "pdfpaper.h"
+#include <QRegularExpression>
 
 #include <QDateTime>
+#include <QFile>
 #include <QSqlQuery>
 #include <QTemporaryDir>
 
@@ -42,11 +48,11 @@ constexpr double kTotalLeakMin = 30.0;
 
 void SummaryStatisticsTests::initTestCase()
 {
-    // note: need dummy app for QtSql even though headless (each suite owns its own)
+    // The test suite also renders report images and needs a GUI application.
     static int argc = 1;
     static char appName[] = "test";
     static char *argv[] = { appName, nullptr };
-    m_app = new QCoreApplication(argc, argv);
+    m_app = new QApplication(argc, argv);
 
     if (DatabaseManager::instance().isOpen()) {
         DatabaseManager::instance().close();
@@ -382,4 +388,144 @@ void SummaryStatisticsTests::cleanupTestCase()
     m_tempDir = nullptr;
     delete m_app;
     m_app = nullptr;
+}
+
+void SummaryStatisticsTests::testReportUsesRequestedSectionsAndPrivacy()
+{
+    const QDate date(2026, 10, 1);
+    const int priorMode = p_profile->general->statReportMode();
+    const QString firstName = p_profile->user->firstName();
+    p_profile->user->setFirstName(QStringLiteral("FixturePerson"));
+    Statistics stats;
+    StatisticsSections sections;
+    sections.devices = true;
+
+    const QString hidden = stats.periodHtml(date, date, sections);
+    QVERIFY(hidden.contains(Statistics::tr("Device Information")));
+    QVERIFY(!hidden.contains(QStringLiteral("FixturePerson")));
+    QVERIFY(!hidden.contains(QStringLiteral("summary-stats-cpap")));
+
+    sections.settingsChanges = true;
+    const QDate laterNight(2026, 10, 3);
+    const QString selected = stats.periodHtml(laterNight, laterNight, sections);
+    QVERIFY(selected.contains(QStringLiteral("overview=2026-10-03,2026-10-03")));
+    QVERIFY(!selected.contains(QStringLiteral("overview=2026-10-01")));
+
+    sections.personalData = true;
+    sections.serialNumbers = true;
+    const QString visible = stats.periodHtml(date, date, sections);
+    p_profile->user->setFirstName(firstName);
+    QVERIFY(visible.contains(QStringLiteral("FixturePerson")));
+    QVERIFY(visible.contains(QStringLiteral("summary-stats-cpap")));
+    QCOMPARE(p_profile->general->statReportMode(), priorMode);
+    QVERIFY(stats.periodHtml(date.addDays(1), date, sections).isEmpty());
+}
+
+namespace {
+
+// The number of page objects in a PDF as Qt writes it.
+int pdfPageCount(const QByteArray &pdf)
+{
+    static const QRegularExpression page(QStringLiteral("/Type\\s*/Page[^s]"));
+    return int(QString::fromLatin1(pdf).count(page));
+}
+
+// Whether every page of pdf is width by height points.
+bool pdfPagesAre(const QByteArray &pdf, int width, int height)
+{
+    static const QRegularExpression box(QStringLiteral("/MediaBox\\s*\\[\\s*0\\s+0\\s+([0-9.]+)\\s+([0-9.]+)\\s*\\]"));
+    auto it = box.globalMatch(QString::fromLatin1(pdf));
+    int boxes = 0;
+    while (it.hasNext()) {
+        const auto m = it.next();
+        ++boxes;
+        if (qRound(m.captured(1).toDouble()) != width || qRound(m.captured(2).toDouble()) != height) return false;
+    }
+    return boxes > 0;
+}
+
+} // namespace
+
+// The page size is the "PDF page size" preference, not a property of the report.
+void SummaryStatisticsTests::testPdfPageSizeFollowsPreference()
+{
+    const QDate date(2026, 10, 1);
+    PdfReportOptions options;
+    options.period = PdfReportOptions::Custom;
+    options.from = options.to = date;
+    const int previous = AppSetting->pdfPageSize();
+
+    auto written = [&](const QString &name) {
+        const QString path = m_tempDir->filePath(name);
+        PdfReportWriter writer(nullptr, nullptr);
+        QString error;
+        if (!writer.write(options, date, path, nullptr, &error)) return QByteArray();
+        QFile file(path);
+        return file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray();
+    };
+    AppSetting->setPdfPageSize(PdfPaper::Letter);
+    const QByteArray letter = written(QStringLiteral("letter.pdf"));
+    AppSetting->setPdfPageSize(PdfPaper::A4);
+    const QByteArray a4 = written(QStringLiteral("a4.pdf"));
+    AppSetting->setPdfPageSize(previous);
+
+    QVERIFY(!letter.isEmpty() && !a4.isEmpty());
+    QVERIFY(pdfPagesAre(letter, 612, 792));
+    QVERIFY(pdfPagesAre(a4, 595, 842));
+}
+
+// A report cancelled before it starts writes nothing and reports no error.
+void SummaryStatisticsTests::testCancelledPdfLeavesNoFile()
+{
+    const QDate date(2026, 10, 1);
+    PdfReportOptions options;
+    options.period = PdfReportOptions::Custom;
+    options.from = options.to = date;
+    const QString path = m_tempDir->filePath(QStringLiteral("cancelled.pdf"));
+    PdfReportWriter writer(nullptr, nullptr);
+    writer.cancel();
+    QString error;
+    QVERIFY(!writer.write(options, date, path, nullptr, &error));
+    QVERIFY(writer.cancelled());
+    QVERIFY(error.isEmpty());
+    QVERIFY(!QFile::exists(path));
+}
+
+void SummaryStatisticsTests::testStatisticsPdf()
+{
+    const QDate date(2026, 10, 1);
+    PdfReportOptions options;
+    options.period = PdfReportOptions::Custom;
+    options.from = date;
+    options.to = date;
+    const QVariantMap previousOptions = p_profile->general->pdfReportOptions();
+    p_profile->general->setPdfReportOptions(options.toMap());
+    const PdfReportOptions stored = PdfReportOptions::fromMap(p_profile->general->pdfReportOptions());
+    p_profile->general->setPdfReportOptions(previousOptions);
+    QCOMPARE(stored.from, date);
+    QCOMPARE(stored.to, date);
+
+    const QString path = m_tempDir->filePath(QStringLiteral("statistics.pdf"));
+    PdfReportWriter writer(nullptr, nullptr);
+    QString error;
+    QVERIFY2(writer.write(options, date, path, nullptr, &error), qPrintable(error));
+    QFile file(path);
+    QVERIFY(file.open(QIODevice::ReadOnly));
+    const QByteArray pdf = file.readAll();
+    QVERIFY(pdf.startsWith("%PDF-"));
+    file.close();
+    // the title page, then the statistics from a new page
+    QVERIFY2(pdfPageCount(pdf) >= 2, qPrintable(QString::number(pdfPageCount(pdf))));
+    // set OSCAR_TEST_KEEP_PDF to a folder to keep the file for a look
+    const QString keep = qEnvironmentVariable("OSCAR_TEST_KEEP_PDF");
+    if (!keep.isEmpty()) {
+        QFile::remove(keep + QStringLiteral("/statistics.pdf"));
+        QVERIFY(QFile::copy(path, keep + QStringLiteral("/statistics.pdf")));
+    }
+
+    options.from = date.addYears(1);
+    options.to = options.from;
+    QVERIFY(!writer.write(options, date, path, nullptr, &error));
+    QVERIFY(file.open(QIODevice::ReadOnly));
+    QCOMPARE(file.readAll(), pdf);
 }

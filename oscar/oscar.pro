@@ -351,6 +351,12 @@ SOURCES += \
     sidebarstyle.cpp \
     rawdata.cpp \
     reports.cpp \
+    pdfpaper.cpp \
+    pdfreportcontents.cpp \
+    pdfreportdialog.cpp \
+    pdfreportoptions.cpp \
+    pdfreportwriter.cpp \
+    htmlpages.cpp \
     saveGraphLayoutSettings.cpp \
     sessionbar.cpp \
     speedcheck.cpp \
@@ -602,6 +608,12 @@ HEADERS  += \
     preferencesdialog.h \
 #    psettings.h \
     reports.h \
+    pdfpaper.h \
+    pdfreportcontents.h \
+    pdfreportdialog.h \
+    pdfreportoptions.h \
+    pdfreportwriter.h \
+    htmlpages.h \
     sessionbar.h \
     speedcheck.h \
     treecheckdelegate.h \
@@ -1060,6 +1072,10 @@ test {
         tests/prismalinetests.cpp \
         tests/respiratoryeventstests.cpp \
         tests/summarystatisticstests.cpp \
+        tests/htmlpagestests.cpp \
+        tests/pdfpapertests.cpp \
+        tests/pdfreportcontentstests.cpp \
+        tests/pdfreportoptionstests.cpp \
         tests/bmcsessionendstests.cpp \
         tests/clockdriftmigrationtests.cpp \
         tests/profilescantests.cpp \
@@ -1148,6 +1164,10 @@ test {
         tests/prismalinetests.h \
         tests/respiratoryeventstests.h \
         tests/summarystatisticstests.h \
+        tests/htmlpagestests.h \
+        tests/pdfpapertests.h \
+        tests/pdfreportcontentstests.h \
+        tests/pdfreportoptionstests.h \
         tests/bmcsessionendstests.h \
         tests/clockdriftmigrationtests.h \
         tests/profilescantests.h \
