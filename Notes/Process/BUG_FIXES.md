@@ -11605,3 +11605,24 @@ Statistics page (and a printed report) showed 233.75 % of time above the leak th
 - Checked: `ThresholdTimeTests` (4 cases; all failed before the fix, with 2,575,758 minutes
   where 0.3 was expected). The night's stored time weights, put through the old and the new
   calculation outside OSCAR, give 6772.159 % and 0.173 %. Not checked: in the running app.
+
+## 2026-12-08 - Modern Daily page, Statistics card: bold on the wrong text
+
+**Symptom:** On the Modern Daily page the Statistics card's column titles looked unbolded in
+dark mode, and "Time over leak redline" was plain with its percentage in bold: the reverse of
+the Classic page.
+
+**Root cause:** Two choices in `DailyDetailsPanel::statisticsCard()`, not a font fault.
+1. The column titles were bold but drawn in `Theme::Role::Ink2` (text moved 28 % towards the
+   surface). On a dark surface, bold in that grey reads as lighter than the white rows under it.
+2. The lines under the table ("Total time in apnea", "Time over leak redline", ramp times) had a
+   plain label and a bold value, in light and in dark mode alike. Classic has it the other way.
+
+**Fix:** The column titles use `Role::Ink`. The lines under the table follow Classic: label
+bold and value plain, with the two ramp lines' labels plain.
+
+**Non-obvious:**
+- The fonts were the same in both modes; screenshots of the old build show the same weights
+  in light and dark. Light mode only looked right because dark grey bold on white still
+  reads as bold.
+- Checked: screenshots of the running app in dark and light mode, before and after.
