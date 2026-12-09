@@ -4,6 +4,44 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-12-08 - Startup hung after a database error; next launch blamed the graphics engine (#496)
+
+**Files:** `oscar/database/database_manager.cpp/.h` (`initialize()`, new `closeLocked()`),
+`oscar/SleepLib/common.cpp/.h` (`armGraphicsCrashSentinel()`), `oscar/main.cpp`.
+
+**Symptom:** 2.1.1 started on a schema-20 database showed "Database Version Too New" and, after
+the box was closed, stayed in the background with no window, the database open and the log cut
+off after the error text. After it was ended, the next launch said "OSCAR crashed due to an
+incompatibility with your graphics hardware" and switched to the Software engine. The log said
+only "Software Engine forced by previous crash".
+
+**Root cause:**
+1. `DatabaseManager::initialize()` holds `m_mutex` and, on three failure paths (connection
+   settings, schema creation, schema newer than the build), called `close()`, which locks the
+   same non-recursive mutex. The main thread deadlocked on itself (seen with gdb on the hung
+   process: main thread in `QBasicMutex::lockInternal()`).
+2. In 2.1.x the graphics crash sentinel stays armed through the database steps, so the hung
+   run, once ended, was taken for a graphics crash. Master arms it only around the OpenGL
+   steps since 1b0d1113, so there the second half no longer happens.
+3. The sentinel was a bare flag, so the log could not say which run left it or at what step.
+
+**Fix:** The failure paths call `closeLocked()`, the body of `close()` without the lock. The
+sentinel now also records, in `OpenGLCompatibilityCheckRun`, the arming run's version, process
+id, step, time and data folder; a launch that finds it logs that as a warning after the build
+info. The flag itself is unchanged, so older builds read it as before.
+
+**Non-obvious:**
+- Release builds keep their settings under `OSCAR_Team\OSCAR 2.0`, dev builds under
+  `OSCAR-<branch> 2.0`, so a dev build never trips a release build's sentinel or the reverse.
+- The message box still says "crashed due to an incompatibility with your graphics hardware";
+  only the log was changed.
+- Checked (MSVC, Qt 6.12): a database with schema 999 and a planted sentinel record. The
+  log names the recorded run, both boxes appear, and after OK the database is closed, "Main:
+  Database initialization failed" is logged and the process exits with code 0. Not checked: the
+  record written by a run that really dies during a graphics step.
+
+---
+
 ## 2026-12-08 - Build failed on Qt 6.2.4 (Ubuntu 22.04) in the Combined PDF Report dialog
 
 **Files:** `oscar/pdfreportdialog.cpp` (`PdfReportDialog::create()`).
