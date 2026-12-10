@@ -28,6 +28,10 @@ class QPainter;
       becomes light text); coloured lines keep their colour and are only lightened, just enough to
       stand out from the dark background. A user's channel colour from Preferences is treated the
       same way, so it is still recognisably their colour.
+
+    text() is ink() for text on the graph background. Inverting a mid-grey leaves it close to the
+    dark background (the dark range is narrower than white to black), which a thin line can
+    afford and small text cannot, so text is lightened further until it is legible.
     */
 namespace GraphTheme {
 
@@ -39,6 +43,19 @@ QColor fill(const QColor &light);
 
 //! \brief The light-mode colour for a line, marker or text, translated for the current mode
 QColor ink(const QColor &light);
+
+/*! \brief The light-mode colour for text on the graph background, translated for the current mode
+
+    As ink(), then lightened in dark mode until the text is legible: a grey keeps at least the
+    contrast it has on white in light mode (and at least 4.5:1), and a colour gets 4.5:1 where a
+    line gets 3:1. For text on the graph background only; text on a filled box uses ink(). */
+QColor text(const QColor &light);
+
+//! \brief What ink() makes of \a light in dark mode, whatever the mode in effect
+QColor darkInk(const QColor &light);
+
+//! \brief What text() makes of \a light in dark mode, whatever the mode in effect
+QColor darkText(const QColor &light);
 
 //! \brief The graphs' background colour in the current mode (white in light mode)
 QColor background();

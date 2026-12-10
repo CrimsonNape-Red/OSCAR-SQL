@@ -1093,6 +1093,7 @@ test {
         tests/oximetryeventstests.cpp \
         tests/oximetryrecalctests.cpp \
         tests/themetests.cpp \
+        tests/graphthemetests.cpp \
         tests/colorschemetests.cpp \
         tests/comparisontests.cpp \
         tests/welcomecardstests.cpp \
@@ -1188,6 +1189,7 @@ test {
         tests/oximetryeventstests.h \
         tests/oximetryrecalctests.h \
         tests/themetests.h \
+        tests/graphthemetests.h \
         tests/colorschemetests.h \
         tests/comparisontests.h \
         tests/welcomecardstests.h \

@@ -11664,3 +11664,42 @@ bold and value plain, with the two ramp lines' labels plain.
   in light and dark. Light mode only looked right because dark grey bold on white still
   reads as bold.
 - Checked: screenshots of the running app in dark and light mode, before and after.
+
+## 2026-12-10 - Dark mode: grey text on the graphs too dim (GitLab #482)
+
+**Files:** `oscar/Graphs/graphtheme.cpp`, `.h` (`text()`, `darkText()`, `darkInk()`);
+`oscar/Graphs/gGraphView.cpp` (text queue), `gGraph.cpp` (card header units), `gXAxis.cpp`
+(labels drawn straight onto the axis); `oscar/tests/graphthemetests.cpp`, `.h`.
+
+**Symptom:** In dark mode the axis labels, the units beside a graph's title and the summary
+text in a graph's header were hard to read on the Daily and Overview pages.
+
+**Root cause:** The graphs' greys are chosen for a white background and `GraphTheme::ink()`
+turns them over for dark mode in OKLab lightness. The dark range (`#252525` to `#e6e6e6`) is
+narrower than white to black, so a mid-grey lands close to the background: the axis grey
+`#787878` (4.4:1 on white) became `#707070` (3.1:1) and the summary grey `#5a5a5a` (6.9:1)
+became `#858585` (4.2:1). `ink()` gives coloured lines a 3:1 floor and greys none, and text
+shared that translation with lines.
+
+**Fix:** Text on the graph background goes through a new `GraphTheme::text()`. It starts from
+`ink()` and lightens the result until a grey has at least the contrast it has on white in
+light mode (never less than 4.5:1, never lighter than the dark ink), and a colour has 4.5:1.
+The axis grey is now `#8c8c8c` (4.6:1) and the summary grey `#aeaeae` (6.9:1). Lines, ticks
+and fills still use `ink()`.
+
+**Non-obvious:**
+- A flat 4.5:1 floor alone would have given the units and the summary the same grey; keeping
+  each grey's light-mode contrast keeps the header's title / summary / units steps apart.
+- The time-axis labels have two paths: the text queue, and `painter.drawText()` with the pen
+  the ticks use. The second one now sets a text pen for the labels and the tick pen for the ticks.
+- Coloured text in the queue is lightened a little more than a line of the same colour
+  (pure blue: `#3e8aff` against `#1761ff`).
+- The large grey "no data" style messages (`Qt::gray`, 2.6:1 on white) get 4.5:1 in dark mode,
+  so they are a little more prominent there than in light mode.
+- Light mode and printing are unchanged: `text()` returns its argument there, as `ink()` does.
+  The light axis grey is itself just under 4.5:1 (4.4:1); it was left alone.
+- Not part of this fix: the calendar's previous / next month dates (about 3.0:1), which
+  `QCalendarWidget` draws in its own disabled-text colour.
+- Checked: `GraphThemeTests` (9 cases; 5 failed before the fix with the colours above), and
+  screenshots of the running app in dark mode, Daily and Overview, measured at 4.6:1 and
+  6.9:1. Not checked: light mode on screen, the Classic page style, a printed report.

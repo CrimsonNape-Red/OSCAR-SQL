@@ -421,7 +421,7 @@ void gGraph::paint(QPainter &painter, const QRegion &region)
         const QString unitText = GraphCard::headerUnits(title(), units());
         if (!unitText.isEmpty()) {
             painter.setFont(*defaultfont);
-            painter.setPen(GraphTheme::ink(QColor(120, 120, 120)));
+            painter.setPen(GraphTheme::text(GraphTheme::kAxisGrey));
             painter.drawText(QRect(x, header.top(), qMax(0, textRight - x), header.height()), Qt::AlignLeft | Qt::AlignVCenter, unitText);
             x += QFontMetrics(*defaultfont).horizontalAdvance(unitText) + 8;
         }

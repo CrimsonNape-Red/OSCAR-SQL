@@ -1048,7 +1048,7 @@ void gGraphView::DrawTextQue(QPainter &painter)
     for (const TextQue & q : m_textque) {
         // can do antialiased text via texture cache fine on mac
         // Just draw the fonts..
-        painter.setPen(GraphTheme::ink(q.color));
+        painter.setPen(GraphTheme::text(q.color));
         painter.setFont(*q.font);
 
         if (q.angle == 0) {
@@ -1077,7 +1077,7 @@ void gGraphView::DrawTextQue(QPainter &painter)
     for (const TextQueRect & q : m_textqueRect) {
         // Just draw the fonts..
 
-        painter.setPen(GraphTheme::ink(q.color));
+        painter.setPen(GraphTheme::text(q.color));
         painter.setFont(*q.font);
 
         if (q.angle == 0) {
@@ -1123,7 +1123,7 @@ void gGraphView::DrawTextQueCached(QPainter &painter)
         // Generate the pixmap cache "key"
         size = (q.font == defaultfont) ? fonta : (q.font==mediumfont) ? fontb : (q.font == bigfont) ? fontc : q.font->pointSize();
 
-        const QColor textColor = GraphTheme::ink(q.color);
+        const QColor textColor = GraphTheme::text(q.color);
         hstr = z__cacheStr.arg(q.text).arg(textColor.name(QColor::HexArgb)).arg(size);
 
         if (!QPixmapCache::find(hstr, &pm)) {
@@ -1180,7 +1180,7 @@ void gGraphView::DrawTextQueCached(QPainter &painter)
 
         size = (q.font == defaultfont) ? fonta : (q.font==mediumfont) ? fontb : (q.font == bigfont) ? fontc : q.font->pointSize();
 
-        const QColor textColor = GraphTheme::ink(q.color);
+        const QColor textColor = GraphTheme::text(q.color);
         hstr = z__cacheStr.arg(q.text).arg(textColor.name(QColor::HexArgb)).arg(size);
 
         if (!QPixmapCache::find(hstr, &pm)) {

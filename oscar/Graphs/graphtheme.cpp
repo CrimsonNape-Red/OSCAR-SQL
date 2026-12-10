@@ -26,6 +26,8 @@ int s_printDepth = 0;   //!< Number of live PrintScopes that are printing
 const QColor kDarkBackground(0x25, 0x25, 0x25);    //!< What white becomes
 const QColor kDarkInk(0xe6, 0xe6, 0xe6);           //!< What black becomes
 constexpr double kMinContrast = 3.0;    //!< WCAG contrast a coloured line needs against the background
+constexpr double kMinTextContrast = 4.5;    //!< WCAG contrast text needs against the background
+constexpr double kTextStep = 0.005;     //!< OKLab lightness added per step while text is made legible
 constexpr double kGreyChroma = 0.03;    //!< OKLab chroma below which a colour counts as black, white or grey
 constexpr double kFillChroma = 0.7;     //!< Dark tints keep this share of their light tint's chroma
 
@@ -87,7 +89,7 @@ QColor darkFill(const QColor &c)
     return fromLab(lab, c.alpha());
 }
 
-QColor darkInk(const QColor &c)
+QColor inkForDark(const QColor &c)
 {
     Lab lab = toLab(c);
     if (std::hypot(lab.a, lab.b) < kGreyChroma) {
@@ -97,6 +99,34 @@ QColor darkInk(const QColor &c)
     QColor out = c;
     while (contrast(out, kDarkBackground) < kMinContrast && lab.L < 0.95) {
         lab.L = qMin(0.95, lab.L + 0.02);
+        out = fromLab(lab, c.alpha());
+    }
+    return out;
+}
+
+/*! \brief The dark-mode colour of text that is \a c in light mode
+
+    inkForDark() turns a grey over within the dark range, which is narrower than white to black,
+    so a mid-grey lands close to the background: the axis grey, 4.4:1 on white, came out at
+    3.1:1. Text is lightened from there until it has the contrast it needs:
+    - a grey, the contrast it has on white, so shades of grey text stay as far apart as in
+      light mode; never less than kMinTextContrast, and never lighter than the dark ink
+    - a colour, kMinTextContrast, in place of the kMinContrast a line gets by with */
+QColor textForDark(const QColor &c)
+{
+    QColor out = inkForDark(c);
+    const Lab light = toLab(c);
+    const bool grey = std::hypot(light.a, light.b) < kGreyChroma;
+    double target = kMinTextContrast;
+    double maxL = 0.95;
+    if (grey) {
+        const QColor opaque(c.red(), c.green(), c.blue());
+        target = qMax(target, contrast(opaque, Qt::white));
+        maxL = toLab(kDarkInk).L;
+    }
+    Lab lab = toLab(out);
+    while (contrast(out, kDarkBackground) < target && lab.L < maxL) {
+        lab.L = qMin(maxL, lab.L + kTextStep);
         out = fromLab(lab, c.alpha());
     }
     return out;
@@ -131,7 +161,24 @@ QColor ink(const QColor &light)
 {
     if (!light.isValid() || !dark()) return light;
     thread_local QHash<QRgb, QRgb> cache;
-    return cached(cache, light, darkInk);
+    return cached(cache, light, inkForDark);
+}
+
+QColor text(const QColor &light)
+{
+    if (!light.isValid() || !dark()) return light;
+    thread_local QHash<QRgb, QRgb> cache;
+    return cached(cache, light, textForDark);
+}
+
+QColor darkInk(const QColor &light)
+{
+    return inkForDark(light);
+}
+
+QColor darkText(const QColor &light)
+{
+    return textForDark(light);
 }
 
 QColor background()
