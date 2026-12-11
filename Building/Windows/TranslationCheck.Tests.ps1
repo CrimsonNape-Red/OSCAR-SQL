@@ -44,6 +44,15 @@ Describe 'Get-UnfinishedCounts' {
         $r.Count | Should Be 1
         $r['a'] | Should Be 2
     }
+    It 'skips excluded languages' {
+        $dir = Join-Path $TestDrive 'tr2'
+        New-Item -ItemType Directory -Path $dir -Force | Out-Null
+        Set-Content -Path (Join-Path $dir 'a.ts') -Value (New-TsContent @('unfinished')) -Encoding UTF8
+        Set-Content -Path (Join-Path $dir 'English.en_UK.ts') -Value (New-TsContent @('unfinished')) -Encoding UTF8
+        $r = Get-UnfinishedCounts $dir @('English.en_UK')
+        $r.Count | Should Be 1
+        $r.Contains('English.en_UK') | Should Be $false
+    }
 }
 
 Describe 'Get-ActiveMessageCount' {

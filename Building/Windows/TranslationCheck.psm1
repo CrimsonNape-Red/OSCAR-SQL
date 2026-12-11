@@ -52,13 +52,15 @@ function Get-ActiveMessageCount([string]$TsPath) {
 .SYNOPSIS
   Counts unfinished translations in each top-level .ts file of a Translations folder.
 .DESCRIPTION
-  Subfolders (Translations\qt, the pre-translated Qt strings) are not scanned.
+  Subfolders (Translations\qt, the pre-translated Qt strings) are not scanned, nor are
+  the files whose base names are listed in $Exclude.
 .OUTPUTS
   Ordered hashtable: file base name (e.g. "Francais.fr") -> unfinished count.
 #>
-function Get-UnfinishedCounts([string]$TranslationsDir) {
+function Get-UnfinishedCounts([string]$TranslationsDir, [string[]]$Exclude = @()) {
     $result = [ordered]@{}
     foreach ($f in (Get-ChildItem -Path $TranslationsDir -Filter '*.ts' -File | Sort-Object Name)) {
+        if ($Exclude -contains $f.BaseName) { continue }
         $n = 0
         foreach ($t in (Get-TsTranslations $f.FullName)) {
             if ($t.GetAttribute('type') -eq 'unfinished') { $n++ }

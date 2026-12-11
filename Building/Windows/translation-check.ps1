@@ -170,7 +170,9 @@ function Get-TranslationStatus($Cfg) {
         Remove-Item -LiteralPath $tarFile
 
         $trDir = Join-Path $temp 'Translations'
-        $unfinished = Get-UnfinishedCounts $trDir
+        # English (UK) is left out of the report and of the notify decision: most of its
+        # entries are empty, so its count is noise.  It is still the lupdate probe below.
+        $unfinished = Get-UnfinishedCounts $trDir @('English.en_UK')
 
         $probe = Join-Path $temp 'probe.ts'
         Copy-Item -LiteralPath (Join-Path $trDir 'English.en_UK.ts') -Destination $probe
