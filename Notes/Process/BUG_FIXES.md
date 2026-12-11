@@ -11703,3 +11703,25 @@ and fills still use `ink()`.
 - Checked: `GraphThemeTests` (9 cases; 5 failed before the fix with the colours above), and
   screenshots of the running app in dark mode, Daily and Overview, measured at 4.6:1 and
   6.9:1. Not checked: light mode on screen, the Classic page style, a printed report.
+
+## 2026-12-11 - Dark mode: Insights settings-change chart lines almost invisible (GitLab #497)
+
+**Files:** `oscar/insightspage.cpp` (`BarChart::paintEvent()`).
+
+**Symptom:** In dark mode, on the Insights page's "Since the latest settings change" card, the
+line at the top of the chart's scale and the x-axis line could barely be seen.
+
+**Root cause:** `BarChart` drew both lines in `Role::Line` (`QPalette::Mid`), a border grey.
+OSCAR's own dark palette sets it to `#5a5a5a`, 2.4:1 on the `#1e1e1e` card; as a 1 px line that
+all but disappears.
+
+**Fix:** The two scale lines are drawn in `Role::Ink3`, the grey the scale's numbers already
+use (`#a0a0a0` in that palette, 6.4:1).
+
+**Non-obvious:**
+- The fix is local to the chart. `Role::Line` is the border colour of every card, button and
+  tile, so brightening it in the theme would have changed far more than this chart.
+- #482's `GraphTheme::text()` did not cover this: `BarChart` is a plain `QWidget` with its own
+  painter and does not go through `GraphTheme`.
+- Light mode changes too: the lines are now the placeholder-text grey instead of the lighter
+  border grey, so they are a little darker there.

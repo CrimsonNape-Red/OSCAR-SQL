@@ -269,11 +269,11 @@ protected:
         const double barWidth = qBound(1.0, slot * 0.7, 30.0);
         auto y = [&](double v) { return plot.bottom() - v / top * plot.height(); };
 
-        // Scale: the highest value and 0
-        p.setPen(Theme::color(Role::Line));
+        // Scale: the highest value and 0. Ink3, not Line: Line is a border grey that a 1 px
+        // line on a dark card all but loses (#497).
+        p.setPen(Theme::color(Role::Ink3));
         p.drawLine(QPointF(plot.left(), plot.top()), QPointF(plot.right(), plot.top()));
         p.drawLine(QPointF(plot.left(), plot.bottom()), QPointF(plot.right(), plot.bottom()));
-        p.setPen(Theme::color(Role::Ink3));
         p.drawText(QRectF(0, plot.top() - fm.height() / 2, left - 6, fm.height()),
                    Qt::AlignRight | Qt::AlignVCenter, topText);
         p.drawText(QRectF(0, plot.bottom() - fm.height() / 2, left - 6, fm.height()),
