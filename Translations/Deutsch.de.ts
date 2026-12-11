@@ -1059,7 +1059,7 @@ Unterstützte Dienste: Dropbox, Google Drive, OneDrive, Box, 0x0.st oder jeder D
     <message>
         <location filename="../oscar/daily.cpp" line="1341"/>
         <source>%L1 min</source>
-        <translation>%L1 Min</translation>
+        <translation>%L1 Min.</translation>
     </message>
     <message>
         <location filename="../oscar/daily.cpp" line="1342"/>
@@ -3954,7 +3954,7 @@ Möchten Sie fortfahren?</translation>
     <message>
         <location filename="../oscar/insightspage.cpp" line="652"/>
         <source>%1 min</source>
-        <translation>%1 Min</translation>
+        <translation>%1 Min.</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="653"/>
@@ -11896,7 +11896,7 @@ Ein Ordner meiner Wahl: Speicherung im unten angegebenen Ordner.</translation>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1313"/>
         <source>Humidifier water ran out during therapy</source>
-        <translation>Dem Befeuchter ist während der Therapie das Wasser ausgegangen</translation>
+        <translation>Dem Luftbefeuchter ist während der Therapie das Wasser ausgegangen</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1314"/>
@@ -18334,7 +18334,7 @@ Dreem-Daten müssen im CSV-Format (durch Semikolon getrennt) vorliegen. Bitte st
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/icon_loader.cpp" line="1018"/>
         <source>Humidifier setting</source>
-        <translation>Befeuchtereinstellung</translation>
+        <translation>Luftbefeuchtereinstellung</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.h" line="180"/>
@@ -18602,12 +18602,12 @@ Dreem-Daten müssen im CSV-Format (durch Semikolon getrennt) vorliegen. Bitte st
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2001"/>
         <source>Percentage of time the humidifier was used (for the entire day)</source>
-        <translation>Prozentsatz der Zeit, in der der Befeuchter verwendet wurde (für den gesamten Tag)</translation>
+        <translation>Prozentsatz der Zeit, in der der Luftbefeuchter verwendet wurde (für den gesamten Tag)</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2002"/>
         <source>Humidifier Usage</source>
-        <translation>Befeuchternutzung</translation>
+        <translation>Luftbefeuchternutzung</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2006"/>
@@ -18788,13 +18788,13 @@ Dreem-Daten müssen im CSV-Format (durch Semikolon getrennt) vorliegen. Bitte st
         <extracomment>Name
 ----------
 Displayname</extracomment>
-        <translation>Gesamtnutzungsdauer des Befeuchters</translation>
+        <translation>Gesamtnutzungsdauer des Luftbefeuchters</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2113"/>
         <source>Total usage time of the humidifier by you (at import)</source>
         <extracomment>Explanation</extracomment>
-        <translation>Gesamtnutzungsdauer des Befeuchters durch Sie (zum Zeitpunkt des Imports)</translation>
+        <translation>Gesamtnutzungsdauer des Luftbefeuchters durch Sie (zum Zeitpunkt des Imports)</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2121"/>
@@ -23255,12 +23255,12 @@ Stellen Sie sicher, dass Sie dem Empfänger vertrauen, bevor Sie diese Daten wei
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="849"/>
         <source>%1 h %2 min</source>
-        <translation>%1 Std. %2 Min</translation>
+        <translation>%1 Std. %2 Min.</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="850"/>
         <source>%1 min</source>
-        <translation>%1 Min</translation>
+        <translation>%1 Min.</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="851"/>
