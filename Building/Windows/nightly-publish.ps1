@@ -24,7 +24,10 @@
 #   4. Upload the new files, then a checksums file built from the registry's own SHA256 of
 #      every file the page will link to.
 #   5. Set the build date, build ids and download links in the page; commit and push.
-#   6. Delete the packages the page no longer links to.
+#   6. Delete the packages the page no longer links to. Before each is deleted, its upload
+#      time and GitLab's last_downloaded_at are appended to $DownloadLog, the only download
+#      record there is (GitLab Pages has no analytics, the registry keeps no counts). It is
+#      per package, not per file: one Windows or Linux package holds several downloads.
 #
 # Download links in the page are <a data-dl="KEY" ...>...</a>; this script rewrites the whole
 # element (a "btn" link becomes an icon plus the file name). Keys: Win64, Win64-Portable, macOS-universal, checksums, and
@@ -47,6 +50,7 @@ param(
     [string]$MacRoot      = "$env:USERPROFILE\Dropbox\Nightly",
     [string]$PageRepo     = 'C:\OSCAR\OSCAR-nightly',
     [string]$ProjectId    = '88962889',     # Seeker4/oscar-nightly
+    [string]$DownloadLog  = 'C:\OSCAR\nightly-downloads.csv',
     [Alias('LinuxOnly')]
     [switch]$SkipWindows,
     [switch]$SkipLinux,
@@ -203,6 +207,23 @@ function Get-PackageFiles([string]$name, [string]$version) {
         }
     }
     return $files
+}
+
+# Appends one package's upload and last-download times (UTC, as GitLab gives them) to
+# $DownloadLog, writing the header first if the file is new. A failure (e.g. the file is open
+# in Excel) is only a warning: the record is lost, but publishing goes on.
+function Write-DownloadRecord($p) {
+    $downloaded = if ($p.last_downloaded_at) { $p.last_downloaded_at } else { 'never' }
+    try {
+        if (-not (Test-Path -LiteralPath $DownloadLog)) {
+            [System.IO.File]::WriteAllText($DownloadLog, "recorded,package,version,uploaded_utc,last_downloaded_utc`r`n", $utf8NoBom)
+        }
+        $line = '{0},{1},{2},{3},{4}' -f (Get-Date -Format 'yyyy-MM-dd HH:mm'), $p.name, $p.version, $p.created_at, $downloaded
+        [System.IO.File]::AppendAllText($DownloadLog, "$line`r`n", $utf8NoBom)
+    } catch {
+        Log "  WARNING: could not write to $DownloadLog ($($_.Exception.Message))"
+    }
+    return $downloaded
 }
 
 function Get-DownloadUrl([string]$name, [string]$version, [string]$file) {
@@ -446,14 +467,16 @@ try {
     Log 'Page pushed.'
 
     # ---------------------------------------------------------------------
-    # Step 6: Delete the packages the page no longer links to.
+    # Step 6: Delete the packages the page no longer links to, recording
+    #         when each was last downloaded.
     # ---------------------------------------------------------------------
     $keep = @{ 'oscar-windows' = $winHash; 'oscar-linux' = $linuxHash; 'oscar-macos' = $macHash;
                'oscar-checksums' = $sumsVersion }
     foreach ($name in $keep.Keys) {
         foreach ($p in (Get-Packages $name | Where-Object { $_.version -ne $keep[$name] })) {
+            $downloaded = Write-DownloadRecord $p
             Invoke-Api DELETE "packages/$($p.id)" | Out-Null
-            Log "  Deleted old package $name/$($p.version)"
+            Log "  Deleted old package $name/$($p.version) (last downloaded: $downloaded)"
         }
     }
 
