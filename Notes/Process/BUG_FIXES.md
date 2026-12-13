@@ -11725,3 +11725,28 @@ use (`#a0a0a0` in that palette, 6.4:1).
   painter and does not go through `GraphTheme`.
 - Light mode changes too: the lines are now the placeholder-text grey instead of the lighter
   border grey, so they are a little darker there.
+
+## 2026-12-13 - Weinmann SOMNObalance e: leak of detailed nights did not match the device (MR !169)
+
+**Files:** `oscar/SleepLib/loader_plugins/weinmann_loader.cpp` (`wmRespiratoryFlow()`, new
+`wmCopyWeekLeak()`, `OpenCard()`), `Notes/Formats/Lowenstein/WEINMANN_LOADER.md` (section 3a).
+
+**Symptom:** On detailed nights the leak was far from what the device reports (median 17.4
+instead of 2.5 l/min on one night; 0 for 81 % of another).
+
+**Root cause:** The day data hold no leak. The loader derived a 2 Hz leak from the mean total
+flow and a mask vent curve fitted to a few quiet 30 s windows of the night; one window with leak
+in it bent the curve, so the leak came out 0 or far too high. In four of 49 test sessions it
+also crossed OSCAR's large-leak threshold, adding large leaks the device did not flag.
+
+**Fix:** A detailed night copies the 1/min leak of the week session it replaces: the one the
+same card just created, or a stored week-only session from a newer card. This is the leak the
+"Leakage autom." graph of WEINMANNsupport shows for detailed nights too.
+
+**Non-obvious:**
+- `weinmann_data_version` stays at 3. Nights imported before keep the derived leak until
+  Rebuild CPAP Data and a re-import of the saved cards.
+- A detailed night without week data (damaged week record) now has no leak at all; a warning
+  is logged.
+- Checked by the contributor on 36 cards (Linux): the leak of all 49 detailed sessions equals
+  the week data; other channels and week-only nights are unchanged. Not built on Windows.
