@@ -8,3 +8,4 @@ Material for people who use OSCAR. Developer working notes are in `Notes/`.
 | `Usage/` | Notes on specific features: time corrections and restoring a profile. |
 | `Data Access/` | Reading your own OSCAR data from Python: a waveform demo, a script that reproduces the 1.7.1 CSV exports, and notes on both. |
 | `Sharing Data/` | Services you can use to share CPAP data or download links. |
+| `Translators/` | Email template for asking translators to review a language file. |
