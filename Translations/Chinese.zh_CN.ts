@@ -3455,27 +3455,27 @@ Note: Macro substitution (#PROFILE_ID, #START_DATE, #END_DATE) has already been 
     <message>
         <location filename="../oscar/importprofile.cpp" line="110"/>
         <source>Select the folder named after the profile you want to import. It is inside the Profiles folder of the OSCAR 1.x data folder (usually OSCAR_Data).</source>
-        <translation type="unfinished">选择以要导入的配置文件命名的文件夹。它位于 OSCAR 1.x 数据文件夹（通常为 OSCAR_Data）的 Profiles 文件夹中。</translation>
+        <translation>选择以要导入的配置文件命名的文件夹。它位于 OSCAR 1.x 数据文件夹（通常为 OSCAR_Data）的 Profiles 文件夹中。</translation>
     </message>
     <message>
         <location filename="../oscar/importprofile.cpp" line="115"/>
         <source>The selected folder is part of an OSCAR 2 data folder. This import reads OSCAR 1.x profiles only.</source>
-        <translation type="unfinished">所选文件夹属于 OSCAR 2 数据文件夹。此导入功能仅读取 OSCAR 1.x 配置文件。</translation>
+        <translation>所选文件夹属于 OSCAR 2 数据文件夹。此导入功能仅读取 OSCAR 1.x 配置文件。</translation>
     </message>
     <message>
         <location filename="../oscar/importprofile.cpp" line="116"/>
         <source>To move a profile between OSCAR 2 data folders, open the data folder that has it and use File ▸ Profiles ▸ Backup Profile..., then use File ▸ Profiles ▸ Restore Profile... in this one.</source>
-        <translation type="unfinished">要在 OSCAR 2 数据文件夹之间移动配置文件，请打开包含该配置文件的数据文件夹并使用“文件 ▸ 配置文件 ▸ 备份配置文件...”，然后在此数据文件夹中使用“文件 ▸ 配置文件 ▸ 恢复配置文件...”。</translation>
+        <translation>要在 OSCAR 2 数据文件夹之间移动配置文件，请打开包含该配置文件的数据文件夹并使用“文件 ▸ 配置文件 ▸ 备份配置文件...”，然后在此数据文件夹中使用“文件 ▸ 配置文件 ▸ 恢复配置文件...”。</translation>
     </message>
     <message>
         <location filename="../oscar/importprofile.cpp" line="120"/>
         <source>The selected folder holds OSCAR 1.x profiles, but is not a profile itself.</source>
-        <translation type="unfinished">所选文件夹包含 OSCAR 1.x 配置文件，但其本身不是配置文件。</translation>
+        <translation>所选文件夹包含 OSCAR 1.x 配置文件，但其本身不是配置文件。</translation>
     </message>
     <message>
         <location filename="../oscar/importprofile.cpp" line="127"/>
         <source>The selected folder is not an OSCAR 1.x profile.</source>
-        <translation type="unfinished">所选文件夹不是 OSCAR 1.x 配置文件。</translation>
+        <translation>所选文件夹不是 OSCAR 1.x 配置文件。</translation>
     </message>
     <message>
         <location filename="../oscar/importprofile.cpp" line="137"/>
@@ -3811,7 +3811,7 @@ Do you want to continue?</source>
         <location filename="../oscar/insightspage.cpp" line="236"/>
         <source>%1: %2 %3</source>
         <extracomment>Hover text of a night&apos;s bar: its date, the value&apos;s name (AHI or RDI) and the value</extracomment>
-        <translation type="unfinished">%1：%2 %3</translation>
+        <translation>%1：%2 %3</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="350"/>
@@ -5232,7 +5232,7 @@ OSCAR will restart when you press OK.</source>
     <message>
         <location filename="../oscar/mainwindow.ui" line="803"/>
         <source>Combined PDF Report...</source>
-        <translation type="unfinished">合并 PDF 报告...</translation>
+        <translation>合并 PDF 报告...</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.ui" line="808"/>
@@ -5875,7 +5875,7 @@ No space was reclaimed — the database was already compact.</source>
     <message>
         <location filename="../oscar/mainwindow.ui" line="674"/>
         <source>Import from OSCAR 1.x...</source>
-        <translation type="unfinished">从 OSCAR 1.x 导入...</translation>
+        <translation>从 OSCAR 1.x 导入...</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.ui" line="823"/>
@@ -5916,7 +5916,7 @@ No space was reclaimed — the database was already compact.</source>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="4376"/>
         <source>To bring that data into OSCAR 2, use File ▸ Profiles ▸ Import from OSCAR 1.x...</source>
-        <translation type="unfinished">要将这些数据导入 OSCAR 2，请使用“文件 ▸ 配置文件 ▸ 从 OSCAR 1.x 导入...”</translation>
+        <translation>要将这些数据导入 OSCAR 2，请使用“文件 ▸ 配置文件 ▸ 从 OSCAR 1.x 导入...”</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="5235"/>
@@ -7634,32 +7634,32 @@ Index</source>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="307"/>
         <source>Contec RS01</source>
-        <translation type="unfinished">Contec RS01</translation>
+        <translation>Contec RS01</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="511"/>
         <source>Sleep apnea screen meter: SpO2, pulse and nasal airflow</source>
-        <translation type="unfinished">睡眠呼吸暂停筛查仪：SpO2、脉率和鼻气流</translation>
+        <translation>睡眠呼吸暂停筛查仪：SpO2、脉率和鼻气流</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="512"/>
         <source>USB cable · Data files</source>
-        <translation type="unfinished">USB 数据线 · 数据文件</translation>
+        <translation>USB 数据线 · 数据文件</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="592"/>
         <source>Not sure which one? Plug in your oximeter&apos;s cable: a Viatom/Wellue cable, a Contec Version 2 cable and an RS01 are marked when OSCAR finds them.</source>
-        <translation type="unfinished">不确定是哪一种？请插入血氧仪的数据线：OSCAR 找到 Viatom/Wellue 数据线、Contec 第 2 版数据线或 RS01 时会将其标出。</translation>
+        <translation>不确定是哪一种？请插入血氧仪的数据线：OSCAR 找到 Viatom/Wellue 数据线、Contec 第 2 版数据线或 RS01 时会将其标出。</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="622"/>
         <source>Device found</source>
-        <translation type="unfinished">已找到设备</translation>
+        <translation>已找到设备</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="892"/>
         <source>No recordings were imported. Go back to import them, or check the list&apos;s messages for what went wrong.</source>
-        <translation type="unfinished">未导入任何记录。请返回以导入记录，或查看列表中的消息了解出错原因。</translation>
+        <translation>未导入任何记录。请返回以导入记录，或查看列表中的消息了解出错原因。</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="971"/>
@@ -7795,12 +7795,12 @@ Index</source>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="1459"/>
         <source>Contec RS01 recordings</source>
-        <translation type="unfinished">Contec RS01 记录</translation>
+        <translation>Contec RS01 记录</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="1467"/>
         <source>OSCAR copies each recording into your profile before reading it, and never writes to the RS01. Each recording carries its own start time. SpO2, pulse and the pleth wave are shown as the RS01 recorded them. The nasal airflow is shown from its resting level, with breathing in upwards, and is not smoothed.</source>
-        <translation type="unfinished">OSCAR 在读取每条记录之前会先将其复制到您的配置文件中，并且从不向 RS01 写入数据。每条记录都带有各自的开始时间。SpO2、脉率和脉搏波形按 RS01 的记录原样显示。鼻气流以静息水平为基准显示，吸气向上，且未经平滑处理。</translation>
+        <translation>OSCAR 在读取每条记录之前会先将其复制到您的配置文件中，并且从不向 RS01 写入数据。每条记录都带有各自的开始时间。SpO2、脉率和脉搏波形按 RS01 的记录原样显示。鼻气流以静息水平为基准显示，吸气向上，且未经平滑处理。</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="1499"/>
@@ -8005,187 +8005,187 @@ Older/Obsolete Models</source>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="66"/>
         <source>Combined PDF Report</source>
-        <translation type="unfinished">合并 PDF 报告</translation>
+        <translation>合并 PDF 报告</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="72"/>
         <source>Period</source>
-        <translation type="unfinished">时段</translation>
+        <translation>时段</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="75"/>
         <source>Last 7 days</source>
-        <translation type="unfinished">最近 7 天</translation>
+        <translation>最近 7 天</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="75"/>
         <source>Last 30 days</source>
-        <translation type="unfinished">最近 30 天</translation>
+        <translation>最近 30 天</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="75"/>
         <source>Last 90 days</source>
-        <translation type="unfinished">最近 90 天</translation>
+        <translation>最近 90 天</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="75"/>
         <source>From</source>
-        <translation type="unfinished">从</translation>
+        <translation>从</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="78"/>
         <source>Counted back from the last night with CPAP data</source>
-        <translation type="unfinished">从最后一个有 CPAP 数据的夜晚往前计算</translation>
+        <translation>从最后一个有 CPAP 数据的夜晚往前计算</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="90"/>
         <source>to</source>
-        <translation type="unfinished">至</translation>
+        <translation>至</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="95"/>
         <source>Include</source>
-        <translation type="unfinished">包含</translation>
+        <translation>包含</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="98"/>
         <source>Statistics of the period</source>
-        <translation type="unfinished">该时段的统计数据</translation>
+        <translation>该时段的统计数据</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="101"/>
         <source>Changes to device settings</source>
-        <translation type="unfinished">设备设置的更改</translation>
+        <translation>设备设置的更改</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="102"/>
         <source>Oximetry (if there is data)</source>
-        <translation type="unfinished">血氧数据（如有）</translation>
+        <translation>血氧数据（如有）</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="103"/>
         <source>Device information</source>
-        <translation type="unfinished">设备信息</translation>
+        <translation>设备信息</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="109"/>
         <source>Overview: the graphs now shown on the Overview tab, over the period</source>
-        <translation type="unfinished">概览：“概览”标签页上当前显示的图表，涵盖整个时段</translation>
+        <translation>总览：“总览”选项卡上当前显示的图表，涵盖该时段</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="112"/>
         <source>Daily: each night as the Daily tab prints it</source>
-        <translation type="unfinished">每日：按“每日”标签页的打印方式输出每晚数据</translation>
+        <translation>每日详情：按“每日详情”选项卡的打印方式输出每晚数据</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="116"/>
         <source>Last night</source>
-        <translation type="unfinished">最近一晚</translation>
+        <translation>最近 1 晚</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="116"/>
         <source>Last 3</source>
-        <translation type="unfinished">最近 3 晚</translation>
+        <translation>最近 3 晚</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="116"/>
         <source>Last 7</source>
-        <translation type="unfinished">最近 7 晚</translation>
+        <translation>最近 7 晚</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="116"/>
         <source>All nights of the period</source>
-        <translation type="unfinished">该时段的所有夜晚</translation>
+        <translation>该时段的所有夜晚</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="127"/>
         <source>Personal data</source>
-        <translation type="unfinished">个人数据</translation>
+        <translation>个人数据</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="129"/>
         <source>Device serial numbers</source>
-        <translation type="unfinished">设备序列号</translation>
+        <translation>设备序列号</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="133"/>
         <source>Your name and contact details are printed, because View &gt; Show Personal Data is on.</source>
-        <translation type="unfinished">您的姓名和联系方式将被打印，因为“视图 &gt; 显示个人数据”已开启。</translation>
+        <translation>您的姓名和联系方式将被打印，因为“查看 &gt; 显示个人数据”已开启。</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="134"/>
         <source>Your name and contact details are left out, because View &gt; Show Personal Data is off.</source>
-        <translation type="unfinished">您的姓名和联系方式将被省略，因为“视图 &gt; 显示个人数据”已关闭。</translation>
+        <translation>您的姓名和联系方式将被省略，因为“查看 &gt; 显示个人数据”已关闭。</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="143"/>
         <source>Cancel</source>
-        <translation type="unfinished">取消</translation>
+        <translation>取消</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="144"/>
         <source>Create Report...</source>
-        <translation type="unfinished">创建报告...</translation>
+        <translation>创建报告...</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="225"/>
         <source>All nights of the period (%1)</source>
-        <translation type="unfinished">该时段的所有夜晚（%1）</translation>
+        <translation>该时段的所有夜晚（%1）</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="231"/>
         <source>No nights with CPAP data in this period</source>
-        <translation type="unfinished">此期间没有包含 CPAP 数据的夜晚</translation>
+        <translation>该时段内没有包含 CPAP 数据的夜晚</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="232"/>
         <source>About %1 pages</source>
-        <translation type="unfinished">约 %1 页</translation>
+        <translation>约 %1 页</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="244"/>
         <source>%1 to %2</source>
-        <translation type="unfinished">%1 至 %2</translation>
+        <translation>%1 至 %2</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="245"/>
         <source>OSCAR report %1</source>
-        <translation type="unfinished">OSCAR 报告 %1</translation>
+        <translation>OSCAR 报告 %1</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="246"/>
         <source>OSCAR report %1 %2</source>
-        <translation type="unfinished">OSCAR 报告 %1 %2</translation>
+        <translation>OSCAR 报告 %1 %2</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="261"/>
         <source>Save PDF Report</source>
-        <translation type="unfinished">保存 PDF 报告</translation>
+        <translation>保存 PDF 报告</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="262"/>
         <source>PDF files (*.pdf)</source>
-        <translation type="unfinished">PDF 文件 (*.pdf)</translation>
+        <translation>PDF 文件 (*.pdf)</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="267"/>
         <source>Creating the report...</source>
-        <translation type="unfinished">正在创建报告...</translation>
+        <translation>正在创建报告...</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="271"/>
         <source>Cancelling...</source>
-        <translation type="unfinished">正在取消...</translation>
+        <translation>正在取消...</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="294"/>
         <source>The report is saved.</source>
-        <translation type="unfinished">报告已保存。</translation>
+        <translation>报告已保存。</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="295"/>
         <source>Open</source>
-        <translation type="unfinished">打开</translation>
+        <translation>打开</translation>
     </message>
 </context>
 <context>
@@ -8193,12 +8193,12 @@ Older/Obsolete Models</source>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="105"/>
         <source>There are no CPAP nights between these dates.</source>
-        <translation type="unfinished">这些日期之间没有 CPAP 夜晚。</translation>
+        <translation>这些日期之间没有包含 CPAP 数据的夜晚。</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="111"/>
         <source>Could not create a temporary PDF.</source>
-        <translation type="unfinished">无法创建临时 PDF。</translation>
+        <translation>无法创建临时 PDF。</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="122"/>
@@ -8207,91 +8207,91 @@ Older/Obsolete Models</source>
         <location filename="../oscar/pdfreportwriter.cpp" line="293"/>
         <location filename="../oscar/pdfreportwriter.cpp" line="295"/>
         <source>Could not write %1.</source>
-        <translation type="unfinished">无法写入 %1。</translation>
+        <translation>无法写入 %1。</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="160"/>
         <location filename="../oscar/pdfreportwriter.cpp" line="238"/>
         <source>Statistics...</source>
-        <translation type="unfinished">统计...</translation>
+        <translation>统计...</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="175"/>
         <location filename="../oscar/pdfreportwriter.cpp" line="245"/>
         <source>Overview...</source>
-        <translation type="unfinished">概览...</translation>
+        <translation>总览...</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="192"/>
         <source>OSCAR Report</source>
-        <translation type="unfinished">OSCAR 报告</translation>
+        <translation>OSCAR 报告</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="193"/>
         <source>%1 to %2</source>
-        <translation type="unfinished">%1 至 %2</translation>
+        <translation>%1 至 %2</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="200"/>
         <source>Nights with CPAP data</source>
-        <translation type="unfinished">包含 CPAP 数据的夜晚</translation>
+        <translation>包含 CPAP 数据的夜晚</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="203"/>
         <source>Created</source>
-        <translation type="unfinished">创建于</translation>
+        <translation>创建于</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="204"/>
         <source>Contents</source>
-        <translation type="unfinished">目录</translation>
+        <translation>目录</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="205"/>
         <location filename="../oscar/pdfreportwriter.cpp" line="274"/>
         <source>Page</source>
-        <translation type="unfinished">页</translation>
+        <translation>页码</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="214"/>
         <source>Statistics</source>
-        <translation type="unfinished">统计</translation>
+        <translation>统计</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="219"/>
         <source>%1 nights, %2 to %3</source>
-        <translation type="unfinished">%1 晚，%2 至 %3</translation>
+        <translation>%1 晚，%2 至 %3</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="221"/>
         <location filename="../oscar/pdfreportwriter.cpp" line="274"/>
         <source>Index of nights</source>
-        <translation type="unfinished">夜晚索引</translation>
+        <translation>夜晚索引</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="221"/>
         <source>last page</source>
-        <translation type="unfinished">最后一页</translation>
+        <translation>最后一页</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="257"/>
         <source>Night %1 of %2...</source>
-        <translation type="unfinished">第 %1 晚，共 %2 晚...</translation>
+        <translation>第 %1 晚，共 %2 晚...</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="261"/>
         <source>Could not show the night of %1 on the Daily tab.</source>
-        <translation type="unfinished">无法在“每日”选项卡上显示 %1 的夜间数据。</translation>
+        <translation>无法在“每日详情”选项卡上显示 %1 当晚的数据。</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="273"/>
         <source>Index of nights...</source>
-        <translation type="unfinished">夜间索引...</translation>
+        <translation>夜晚索引...</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="274"/>
         <source>Night</source>
-        <translation type="unfinished">夜间</translation>
+        <translation>夜晚</translation>
     </message>
 </context>
 <context>
@@ -9842,22 +9842,22 @@ Intended for support staff and developers.</source>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3440"/>
         <source>PDF page size</source>
-        <translation type="unfinished">PDF 页面大小</translation>
+        <translation>PDF 页面大小</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3450"/>
         <source>Page size of the PDF files OSCAR writes itself, such as the Combined PDF Report. A report sent to a printer uses the printer&apos;s own paper.</source>
-        <translation type="unfinished">OSCAR 自行生成的 PDF 文件（例如合并 PDF 报告）的页面大小。发送到打印机的报告使用打印机自身的纸张。</translation>
+        <translation>OSCAR 自行生成的 PDF 文件（例如合并 PDF 报告）的页面大小。发送到打印机的报告使用打印机自身的纸张。</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3454"/>
         <source>A4</source>
-        <translation type="unfinished">A4</translation>
+        <translation>A4</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3459"/>
         <source>US Letter</source>
-        <translation type="unfinished">美国信纸</translation>
+        <translation>美国信纸</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3482"/>
@@ -10357,22 +10357,22 @@ OSCAR 数据文件夹：保存到其中的 Screenshots 文件夹。
     <message>
         <location filename="../oscar/preferencessearch.cpp" line="268"/>
         <source>Search settings...</source>
-        <translation type="unfinished">搜索设置...</translation>
+        <translation>搜索设置...</translation>
     </message>
     <message>
         <location filename="../oscar/preferencessearch.cpp" line="270"/>
         <source>Search settings</source>
-        <translation type="unfinished">搜索设置</translation>
+        <translation>搜索设置</translation>
     </message>
     <message>
         <location filename="../oscar/preferencessearch.cpp" line="272"/>
         <source>Settings found</source>
-        <translation type="unfinished">找到的设置</translation>
+        <translation>找到的设置</translation>
     </message>
     <message>
         <location filename="../oscar/preferencessearch.cpp" line="300"/>
         <source>Nothing found</source>
-        <translation type="unfinished">未找到任何内容</translation>
+        <translation>未找到任何内容</translation>
     </message>
 </context>
 <context>
@@ -10744,7 +10744,7 @@ OSCAR 数据文件夹：保存到其中的 Screenshots 文件夹。
     <message>
         <location filename="../oscar/profileselector.cpp" line="863"/>
         <source>missing</source>
-        <translation type="unfinished">缺失</translation>
+        <translation>缺失</translation>
     </message>
     <message>
         <location filename="../oscar/profileselector.cpp" line="876"/>
@@ -10759,42 +10759,42 @@ OSCAR 数据文件夹：保存到其中的 Screenshots 文件夹。
     <message>
         <location filename="../oscar/profileselector.cpp" line="972"/>
         <source>Profile folder not found</source>
-        <translation type="unfinished">未找到配置文件文件夹</translation>
+        <translation>未找到配置文件文件夹</translation>
     </message>
     <message>
         <location filename="../oscar/profileselector.cpp" line="973"/>
         <source>The folder for profile &quot;%1&quot; is missing:</source>
-        <translation type="unfinished">配置文件“%1”的文件夹缺失：</translation>
+        <translation>配置文件“%1”的文件夹缺失：</translation>
     </message>
     <message>
         <location filename="../oscar/profileselector.cpp" line="976"/>
         <source>Your sleep data is stored in the database and is not affected. The folder only holds the backup copies of SD cards made during import.</source>
-        <translation type="unfinished">您的睡眠数据存储在数据库中，不受影响。该文件夹仅保存导入时创建的 SD 卡备份副本。</translation>
+        <translation>您的睡眠数据存储在数据库中，不受影响。该文件夹仅保存导入时创建的 SD 卡备份副本。</translation>
     </message>
     <message>
         <location filename="../oscar/profileselector.cpp" line="977"/>
         <source>If you still have this folder (for example on another computer or drive), click Cancel, copy it to the location above, then open the profile again.</source>
-        <translation type="unfinished">如果您仍有此文件夹（例如在另一台计算机或驱动器上），请点击“取消”，将其复制到上述位置，然后重新打开该配置文件。</translation>
+        <translation>如果您仍有此文件夹（例如在另一台计算机或驱动器上），请点击“取消”，将其复制到上述位置，然后重新打开该配置文件。</translation>
     </message>
     <message>
         <location filename="../oscar/profileselector.cpp" line="978"/>
         <source>Otherwise OSCAR can create a new empty folder. Backups of previously imported data will not be available.</source>
-        <translation type="unfinished">否则，OSCAR 可以创建一个新的空文件夹。之前导入数据的备份将不可用。</translation>
+        <translation>否则，OSCAR 可以创建一个新的空文件夹。之前导入数据的备份将不可用。</translation>
     </message>
     <message>
         <location filename="../oscar/profileselector.cpp" line="979"/>
         <source>Create Empty Folder</source>
-        <translation type="unfinished">创建空文件夹</translation>
+        <translation>创建空文件夹</translation>
     </message>
     <message>
         <location filename="../oscar/profileselector.cpp" line="994"/>
         <source>OSCAR could not create the folder:</source>
-        <translation type="unfinished">OSCAR 无法创建文件夹：</translation>
+        <translation>OSCAR 无法创建文件夹：</translation>
     </message>
     <message>
         <location filename="../oscar/profileselector.cpp" line="1001"/>
         <source>This profile has no name or no entry in the database and cannot be opened.</source>
-        <translation type="unfinished">此配置文件没有名称或在数据库中没有条目，无法打开。</translation>
+        <translation>此配置文件没有名称或在数据库中没有条目，无法打开。</translation>
     </message>
     <message>
         <source>Something went wrong</source>
@@ -11124,7 +11124,7 @@ OSCAR 数据文件夹：保存到其中的 Screenshots 文件夹。
     <message>
         <location filename="../oscar/SleepLib/common.cpp" line="974"/>
         <source>Severity</source>
-        <translation type="unfinished">严重程度</translation>
+        <translation>严重程度</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/common.cpp" line="994"/>
@@ -11846,7 +11846,7 @@ OSCAR 数据文件夹：保存到其中的 Screenshots 文件夹。
     <message>
         <location filename="../oscar/htmlpages.cpp" line="96"/>
         <source>Page %1</source>
-        <translation type="unfinished">第 %1 页</translation>
+        <translation>第 %1 页</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/common.cpp" line="1154"/>
@@ -11995,18 +11995,18 @@ OSCAR 数据文件夹：保存到其中的 Screenshots 文件夹。
         <location filename="../oscar/SleepLib/schema.cpp" line="239"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="239"/>
         <source>Nasal Flow</source>
-        <translation type="unfinished">鼻气流</translation>
+        <translation>鼻气流</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/schema.cpp" line="239"/>
         <source>Nasal airflow from a sleep screener&apos;s cannula, as pressure: zero at rest, breathing in upwards</source>
-        <translation type="unfinished">来自睡眠筛查仪鼻导管的鼻气流，以压力表示：静息时为零，吸气时向上</translation>
+        <translation>来自睡眠筛查仪鼻导管的鼻气流，以压力表示：静息时为零，吸气时向上</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/schema.cpp" line="240"/>
         <location filename="../oscar/tests/rs01importtests.cpp" line="105"/>
         <source>Pa</source>
-        <translation type="unfinished">Pa</translation>
+        <translation>Pa</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/schema.cpp" line="246"/>
@@ -14033,7 +14033,7 @@ Please Rebuild CPAP Data</source>
     <message>
         <location filename="../oscar/Graphs/MinutesAtPressure.cpp" line="198"/>
         <source>%1 hours, %2 minutes and %3 seconds</source>
-        <translation type="unfinished">%1 小时 %2 分钟 %3 秒</translation>
+        <translation>%1 小时 %2 分钟 %3 秒</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/MinutesAtPressure.cpp" line="202"/>
@@ -15494,27 +15494,27 @@ TTIA: %1</source>
     <message>
         <location filename="../oscar/SleepLib/profiles.cpp" line="1606"/>
         <source>The profile name is empty.</source>
-        <translation type="unfinished">配置文件名称为空。</translation>
+        <translation>配置文件名称为空。</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/profiles.cpp" line="1609"/>
         <source>The profile name can&apos;t start or end with a space.</source>
-        <translation type="unfinished">配置文件名称不能以空格开头或结尾。</translation>
+        <translation>配置文件名称不能以空格开头或结尾。</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/profiles.cpp" line="1612"/>
         <source>The profile name can&apos;t be &quot;.&quot;, &quot;..&quot; or end with a dot.</source>
-        <translation type="unfinished">配置文件名称不能为&quot;.&quot;、&quot;..&quot;，也不能以点结尾。</translation>
+        <translation>配置文件名称不能为“.”、“..”，也不能以“.”结尾。</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/profiles.cpp" line="1617"/>
         <source>The profile name can&apos;t contain any of these characters: %1</source>
-        <translation type="unfinished">配置文件名称不能包含以下任何字符：%1</translation>
+        <translation>配置文件名称不能包含以下任何字符：%1</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/profiles.cpp" line="1624"/>
         <source>&quot;%1&quot; is reserved by Windows and can&apos;t be used as a profile name.</source>
-        <translation type="unfinished">&quot;%1&quot;是 Windows 的保留名称，不能用作配置文件名称。</translation>
+        <translation>“%1”是 Windows 的保留名称，不能用作配置文件名称。</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/profiles.cpp" line="1639"/>
@@ -18362,82 +18362,82 @@ Displayname</extracomment>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_import.cpp" line="113"/>
         <source>%1: the header can&apos;t be read (%2).</source>
-        <translation type="unfinished">%1：无法读取文件头（%2）。</translation>
+        <translation>%1：无法读取文件头（%2）。</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_import.cpp" line="119"/>
         <source>Could not create the folder %1.</source>
-        <translation type="unfinished">无法创建文件夹 %1。</translation>
+        <translation>无法创建文件夹 %1。</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_import.cpp" line="124"/>
         <source>%1: could not copy %2.</source>
-        <translation type="unfinished">%1：无法复制 %2。</translation>
+        <translation>%1：无法复制 %2。</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_import.cpp" line="128"/>
         <source>%1: %2</source>
-        <translation type="unfinished">%1：%2</translation>
+        <translation>%1：%2</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_import.cpp" line="155"/>
         <source>%1: the recording contains no usable samples.</source>
-        <translation type="unfinished">%1：该记录不包含可用的采样数据。</translation>
+        <translation>%1：该记录不包含可用的采样数据。</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_import.cpp" line="167"/>
         <source>%1: the session could not be added.</source>
-        <translation type="unfinished">%1：无法添加该会话。</translation>
+        <translation>%1：无法添加该会话。</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_import.cpp" line="172"/>
         <source>%1: that night already has another oximeter&apos;s recording.</source>
-        <translation type="unfinished">%1：该晚已有另一台血氧仪的记录。</translation>
+        <translation>%1：该晚已有另一台血氧仪的记录。</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_import.cpp" line="176"/>
         <source>%1: the recording could not be saved.</source>
-        <translation type="unfinished">%1：无法保存该记录。</translation>
+        <translation>%1：无法保存该记录。</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_reader.cpp" line="100"/>
         <source>header too short (%1 bytes)</source>
-        <translation type="unfinished">文件头过短（%1 字节）</translation>
+        <translation>文件头过短（%1 字节）</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_reader.cpp" line="103"/>
         <source>no start time in the header</source>
-        <translation type="unfinished">文件头中没有开始时间</translation>
+        <translation>文件头中没有开始时间</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_reader.cpp" line="111"/>
         <source>unreadable record layout in the header</source>
-        <translation type="unfinished">标头中的记录布局无法读取</translation>
+        <translation>文件头中的记录布局无法读取</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_reader.cpp" line="112"/>
         <source>header too short for %1 signals</source>
-        <translation type="unfinished">标头太短，无法容纳 %1 个信号</translation>
+        <translation>文件头过短，无法容纳 %1 个信号</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_reader.cpp" line="128"/>
         <source>unreadable signal description in the header</source>
-        <translation type="unfinished">标头中的信号描述无法读取</translation>
+        <translation>文件头中的信号描述无法读取</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_reader.cpp" line="140"/>
         <source>no header (.HD) in %1</source>
-        <translation type="unfinished">%1 中没有标头 (.HD)</translation>
+        <translation>%1 中没有文件头 (.HD)</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_reader.cpp" line="195"/>
         <source>no segments (.SEG)</source>
-        <translation type="unfinished">没有分段 (.SEG)</translation>
+        <translation>没有分段 (.SEG)</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_reader.cpp" line="195"/>
         <source>no readable records</source>
-        <translation type="unfinished">没有可读取的记录</translation>
+        <translation>没有可读取的记录</translation>
     </message>
 </context>
 <context>
@@ -18445,42 +18445,42 @@ Displayname</extracomment>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_clocksetter.cpp" line="175"/>
         <source>setting the clock is not available on this system</source>
-        <translation type="unfinished">此系统不支持设置时钟</translation>
+        <translation>此系统不支持设置时钟</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_clocksetter.cpp" line="176"/>
         <source>the RS01 was not found on USB (switch it on before plugging in the cable)</source>
-        <translation type="unfinished">未在 USB 上找到 RS01（请先打开 RS01 电源，再插入数据线）</translation>
+        <translation>未在 USB 上找到 RS01（请先打开 RS01 电源，再插入数据线）</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_clocksetter.cpp" line="177"/>
         <source>OSCAR needs your permission to use the RS01&apos;s USB connection</source>
-        <translation type="unfinished">OSCAR 需要您的许可才能使用 RS01 的 USB 连接</translation>
+        <translation>OSCAR 需要您的许可才能使用 RS01 的 USB 连接</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_clocksetter.cpp" line="178"/>
         <source>the RS01 could not be opened (another program may be using it)</source>
-        <translation type="unfinished">无法打开 RS01（可能有其他程序正在使用它）</translation>
+        <translation>无法打开 RS01（可能有其他程序正在使用它）</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_clocksetter.cpp" line="179"/>
         <source>the device did not answer as an RS01</source>
-        <translation type="unfinished">该设备未以 RS01 的身份应答</translation>
+        <translation>该设备未以 RS01 的身份应答</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_clocksetter.cpp" line="180"/>
         <source>the RS01 did not answer</source>
-        <translation type="unfinished">RS01 没有应答</translation>
+        <translation>RS01 没有应答</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_clocksetter.cpp" line="181"/>
         <source>the RS01 did not confirm the new time</source>
-        <translation type="unfinished">RS01 未确认新时间</translation>
+        <translation>RS01 未确认新时间</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_clocksetter.cpp" line="182"/>
         <source>the computer&apos;s date is outside the years the RS01 keeps (2000–2127)</source>
-        <translation type="unfinished">计算机的日期超出了 RS01 可保存的年份范围（2000–2127）</translation>
+        <translation>计算机的日期超出了 RS01 可保存的年份范围（2000–2127）</translation>
     </message>
 </context>
 <context>
@@ -18488,141 +18488,141 @@ Displayname</extracomment>
     <message>
         <location filename="../oscar/rs01page.cpp" line="69"/>
         <source>Recording</source>
-        <translation type="unfinished">记录</translation>
+        <translation>记录</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="69"/>
         <source>Status</source>
-        <translation type="unfinished">状态</translation>
+        <translation>状态</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="75"/>
         <source>Choose folder…</source>
-        <translation type="unfinished">选择文件夹…</translation>
+        <translation>选择文件夹…</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="77"/>
         <source>A folder with the device&apos;s recordings (MMDDhhmm folders), or the device itself</source>
-        <translation type="unfinished">包含该设备记录的文件夹（MMDDhhmm 文件夹），或设备本身</translation>
+        <translation>包含该设备记录的文件夹（MMDDhhmm 文件夹），或设备本身</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="79"/>
         <source>Set the RS01&apos;s clock</source>
-        <translation type="unfinished">设置 RS01 的时钟</translation>
+        <translation>设置 RS01 的时钟</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="81"/>
         <source>Sets the RS01&apos;s clock to this computer&apos;s time, over its USB cable. Recordings already made keep the time they were made at.</source>
-        <translation type="unfinished">通过 USB 数据线将 RS01 的时钟设置为本计算机的时间。已有的记录将保留其原有的记录时间。</translation>
+        <translation>通过 USB 数据线将 RS01 的时钟设置为本计算机的时间。已有的记录将保留其原有的记录时间。</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="85"/>
         <source>Allow OSCAR to use the RS01</source>
-        <translation type="unfinished">允许 OSCAR 使用 RS01</translation>
+        <translation>允许 OSCAR 使用 RS01</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="121"/>
         <source>The device is mounted with write access. macOS may then write its own files to it, and the device damages its recordings after that. Unplugging is not enough: unmount it and mount it read-only in Terminal, then press Choose folder…:</source>
-        <translation type="unfinished">该设备以可写方式挂载。macOS 可能会向其中写入自己的文件，之后设备会损坏其记录。仅拔出设备是不够的：请先卸载设备，然后在终端中以只读方式重新挂载，再点击“选择文件夹…”：</translation>
+        <translation>该设备以可写方式挂载。macOS 可能会向其中写入自己的文件，之后设备会损坏其记录。仅拔出设备是不够的：请先卸载设备，然后在终端中以只读方式重新挂载，再点击“选择文件夹…”：</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="125"/>
         <source>OSCAR itself never writes to the device.</source>
-        <translation type="unfinished">OSCAR 本身从不向设备写入任何数据。</translation>
+        <translation>OSCAR 本身从不向设备写入任何数据。</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="130"/>
         <source>The RS01&apos;s clock was set to %1.</source>
-        <translation type="unfinished">RS01 的时钟已设置为 %1。</translation>
+        <translation>RS01 的时钟已设置为 %1。</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="132"/>
         <source>The clock was not set: %1.</source>
-        <translation type="unfinished">未能设置时钟：%1。</translation>
+        <translation>未能设置时钟：%1。</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="140"/>
         <source>Setting the clock…</source>
-        <translation type="unfinished">正在设置时钟…</translation>
+        <translation>正在设置时钟…</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="149"/>
         <source>Waiting for your password...</source>
-        <translation type="unfinished">正在等待您的密码...</translation>
+        <translation>正在等待您的密码...</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="162"/>
         <source>Not changed: the password prompt was cancelled.</source>
-        <translation type="unfinished">未更改：密码输入已取消。</translation>
+        <translation>未更改：密码输入已取消。</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="163"/>
         <source>The permission could not be set up (%1).</source>
-        <translation type="unfinished">无法设置该权限（%1）。</translation>
+        <translation>无法设置该权限（%1）。</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="164"/>
         <source>exit code %1</source>
-        <translation type="unfinished">退出代码 %1</translation>
+        <translation>退出代码 %1</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="218"/>
         <source>Plug the RS01 in (switched on before the cable): OSCAR lists its recordings when its disk appears. Or choose a folder with a copy of its recordings.</source>
-        <translation type="unfinished">插入 RS01（先开机，再连接数据线）：其磁盘出现后，OSCAR 会列出其中的记录。或者选择一个包含其记录副本的文件夹。</translation>
+        <translation>插入 RS01（先开机，再连接数据线）：其磁盘出现后，OSCAR 会列出其中的记录。或者选择一个包含其记录副本的文件夹。</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="233"/>
         <source>RS01 recordings</source>
-        <translation type="unfinished">RS01 记录</translation>
+        <translation>RS01 记录</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="252"/>
         <source>the header can&apos;t be read</source>
-        <translation type="unfinished">无法读取文件头</translation>
+        <translation>无法读取文件头</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="256"/>
         <source>%1, %2</source>
-        <translation type="unfinished">%1, %2</translation>
+        <translation>%1, %2</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="260"/>
         <location filename="../oscar/rs01page.cpp" line="301"/>
         <location filename="../oscar/tests/rs01importtests.cpp" line="229"/>
         <source>already in OSCAR</source>
-        <translation type="unfinished">已在 OSCAR 中</translation>
+        <translation>已在 OSCAR 中</translation>
     </message>
     <message numerus="yes">
         <location filename="../oscar/rs01page.cpp" line="264"/>
         <source>%n recording(s) in %1. Tick the ones to import.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%1 中有 %n 条记录。请勾选要导入的记录。</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="265"/>
         <source>No RS01 recordings in %1.</source>
-        <translation type="unfinished">%1 中没有 RS01 记录。</translation>
+        <translation>%1 中没有 RS01 记录。</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="289"/>
         <source>importing…</source>
-        <translation type="unfinished">正在导入…</translation>
+        <translation>正在导入…</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="297"/>
         <source>imported</source>
-        <translation type="unfinished">已导入</translation>
+        <translation>已导入</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="314"/>
         <source>Imported %1, failed %2: see the list.</source>
-        <translation type="unfinished">已导入 %1 个，失败 %2 个：请查看列表。</translation>
+        <translation>已导入 %1 条，失败 %2 条：请查看列表。</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="315"/>
         <source>Imported %1.</source>
-        <translation type="unfinished">已导入 %1 个。</translation>
+        <translation>已导入 %1 条。</translation>
     </message>
 </context>
 <context>
@@ -20015,14 +20015,14 @@ Click Validate to continue.</source>
         <source>Please choose a different profile name.
 
 %1</source>
-        <translation type="unfinished">请选择其他配置文件名称。
+        <translation>请选择其他配置文件名称。
 
 %1</translation>
     </message>
     <message>
         <location filename="../oscar/restoredialog.cpp" line="721"/>
         <source>The profile &quot;%1&quot; is open. Open a different profile (or close this one) before replacing it, or choose Rename.</source>
-        <translation type="unfinished">配置文件“%1”已打开。请先打开其他配置文件（或关闭此配置文件）再进行替换，或选择“重命名”。</translation>
+        <translation>配置文件“%1”已打开。请先打开其他配置文件（或关闭此配置文件）再进行替换，或选择“重命名”。</translation>
     </message>
     <message>
         <location filename="../oscar/restoredialog.cpp" line="740"/>
@@ -20082,7 +20082,7 @@ Are you sure you want to replace it?</source>
         <source>Profile &quot;%1&quot; was restored, but its SD card data could not be copied. Any files the profile folder already had were left unchanged.
 
 %2</source>
-        <translation type="unfinished">配置文件“%1”已恢复，但无法复制其 SD 卡数据。配置文件夹中原有的文件均保持不变。
+        <translation>配置文件“%1”已恢复，但无法复制其 SD 卡数据。配置文件夹中原有的文件均保持不变。
 
 %2</translation>
     </message>
@@ -20807,22 +20807,22 @@ Common tables: daily_summaries, session_summaries, sessions, machines, session_s
     <message>
         <location filename="../oscar/sharedialog.ui" line="186"/>
         <source>Each device&apos;s serial number is replaced with a random value. Untick this if the person helping you needs the real serial number, or will import your data card into the restored profile: with replaced numbers the card is imported as a second device.</source>
-        <translation type="unfinished">每台设备的序列号都会被替换为随机值。如果帮助您的人需要真实的序列号，或者会将您的数据卡导入到恢复后的配置文件中，请取消勾选此项：序列号被替换后，该数据卡将被作为第二台设备导入。</translation>
+        <translation>每台设备的序列号都会被替换为随机值。如果帮助您的人需要真实的序列号，或者会将您的数据卡导入到恢复后的配置文件中，请取消勾选此项：序列号被替换后，该数据卡将被作为第二台设备导入。</translation>
     </message>
     <message>
         <location filename="../oscar/sharedialog.ui" line="189"/>
         <source>Replace device serial numbers</source>
-        <translation type="unfinished">替换设备序列号</translation>
+        <translation>替换设备序列号</translation>
     </message>
     <message>
         <location filename="../oscar/sharedialog.ui" line="199"/>
         <source>Leaves your journal (notes, bookmarks, weight) out of the file. Notes are shared exactly as you wrote them, so tick this if they hold anything the recipient does not need to see.</source>
-        <translation type="unfinished">文件中将不包含您的日志（备注、书签、体重）。备注会按您所写的原样共享，因此如果其中有接收者不需要看到的内容，请勾选此项。</translation>
+        <translation>文件中将不包含您的日志（备注、书签、体重）。备注会按您所写的原样共享，因此如果其中有接收者不需要看到的内容，请勾选此项。</translation>
     </message>
     <message>
         <location filename="../oscar/sharedialog.ui" line="202"/>
         <source>Exclude the journal</source>
-        <translation type="unfinished">排除日志</translation>
+        <translation>排除日志</translation>
     </message>
     <message>
         <location filename="../oscar/sharedialog.ui" line="212"/>
@@ -20987,37 +20987,37 @@ Common tables: daily_summaries, session_summaries, sessions, machines, session_s
     <message>
         <location filename="../oscar/sharedialog.cpp" line="427"/>
         <source>The file contains session data, events, and machine settings for the selected date range</source>
-        <translation type="unfinished">文件包含所选日期范围内的会话数据、事件和设备设置</translation>
+        <translation>文件包含所选日期范围内的会话数据、事件和设备设置</translation>
     </message>
     <message>
         <location filename="../oscar/sharedialog.cpp" line="428"/>
         <source>Personal information (name, date of birth, contact and doctor details, folder paths) is removed, and the profile is given a neutral name</source>
-        <translation type="unfinished">个人信息（姓名、出生日期、联系方式和医生信息、文件夹路径）将被移除，并且配置文件将被赋予一个中性名称</translation>
+        <translation>个人信息（姓名、出生日期、联系方式和医生信息、文件夹路径）将被移除，并且配置文件将被赋予一个中性名称</translation>
     </message>
     <message>
         <location filename="../oscar/sharedialog.cpp" line="430"/>
         <source>Device serial numbers are replaced with random values</source>
-        <translation type="unfinished">设备序列号将被替换为随机值</translation>
+        <translation>设备序列号将被替换为随机值</translation>
     </message>
     <message>
         <location filename="../oscar/sharedialog.cpp" line="431"/>
         <source>Device serial numbers are included</source>
-        <translation type="unfinished">包含设备序列号</translation>
+        <translation>包含设备序列号</translation>
     </message>
     <message>
         <location filename="../oscar/sharedialog.cpp" line="433"/>
         <source>Your journal (notes, bookmarks, weight) is included. Notes are shared exactly as you wrote them</source>
-        <translation type="unfinished">包含您的日志（备注、书签、体重）。备注会按您所写的原样共享</translation>
+        <translation>包含您的日志（备注、书签、体重）。备注会按您所写的原样共享</translation>
     </message>
     <message>
         <location filename="../oscar/sharedialog.cpp" line="437"/>
         <source>You are about to share a file containing your sleep therapy data.</source>
-        <translation type="unfinished">您即将共享一个包含您睡眠治疗数据的文件。</translation>
+        <translation>您即将共享一个包含您睡眠治疗数据的文件。</translation>
     </message>
     <message>
         <location filename="../oscar/sharedialog.cpp" line="441"/>
         <source>Make sure you trust the recipient before sharing this data.</source>
-        <translation type="unfinished">共享此数据前，请确保您信任接收者。</translation>
+        <translation>共享此数据前，请确保您信任接收者。</translation>
     </message>
     <message>
         <location filename="../oscar/sharedialog.cpp" line="453"/>
