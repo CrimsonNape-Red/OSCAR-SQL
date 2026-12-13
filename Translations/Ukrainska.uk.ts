@@ -240,7 +240,7 @@ Size: %2</source>
     <message>
         <location filename="../oscar/backupdialog.ui" line="193"/>
         <source>Browse...</source>
-        <translation>Огляд...</translation>
+        <translation>Вибрати...</translation>
     </message>
     <message>
         <location filename="../oscar/backupdialog.ui" line="57"/>
@@ -511,57 +511,57 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/csvoximetry.cpp" line="161"/>
         <source>The file is empty.</source>
-        <translation type="unfinished">Файл порожній.</translation>
+        <translation>Файл порожній.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/csvoximetry.cpp" line="201"/>
         <source>The header doesn&apos;t name the columns OSCAR needs: date and time, SpO2 and pulse.</source>
-        <translation type="unfinished">У заголовку немає стовпців, потрібних OSCAR: дата й час, SpO2 і пульс.</translation>
+        <translation>У заголовку немає стовпців, потрібних OSCAR: дата й час, SpO2 і пульс.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/csvoximetry.cpp" line="222"/>
         <source>line %1: date and time not understood (&quot;%2&quot;)</source>
-        <translation type="unfinished">рядок %1: не вдалося розпізнати дату й час (&quot;%2&quot;)</translation>
+        <translation>рядок %1: не вдалося розпізнати дату й час (&quot;%2&quot;)</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/csvoximetry.cpp" line="232"/>
         <source>The file has no readings.</source>
-        <translation type="unfinished">У файлі немає показів.</translation>
+        <translation>У файлі немає показів.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/csvoximetry.cpp" line="233"/>
         <source>None of the rows could be read.</source>
-        <translation type="unfinished">Не вдалося прочитати жодного рядка.</translation>
+        <translation>Не вдалося прочитати жодного рядка.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/csvoximetry.cpp" line="237"/>
         <source>Most rows could not be read; is this the right kind of file?</source>
-        <translation type="unfinished">Більшість рядків не вдалося прочитати; це файл потрібного типу?</translation>
+        <translation>Більшість рядків не вдалося прочитати; це файл потрібного типу?</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/csvoximetry.cpp" line="273"/>
         <source>The file has no SpO2 or pulse readings.</source>
-        <translation type="unfinished">У файлі немає показів SpO2 або пульсу.</translation>
+        <translation>У файлі немає показів SpO2 або пульсу.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/csvoximetry.cpp" line="283"/>
         <source>Could not open the file: %1</source>
-        <translation type="unfinished">Не вдалося відкрити файл: %1</translation>
+        <translation>Не вдалося відкрити файл: %1</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/csvoximetry.cpp" line="310"/>
         <source>Oximeter</source>
-        <translation type="unfinished">Оксиметр</translation>
+        <translation>Оксиметр</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/csvoximetry.cpp" line="311"/>
         <source>CSV import</source>
-        <translation type="unfinished">Імпорт CSV</translation>
+        <translation>Імпорт CSV</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/csvoximetry.cpp" line="311"/>
         <source>CSV</source>
-        <translation type="unfinished">CSV</translation>
+        <translation>CSV</translation>
     </message>
 </context>
 <context>
@@ -861,77 +861,77 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
     <message>
         <location filename="../oscar/dailydetails.cpp" line="493"/>
         <source>Recorded by %1 %2</source>
-        <translation type="unfinished">Записано пристроєм %1 %2</translation>
+        <translation>Записано пристроєм %1 %2</translation>
     </message>
     <message>
         <location filename="../oscar/dailydetails.cpp" line="505"/>
         <source>SpO2 spot checks</source>
-        <translation type="unfinished">Разові вимірювання SpO2</translation>
+        <translation>Разові вимірювання SpO2</translation>
     </message>
     <message>
         <location filename="../oscar/dailydetails.cpp" line="506"/>
         <source>Pulse readings</source>
-        <translation type="unfinished">Показники пульсу</translation>
+        <translation>Покази пульсу</translation>
     </message>
     <message>
         <location filename="../oscar/dailydetails.cpp" line="507"/>
         <source>Spot-check data; desaturation detection is not applicable</source>
-        <translation type="unfinished">Дані разових вимірювань; виявлення десатурації недоступне</translation>
+        <translation>Дані разових вимірювань; виявлення десатурацій не застосовується</translation>
     </message>
     <message>
         <location filename="../oscar/dailydetails.cpp" line="452"/>
         <source>Reported by the oximeter</source>
-        <translation type="unfinished">За даними оксиметра</translation>
+        <translation>За даними оксиметра</translation>
     </message>
     <message>
         <location filename="../oscar/dailydetails.cpp" line="454"/>
         <source>O2 Score</source>
-        <translation type="unfinished">Оцінка O2</translation>
+        <translation>Оцінка O2</translation>
     </message>
     <message>
         <location filename="../oscar/dailydetails.cpp" line="456"/>
         <source>3% / 4% Drops</source>
-        <translation type="unfinished">Зниження на 3% / 4%</translation>
+        <translation>Падіння на 3% / 4%</translation>
     </message>
     <message>
         <location filename="../oscar/dailydetails.cpp" line="457"/>
         <source>Time below 90%</source>
-        <translation type="unfinished">Час нижче 90%</translation>
+        <translation>Час нижче 90%</translation>
     </message>
     <message>
         <location filename="../oscar/dailydetails.cpp" line="459"/>
         <source>Asleep</source>
-        <translation type="unfinished">Сон</translation>
+        <translation>Сон</translation>
     </message>
     <message>
         <location filename="../oscar/dailydetails.cpp" line="462"/>
         <source>Steps</source>
-        <translation type="unfinished">Кроки</translation>
+        <translation>Кроки</translation>
     </message>
     <message>
         <location filename="../oscar/daily.cpp" line="1989"/>
         <source>Obstructive and Central shares of the %1</source>
-        <translation type="unfinished">Частки обструктивних та центральних епізодів у %1</translation>
+        <translation>Частки обструктивних та центральних епізодів у %1</translation>
     </message>
     <message>
         <location filename="../oscar/dailydetails.cpp" line="172"/>
         <source>Breathing Disturbances (Apple)</source>
-        <translation type="unfinished">Порушення дихання (Apple)</translation>
+        <translation>Порушення дихання (Apple)</translation>
     </message>
     <message>
         <location filename="../oscar/dailydetails.cpp" line="178"/>
         <source>Wrist Temperature</source>
-        <translation type="unfinished">Температура зап&apos;ястя</translation>
+        <translation>Температура зап&apos;ястя</translation>
     </message>
     <message>
         <location filename="../oscar/dailydetails.cpp" line="258"/>
         <source>Time within the watch&apos;s sleep session spent without the CPAP mask on, and its share of that session</source>
-        <translation type="unfinished">Час у межах сеансу сну годинника, проведений без маски CPAP, та його частка від цього сеансу</translation>
+        <translation>Час у межах сеансу сну, зафіксованого годинником, проведений без маски CPAP, і його частка від цього сеансу</translation>
     </message>
     <message>
         <location filename="../oscar/dailydetails.cpp" line="257"/>
         <source>Unmasked Sleep</source>
-        <translation type="unfinished">Сон без маски</translation>
+        <translation>Сон без маски</translation>
     </message>
     <message>
         <location filename="../oscar/daily.cpp" line="2430"/>
@@ -1024,111 +1024,111 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
     <message>
         <location filename="../oscar/daily.cpp" line="509"/>
         <source>Time spent at each pressure during the part of the day shown in the graphs</source>
-        <translation type="unfinished">Час на кожному рівні тиску протягом частини доби, показаної на графіках</translation>
+        <translation>Час на кожному рівні тиску протягом частини доби, показаної на графіках</translation>
     </message>
     <message>
         <location filename="../oscar/daily.cpp" line="1341"/>
         <source>%L1 min</source>
-        <translation type="unfinished">%L1 хв</translation>
+        <translation>%L1 хв</translation>
     </message>
     <message>
         <location filename="../oscar/daily.cpp" line="1342"/>
         <source>%L1 h %L2 min</source>
-        <translation type="unfinished">%L1 год %L2 хв</translation>
+        <translation>%L1 год %L2 хв</translation>
     </message>
     <message>
         <location filename="../oscar/daily.cpp" line="1356"/>
         <location filename="../oscar/daily.cpp" line="1427"/>
         <source>%1: %2</source>
         <extracomment>A calendar tooltip line: a label, then what belongs to it (device and time, a count)</extracomment>
-        <translation type="unfinished">%1: %2</translation>
+        <translation>%1: %2</translation>
     </message>
     <message>
         <location filename="../oscar/daily.cpp" line="1383"/>
         <source>Sleep position</source>
-        <translation type="unfinished">Положення під час сну</translation>
+        <translation>Положення під час сну</translation>
     </message>
     <message>
         <location filename="../oscar/daily.cpp" line="1390"/>
         <source>No data for this day</source>
-        <translation type="unfinished">Немає даних за цей день</translation>
+        <translation>Немає даних за цей день</translation>
     </message>
     <message>
         <location filename="../oscar/daily.cpp" line="1397"/>
         <source>Legend: %1</source>
-        <translation type="unfinished">Легенда: %1</translation>
+        <translation>Легенда: %1</translation>
     </message>
     <message>
         <location filename="../oscar/daily.cpp" line="1410"/>
         <source>weight %1</source>
-        <translation type="unfinished">вага %1</translation>
+        <translation>вага %1</translation>
     </message>
     <message>
         <location filename="../oscar/daily.cpp" line="1416"/>
         <source>feeling %1/100</source>
-        <translation type="unfinished">самопочуття %1/100</translation>
+        <translation>самопочуття %1/100</translation>
     </message>
     <message>
         <location filename="../oscar/daily.cpp" line="1417"/>
         <source>feeling %1/10</source>
-        <translation type="unfinished">самопочуття %1/10</translation>
+        <translation>самопочуття %1/10</translation>
     </message>
     <message>
         <location filename="../oscar/daily.cpp" line="1423"/>
         <source>notes</source>
         <extracomment>In a calendar tooltip: the day&apos;s journal has notes</extracomment>
-        <translation type="unfinished">нотатки</translation>
+        <translation>нотатки</translation>
     </message>
     <message>
         <location filename="../oscar/daily.cpp" line="1430"/>
         <source>empty</source>
         <extracomment>In a calendar tooltip: the day&apos;s journal entry holds nothing</extracomment>
-        <translation type="unfinished">порожньо</translation>
+        <translation>порожньо</translation>
     </message>
     <message>
         <location filename="../oscar/daily.cpp" line="1431"/>
         <source>Journal: %1</source>
-        <translation type="unfinished">Щоденник: %1</translation>
+        <translation>Щоденник: %1</translation>
     </message>
     <message>
         <location filename="../oscar/daily.cpp" line="1472"/>
         <source>red = CPAP and oximetry</source>
-        <translation type="unfinished">червоний = CPAP і оксиметрія</translation>
+        <translation>червоний = CPAP і оксиметрія</translation>
     </message>
     <message>
         <location filename="../oscar/daily.cpp" line="1472"/>
         <source>red = CPAP and movement data</source>
-        <translation type="unfinished">червоний = CPAP і дані про рух</translation>
+        <translation>червоний = CPAP і дані про рух</translation>
     </message>
     <message>
         <location filename="../oscar/daily.cpp" line="1475"/>
         <source>blue = CPAP</source>
-        <translation type="unfinished">синій = CPAP</translation>
+        <translation>синій = CPAP</translation>
     </message>
     <message>
         <location filename="../oscar/daily.cpp" line="1481"/>
         <source>green = oximetry</source>
-        <translation type="unfinished">зелений = оксиметрія</translation>
+        <translation>зелений = оксиметрія</translation>
     </message>
     <message>
         <location filename="../oscar/daily.cpp" line="1486"/>
         <source>underlined = journal entry</source>
-        <translation type="unfinished">підкреслено = запис у щоденнику</translation>
+        <translation>підкреслено = запис у щоденнику</translation>
     </message>
     <message>
         <location filename="../oscar/daily.cpp" line="1491"/>
         <source>italic = bookmarks</source>
-        <translation type="unfinished">курсив = закладки</translation>
+        <translation>курсив = закладки</translation>
     </message>
     <message>
         <location filename="../oscar/daily.cpp" line="1496"/>
         <source>shaded background = sleep stages</source>
-        <translation type="unfinished">затінений фон = стадії сну</translation>
+        <translation>затінений фон = стадії сну</translation>
     </message>
     <message>
         <location filename="../oscar/daily.cpp" line="1501"/>
         <source>line above = sleep position</source>
-        <translation type="unfinished">лінія зверху = положення під час сну</translation>
+        <translation>лінія зверху = положення під час сну</translation>
     </message>
     <message>
         <location filename="../oscar/daily.cpp" line="1977"/>
@@ -1288,43 +1288,43 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
     <message>
         <location filename="../oscar/dailydetailspanel.cpp" line="243"/>
         <source>events per hour</source>
-        <translation type="unfinished">подій на годину</translation>
+        <translation>подій на годину</translation>
     </message>
     <message>
         <location filename="../oscar/dailydetailspanel.cpp" line="254"/>
         <source>7 nights</source>
-        <translation type="unfinished">7 ночей</translation>
+        <translation>7 ночей</translation>
     </message>
     <message>
         <location filename="../oscar/dailydetailspanel.cpp" line="255"/>
         <source>30 nights</source>
-        <translation type="unfinished">30 ночей</translation>
+        <translation>30 ночей</translation>
     </message>
     <message>
         <location filename="../oscar/dailydetailspanel.cpp" line="287"/>
         <source>Usage</source>
-        <translation type="unfinished">Використання</translation>
+        <translation>Використання</translation>
     </message>
     <message>
         <location filename="../oscar/dailydetailspanel.cpp" line="287"/>
         <source>Sessions</source>
-        <translation type="unfinished">Сеанси</translation>
+        <translation>Сеанси</translation>
     </message>
     <message>
         <location filename="../oscar/dailydetailspanel.cpp" line="287"/>
         <location filename="../oscar/dailydetailspanel.cpp" line="301"/>
         <source>Start – End</source>
-        <translation type="unfinished">Початок – Кінець</translation>
+        <translation>Початок – Кінець</translation>
     </message>
     <message>
         <location filename="../oscar/dailydetailspanel.cpp" line="344"/>
         <source>Mode and Pressure settings missing; yesterday&apos;s shown.</source>
-        <translation type="unfinished">Немає налаштувань режиму й тиску; показано вчорашні.</translation>
+        <translation>Немає налаштувань режиму й тиску; показано вчорашні.</translation>
     </message>
     <message>
         <location filename="../oscar/dailydetailspanel.cpp" line="366"/>
         <source>Events</source>
-        <translation type="unfinished">Події</translation>
+        <translation>Події</translation>
     </message>
 </context>
 <context>
@@ -1714,13 +1714,13 @@ Jumps to Date&apos;s Details</source>
         <location filename="../oscar/dailytoolbar.cpp" line="103"/>
         <location filename="../oscar/dailytoolbar.cpp" line="104"/>
         <source>Layout</source>
-        <translation type="unfinished">Компонування</translation>
+        <translation>Компонування</translation>
     </message>
     <message>
         <location filename="../oscar/dailytoolbar.cpp" line="108"/>
         <location filename="../oscar/dailytoolbar.cpp" line="109"/>
         <source>Hint</source>
-        <translation type="unfinished">Підказка</translation>
+        <translation>Підказка</translation>
     </message>
 </context>
 <context>
@@ -1728,198 +1728,198 @@ Jumps to Date&apos;s Details</source>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="322"/>
         <source>OSCAR 2 Initial Setup</source>
-        <translation type="unfinished">Початкове налаштування OSCAR 2</translation>
+        <translation>Початкове налаштування OSCAR 2</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="323"/>
         <source>New Database</source>
-        <translation type="unfinished">Нова база даних</translation>
+        <translation>Нова база даних</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="327"/>
         <source>OSCAR requires a folder to store data and control information.</source>
-        <translation type="unfinished">OSCAR потребує папку для зберігання даних та керуючої інформації.</translation>
+        <translation>OSCAR потрібна тека для зберігання даних і службової інформації.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="328"/>
         <source>We recommend you accept the default name provided.</source>
-        <translation type="unfinished">Рекомендуємо погодитися з назвою за замовчуванням.</translation>
+        <translation>Рекомендуємо погодитися з назвою за замовчуванням.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="329"/>
         <source>OSCAR&apos;s data folder can be located anywhere on your computer, with the default being your Documents folder.</source>
-        <translation type="unfinished">Папка даних OSCAR може бути розташована будь-де на вашому комп&apos;ютері, за замовчуванням це папка &quot;Документи&quot;.</translation>
+        <translation>Тека даних OSCAR може бути розташована будь-де на вашому комп&apos;ютері, за замовчуванням це тека «Документи».</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="330"/>
         <location filename="../oscar/datafolderdialog.cpp" line="335"/>
         <source>We recommend you choose a location that is not managed by a cloud service such as Google Drive, OneDrive, and similar products.</source>
-        <translation type="unfinished">Рекомендуємо обрати розташування, яке не керується хмарним сервісом, таким як Google Drive, OneDrive та подібними продуктами.</translation>
+        <translation>Рекомендуємо вибрати розташування, яким не керує хмарний сервіс, як-от Google Drive, OneDrive тощо.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="331"/>
         <source>OSCAR 1.x and 2.x cannot use the same data folder as the data structures are different.</source>
-        <translation type="unfinished">OSCAR 1.x та 2.x не можуть використовувати одну й ту саму папку даних, оскільки структури даних різні.</translation>
+        <translation>OSCAR 1.x та 2.x не можуть використовувати одну й ту саму теку даних, оскільки структури даних різні.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="332"/>
         <source>If you have OSCAR 1.x data, you will be able to migrate it to OSCAR 2 in the next step.</source>
-        <translation type="unfinished">Якщо у вас є дані OSCAR 1.x, ви зможете перенести їх до OSCAR 2 на наступному кроці.</translation>
+        <translation>Якщо у вас є дані OSCAR 1.x, ви зможете перенести їх до OSCAR 2 на наступному кроці.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="334"/>
         <source>OSCAR will create a new database folder with an empty database.</source>
-        <translation type="unfinished">OSCAR створить нову папку бази даних з порожньою базою даних.</translation>
+        <translation>OSCAR створить нову теку бази даних з порожньою базою даних.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="336"/>
         <source>OSCAR will restart using the new database.</source>
-        <translation type="unfinished">OSCAR перезапуститься з використанням нової бази даних.</translation>
+        <translation>OSCAR перезапуститься з новою базою даних.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="337"/>
         <source>You can return to your current database with File ▸ Database ▸ Open or the Recent list.</source>
-        <translation type="unfinished">Ви можете повернутися до поточної бази даних за допомогою Файл ▸ База даних ▸ Відкрити або списку останніх.</translation>
+        <translation>Повернутися до поточної бази даних можна через меню Файл ▸ База даних ▸ Відкрити або через список останніх.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="338"/>
         <source>Name the data folder and select the folder location.</source>
-        <translation type="unfinished">Назвіть папку даних та оберіть розташування папки.</translation>
+        <translation>Назвіть теку даних та оберіть розташування теки.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="344"/>
         <source>Data folder name:</source>
-        <translation type="unfinished">Назва папки даних:</translation>
+        <translation>Назва теки даних:</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="348"/>
         <source>Browse...</source>
-        <translation type="unfinished">Огляд...</translation>
+        <translation>Вибрати...</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="351"/>
         <source>Folder location:</source>
-        <translation type="unfinished">Розташування папки:</translation>
+        <translation>Розташування теки:</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="360"/>
         <source>Create OSCAR folder</source>
-        <translation type="unfinished">Створити папку OSCAR</translation>
+        <translation>Створити теку OSCAR</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="361"/>
         <source>Create new database</source>
-        <translation type="unfinished">Створити нову базу даних</translation>
+        <translation>Створити нову базу даних</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="363"/>
         <source>Cancel</source>
-        <translation type="unfinished">Скасувати</translation>
+        <translation>Скасувати</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="392"/>
         <source>Choose the location for the OSCAR data folder</source>
-        <translation type="unfinished">Оберіть розташування для папки даних OSCAR</translation>
+        <translation>Виберіть розташування для теки даних OSCAR</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="402"/>
         <source>Choose a location for the data folder.</source>
-        <translation type="unfinished">Оберіть розташування для папки даних.</translation>
+        <translation>Виберіть розташування для теки даних.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="409"/>
         <source>OSCAR will create:</source>
-        <translation type="unfinished">OSCAR створить:</translation>
+        <translation>OSCAR створить:</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="424"/>
         <source>The folder location does not exist.</source>
-        <translation type="unfinished">Розташування папки не існує.</translation>
+        <translation>Вибраного розташування не існує.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="426"/>
         <source>Use Browse to choose an existing folder for the location.</source>
-        <translation type="unfinished">Скористайтеся кнопкою &quot;Огляд&quot;, щоб обрати наявну папку для розташування.</translation>
+        <translation>Скористайтеся кнопкою «Вибрати», щоб вибрати наявну теку.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="436"/>
         <source>This folder contains OSCAR 1.x data. OSCAR 2 cannot use an OSCAR 1.x data folder.</source>
-        <translation type="unfinished">Ця папка містить дані OSCAR 1.x. OSCAR 2 не може використовувати папку даних OSCAR 1.x.</translation>
+        <translation>Ця тека містить дані OSCAR 1.x. OSCAR 2 не може використовувати теку даних OSCAR 1.x.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="437"/>
         <source>Choose a different folder name or location.</source>
-        <translation type="unfinished">Виберіть іншу назву папки або розташування.</translation>
+        <translation>Виберіть іншу назву теки або розташування.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="440"/>
         <source>This folder already contains an OSCAR 2 database.</source>
-        <translation type="unfinished">Ця папка вже містить базу даних OSCAR 2.</translation>
+        <translation>Ця тека вже містить базу даних OSCAR 2.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="442"/>
         <source>To use it, go back and choose &quot;Find my OSCAR 2 data folder&quot;.</source>
-        <translation type="unfinished">Щоб використати її, поверніться назад і виберіть &quot;Знайти мою папку даних OSCAR 2&quot;.</translation>
+        <translation>Щоб використати її, поверніться назад і виберіть «Знайти мою теку даних OSCAR 2».</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="443"/>
         <source>To use it, choose File ▸ Database ▸ Open.</source>
-        <translation type="unfinished">Щоб використати її, виберіть Файл ▸ База даних ▸ Відкрити.</translation>
+        <translation>Щоб використати її, виберіть Файл ▸ База даних ▸ Відкрити.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="446"/>
         <source>Something with this name already exists in that location, and it is not an empty folder.</source>
-        <translation type="unfinished">У цьому розташуванні вже існує щось із такою назвою, і це не порожня папка.</translation>
+        <translation>У цьому розташуванні вже існує щось із такою назвою, і це не порожня тека.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="447"/>
         <source>OSCAR needs a new or empty folder. Choose a different folder name or location.</source>
-        <translation type="unfinished">OSCAR потребує нової або порожньої папки. Виберіть іншу назву папки або розташування.</translation>
+        <translation>OSCAR потребує нової або порожньої теки. Виберіть іншу назву теки або розташування.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="456"/>
         <source>Cloud-managed location</source>
-        <translation type="unfinished">Розташування, кероване хмарним сервісом</translation>
+        <translation>Розташування, кероване хмарним сервісом</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="457"/>
         <source>The location you chose appears to be managed by %1.</source>
-        <translation type="unfinished">Розташування, яке ви вибрали, схоже, кероване %1.</translation>
+        <translation>Схоже, вибраним розташуванням керує %1.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="458"/>
         <source>Cloud services can change or lock OSCAR&apos;s database while OSCAR is using it, which can corrupt your data.</source>
-        <translation type="unfinished">Хмарні сервіси можуть змінювати або блокувати базу даних OSCAR під час її використання, що може пошкодити ваші дані.</translation>
+        <translation>Хмарні сервіси можуть змінювати або блокувати базу даних OSCAR під час її використання, що може пошкодити ваші дані.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="459"/>
         <source>We recommend a folder that is not synchronized with a cloud service.</source>
-        <translation type="unfinished">Ми рекомендуємо папку, яка не синхронізується з хмарним сервісом.</translation>
+        <translation>Ми рекомендуємо теку, яка не синхронізується з хмарним сервісом.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="460"/>
         <source>Use this location anyway?</source>
-        <translation type="unfinished">Все одно використати це розташування?</translation>
+        <translation>Усе одно використати це розташування?</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="468"/>
         <source>OSCAR was unable to create the folder.</source>
-        <translation type="unfinished">OSCAR не вдалося створити папку.</translation>
+        <translation>OSCAR не вдалося створити теку.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="469"/>
         <source>Check that you have permission to create folders in this location.</source>
-        <translation type="unfinished">Перевірте, чи маєте ви дозвіл на створення папок у цьому розташуванні.</translation>
+        <translation>Перевірте, чи маєте ви дозвіл на створення тек у цьому розташуванні.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="479"/>
         <source>OSCAR is unable to write to the folder.</source>
-        <translation type="unfinished">OSCAR не може виконати запис у папку.</translation>
+        <translation>OSCAR не може записувати в цю теку.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="480"/>
         <source>Error</source>
-        <translation type="unfinished">Помилка</translation>
+        <translation>Помилка</translation>
     </message>
 </context>
 <context>
@@ -2059,17 +2059,17 @@ Some files may still be present.</source>
     <message>
         <location filename="../oscar/database/database_manager.cpp" line="206"/>
         <source>No database is open.</source>
-        <translation type="unfinished">Жодна база даних не відкрита.</translation>
+        <translation>Немає відкритої бази даних.</translation>
     </message>
     <message>
         <location filename="../oscar/database/database_manager.cpp" line="209"/>
         <source>The file %1 already exists.</source>
-        <translation type="unfinished">Файл %1 вже існує.</translation>
+        <translation>Файл %1 уже існує.</translation>
     </message>
     <message>
         <location filename="../oscar/database/database_manager.cpp" line="215"/>
         <source>Not enough free space: the copy needs about %1 MB but only %2 MB is available.</source>
-        <translation type="unfinished">Недостатньо вільного місця: для копіювання потрібно приблизно %1 МБ, але доступно лише %2 МБ.</translation>
+        <translation>Недостатньо вільного місця: для копіювання потрібно приблизно %1 МБ, але доступно лише %2 МБ.</translation>
     </message>
     <message>
         <location filename="../oscar/database/database_manager.cpp" line="586"/>
@@ -2141,7 +2141,7 @@ The start date MUST be before the end date</source>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.ui" line="35"/>
         <source>Select Device to Correct</source>
-        <translation type="unfinished">Виберіть пристрій для корекції</translation>
+        <translation>Виберіть пристрій для корекції</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.ui" line="43"/>
@@ -2152,7 +2152,7 @@ The start date MUST be before the end date</source>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.ui" line="57"/>
         <source>Edit Correction</source>
-        <translation type="unfinished">Змінити корекцію</translation>
+        <translation>Змінити корекцію</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.ui" line="70"/>
@@ -2199,17 +2199,17 @@ The start date MUST be before the end date</source>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.ui" line="112"/>
         <source>Time Correction</source>
-        <translation type="unfinished">Корекція часу</translation>
+        <translation>Корекція часу</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.ui" line="164"/>
         <source>Dates Covered</source>
-        <translation type="unfinished">Охоплені дати</translation>
+        <translation>Охоплені дати</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.ui" line="170"/>
         <source>From:</source>
-        <translation type="unfinished">Від:</translation>
+        <translation>З:</translation>
     </message>
     <message>
         <source>Time Adjustment</source>
@@ -2256,7 +2256,7 @@ The start date MUST be before the end date</source>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.ui" line="180"/>
         <source>To:</source>
-        <translation type="unfinished">До:</translation>
+        <translation>По:</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.ui" line="191"/>
@@ -2266,7 +2266,7 @@ The start date MUST be before the end date</source>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.ui" line="192"/>
         <source>The correction continues for every later night</source>
-        <translation type="unfinished">Корекція діє для кожної наступної ночі</translation>
+        <translation>Корекція діє й для всіх наступних ночей</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.ui" line="230"/>
@@ -2286,42 +2286,42 @@ The start date MUST be before the end date</source>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.ui" line="263"/>
         <source>Saved Corrections</source>
-        <translation type="unfinished">Збережені корекції</translation>
+        <translation>Збережені корекції</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.ui" line="277"/>
         <source>Saved corrections.</source>
-        <translation type="unfinished">Збережені корекції.</translation>
+        <translation>Збережені корекції.</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.ui" line="286"/>
         <source>Show all devices</source>
-        <translation type="unfinished">Показати всі пристрої</translation>
+        <translation>Показати всі пристрої</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.ui" line="287"/>
         <source>List the corrections of every device, not only the selected one.</source>
-        <translation type="unfinished">Показати корекції всіх пристроїв, а не лише вибраного.</translation>
+        <translation>Показати корекції всіх пристроїв, а не лише вибраного.</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.ui" line="292"/>
         <source>Show all days with corrections</source>
-        <translation type="unfinished">Показати всі дні з корекціями</translation>
+        <translation>Показати всі дні з корекціями</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.ui" line="293"/>
         <source>List every saved correction, not only those in force on the day shown in Daily.</source>
-        <translation type="unfinished">Показати всі збережені корекції, а не лише чинні в день, показаний у поданні За день.</translation>
+        <translation>Показати всі збережені корекції, а не лише чинні в день, показаний у вигляді «Щоденно».</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.ui" line="299"/>
         <source>Show in Daily</source>
-        <translation type="unfinished">Показати в поданні За день</translation>
+        <translation>Показати у вигляді «Щоденно»</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.ui" line="300"/>
         <source>Show the first day the selected correction applies to in the Daily view</source>
-        <translation type="unfinished">Показати в поданні За день перший день, до якого застосовується вибрана корекція</translation>
+        <translation>Показати у вигляді «Щоденно» перший день, до якого застосовується вибрана корекція</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.ui" line="305"/>
@@ -2333,22 +2333,22 @@ The start date MUST be before the end date</source>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.ui" line="306"/>
         <source>Delete the selected correction</source>
-        <translation type="unfinished">Видалити вибрану корекцію</translation>
+        <translation>Видалити вибрану корекцію</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.ui" line="316"/>
         <source>Click a correction to edit it. Double-click it to show its first day in the Daily view.</source>
-        <translation type="unfinished">Клацніть корекцію, щоб змінити її. Двічі клацніть, щоб показати її перший день у поданні За день.</translation>
+        <translation>Клацніть корекцію, щоб змінити її. Двічі клацніть, щоб показати її перший день у вигляді «Щоденно».</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.ui" line="322"/>
         <source>From</source>
-        <translation type="unfinished">З</translation>
+        <translation>З</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.ui" line="323"/>
         <source>To</source>
-        <translation type="unfinished">По</translation>
+        <translation>По</translation>
     </message>
     <message>
         <source>Showing corrections active on —</source>
@@ -2370,7 +2370,7 @@ The start date MUST be before the end date</source>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.ui" line="325"/>
         <source>Correction</source>
-        <translation type="unfinished">Корекція</translation>
+        <translation>Корекція</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.ui" line="326"/>
@@ -2406,62 +2406,62 @@ The start date MUST be before the end date</source>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="253"/>
         <source>CPAP devices</source>
-        <translation type="unfinished">Пристрої CPAP</translation>
+        <translation>Пристрої CPAP</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="259"/>
         <source>Other devices</source>
-        <translation type="unfinished">Інші пристрої</translation>
+        <translation>Інші пристрої</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="321"/>
         <source>No data</source>
-        <translation type="unfinished">Немає даних</translation>
+        <translation>Немає даних</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="325"/>
         <source>Data: %1</source>
-        <translation type="unfinished">Дані: %1</translation>
+        <translation>Дані: %1</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="326"/>
         <source>Data: %1 to %2</source>
-        <translation type="unfinished">Дані: з %1 по %2</translation>
+        <translation>Дані: з %1 по %2</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="330"/>
         <source>Corrections: %1</source>
-        <translation type="unfinished">Корекції: %1</translation>
+        <translation>Корекції: %1</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="330"/>
         <source>No corrections</source>
-        <translation type="unfinished">Немає корекцій</translation>
+        <translation>Немає корекцій</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="334"/>
         <source>This device has no data on %1, the day shown in Daily. You can still add corrections for other dates.</source>
-        <translation type="unfinished">У цього пристрою немає даних за %1 — день, показаний у поданні За день. Корекції для інших дат усе одно можна додати.</translation>
+        <translation>У цього пристрою немає даних за %1 — день, показаний у вигляді «Щоденно». Корекції для інших дат усе одно можна додати.</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="387"/>
         <source>Drift model</source>
-        <translation type="unfinished">Модель дрейфу</translation>
+        <translation>Модель дрейфу</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="394"/>
         <source>from %1 onward</source>
-        <translation type="unfinished">з %1 і далі</translation>
+        <translation>з %1 і далі</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="395"/>
         <source>on %1</source>
-        <translation type="unfinished">%1</translation>
+        <translation>%1</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="396"/>
         <source>from %1 to %2</source>
-        <translation type="unfinished">з %1 по %2</translation>
+        <translation>з %1 по %2</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="522"/>
@@ -2476,97 +2476,97 @@ The start date MUST be before the end date</source>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="605"/>
         <source>no end</source>
-        <translation type="unfinished">без закінчення</translation>
+        <translation>безстроково</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="607"/>
         <source>varies</source>
-        <translation type="unfinished">змінний</translation>
+        <translation>змінюється</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="631"/>
         <source>No corrections have been saved.</source>
-        <translation type="unfinished">Збережених корекцій немає.</translation>
+        <translation>Збережених корекцій немає.</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="634"/>
         <source>No corrections for the selected device on %1, the day shown in Daily.</source>
-        <translation type="unfinished">Немає корекцій для вибраного пристрою за %1 — день, показаний у поданні За день.</translation>
+        <translation>Немає корекцій для вибраного пристрою за %1 — день, показаний у вигляді «Щоденно».</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="635"/>
         <source>No corrections on %1, the day shown in Daily.</source>
-        <translation type="unfinished">Немає корекцій за %1 — день, показаний у поданні За день.</translation>
+        <translation>Немає корекцій за %1 — день, показаний у вигляді «Щоденно».</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="637"/>
         <source>Corrections for the selected device on %1, the day shown in Daily.</source>
-        <translation type="unfinished">Корекції для вибраного пристрою за %1 — день, показаний у поданні За день.</translation>
+        <translation>Корекції для вибраного пристрою за %1 — день, показаний у вигляді «Щоденно».</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="638"/>
         <source>Corrections on %1, the day shown in Daily.</source>
-        <translation type="unfinished">Корекції за %1 — день, показаний у поданні За день.</translation>
+        <translation>Корекції за %1 — день, показаний у вигляді «Щоденно».</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="641"/>
         <source>No corrections for the selected device.</source>
-        <translation type="unfinished">Немає корекцій для вибраного пристрою.</translation>
+        <translation>Немає корекцій для вибраного пристрою.</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="643"/>
         <source>All corrections for the selected device.</source>
-        <translation type="unfinished">Усі корекції для вибраного пристрою.</translation>
+        <translation>Усі корекції для вибраного пристрою.</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="643"/>
         <source>All saved corrections.</source>
-        <translation type="unfinished">Усі збережені корекції.</translation>
+        <translation>Усі збережені корекції.</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="645"/>
         <source>Highlighted rows apply to %1, the day shown in Daily.</source>
-        <translation type="unfinished">Виділені рядки стосуються %1 — дня, показаного в поданні За день.</translation>
+        <translation>Виділені рядки стосуються %1 — дня, показаного у вигляді «Щоденно».</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="652"/>
         <source>Other saved corrections not listed: %1.</source>
-        <translation type="unfinished">Інші збережені корекції, яких немає в списку: %1.</translation>
+        <translation>Інші збережені корекції, яких немає в списку: %1.</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="742"/>
         <source>The To date is before the From date.</source>
-        <translation type="unfinished">Дата «По» раніша за дату «З».</translation>
+        <translation>Дата «По» раніша за дату «З».</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="745"/>
         <source>Enter a time correction for %1.</source>
-        <translation type="unfinished">Введіть корекцію часу для %1.</translation>
+        <translation>Введіть корекцію часу для %1.</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="747"/>
         <source>A time of zero removes this correction from %1.</source>
-        <translation type="unfinished">Нульовий час вилучає цю корекцію з %1.</translation>
+        <translation>Нульове значення вилучає цю корекцію з %1.</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="751"/>
         <source>Shifts %1 by %2 %3.</source>
-        <translation type="unfinished">Зсуває %1 на %2 %3.</translation>
+        <translation>Зсуває %1 на %2 %3.</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="753"/>
         <source>These dates do not include %1, the day shown in Daily, so the graphs will not change.</source>
-        <translation type="unfinished">Ці дати не включають %1 — день, показаний у поданні За день, тому графіки не зміняться.</translation>
+        <translation>Ці дати не включають %1 — день, показаний у вигляді «Щоденно», тому графіки не зміняться.</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="756"/>
         <source>This device has no data on %1, so the graphs will not change.</source>
-        <translation type="unfinished">У цього пристрою немає даних за %1, тому графіки не зміняться.</translation>
+        <translation>У цього пристрою немає даних за %1, тому графіки не зміняться.</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="764"/>
         <source>Total of all corrections for this device on %1: %2</source>
-        <translation type="unfinished">Сума всіх корекцій цього пристрою за %1: %2</translation>
+        <translation>Сумарна корекція для цього пристрою за %1: %2</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="865"/>
@@ -2586,32 +2586,32 @@ The start date MUST be before the end date</source>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="928"/>
         <source>Failed to save correction.</source>
-        <translation type="unfinished">Не вдалося зберегти корекцію.</translation>
+        <translation>Не вдалося зберегти корекцію.</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="932"/>
         <source>Correction removed: its time was set to zero.</source>
-        <translation type="unfinished">Корекцію вилучено: її час встановлено на нуль.</translation>
+        <translation>Корекцію вилучено: її значення встановлено на нуль.</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="933"/>
         <source>No correction stored: the time is zero.</source>
-        <translation type="unfinished">Корекцію не збережено: час дорівнює нулю.</translation>
+        <translation>Корекцію не збережено: значення дорівнює нулю.</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="937"/>
         <source>Saved: %1 of %2 for %3, %4.</source>
-        <translation type="unfinished">Збережено: %1 з %2 для %3, %4.</translation>
+        <translation>Збережено: %1 з %2 для %3, %4.</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="940"/>
         <source>It does not apply to %1, the day shown in Daily, so the graphs have not changed.</source>
-        <translation type="unfinished">Не стосується %1 — дня, показаного в поданні За день, тому графіки не змінилися.</translation>
+        <translation>Корекція не стосується %1 — дня, показаного у вигляді «Щоденно», тому графіки не змінилися.</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="943"/>
         <source>This device has no data on %1, so the graphs have not changed.</source>
-        <translation type="unfinished">У цього пристрою немає даних за %1, тому графіки не змінилися.</translation>
+        <translation>У цього пристрою немає даних за %1, тому графіки не змінилися.</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="1098"/>
@@ -2626,7 +2626,7 @@ The start date MUST be before the end date</source>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="1107"/>
         <source>Copied the corrections of %1 to %2 for %3.</source>
-        <translation type="unfinished">Корекції %1 скопійовано до %2 для %3.</translation>
+        <translation>Корекції %1 скопійовано до %2 для %3.</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="1118"/>
@@ -2656,19 +2656,19 @@ The start date MUST be before the end date</source>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="1188"/>
         <source>%1 of %2 for %3, %4</source>
-        <translation type="unfinished">%1 з %2 для %3, %4</translation>
+        <translation>%1 з %2 для %3, %4</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="1192"/>
         <source>Deleted: %1.</source>
-        <translation type="unfinished">Видалено: %1.</translation>
+        <translation>Видалено: %1.</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="1197"/>
         <source>Delete this correction?
 
 %1</source>
-        <translation type="unfinished">Видалити цю корекцію?
+        <translation>Видалити цю корекцію?
 
 %1</translation>
     </message>
@@ -2680,22 +2680,22 @@ The start date MUST be before the end date</source>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="1214"/>
         <source>The correction now ends on %1.</source>
-        <translation type="unfinished">Тепер корекція закінчується %1.</translation>
+        <translation>Тепер корекція діє до %1.</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="1219"/>
         <source>%1 was taken out of the correction.</source>
-        <translation type="unfinished">%1 вилучено з корекції.</translation>
+        <translation>%1 вилучено з корекції.</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="1252"/>
         <source>%1 has no data on the dates this correction covers, so there is nothing to show in Daily.</source>
-        <translation type="unfinished">У %1 немає даних за дати, охоплені цією корекцією, тому в поданні За день нічого показати.</translation>
+        <translation>У %1 немає даних за дати, охоплені цією корекцією, тому у вигляді «Щоденно» немає чого показати.</translation>
     </message>
     <message>
         <location filename="../oscar/devicetimecorrectiondialog.cpp" line="1259"/>
         <source>Daily already shows %1.</source>
-        <translation type="unfinished">Подання За день уже показує %1.</translation>
+        <translation>Вигляд «Щоденно» уже показує %1.</translation>
     </message>
 </context>
 <context>
@@ -3338,27 +3338,27 @@ The start date MUST be before the end date</source>
     <message>
         <location filename="../oscar/importprofile.cpp" line="110"/>
         <source>Select the folder named after the profile you want to import. It is inside the Profiles folder of the OSCAR 1.x data folder (usually OSCAR_Data).</source>
-        <translation type="unfinished">Виберіть папку з назвою профілю, який потрібно імпортувати. Вона розташована в папці Profiles папки даних OSCAR 1.x (зазвичай OSCAR_Data).</translation>
+        <translation>Виберіть теку з назвою профілю, який потрібно імпортувати. Вона розташована в теці Profiles теки даних OSCAR 1.x (зазвичай OSCAR_Data).</translation>
     </message>
     <message>
         <location filename="../oscar/importprofile.cpp" line="115"/>
         <source>The selected folder is part of an OSCAR 2 data folder. This import reads OSCAR 1.x profiles only.</source>
-        <translation type="unfinished">Вибрана папка є частиною папки даних OSCAR 2. Цей імпорт читає лише профілі OSCAR 1.x.</translation>
+        <translation>Вибрана тека є частиною теки даних OSCAR 2. Цей імпорт читає лише профілі OSCAR 1.x.</translation>
     </message>
     <message>
         <location filename="../oscar/importprofile.cpp" line="116"/>
         <source>To move a profile between OSCAR 2 data folders, open the data folder that has it and use File ▸ Profiles ▸ Backup Profile..., then use File ▸ Profiles ▸ Restore Profile... in this one.</source>
-        <translation type="unfinished">Щоб перенести профіль між папками даних OSCAR 2, відкрийте папку даних, у якій він міститься, і скористайтеся пунктом Файл ▸ Профілі ▸ Резервна копія профілю..., а потім — пунктом Файл ▸ Профілі ▸ Відновити профіль... у цій папці.</translation>
+        <translation>Щоб перенести профіль між теками даних OSCAR 2, відкрийте теку даних, у якій він міститься, і скористайтеся пунктом Файл ▸ Профілі ▸ Резервна копія профілю..., а потім — пунктом Файл ▸ Профілі ▸ Відновити профіль... у цій теці.</translation>
     </message>
     <message>
         <location filename="../oscar/importprofile.cpp" line="120"/>
         <source>The selected folder holds OSCAR 1.x profiles, but is not a profile itself.</source>
-        <translation type="unfinished">Вибрана папка містить профілі OSCAR 1.x, але сама не є профілем.</translation>
+        <translation>Вибрана тека містить профілі OSCAR 1.x, але сама не є профілем.</translation>
     </message>
     <message>
         <location filename="../oscar/importprofile.cpp" line="127"/>
         <source>The selected folder is not an OSCAR 1.x profile.</source>
-        <translation type="unfinished">Вибрана папка не є профілем OSCAR 1.x.</translation>
+        <translation>Вибрана тека не є профілем OSCAR 1.x.</translation>
     </message>
     <message>
         <location filename="../oscar/importprofile.cpp" line="152"/>
@@ -3378,7 +3378,7 @@ The start date MUST be before the end date</source>
     <message>
         <location filename="../oscar/importprofile.ui" line="87"/>
         <source>Browse...</source>
-        <translation>Огляд...</translation>
+        <translation>Вибрати...</translation>
     </message>
     <message>
         <location filename="../oscar/importprofile.cpp" line="168"/>
@@ -3467,37 +3467,37 @@ Please wait...</source>
     <message>
         <location filename="../oscar/insightspage.cpp" line="102"/>
         <source>1 night</source>
-        <translation type="unfinished">1 ніч</translation>
+        <translation>1 ніч</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="102"/>
         <source>%1 nights</source>
-        <translation type="unfinished">%1 ноч.</translation>
+        <translation>Ночей: %1</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="154"/>
         <source>Insights</source>
-        <translation type="unfinished">Спостереження</translation>
+        <translation>Спостереження</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="156"/>
         <source>Patterns across many nights. For one night, use Daily.</source>
-        <translation type="unfinished">Закономірності за багато ночей. Для однієї ночі використовуйте сторінку «Щоденно».</translation>
+        <translation>Закономірності за багато ночей. Для однієї ночі використовуйте сторінку «Щоденно».</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="160"/>
         <source>Last %1 days: %2 – %3</source>
-        <translation type="unfinished">Останні %1 днів: %2 – %3</translation>
+        <translation>Останні %1 днів: %2 – %3</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="170"/>
         <source>EXPERIMENTAL FEATURE</source>
-        <translation type="unfinished">ЕКСПЕРИМЕНТАЛЬНА ФУНКЦІЯ</translation>
+        <translation>ЕКСПЕРИМЕНТАЛЬНА ФУНКЦІЯ</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="171"/>
         <source>Insights is new and still being tested. What it shows and how it is worked out may change in later versions. Check anything that matters against Daily and Statistics.</source>
-        <translation type="unfinished">Сторінка «Спостереження» нова й досі тестується. Те, що вона показує, і спосіб розрахунку можуть змінитися в наступних версіях. Усе важливе звіряйте зі сторінками «Щоденно» та «Статистика».</translation>
+        <translation>Сторінка «Спостереження» нова й досі тестується. Те, що вона показує, і спосіб розрахунку можуть змінитися в наступних версіях. Усе важливе звіряйте зі сторінками «Щоденно» та «Статистика».</translation>
     </message>
     <message>
         <source>Settings changes</source>
@@ -3518,17 +3518,17 @@ Please wait...</source>
     <message>
         <location filename="../oscar/insightspage.cpp" line="367"/>
         <source>Mode</source>
-        <translation type="unfinished">Режим</translation>
+        <translation>Режим</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="367"/>
         <source>Pressure</source>
-        <translation type="unfinished">Тиск</translation>
+        <translation>Тиск</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="368"/>
         <source>Relief</source>
-        <translation type="unfinished">Полегшення</translation>
+        <translation>Полегшення</translation>
     </message>
     <message>
         <source>Different from the row below</source>
@@ -3557,7 +3557,7 @@ Please wait...</source>
     <message>
         <location filename="../oscar/insightspage.cpp" line="429"/>
         <source>Lower</source>
-        <translation type="unfinished">Нижче</translation>
+        <translation>Нижче</translation>
     </message>
     <message>
         <source>%1 fell from %2 to %3, more than normal night-to-night variation.</source>
@@ -3566,7 +3566,7 @@ Please wait...</source>
     <message>
         <location filename="../oscar/insightspage.cpp" line="435"/>
         <source>Higher</source>
-        <translation type="unfinished">Вище</translation>
+        <translation>Вище</translation>
     </message>
     <message>
         <source>%1 rose from %2 to %3, more than normal night-to-night variation.</source>
@@ -3599,22 +3599,22 @@ Please wait...</source>
     <message>
         <location filename="../oscar/insightspage.cpp" line="508"/>
         <source>Time at maximum pressure</source>
-        <translation type="unfinished">Час на максимальному тиску</translation>
+        <translation>Час на максимальному тиску</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="511"/>
         <source>of mask-on time</source>
-        <translation type="unfinished">часу в масці</translation>
+        <translation>часу в масці</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="513"/>
         <source>Time within %1 %2 of the maximum pressure setting (IPAP for automatic bilevel).</source>
-        <translation type="unfinished">Час у межах %1 %2 від заданого максимального тиску (IPAP для автоматичного дворівневого режиму).</translation>
+        <translation>Час у межах %1 %2 від заданого максимального тиску (IPAP для автоматичного дворівневого режиму).</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="520"/>
         <source>Events by pressure</source>
-        <translation type="unfinished">Події за тиском</translation>
+        <translation>Події залежно від тиску</translation>
     </message>
     <message>
         <source>Obstructive apneas and hypopneas per hour, by the pressure when each began (EPAP for automatic bilevel). The highest:</source>
@@ -3623,7 +3623,7 @@ Please wait...</source>
     <message>
         <location filename="../oscar/insightspage.cpp" line="544"/>
         <source>Not enough time at any one pressure yet.</source>
-        <translation type="unfinished">Поки недостатньо часу на жодному тиску.</translation>
+        <translation>Поки що жоден рівень тиску не використовувався достатньо довго.</translation>
     </message>
     <message>
         <source>Time</source>
@@ -3641,266 +3641,266 @@ Please wait...</source>
         <location filename="../oscar/insightspage.cpp" line="236"/>
         <source>%1: %2 %3</source>
         <extracomment>Hover text of a night&apos;s bar: its date, the value&apos;s name (AHI or RDI) and the value</extracomment>
-        <translation type="unfinished">%1: %2 %3</translation>
+        <translation>%1: %2 %3</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="350"/>
         <source>Since the latest settings change</source>
-        <translation type="unfinished">Від останньої зміни налаштувань</translation>
+        <translation>Від останньої зміни налаштувань</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="355"/>
         <source>The settings have not changed on the %1. Nights on other devices are not compared with it, since devices may score events differently.</source>
-        <translation type="unfinished">Налаштування на %1 не змінювалися. Ночі на інших пристроях із ним не порівнюються, оскільки пристрої можуть по-різному реєструвати події.</translation>
+        <translation>Налаштування %1 не змінювалися. Ночі на інших пристроях із ним не порівнюються, оскільки різні пристрої можуть по-різному реєструвати події.</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="358"/>
         <source>The settings have not changed in the data OSCAR holds.</source>
-        <translation type="unfinished">Налаштування не змінювалися в даних, що зберігаються в OSCAR.</translation>
+        <translation>Налаштування не змінювалися в даних, що зберігаються в OSCAR.</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="366"/>
         <source>Changed on %1</source>
-        <translation type="unfinished">Змінено %1</translation>
+        <translation>Змінено %1</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="373"/>
         <source>%1: %2 → %3</source>
         <extracomment>A setting&apos;s name, its old value and its new value, e.g. &quot;Pressure: 7-12 → 8-14&quot;</extracomment>
-        <translation type="unfinished">%1: %2 → %3</translation>
+        <translation>%1: %2 → %3</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="403"/>
         <source>%1 of a night before the change</source>
-        <translation type="unfinished">%1 ночі до зміни</translation>
+        <translation>%1 ночі до зміни</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="404"/>
         <source>after it</source>
-        <translation type="unfinished">після неї</translation>
+        <translation>після неї</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="406"/>
         <source>%1 of all the nights on that side</source>
-        <translation type="unfinished">%1 усіх ночей з того боку</translation>
+        <translation>%1 усіх ночей відповідного періоду</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="417"/>
         <source>Too early</source>
-        <translation type="unfinished">Ще зарано</translation>
+        <translation>Ще зарано</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="418"/>
         <source>%1 since the change. A comparison needs at least %2.</source>
-        <translation type="unfinished">Після зміни минуло %1. Для порівняння потрібно щонайменше %2.</translation>
+        <translation>Після зміни минуло %1. Для порівняння потрібно щонайменше %2.</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="421"/>
         <source>No comparison</source>
-        <translation type="unfinished">Порівняння немає</translation>
+        <translation>Порівняння немає</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="422"/>
         <source>The settings before the change were used for only %1. A comparison needs at least %2.</source>
-        <translation type="unfinished">Налаштування до зміни використовувалися лише %1. Для порівняння потрібно щонайменше %2.</translation>
+        <translation>Налаштування до зміни використовувалися лише %1. Для порівняння потрібно щонайменше %2.</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="431"/>
         <source>%1 was lower after the change: %2 before, %3 after. The difference is more than the nights vary among themselves.</source>
-        <translation type="unfinished">Після зміни значення %1 було нижчим: %2 до, %3 після. Різниця більша, ніж коливання між окремими ночами.</translation>
+        <translation>Після зміни значення %1 було нижчим: %2 до, %3 після. Різниця більша, ніж коливання між окремими ночами.</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="437"/>
         <source>%1 was higher after the change: %2 before, %3 after. The difference is more than the nights vary among themselves.</source>
-        <translation type="unfinished">Значення %1 було вищим після зміни: %2 до, %3 після. Різниця більша, ніж ночі відрізняються одна від одної.</translation>
+        <translation>Після зміни значення %1 було вищим: %2 до, %3 після. Різниця більша, ніж коливання між окремими ночами.</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="441"/>
         <source>Little or no change</source>
-        <translation type="unfinished">Незначна зміна або її відсутність</translation>
+        <translation>Зміни незначні або відсутні</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="443"/>
         <source>%1 was %2 before and %3 after: a difference of less than %4 events/h either way.</source>
-        <translation type="unfinished">Значення %1 було %2 до та %3 після: різниця менше ніж %4 подій/год у будь-який бік.</translation>
+        <translation>Значення %1 було %2 до та %3 після: різниця менше ніж %4 подій/год у будь-який бік.</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="448"/>
         <source>Can&apos;t say yet</source>
-        <translation type="unfinished">Поки що неможливо сказати</translation>
+        <translation>Поки що неможливо сказати</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="449"/>
         <source>%1 was %2 before and %3 after, but the nights vary too much to say whether that is a real difference.</source>
-        <translation type="unfinished">Значення %1 було %2 до та %3 після, але ночі надто відрізняються, щоб сказати, чи це справжня різниця.</translation>
+        <translation>Значення %1 було %2 до та %3 після, але показники окремих ночей надто різняться, щоб визначити, чи ця різниця справжня.</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="452"/>
         <source>More nights on these settings may settle it.</source>
-        <translation type="unfinished">Більше ночей на цих налаштуваннях може це прояснити.</translation>
+        <translation>Більше ночей на цих налаштуваннях може це прояснити.</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="456"/>
         <source>Difference %1 events/h, likely between %2 and %3 (95% range). %4 before, %5 after.</source>
-        <translation type="unfinished">Різниця %1 подій/год, ймовірно між %2 і %3 (діапазон 95%). %4 до, %5 після.</translation>
+        <translation>Різниця %1 подій/год, імовірно, між %2 і %3 (діапазон 95%). %4 до, %5 після.</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="469"/>
         <source>The range allows for how much the nights on each side differ from each other. If it includes 0, the difference could be normal variation.</source>
-        <translation type="unfinished">Діапазон враховує, наскільки ночі з кожного боку відрізняються одна від одної. Якщо він містить 0, різниця може бути звичайним коливанням.</translation>
+        <translation>Діапазон враховує, наскільки ночі в кожному з періодів відрізняються одна від одної. Якщо він містить 0, різниця може бути звичайним коливанням.</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="478"/>
         <source>Only the first %1 after the change are used, up to %2, so that both sides are close to the change.</source>
-        <translation type="unfinished">Використовуються лише перші %1 після зміни, не більше %2, щоб обидві сторони були близькими до зміни.</translation>
+        <translation>Використовуються лише перші %1 після зміни, не більше %2, щоб обидва періоди були близькими до моменту зміни.</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="483"/>
         <source>%1 of each night before and after the change</source>
-        <translation type="unfinished">%1 кожної ночі до та після зміни</translation>
+        <translation>%1 кожної ночі до та після зміни</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="486"/>
         <source>Up to %1 nights on each side of the change.</source>
-        <translation type="unfinished">До %1 ночей з кожного боку від зміни.</translation>
+        <translation>До %1 ночей до і після зміни.</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="488"/>
         <source>Only nights on the %1 are used, since devices may score events differently.</source>
-        <translation type="unfinished">Використовуються лише ночі на %1, оскільки пристрої можуть по-різному реєструвати події.</translation>
+        <translation>Використовуються лише ночі на %1, оскільки пристрої можуть по-різному реєструвати події.</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="491"/>
         <source>Other things may have changed at the same time (mask, weight, sleeping position, illness), so this shows what happened after the change, not what caused it. Earlier changes are listed in &lt;a href=&apos;#&apos;&gt;Statistics&lt;/a&gt;.</source>
-        <translation type="unfinished">Інші речі могли змінитися одночасно (маска, вага, положення під час сну, хвороба), тому тут показано, що сталося після зміни, а не що її спричинило. Попередні зміни наведено в розділі &lt;a href=&apos;#&apos;&gt;Статистика&lt;/a&gt;.</translation>
+        <translation>Водночас могли змінитися й інші чинники (маска, вага, положення під час сну, хвороба), тому тут видно, що сталося після зміни, але не причину цього. Попередні зміни наведено в розділі &lt;a href=&apos;#&apos;&gt;Статистика&lt;/a&gt;.</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="521"/>
         <source>Obstructive apneas and hypopneas per hour at each pressure (%1), by the pressure when each began (EPAP for automatic bilevel). Under each pressure: the hours spent at it.</source>
-        <translation type="unfinished">Обструктивні апное та гіпопное за годину при кожному тиску (%1), за тиском на момент початку кожної події (EPAP для автоматичного BiLevel). Під кожним тиском: години, проведені на ньому.</translation>
+        <translation>Обструктивні апное та гіпопное за годину при кожному тиску (%1), за тиском на момент початку кожної події (EPAP для автоматичного дворівневого режиму). Під кожним тиском: години, проведені на ньому.</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="534"/>
         <source>%1
 %2 h</source>
         <extracomment>Under a bar: a pressure, and below it the hours spent at that pressure</extracomment>
-        <translation type="unfinished">%1
+        <translation>%1
 %2 год</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="539"/>
         <source>%1 %2: %3 events/h in %4 h</source>
-        <translation type="unfinished">%1 %2: %3 подій/год за %4 год</translation>
+        <translation>%1 %2: %3 подій/год за %4 год</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="546"/>
         <source>Events per hour at each pressure</source>
-        <translation type="unfinished">Подій за годину при кожному тиску</translation>
+        <translation>Подій за годину при кожному тиску</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="552"/>
         <source>Fewer than %1 events: too few to rely on</source>
-        <translation type="unfinished">Менше ніж %1 подій: замало, щоб на це покладатися</translation>
+        <translation>Менше ніж %1 подій: замало, щоб на це покладатися</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="558"/>
         <source>Pressures used for less than %1 hours are left out.</source>
-        <translation type="unfinished">Тиски, які використовувалися менше ніж %1 год, не показано.</translation>
+        <translation>Рівні тиску, що використовувалися менше ніж %1 год, не показано.</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="579"/>
         <source>Nights to read with care</source>
-        <translation type="unfinished">Ночі, які варто оцінювати обережно</translation>
+        <translation>Ночі, дані яких слід оцінювати обережно</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="580"/>
         <source>%1 of %2 nights have a reason their %3 may be less reliable than it looks.</source>
-        <translation type="unfinished">У %1 з %2 ночей є причина, через яку їхній %3 може бути менш надійним, ніж здається.</translation>
+        <translation>У %1 з %2 ночей є причина, через яку їхній %3 може бути менш надійним, ніж здається.</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="582"/>
         <source>Click a date to open that night in Daily.</source>
-        <translation type="unfinished">Натисніть дату, щоб відкрити цю ніч у розділі «Щоденно».</translation>
+        <translation>Клацніть дату, щоб відкрити цю ніч у вигляді «Щоденно».</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="589"/>
         <source>Large leak over %1% of the night</source>
-        <translation type="unfinished">Великий витік понад %1% ночі</translation>
+        <translation>Великий витік понад %1% ночі</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="590"/>
         <source>Used less than %1 hours</source>
-        <translation type="unfinished">Використання менше ніж %1 год</translation>
+        <translation>Використання менше ніж %1 год</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="592"/>
         <source>More than %1 sessions</source>
-        <translation type="unfinished">Понад %1 сеансів</translation>
+        <translation>Понад %1 сеансів</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="593"/>
         <source>Summary data only</source>
-        <translation type="unfinished">Лише зведені дані</translation>
+        <translation>Лише зведені дані</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="614"/>
         <source>Show fewer</source>
-        <translation type="unfinished">Показати менше</translation>
+        <translation>Показати менше</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="615"/>
         <source>Show all %1</source>
-        <translation type="unfinished">Показати всі %1</translation>
+        <translation>Показати всі %1</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="645"/>
         <source>Usage pattern</source>
-        <translation type="unfinished">Характер використання</translation>
+        <translation>Характер використання</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="649"/>
         <source>Mask usually comes off</source>
-        <translation type="unfinished">Маску зазвичай знімають</translation>
+        <translation>Звичний час зняття маски</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="651"/>
         <source>Spread, middle half of nights</source>
-        <translation type="unfinished">Розкид, середня половина ночей</translation>
+        <translation>Розкид (середні 50% ночей)</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="652"/>
         <source>%1 min</source>
-        <translation type="unfinished">%1 хв</translation>
+        <translation>%1 хв</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="653"/>
         <source>Sessions a night</source>
-        <translation type="unfinished">Сеансів за ніч</translation>
+        <translation>Сеансів за ніч</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="732"/>
         <source>Insights needs CPAP data. Import a night to see it here.</source>
-        <translation type="unfinished">Для сторінки «Спостереження» потрібні дані CPAP. Імпортуйте ніч, щоб побачити її тут.</translation>
+        <translation>Для сторінки «Спостереження» потрібні дані CPAP. Імпортуйте дані хоча б за одну ніч, щоб тут з&apos;явилася інформація.</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="745"/>
         <source>Insights describes what happened. It doesn&apos;t tell you what to change: talk to your clinician before changing settings.</source>
-        <translation type="unfinished">«Спостереження» описують, що сталося. Вони не кажуть, що змінювати: перш ніж змінювати налаштування, порадьтеся з лікарем.</translation>
+        <translation>Сторінка «Спостереження» описує, що сталося, але не підказує, що змінювати: перш ніж змінювати налаштування, порадьтеся з лікарем.</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="750"/>
         <source>Settings</source>
-        <translation type="unfinished">Налаштування</translation>
+        <translation>Налаштування</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="754"/>
         <source>Pressure (automatic modes), last %1 days</source>
-        <translation type="unfinished">Тиск (автоматичні режими), останні %1 днів</translation>
+        <translation>Тиск (автоматичні режими), останні %1 днів</translation>
     </message>
     <message>
         <location filename="../oscar/insightspage.cpp" line="758"/>
         <source>Data and habits, last %1 days</source>
-        <translation type="unfinished">Дані та звички, останні %1 днів</translation>
+        <translation>Дані та звички, останні %1 днів</translation>
     </message>
     <message>
         <source>Settings, whole history</source>
@@ -4302,72 +4302,72 @@ Are you sure you want to import from this card into this profile?</source>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="3059"/>
         <source>The OSCAR 2 Reference Guide will open in your default browser</source>
-        <translation type="unfinished">Довідковий посібник OSCAR 2 відкриється в браузері за замовчуванням</translation>
+        <translation>Довідковий посібник OSCAR 2 відкриється в браузері за замовчуванням</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="4110"/>
         <source>Apple Health Import</source>
-        <translation type="unfinished">Імпорт з Apple Health</translation>
+        <translation>Імпорт з Apple Health</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="4111"/>
         <source>How much of your Apple Health history should be imported?</source>
-        <translation type="unfinished">Яку частину історії Apple Health слід імпортувати?</translation>
+        <translation>Який період історії Apple Health імпортувати?</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="4114"/>
         <source>Overlapping CPAP history (recommended)</source>
-        <translation type="unfinished">Історія, що перетинається з CPAP (рекомендовано)</translation>
+        <translation>Період, що збігається з даними CPAP (рекомендовано)</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="4116"/>
         <source>Full history</source>
-        <translation type="unfinished">Повна історія</translation>
+        <translation>Уся історія</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="4138"/>
         <location filename="../oscar/mainwindow.cpp" line="4207"/>
         <source>%1 (%2 records)</source>
-        <translation type="unfinished">%1 (%2 записів)</translation>
+        <translation>%1 (%2 записів)</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="4148"/>
         <source>Apple Health Sleep Source</source>
-        <translation type="unfinished">Джерело даних про сон Apple Health</translation>
+        <translation>Джерело даних про сон Apple Health</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="4148"/>
         <source>Choose the source for sleep stages:</source>
-        <translation type="unfinished">Оберіть джерело для стадій сну:</translation>
+        <translation>Виберіть джерело для стадій сну:</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="4158"/>
         <source>Reading Apple Health export...</source>
-        <translation type="unfinished">Читання експорту Apple Health...</translation>
+        <translation>Читання експорту Apple Health...</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="4189"/>
         <source>No matching Apple Watch source</source>
-        <translation type="unfinished">Немає відповідного джерела Apple Watch</translation>
+        <translation>Немає відповідного джерела Apple Watch</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="4191"/>
         <source>Imported %1 sleep session(s) and %2 vitals session(s).
 Skipped %3 already-imported night(s).
 Sleep source: %4</source>
-        <translation type="unfinished">Імпортовано %1 сеанс(ів) сну та %2 сеанс(ів) життєвих показників.
-Пропущено %3 вже імпортовану ніч(і).
-Джерело сну: %4</translation>
+        <translation>Імпортовано сеансів сну: %1, сеансів життєвих показників: %2.
+Пропущено вже імпортованих ночей: %3.
+Джерело даних про сон: %4</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="4216"/>
         <source>Imported weight for %1 day(s).</source>
-        <translation type="unfinished">Імпортовано вагу за %1 день(днів).</translation>
+        <translation>Імпортовано дані ваги, днів: %1.</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="4219"/>
         <source>Apple Health Import Summary</source>
-        <translation type="unfinished">Підсумок імпорту Apple Health</translation>
+        <translation>Підсумок імпорту Apple Health</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="4310"/>
@@ -4412,7 +4412,7 @@ Use File ▸ Database ▸ Open to open an existing database.</source>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="4375"/>
         <source>The selected folder contains OSCAR 1.x data, which OSCAR 2 cannot open directly.</source>
-        <translation type="unfinished">Вибрана папка містить дані OSCAR 1.x, які OSCAR 2 не може відкрити безпосередньо.</translation>
+        <translation>Вибрана тека містить дані OSCAR 1.x, які OSCAR 2 не може відкрити безпосередньо.</translation>
     </message>
     <message>
         <source>To bring that data into OSCAR 2, use File ▸ Profiles ▸ Import from OSCAR...</source>
@@ -4442,12 +4442,12 @@ Open databases with File ▸ Database ▸ Open first to add them to the recent l
     <message>
         <location filename="../oscar/mainwindow.cpp" line="4619"/>
         <source>Import aborted: %1 file(s) already imported were kept</source>
-        <translation type="unfinished">Імпорт скасовано: %1 файл(и), уже імпортовані раніше, було збережено</translation>
+        <translation>Імпорт перервано; уже імпортовані файли збережено: %1</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="5163"/>
         <source>Purging oximetry data...</source>
-        <translation type="unfinished">Видалення даних оксиметрії...</translation>
+        <translation>Видалення даних оксиметрії...</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="5244"/>
@@ -4563,17 +4563,17 @@ The original database is unchanged.</source>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="5721"/>
         <source>The compressed database could not be put in place, and OSCAR could not put the original database back.</source>
-        <translation type="unfinished">Не вдалося поставити на місце стиснену базу даних, і OSCAR не зміг повернути початкову базу даних.</translation>
+        <translation>Не вдалося встановити стиснену базу даних на місце початкової, і OSCAR не зміг відновити початкову базу даних.</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="5723"/>
         <source>Your data is safe in this file:</source>
-        <translation type="unfinished">Ваші дані збережено в цьому файлі:</translation>
+        <translation>Ваші дані збереглися в цьому файлі:</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="5724"/>
         <source>OSCAR will now close. Before starting OSCAR again, rename that file to oscar.db.</source>
-        <translation type="unfinished">Зараз OSCAR закриється. Перед повторним запуском OSCAR перейменуйте цей файл на oscar.db.</translation>
+        <translation>Зараз OSCAR закриється. Перед повторним запуском OSCAR перейменуйте цей файл на oscar.db.</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="5732"/>
@@ -4648,7 +4648,7 @@ OSCAR will restart when you press OK.</source>
     <message>
         <location filename="../oscar/mainwindow.ui" line="823"/>
         <source>OSCAR 2 Reference Guide</source>
-        <translation type="unfinished">Довідковий посібник OSCAR 2</translation>
+        <translation>Довідковий посібник OSCAR 2</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.ui" line="849"/>
@@ -4658,12 +4658,12 @@ OSCAR will restart when you press OK.</source>
     <message>
         <location filename="../oscar/mainwindow.ui" line="874"/>
         <source>View Insights</source>
-        <translation type="unfinished">Показати спостереження</translation>
+        <translation>Показати «Спостереження»</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.ui" line="877"/>
         <source>Show Insights view</source>
-        <translation type="unfinished">Показати вигляд «Спостереження»</translation>
+        <translation>Показати вигляд «Спостереження»</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.ui" line="1024"/>
@@ -4858,37 +4858,37 @@ OSCAR will restart when you press OK.</source>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="164"/>
         <source>Filter bookmarks</source>
-        <translation type="unfinished">Фільтр закладок</translation>
+        <translation>Фільтр закладок</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="165"/>
         <source>Clear the filter</source>
-        <translation type="unfinished">Очистити фільтр</translation>
+        <translation>Очистити фільтр</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="360"/>
         <source>Insights</source>
-        <translation type="unfinished">Спостереження</translation>
+        <translation>Спостереження</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="1088"/>
         <source>OSCAR cannot draw its window with either of its graphics engines on this computer.</source>
-        <translation type="unfinished">OSCAR не може намалювати своє вікно жодним зі своїх графічних рушіїв на цьому комп&apos;ютері.</translation>
+        <translation>OSCAR не може відобразити своє вікно жодним зі своїх графічних рушіїв на цьому комп&apos;ютері.</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="1089"/>
         <source>Please update your graphics driver, then start OSCAR while holding down the Shift key.</source>
-        <translation type="unfinished">Оновіть драйвер відеокарти, потім запустіть OSCAR, утримуючи клавішу Shift.</translation>
+        <translation>Оновіть драйвер відеокарти, потім запустіть OSCAR, утримуючи клавішу Shift.</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="1102"/>
         <source>OSCAR could not draw its window using the software graphics engine.</source>
-        <translation type="unfinished">OSCAR не зміг намалювати своє вікно програмним графічним рушієм.</translation>
+        <translation>OSCAR не зміг відобразити своє вікно програмним графічним рушієм.</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="1103"/>
         <source>OSCAR will restart using your graphics card&apos;s OpenGL driver.</source>
-        <translation type="unfinished">OSCAR перезапуститься з драйвером OpenGL вашої відеокарти.</translation>
+        <translation>OSCAR перезапуститься з драйвером OpenGL вашої відеокарти.</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="1410"/>
@@ -4916,32 +4916,32 @@ OSCAR will restart when you press OK.</source>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="2082"/>
         <source>Switch to the Classic pages</source>
-        <translation type="unfinished">Перейти до класичних сторінок</translation>
+        <translation>Перейти до класичних сторінок</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="2082"/>
         <source>Switch to the Modern pages</source>
-        <translation type="unfinished">Перейти до сучасних сторінок</translation>
+        <translation>Перейти до сучасних сторінок</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="2104"/>
         <source>Switch to light mode</source>
-        <translation type="unfinished">Перейти до світлого режиму</translation>
+        <translation>Увімкнути світлий режим</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="2104"/>
         <source>Switch to dark mode</source>
-        <translation type="unfinished">Перейти до темного режиму</translation>
+        <translation>Увімкнути темний режим</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="2200"/>
         <source>No bookmarks yet. Add them on the Daily page.</source>
-        <translation type="unfinished">Закладок поки немає. Додайте їх на сторінці За день.</translation>
+        <translation>Закладок поки немає. Додайте їх на сторінці «Щоденно».</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="2201"/>
         <source>No bookmarks match the filter.</source>
-        <translation type="unfinished">Немає закладок, що відповідають фільтру.</translation>
+        <translation>Немає закладок, що відповідають фільтру.</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="2350"/>
@@ -4972,22 +4972,22 @@ Are you sure?</source>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="2861"/>
         <source>The screenshot folder &quot;%1&quot; cannot be used. Choose where to save this screenshot.</source>
-        <translation type="unfinished">Не вдається використати теку для знімків екрана «%1». Виберіть, куди зберегти цей знімок екрана.</translation>
+        <translation>Не вдається використати теку для знімків екрана «%1». Виберіть, куди зберегти цей знімок екрана.</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="2897"/>
         <source>Screenshot copied to the clipboard</source>
-        <translation type="unfinished">Знімок екрана скопійовано до буфера обміну</translation>
+        <translation>Знімок екрана скопійовано до буфера обміну</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="2905"/>
         <source>Screenshot saved to file &quot;%1&quot; and copied to the clipboard</source>
-        <translation type="unfinished">Знімок екрана збережено у файл «%1» і скопійовано до буфера обміну</translation>
+        <translation>Знімок екрана збережено у файлі «%1» і скопійовано до буфера обміну</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="3052"/>
         <source>The How-To Guide will open in your default browser</source>
-        <translation type="unfinished">Посібник відкриється в браузері за замовчуванням</translation>
+        <translation>Практичний посібник відкриється в браузері за замовчуванням</translation>
     </message>
     <message>
         <source>The OSCAR 2 Reference Manual will open in your default browser</source>
@@ -4996,12 +4996,12 @@ Are you sure?</source>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="3309"/>
         <source>Purging Data</source>
-        <translation type="unfinished">Видалення даних</translation>
+        <translation>Видалення даних</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="3379"/>
         <source>Purging data for %1...</source>
-        <translation type="unfinished">Видалення даних для %1...</translation>
+        <translation>Видалення даних для %1...</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="3438"/>
@@ -5042,23 +5042,23 @@ Are you sure?</source>
         <location filename="../oscar/mainwindow.cpp" line="3496"/>
         <location filename="../oscar/mainwindow.cpp" line="3780"/>
         <source>Updating daily summaries...</source>
-        <translation type="unfinished">Оновлення щоденних підсумків...</translation>
+        <translation>Оновлення щоденних підсумків...</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="3516"/>
         <location filename="../oscar/mainwindow.cpp" line="3819"/>
         <source>Refreshing the display...</source>
-        <translation type="unfinished">Оновлення відображення...</translation>
+        <translation>Оновлення відображення...</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="3584"/>
         <source>OSCAR does not recognize the backup data for the following device:</source>
-        <translation type="unfinished">OSCAR не розпізнає резервні дані такого пристрою:</translation>
+        <translation>OSCAR не розпізнає резервні дані такого пристрою:</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="3586"/>
         <source>Rebuilding will delete all of this device&apos;s data, and OSCAR may not be able to restore it from the backup. You would then have to import it again from the SD card or your own backups.</source>
-        <translation type="unfinished">Перебудова видалить усі дані цього пристрою, і OSCAR може не змогти відновити їх із резервної копії. Тоді вам доведеться знову імпортувати їх із SD-картки або з власних резервних копій.</translation>
+        <translation>Перебудова видалить усі дані цього пристрою, і OSCAR може не змогти відновити їх із резервної копії. Тоді вам доведеться знову імпортувати їх із SD-карти або з власних резервних копій.</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="3602"/>
@@ -5068,77 +5068,77 @@ Are you sure?</source>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="3687"/>
         <source>ResMed Oximetry Data</source>
-        <translation type="unfinished">Дані оксиметрії ResMed</translation>
+        <translation>Дані оксиметрії ResMed</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="3688"/>
         <source>OSCAR now shows the times your ResMed device recorded no SpO2 or pulse reading, such as with the finger out of the sensor, as gaps. Data imported by earlier versions filled those times with the last reading, which can show long SpO2 drops that did not happen.</source>
-        <translation type="unfinished">Тепер OSCAR показує як розриви періоди, коли ваш пристрій ResMed не записав жодного значення SpO2 або пульсу, наприклад, коли палець був поза датчиком. Дані, імпортовані попередніми версіями, заповнювали ці періоди останнім значенням, що може показувати тривалі падіння SpO2, яких не було.</translation>
+        <translation>Тепер OSCAR показує розривами періоди, коли ваш пристрій ResMed не записав жодного значення SpO2 або пульсу, наприклад коли палець був поза датчиком. У даних, імпортованих попередніми версіями, ці періоди заповнювалися останнім значенням, через що на графіку можуть з&apos;являтися тривалі падіння SpO2, яких насправді не було.</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="3691"/>
         <source>To correct it, rebuild the data of these devices from OSCAR&apos;s backup, or purge it and import it again from the SD card:</source>
-        <translation type="unfinished">Щоб виправити це, перебудуйте дані цих пристроїв із резервної копії OSCAR або очистьте їх і знову імпортуйте з SD-картки:</translation>
+        <translation>Щоб виправити це, перебудуйте дані цих пристроїв із резервної копії OSCAR або видаліть їх і знову імпортуйте з SD-карти:</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="3694"/>
         <source>Rebuild Now</source>
-        <translation type="unfinished">Перебудувати зараз</translation>
+        <translation>Перебудувати зараз</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="3695"/>
         <source>Remind Me Later</source>
-        <translation type="unfinished">Нагадати пізніше</translation>
+        <translation>Нагадати пізніше</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="3696"/>
         <source>Don&apos;t Remind Me</source>
-        <translation type="unfinished">Більше не нагадувати</translation>
+        <translation>Більше не нагадувати</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="3763"/>
         <source>Purging data for %1 %2...</source>
-        <translation type="unfinished">Видалення даних для %1 %2...</translation>
+        <translation>Видалення даних для %1 %2...</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="4200"/>
         <source>Vitals sources: %1</source>
-        <translation type="unfinished">Джерела показників: %1</translation>
+        <translation>Джерела життєвих показників: %1</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="4201"/>
         <source>none</source>
-        <translation type="unfinished">немає</translation>
+        <translation>немає</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="4212"/>
         <source>Ignored vitals from: %1</source>
-        <translation type="unfinished">Ігноровані показники з: %1</translation>
+        <translation>Проігноровано показники з: %1</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="4376"/>
         <source>To bring that data into OSCAR 2, use File ▸ Profiles ▸ Import from OSCAR 1.x...</source>
-        <translation type="unfinished">Щоб перенести ці дані в OSCAR 2, скористайтеся меню Файл ▸ Профілі ▸ Імпорт з OSCAR 1.x...</translation>
+        <translation>Щоб перенести ці дані в OSCAR 2, скористайтеся пунктом Файл ▸ Профілі ▸ Імпорт з OSCAR 1.x...</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="4762"/>
         <source>Importing %1 data</source>
-        <translation type="unfinished">Імпорт даних %1</translation>
+        <translation>Імпорт даних %1</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="4875"/>
         <source>Importing data</source>
-        <translation type="unfinished">Імпорт даних</translation>
+        <translation>Імпорт даних</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="4876"/>
         <source>Importing data, as requested on the command line...</source>
-        <translation type="unfinished">Імпорт даних за запитом із командного рядка...</translation>
+        <translation>Імпорт даних за запитом із командного рядка...</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="4889"/>
         <source>Importing %1 data, as requested on the command line...</source>
-        <translation type="unfinished">Імпорт даних %1 за запитом із командного рядка...</translation>
+        <translation>Імпорт даних %1 за запитом із командного рядка...</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="5154"/>
@@ -5304,12 +5304,12 @@ Data File: %2</source>
     <message>
         <location filename="../oscar/mainwindow.ui" line="203"/>
         <source>Show 30, 60 and 90 Day Report</source>
-        <translation type="unfinished">Показати звіт за 30, 60 і 90 днів</translation>
+        <translation>Показати звіт за 30, 60 і 90 днів</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.ui" line="206"/>
         <source>90 Days</source>
-        <translation type="unfinished">90 днів</translation>
+        <translation>90 днів</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.ui" line="412"/>
@@ -5319,12 +5319,12 @@ Data File: %2</source>
     <message>
         <location filename="../oscar/mainwindow.ui" line="653"/>
         <source>Correct device clock errors (timezone, travel, DST, reset)</source>
-        <translation type="unfinished">Виправити помилки годинника пристроїв (часовий пояс, подорожі, літній час, скидання)</translation>
+        <translation>Виправити помилки годинника пристроїв (часовий пояс, подорожі, літній час, скидання)</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.ui" line="674"/>
         <source>Import from OSCAR 1.x...</source>
-        <translation type="unfinished">Імпорт з OSCAR 1.x...</translation>
+        <translation>Імпорт з OSCAR 1.x...</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.ui" line="760"/>
@@ -5636,12 +5636,12 @@ You can now select it from the profile selector.</source>
     <message>
         <location filename="../oscar/mainwindow.ui" line="803"/>
         <source>Combined PDF Report...</source>
-        <translation type="unfinished">Об&apos;єднаний звіт PDF...</translation>
+        <translation>Зведений звіт PDF...</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.ui" line="818"/>
         <source>Online How-To Guide</source>
-        <translation type="unfinished">Онлайн-посібник</translation>
+        <translation>Практичний онлайн-посібник</translation>
     </message>
     <message>
         <source>OSCAR 2 Reference Manual</source>
@@ -5650,7 +5650,7 @@ You can now select it from the profile selector.</source>
     <message>
         <location filename="../oscar/mainwindow.ui" line="892"/>
         <source>Import Apple Health Data</source>
-        <translation type="unfinished">Імпорт даних Apple Health</translation>
+        <translation>Імпорт даних Apple Health</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.ui" line="912"/>
@@ -6041,7 +6041,7 @@ You can now select it from the profile selector.</source>
     <message>
         <location filename="../oscar/newprofile.cpp" line="346"/>
         <source>Could not store the new profile name in the database. The profile keeps its old name.</source>
-        <translation type="unfinished">Не вдалося зберегти нову назву профілю в базі даних. Профіль зберігає стару назву.</translation>
+        <translation>Не вдалося зберегти нову назву профілю в базі даних. За профілем залишається стара назва.</translation>
     </message>
     <message>
         <location filename="../oscar/newprofile.cpp" line="351"/>
@@ -6446,73 +6446,73 @@ Note: anonymous sharing may be disabled in your Microsoft account settings.</sou
     <message>
         <location filename="../oscar/overview.cpp" line="491"/>
         <source>1 week</source>
-        <translation type="unfinished">1 тиждень</translation>
+        <translation>1 тиждень</translation>
     </message>
     <message>
         <location filename="../oscar/overview.cpp" line="491"/>
         <source>2 weeks</source>
-        <translation type="unfinished">2 тижні</translation>
+        <translation>2 тижні</translation>
     </message>
     <message>
         <location filename="../oscar/overview.cpp" line="491"/>
         <source>1 month</source>
-        <translation type="unfinished">1 місяць</translation>
+        <translation>1 місяць</translation>
     </message>
     <message>
         <location filename="../oscar/overview.cpp" line="491"/>
         <source>3 months</source>
-        <translation type="unfinished">3 місяці</translation>
+        <translation>3 місяці</translation>
     </message>
     <message>
         <location filename="../oscar/overview.cpp" line="492"/>
         <source>1 year</source>
-        <translation type="unfinished">1 рік</translation>
+        <translation>1 рік</translation>
     </message>
     <message>
         <location filename="../oscar/overview.cpp" line="492"/>
         <location filename="../oscar/overview.cpp" line="494"/>
         <source>All</source>
-        <translation type="unfinished">Усі</translation>
+        <translation>Усі</translation>
     </message>
     <message>
         <location filename="../oscar/overview.cpp" line="494"/>
         <source>1W</source>
-        <translation type="unfinished">1Т</translation>
+        <translation>1тиж</translation>
     </message>
     <message>
         <location filename="../oscar/overview.cpp" line="494"/>
         <source>2W</source>
-        <translation type="unfinished">2Т</translation>
+        <translation>2тиж</translation>
     </message>
     <message>
         <location filename="../oscar/overview.cpp" line="494"/>
         <source>1M</source>
-        <translation type="unfinished">1М</translation>
+        <translation>1міс</translation>
     </message>
     <message>
         <location filename="../oscar/overview.cpp" line="494"/>
         <source>3M</source>
-        <translation type="unfinished">3М</translation>
+        <translation>3міс</translation>
     </message>
     <message>
         <location filename="../oscar/overview.cpp" line="494"/>
         <source>1Y</source>
-        <translation type="unfinished">1Р</translation>
+        <translation>1р</translation>
     </message>
     <message>
         <location filename="../oscar/overview.cpp" line="506"/>
         <source>Keep the dates now shown as the Custom range</source>
-        <translation type="unfinished">Зберегти показані зараз дати як власний період</translation>
+        <translation>Зберегти показані зараз дати як власний період</translation>
     </message>
     <message>
         <location filename="../oscar/overview.cpp" line="1010"/>
         <source>1 night</source>
-        <translation type="unfinished">1 ніч</translation>
+        <translation>1 ніч</translation>
     </message>
     <message>
         <location filename="../oscar/overview.cpp" line="1010"/>
         <source>%1 nights</source>
-        <translation type="unfinished">Ночей: %1</translation>
+        <translation>Ночей: %1</translation>
     </message>
     <message>
         <location filename="../oscar/overview.cpp" line="305"/>
@@ -6684,12 +6684,12 @@ Index</source>
         <location filename="../oscar/overviewdetailspopup.cpp" line="111"/>
         <location filename="../oscar/overviewdetailspopup.cpp" line="112"/>
         <source>Close</source>
-        <translation type="unfinished">Закрити</translation>
+        <translation>Закрити</translation>
     </message>
     <message>
         <location filename="../oscar/overviewdetailspopup.cpp" line="153"/>
         <source>No details for this day.</source>
-        <translation type="unfinished">Немає подробиць за цей день.</translation>
+        <translation>Немає подробиць за цей день.</translation>
     </message>
 </context>
 <context>
@@ -6697,12 +6697,12 @@ Index</source>
     <message>
         <location filename="../oscar/overviewstats.cpp" line="163"/>
         <source>vs previous day</source>
-        <translation type="unfinished">порівняно з попереднім днем</translation>
+        <translation>порівняно з попереднім днем</translation>
     </message>
     <message>
         <location filename="../oscar/overviewstats.cpp" line="163"/>
         <source>vs previous %1 days</source>
-        <translation type="unfinished">порівняно з попередніми днями (%1)</translation>
+        <translation>порівняно з попередніми %1 дн.</translation>
     </message>
 </context>
 <context>
@@ -6806,12 +6806,12 @@ Index</source>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="303"/>
         <source>Viatom/Wellue</source>
-        <translation type="unfinished">Viatom/Wellue</translation>
+        <translation>Viatom/Wellue</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="304"/>
         <source>EMAY</source>
-        <translation type="unfinished">EMAY</translation>
+        <translation>EMAY</translation>
     </message>
     <message>
         <source>Contec CMS50F v3.7+</source>
@@ -6824,48 +6824,48 @@ Index</source>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="308"/>
         <source>ChoiceMMed MD300W1</source>
-        <translation type="unfinished">ChoiceMMed MD300W1</translation>
+        <translation>ChoiceMMed MD300W1</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="309"/>
         <source>Other oximeter (CSV)</source>
-        <translation type="unfinished">Інший оксиметр (CSV)</translation>
+        <translation>Інший оксиметр (CSV)</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="331"/>
         <location filename="../oscar/oximeterimport.cpp" line="400"/>
         <source>Oximeter</source>
-        <translation type="unfinished">Оксиметр</translation>
+        <translation>Оксиметр</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="331"/>
         <location filename="../oscar/oximeterimport.cpp" line="400"/>
         <source>Method</source>
-        <translation type="unfinished">Метод</translation>
+        <translation>Спосіб</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="331"/>
         <location filename="../oscar/oximeterimport.cpp" line="400"/>
         <location filename="../oscar/oximeterimport.cpp" line="461"/>
         <source>Import</source>
-        <translation type="unfinished">Імпортувати</translation>
+        <translation>Імпорт</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="331"/>
         <location filename="../oscar/oximeterimport.cpp" line="404"/>
         <source>Match to CPAP</source>
-        <translation type="unfinished">Зіставити з CPAP</translation>
+        <translation>Зіставлення з CPAP</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="357"/>
         <location filename="../oscar/oximeterimport.cpp" line="474"/>
         <source>About oximetry in OSCAR</source>
-        <translation type="unfinished">Про оксиметрію в OSCAR</translation>
+        <translation>Про оксиметрію в OSCAR</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="361"/>
         <source>Back</source>
-        <translation type="unfinished">Назад</translation>
+        <translation>Назад</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="362"/>
@@ -6873,28 +6873,28 @@ Index</source>
         <location filename="../oscar/oximeterimport.cpp" line="461"/>
         <location filename="../oscar/oximeterimport.cpp" line="467"/>
         <source>Next</source>
-        <translation type="unfinished">Далі</translation>
+        <translation>Далі</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="404"/>
         <source>Summary</source>
-        <translation type="unfinished">Підсумок</translation>
+        <translation>Підсумок</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="410"/>
         <source>USB cable</source>
-        <translation type="unfinished">USB-кабель</translation>
+        <translation>USB-кабель</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="410"/>
         <location filename="../oscar/oximeterimport.cpp" line="506"/>
         <source>Bluetooth</source>
-        <translation type="unfinished">Bluetooth</translation>
+        <translation>Bluetooth</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="411"/>
         <source>Serial cable</source>
-        <translation type="unfinished">Послідовний кабель</translation>
+        <translation>Послідовний кабель</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="409"/>
@@ -6902,27 +6902,27 @@ Index</source>
         <location filename="../oscar/oximeterimport.cpp" line="513"/>
         <location filename="../oscar/oximeterimport.cpp" line="514"/>
         <source>Data files</source>
-        <translation type="unfinished">Файли даних</translation>
+        <translation>Файли даних</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="447"/>
         <source>Save</source>
-        <translation type="unfinished">Зберегти</translation>
+        <translation>Зберегти</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="449"/>
         <source>Finish</source>
-        <translation type="unfinished">Завершити</translation>
+        <translation>Завершити</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="451"/>
         <source>Choose files...</source>
-        <translation type="unfinished">Вибрати файли...</translation>
+        <translation>Вибрати файли...</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="453"/>
         <source>Connect</source>
-        <translation type="unfinished">Підключити</translation>
+        <translation>Підключити</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="476"/>
@@ -6932,22 +6932,22 @@ Index</source>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="492"/>
         <source>Which oximeter do you have?</source>
-        <translation type="unfinished">Який у вас оксиметр?</translation>
+        <translation>Який у вас оксиметр?</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="497"/>
         <source>Choose your model. OSCAR remembers it for next time.</source>
-        <translation type="unfinished">Виберіть модель. OSCAR запам&apos;ятає її на наступний раз.</translation>
+        <translation>Виберіть модель. OSCAR запам&apos;ятає її на наступний раз.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="503"/>
         <source>O2Ring, O2Ring S, SleepU, Checkme O2, Wearable O2</source>
-        <translation type="unfinished">O2Ring, O2Ring S, SleepU, Checkme O2, Wearable O2</translation>
+        <translation>O2Ring, O2Ring S, SleepU, Checkme O2, Wearable O2</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="504"/>
         <source>USB cable · Bluetooth · Data files</source>
-        <translation type="unfinished">USB-кабель · Bluetooth · Файли даних</translation>
+        <translation>USB-кабель · Bluetooth · Файли даних</translation>
     </message>
     <message>
         <source>EMO-80 (Bluetooth sleep oximeter)</source>
@@ -6972,12 +6972,12 @@ Index</source>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="513"/>
         <source>Data files (.dat) saved by its own software</source>
-        <translation type="unfinished">Файли даних (.dat), збережені його власною програмою</translation>
+        <translation>Файли даних (.dat), збережені його власною програмою</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="514"/>
         <source>A CSV file with the date and time, SpO2 and pulse on each row</source>
-        <translation type="unfinished">Файл CSV з датою й часом, SpO2 і пульсом у кожному рядку</translation>
+        <translation>Файл CSV з датою й часом, SpO2 і пульсом у кожному рядку</translation>
     </message>
     <message>
         <source>Not sure which one? Plug in your oximeter&apos;s cable: a Viatom/Wellue cable is marked when OSCAR finds it.</source>
@@ -6987,108 +6987,108 @@ Index</source>
         <location filename="../oscar/oximeterimport.cpp" line="610"/>
         <location filename="../oscar/oximeterimport.cpp" line="615"/>
         <source>Cable found</source>
-        <translation type="unfinished">Кабель знайдено</translation>
+        <translation>Кабель знайдено</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="637"/>
         <source>How do you want to import?</source>
-        <translation type="unfinished">Як ви хочете імпортувати?</translation>
+        <translation>Як імпортувати дані?</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="676"/>
         <source>Through the USB cable</source>
-        <translation type="unfinished">Через USB-кабель</translation>
+        <translation>Через USB-кабель</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="757"/>
         <source>Use the cable that came with the oximeter. Close O2 Insight Pro first.</source>
-        <translation type="unfinished">Використовуйте кабель з комплекту оксиметра. Спершу закрийте O2 Insight Pro.</translation>
+        <translation>Використовуйте кабель з комплекту оксиметра. Спершу закрийте O2 Insight Pro.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="677"/>
         <source>Over Bluetooth</source>
-        <translation type="unfinished">Через Bluetooth</translation>
+        <translation>Через Bluetooth</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="678"/>
         <source>Through its serial cable</source>
-        <translation type="unfinished">Через його послідовний кабель</translation>
+        <translation>Через послідовний кабель</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="679"/>
         <source>Set the oximeter&apos;s clock to this computer&apos;s time when connecting</source>
-        <translation type="unfinished">Під час підключення встановлювати годинник оксиметра за часом цього комп&apos;ютера</translation>
+        <translation>Під час підключення встановлювати годинник оксиметра за часом цього комп&apos;ютера</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="683"/>
         <source>From data files</source>
-        <translation type="unfinished">З файлів даних</translation>
+        <translation>З файлів даних</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="691"/>
         <source>Oximeter name (optional):</source>
-        <translation type="unfinished">Назва оксиметра (необов&apos;язково):</translation>
+        <translation>Назва оксиметра (необов&apos;язково):</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="693"/>
         <location filename="../oscar/oximeterimport.cpp" line="1399"/>
         <source>Oximeter (CSV)</source>
-        <translation type="unfinished">Оксиметр (CSV)</translation>
+        <translation>Оксиметр (CSV)</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="694"/>
         <source>Leave it empty to keep all CSV imports together. Give each of your oximeters its own name to keep their recordings apart.</source>
-        <translation type="unfinished">Залиште порожнім, щоб усі імпорти CSV зберігалися разом. Дайте кожному оксиметру власну назву, щоб їхні записи зберігалися окремо.</translation>
+        <translation>Залиште порожнім, щоб усі імпорти CSV зберігалися разом. Дайте кожному оксиметру власну назву, щоб їхні записи зберігалися окремо.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="705"/>
         <source>Accepted format</source>
-        <translation type="unfinished">Підтримуваний формат</translation>
+        <translation>Підтримуваний формат</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="712"/>
         <source>One reading per row: date and time, SpO2 (%), pulse (bpm). Any sampling rate works, because each row has its own time.</source>
-        <translation type="unfinished">Один показ у рядку: дата й час, SpO2 (%), пульс (уд/хв). Підходить будь-яка частота запису, бо кожен рядок має власний час.</translation>
+        <translation>Один показ у рядку: дата й час, SpO2 (%), пульс (уд/хв). Частота дискретизації може бути будь-якою, бо кожен рядок має власну позначку часу.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="714"/>
         <source>Date and time as &lt;tt&gt;yyyy-MM-dd HH:mm:ss&lt;/tt&gt; (seconds optional; a &quot;T&quot; between date and time is fine). Local time, unless an offset such as &lt;tt&gt;+01:00&lt;/tt&gt; is given.</source>
-        <translation type="unfinished">Дата й час у форматі &lt;tt&gt;yyyy-MM-dd HH:mm:ss&lt;/tt&gt; (секунди необов&apos;язкові; &quot;T&quot; між датою й часом допустиме). Місцевий час, якщо не вказано зсув, наприклад &lt;tt&gt;+01:00&lt;/tt&gt;.</translation>
+        <translation>Дата й час у форматі &lt;tt&gt;yyyy-MM-dd HH:mm:ss&lt;/tt&gt; (секунди необов&apos;язкові; «T» між датою й часом допускається). Місцевий час, якщо не вказано зсув, наприклад &lt;tt&gt;+01:00&lt;/tt&gt;.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="716"/>
         <source>The header is optional. With one, the columns can be in any order, and date and time can be two columns (&quot;Date&quot;, &quot;Time&quot;).</source>
-        <translation type="unfinished">Заголовок необов&apos;язковий. З ним стовпці можуть іти в будь-якому порядку, а дата й час можуть бути у двох стовпцях (&quot;Date&quot;, &quot;Time&quot;).</translation>
+        <translation>Заголовок необов&apos;язковий. Якщо він є, стовпці можуть бути розташовані в будь-якому порядку, а дата й час можуть бути у двох окремих стовпцях («Date», «Time»).</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="718"/>
         <source>Comma, semicolon or tab between fields.</source>
-        <translation type="unfinished">Кома, крапка з комою або табуляція між полями.</translation>
+        <translation>Роздільник полів: кома, крапка з комою або табуляція.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="719"/>
         <source>An empty field or 0 means no reading at that moment.</source>
-        <translation type="unfinished">Порожнє поле або 0 означає відсутність показу в цей момент.</translation>
+        <translation>Порожнє поле або 0 означає відсутність показу в цей момент.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="720"/>
         <source>A pause of more than 5 minutes starts a new recording, so one file can hold several nights.</source>
-        <translation type="unfinished">Перерва понад 5 хвилин починає новий запис, тому один файл може містити кілька ночей.</translation>
+        <translation>Перерва понад 5 хвилин починає новий запис, тому один файл може містити кілька ночей.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="721"/>
         <source>Files saved with &lt;i&gt;Export as CSV&lt;/i&gt; in Wellue&apos;s O2 Insight Pro import as they are.</source>
-        <translation type="unfinished">Файли, збережені командою &lt;i&gt;Export as CSV&lt;/i&gt; в O2 Insight Pro від Wellue, імпортуються як є.</translation>
+        <translation>Файли, збережені командою &lt;i&gt;Export as CSV&lt;/i&gt; в O2 Insight Pro від Wellue, імпортуються без змін.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="748"/>
         <source>From a CSV file.</source>
-        <translation type="unfinished">З файлу CSV.</translation>
+        <translation>З файлу CSV.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="749"/>
         <source>From your %1 oximeter.</source>
-        <translation type="unfinished">З вашого оксиметра %1.</translation>
+        <translation>З вашого оксиметра %1.</translation>
     </message>
     <message>
         <source>Download straight from the oximeter over the USB cable that came with it, for models that support it. Close Contec&apos;s software first.</source>
@@ -7097,57 +7097,57 @@ Index</source>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="770"/>
         <source>Plug in the oximeter&apos;s USB cable, then choose upload in the oximeter&apos;s menu when OSCAR asks.</source>
-        <translation type="unfinished">Підключіть USB-кабель оксиметра, потім, коли OSCAR попросить, виберіть передавання в меню оксиметра.</translation>
+        <translation>Під&apos;єднайте USB-кабель оксиметра, а коли OSCAR попросить, виберіть у меню оксиметра передавання даних.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="789"/>
         <source>This version of OSCAR can&apos;t read the oximeter&apos;s USB cable.</source>
-        <translation type="unfinished">Ця версія OSCAR не може читати USB-кабель оксиметра.</translation>
+        <translation>Ця версія OSCAR не може працювати з USB-кабелем оксиметра.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="790"/>
         <source>Cable found, but OSCAR needs your permission to use it; the next page can set that up.</source>
-        <translation type="unfinished">Кабель знайдено, але OSCAR потрібен ваш дозвіл на його використання; це можна налаштувати на наступній сторінці.</translation>
+        <translation>Кабель знайдено, але OSCAR потрібен ваш дозвіл на його використання; це можна налаштувати на наступній сторінці.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="792"/>
         <source>Cable found on USB.</source>
-        <translation type="unfinished">Кабель знайдено на USB.</translation>
+        <translation>Кабель виявлено на USB-порту.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="793"/>
         <source>No cable found yet. Plug it in; OSCAR waits for it on the next page.</source>
-        <translation type="unfinished">Кабель поки не знайдено. Підключіть його; OSCAR чекатиме на нього на наступній сторінці.</translation>
+        <translation>Кабель поки не знайдено. Під&apos;єднайте його; OSCAR чекатиме на нього на наступній сторінці.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="800"/>
         <source>Bluetooth is ready.</source>
-        <translation type="unfinished">Bluetooth готовий.</translation>
+        <translation>Bluetooth готовий.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="806"/>
         <source>Put the oximeter in standby and close the Wellue/Viatom app on your phone. The oximeter switches itself off after about two minutes without a connection.</source>
-        <translation type="unfinished">Переведіть оксиметр у режим очікування й закрийте застосунок Wellue/Viatom на телефоні. Оксиметр вимикається сам приблизно через дві хвилини без підключення.</translation>
+        <translation>Переведіть оксиметр у режим очікування й закрийте застосунок Wellue/Viatom на телефоні. Без з&apos;єднання оксиметр сам вимикається приблизно за дві хвилини.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="808"/>
         <source>Binary data files generated by a Wellue/Viatom app.</source>
-        <translation type="unfinished">Двійкові файли даних, створені застосунком Wellue/Viatom.</translation>
+        <translation>Двійкові файли даних, створені застосунком Wellue/Viatom.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="809"/>
         <source>Recordings downloaded over the cable or Bluetooth are kept in your profile&apos;s Oximetry_Data folder, so they can be imported again later. OSCAR can set the oximeter&apos;s clock when it connects, which keeps oximetry in step with CPAP data.</source>
-        <translation type="unfinished">Записи, завантажені через кабель або Bluetooth, зберігаються в теці Oximetry_Data вашого профілю, щоб їх можна було згодом імпортувати знову. OSCAR може встановлювати годинник оксиметра під час підключення, щоб оксиметрія збігалася в часі з даними CPAP.</translation>
+        <translation>Записи, завантажені через кабель або Bluetooth, зберігаються в теці Oximetry_Data вашого профілю, тож їх можна згодом імпортувати знову. Під час підключення OSCAR може встановлювати годинник оксиметра, завдяки чому дані оксиметрії синхронізовано з даними CPAP.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="814"/>
         <source>Switch the oximeter on and close EMAY&apos;s app on your phone.</source>
-        <translation type="unfinished">Увімкніть оксиметр і закрийте застосунок EMAY на телефоні.</translation>
+        <translation>Увімкніть оксиметр і закрийте застосунок EMAY на телефоні.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="815"/>
         <source>Recordings OSCAR downloaded earlier (.spo2), in your profile&apos;s Oximetry_Data folder.</source>
-        <translation type="unfinished">Записи, раніше завантажені OSCAR (.spo2), у теці Oximetry_Data вашого профілю.</translation>
+        <translation>Записи, раніше завантажені OSCAR (.spo2), у теці Oximetry_Data вашого профілю.</translation>
     </message>
     <message>
         <source>OSCAR can set the oximeter&apos;s clock when it connects, and never deletes recordings from it. EMAY support was written from EMAY&apos;s app and hasn&apos;t been tried on a device yet: please report how it goes. Only the EMO-80 can be downloaded from; EMAY&apos;s SleepO2, EMO-90 and EMO-100 use a different Bluetooth protocol, which OSCAR doesn&apos;t have yet.</source>
@@ -7160,27 +7160,27 @@ Index</source>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="822"/>
         <source>A CSV file with the date and time, SpO2 and pulse on each row (format below).</source>
-        <translation type="unfinished">Файл CSV з датою й часом, SpO2 і пульсом у кожному рядку (формат нижче).</translation>
+        <translation>Файл CSV з датою й часом, SpO2 і пульсом у кожному рядку (формат нижче).</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="823"/>
         <source>Each recording is stored at its own time, so there is nothing to match to CPAP data. Recordings already in OSCAR are skipped.</source>
-        <translation type="unfinished">Кожен запис зберігається зі своїм часом, тому зіставляти з даними CPAP нічого. Записи, які вже є в OSCAR, пропускаються.</translation>
+        <translation>Кожен запис зберігається зі своїм часом, тому зіставляти з даними CPAP нічого. Записи, які вже є в OSCAR, пропускаються.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="827"/>
         <source>MedView .dat files saved by the ChoiceMMed software.</source>
-        <translation type="unfinished">Файли MedView .dat, збережені програмою ChoiceMMed.</translation>
+        <translation>Файли MedView .dat, збережені програмою ChoiceMMed.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="828"/>
         <source>If you want to match the recording to CPAP data, import your CPAP data first.</source>
-        <translation type="unfinished">Якщо ви хочете зіставити запис із даними CPAP, спершу імпортуйте дані CPAP.</translation>
+        <translation>Якщо ви хочете зіставити запис із даними CPAP, спершу імпортуйте дані CPAP.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="834"/>
         <source>Files saved by SpO2Review or a similar program (.spo, .spor, .spo2).</source>
-        <translation type="unfinished">Файли, збережені SpO2Review або схожою програмою (.spo, .spor, .spo2).</translation>
+        <translation>Файли, збережені SpO2Review або схожою програмою (.spo, .spor, .spo2).</translation>
     </message>
     <message>
         <source>OSCAR can&apos;t download yet from Contec&apos;s Bluetooth models, or from newer models whose USB cable isn&apos;t a serial cable. For those, save the recording with Contec&apos;s software and import the file.</source>
@@ -7190,253 +7190,253 @@ Index</source>
         <location filename="../oscar/oximeterimport.cpp" line="890"/>
         <location filename="../oscar/oximeterimport.cpp" line="906"/>
         <source>%n recording(s) imported into OSCAR.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n запис імпортовано в OSCAR.</numerusform>
+            <numerusform>%n записи імпортовано в OSCAR.</numerusform>
+            <numerusform>%n записів імпортовано в OSCAR.</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="908"/>
         <source>No recordings were imported. Go back to download them, or check the download&apos;s messages for what went wrong.</source>
-        <translation type="unfinished">Записи не імпортовано. Поверніться, щоб завантажити їх, або перегляньте повідомлення завантаження, щоб дізнатися, що пішло не так.</translation>
+        <translation>Записи не імпортовано. Поверніться, щоб завантажити їх, або перегляньте повідомлення завантаження, щоб дізнатися, що пішло не так.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="894"/>
         <location filename="../oscar/oximeterimport.cpp" line="910"/>
         <location filename="../oscar/oximeterimport.cpp" line="1418"/>
         <source>Nothing was imported</source>
-        <translation type="unfinished">Нічого не імпортовано</translation>
+        <translation>Нічого не імпортовано</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="305"/>
         <source>Contec CMS50 Series (Current Models)</source>
-        <translation type="unfinished">Серія Contec CMS50 (поточні моделі)</translation>
+        <translation>Серія Contec CMS50 (поточні моделі)</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="306"/>
         <source>Contec CMS50 Series (Older/Obsolete Models)</source>
-        <translation type="unfinished">Серія Contec CMS50 (старіші/застарілі моделі)</translation>
+        <translation>Серія Contec CMS50 (старі моделі та зняті з виробництва)</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="307"/>
         <source>Contec RS01</source>
-        <translation type="unfinished">Contec RS01</translation>
+        <translation>Contec RS01</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="505"/>
         <source>EMO-80, SleepO2, EMO-90, EMO-100</source>
-        <translation type="unfinished">EMO-80, SleepO2, EMO-90, EMO-100</translation>
+        <translation>EMO-80, SleepO2, EMO-90, EMO-100</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="507"/>
         <source>CMS50F (including Version 2), CMS50H, CMS50I, CMS50D+ v4.6, Pulox PO-400/500</source>
-        <translation type="unfinished">CMS50F (включно з версією 2), CMS50H, CMS50I, CMS50D+ v4.6, Pulox PO-400/500</translation>
+        <translation>CMS50F (включно з версією 2), CMS50H, CMS50I, CMS50D+ v4.6, Pulox PO-400/500</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="508"/>
         <source>USB cable · Serial cable · Bluetooth · Data files</source>
-        <translation type="unfinished">USB-кабель · Послідовний кабель · Bluetooth · Файли даних</translation>
+        <translation>USB-кабель · Послідовний кабель · Bluetooth · Файли даних</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="509"/>
         <source>CMS50D+, CMS50E, CMS50F (earlier models), Pulox PO-200/300</source>
-        <translation type="unfinished">CMS50D+, CMS50E, CMS50F (ранні моделі), Pulox PO-200/300</translation>
+        <translation>CMS50D+, CMS50E, CMS50F (ранні моделі), Pulox PO-200/300</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="510"/>
         <source>Serial cable · Bluetooth · Data files</source>
-        <translation type="unfinished">Послідовний кабель · Bluetooth · Файли даних</translation>
+        <translation>Послідовний кабель · Bluetooth · Файли даних</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="511"/>
         <source>Sleep apnea screen meter: SpO2, pulse and nasal airflow</source>
-        <translation type="unfinished">Скринінговий прилад для виявлення апное сну: SpO2, пульс і носовий потік повітря</translation>
+        <translation>Скринінговий прилад для виявлення апное сну: SpO2, пульс і носовий потік повітря</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="512"/>
         <source>USB cable · Data files</source>
-        <translation type="unfinished">USB-кабель · Файли даних</translation>
+        <translation>USB-кабель · Файли даних</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="559"/>
         <source>Contec CMS50 Series
 Current Models</source>
-        <translation type="unfinished">Серія Contec CMS50
+        <translation>Серія Contec CMS50
 Поточні моделі</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="560"/>
         <source>Contec CMS50 Series
 Older/Obsolete Models</source>
-        <translation type="unfinished">Серія Contec CMS50
-Старіші/застарілі моделі</translation>
+        <translation>Серія Contec CMS50
+Старі моделі та зняті з виробництва</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="592"/>
         <source>Not sure which one? Plug in your oximeter&apos;s cable: a Viatom/Wellue cable, a Contec Version 2 cable and an RS01 are marked when OSCAR finds them.</source>
-        <translation type="unfinished">Не знаєте, який саме? Під&apos;єднайте кабель оксиметра: кабель Viatom/Wellue, кабель Contec версії 2 і RS01 буде позначено, коли OSCAR їх виявить.</translation>
+        <translation>Не знаєте, який саме? Під&apos;єднайте кабель оксиметра: кабель Viatom/Wellue, кабель Contec версії 2 і RS01 буде позначено, коли OSCAR їх виявить.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="622"/>
         <source>Device found</source>
-        <translation type="unfinished">Пристрій знайдено</translation>
+        <translation>Пристрій знайдено</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="755"/>
         <source>For Version 2 models (CMS50E/F, Pulox PO-400, Beurer PO 80 and others whose cable is a plain USB cable). Switch the oximeter on and close Contec&apos;s software first. New: please report how it goes.</source>
-        <translation type="unfinished">Для моделей версії 2 (CMS50E/F, Pulox PO-400, Beurer PO 80 та інших, кабель яких — звичайний USB-кабель). Спершу увімкніть оксиметр і закрийте програму Contec. Нове: будь ласка, повідомте, як усе пройшло.</translation>
+        <translation>Для моделей версії 2 (CMS50E/F, Pulox PO-400, Beurer PO 80 та інших, кабель яких — звичайний USB-кабель). Спершу увімкніть оксиметр і закрийте програму Contec. Це нова функція: будь ласка, повідомте, як усе пройшло.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="767"/>
         <source>Download straight from the oximeter over the USB cable that came with it, for models whose cable is a USB-to-serial cable. Close Contec&apos;s software first. Version 2 models: use &quot;Through the USB cable&quot; instead.</source>
-        <translation type="unfinished">Завантаження безпосередньо з оксиметра через USB-кабель з комплекту для моделей, кабель яких — перехідник USB–послідовний порт. Спершу закрийте програму Contec. Для моделей версії 2 натомість використовуйте «Через USB-кабель».</translation>
+        <translation>Завантаження безпосередньо з оксиметра через USB-кабель з комплекту для моделей, кабель яких — перехідник USB–послідовний порт. Спершу закрийте програму Contec. Для моделей версії 2 натомість використовуйте «Через USB-кабель».</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="816"/>
         <source>OSCAR can set the oximeter&apos;s clock when it connects, and never deletes recordings from it. EMAY support was written from EMAY&apos;s and Contec&apos;s apps and hasn&apos;t been tried on a device yet: please report how it goes, with OSCAR&apos;s debug log if it fails.</source>
-        <translation type="unfinished">OSCAR може встановити годинник оксиметра під час підключення і ніколи не видаляє з нього записи. Підтримку EMAY створено на основі застосунків EMAY та Contec, і її ще не випробувано на пристрої: будь ласка, повідомте, як усе пройшло, і додайте журнал налагодження OSCAR, якщо виникне збій.</translation>
+        <translation>OSCAR може встановити годинник оксиметра під час підключення і ніколи не видаляє з нього записи. Підтримку EMAY створено на основі застосунків EMAY та Contec, і її ще не випробувано на пристрої: будь ласка, повідомте, як усе пройшло, і додайте журнал налагодження OSCAR, якщо виникне збій.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="831"/>
         <source>For models with Bluetooth LE. Switch the oximeter on, turn on its wireless setting if it has one, and close Contec&apos;s app on your phone. This is new and hasn&apos;t been tried on a device yet: please report how it goes.</source>
-        <translation type="unfinished">Для моделей із Bluetooth LE. Увімкніть оксиметр, увімкніть у ньому бездротовий зв&apos;язок, якщо є таке налаштування, і закрийте застосунок Contec на телефоні. Це нова функція, і її ще не випробувано на пристрої: будь ласка, повідомте, як усе пройшло.</translation>
+        <translation>Для моделей із Bluetooth LE. Увімкніть оксиметр, увімкніть у ньому бездротовий зв&apos;язок, якщо є таке налаштування, і закрийте застосунок Contec на телефоні. Це нова функція, і її ще не випробувано на пристрої: будь ласка, повідомте, як усе пройшло.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="837"/>
         <source>Version 2 models, whose cable is a plain USB cable and not a USB-to-serial one, are read through the USB cable on the Current Models card. Over the USB cable and over Bluetooth, OSCAR never deletes recordings from the oximeter.</source>
-        <translation type="unfinished">Моделі версії 2, кабель яких — звичайний USB-кабель, а не перехідник USB–послідовний порт, зчитуються через USB-кабель на картці «Поточні моделі». Під час роботи через USB-кабель і через Bluetooth OSCAR ніколи не видаляє записи з оксиметра.</translation>
+        <translation>Моделі версії 2, кабель яких — звичайний USB-кабель, а не перехідник USB–послідовний порт, зчитуються через USB-кабель на картці «Поточні моделі». Під час роботи через USB-кабель і через Bluetooth OSCAR ніколи не видаляє записи з оксиметра.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="892"/>
         <source>No recordings were imported. Go back to import them, or check the list&apos;s messages for what went wrong.</source>
-        <translation type="unfinished">Жодного запису не імпортовано. Поверніться, щоб імпортувати їх, або перегляньте повідомлення у списку, щоб з&apos;ясувати, що пішло не так.</translation>
+        <translation>Жодного запису не імпортовано. Поверніться, щоб імпортувати їх, або перегляньте повідомлення у списку, щоб з&apos;ясувати, що пішло не так.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="971"/>
         <source>Please wait until the oximeter has finished uploading. Do not unplug it.</source>
-        <translation type="unfinished">Зачекайте, поки оксиметр завершить передавання. Не від&apos;єднуйте його.</translation>
+        <translation>Зачекайте, поки оксиметр завершить передавання. Не від&apos;єднуйте його.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="1008"/>
         <source>The Viatom/Wellue data files were imported into OSCAR.</source>
-        <translation type="unfinished">Файли даних Viatom/Wellue імпортовано в OSCAR.</translation>
+        <translation>Файли даних Viatom/Wellue імпортовано в OSCAR.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="1061"/>
         <source>Oximetry Files (*.dat)</source>
-        <translation type="unfinished">Файли оксиметрії (*.dat)</translation>
+        <translation>Файли оксиметрії (*.dat)</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="1062"/>
         <source>Recordings OSCAR downloaded (*.spo2)</source>
-        <translation type="unfinished">Записи, завантажені OSCAR (*.spo2)</translation>
+        <translation>Записи, завантажені OSCAR (*.spo2)</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="1115"/>
         <source>Try again</source>
-        <translation type="unfinished">Повторити</translation>
+        <translation>Повторити</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="1170"/>
         <source>Looking for the oximeter on its cable...</source>
-        <translation type="unfinished">Пошук оксиметра на його кабелі...</translation>
+        <translation>Пошук оксиметра на кабелі...</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="1199"/>
         <source>Connecting to your %1</source>
-        <translation type="unfinished">Підключення до %1</translation>
+        <translation>Підключення до %1</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="1208"/>
         <source>No oximeter was found on a serial cable. Check that it is plugged in and switched on, and that no other program is using it.</source>
-        <translation type="unfinished">На послідовному кабелі оксиметр не знайдено. Перевірте, що він підключений і ввімкнений і що його не використовує інша програма.</translation>
+        <translation>На послідовному кабелі оксиметр не знайдено. Переконайтеся, що він під&apos;єднаний і ввімкнений і що його не використовує інша програма.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="1220"/>
         <source>Connecting to %1...</source>
-        <translation type="unfinished">Підключення до %1...</translation>
+        <translation>Підключення до %1...</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="1277"/>
         <source>Select upload on your oximeter</source>
-        <translation type="unfinished">Виберіть передавання на оксиметрі</translation>
+        <translation>Виберіть передавання на оксиметрі</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="1279"/>
         <source>Please connect your oximeter, enter its menu and select upload to commence data transfer...</source>
-        <translation type="unfinished">Підключіть оксиметр, увійдіть у його меню й виберіть передавання, щоб почати передавання даних...</translation>
+        <translation>Під&apos;єднайте оксиметр, відкрийте його меню та виберіть передавання даних...</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="1301"/>
         <source>The oximeter did not start sending.</source>
-        <translation type="unfinished">Оксиметр не почав передавання.</translation>
+        <translation>Оксиметр не розпочав передавання.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="1308"/>
         <source>%1 is uploading data...</source>
-        <translation type="unfinished">%1 передає дані...</translation>
+        <translation>%1 передає дані...</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="1309"/>
         <source>Please wait until the oximeter upload process completes. Do not unplug your oximeter.</source>
-        <translation type="unfinished">Зачекайте, поки оксиметр завершить передавання. Не від&apos;єднуйте оксиметр.</translation>
+        <translation>Зачекайте, поки оксиметр завершить передавання. Не від&apos;єднуйте оксиметр.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="1326"/>
         <source>Oximeter import completed.</source>
-        <translation type="unfinished">Імпорт з оксиметра завершено.</translation>
+        <translation>Імпорт з оксиметра завершено.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="1344"/>
         <source>Choose CSV oximetry files</source>
-        <translation type="unfinished">Виберіть файли оксиметрії CSV</translation>
+        <translation>Виберіть файли оксиметрії CSV</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="1345"/>
         <source>CSV files (*.csv *.txt);;All files (*)</source>
-        <translation type="unfinished">Файли CSV (*.csv *.txt);;Усі файли (*)</translation>
+        <translation>Файли CSV (*.csv *.txt);;Усі файли (*)</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="1369"/>
         <source>%1: %2 more line(s) could not be read</source>
-        <translation type="unfinished">%1: не вдалося прочитати ще рядків: %2</translation>
+        <translation>%1: не вдалося прочитати ще рядків: %2</translation>
     </message>
     <message numerus="yes">
         <location filename="../oscar/oximeterimport.cpp" line="1401"/>
         <source>%n recording(s) imported into OSCAR as &quot;%1&quot;.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n запис імпортовано в OSCAR як «%1».</numerusform>
+            <numerusform>%n записи імпортовано в OSCAR як «%1».</numerusform>
+            <numerusform>%n записів імпортовано в OSCAR як «%1».</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="1403"/>
         <source>No recordings were imported.</source>
-        <translation type="unfinished">Записи не імпортовано.</translation>
+        <translation>Записи не імпортовано.</translation>
     </message>
     <message numerus="yes">
         <location filename="../oscar/oximeterimport.cpp" line="1406"/>
         <source>%n recording(s) were already in OSCAR.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n запис уже був в OSCAR.</numerusform>
+            <numerusform>%n записи вже були в OSCAR.</numerusform>
+            <numerusform>%n записів уже було в OSCAR.</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="1409"/>
         <source>Problems found:</source>
-        <translation type="unfinished">Знайдені проблеми:</translation>
+        <translation>Знайдені проблеми:</translation>
     </message>
     <message numerus="yes">
         <location filename="../oscar/oximeterimport.cpp" line="1414"/>
         <source>... and %n more.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>... і ще %n.</numerusform>
+            <numerusform>... і ще %n.</numerusform>
+            <numerusform>... і ще %n.</numerusform>
         </translation>
     </message>
     <message>
@@ -7753,37 +7753,37 @@ Older/Obsolete Models</source>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="1459"/>
         <source>Contec RS01 recordings</source>
-        <translation type="unfinished">Записи Contec RS01</translation>
+        <translation>Записи Contec RS01</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="1467"/>
         <source>OSCAR copies each recording into your profile before reading it, and never writes to the RS01. Each recording carries its own start time. SpO2, pulse and the pleth wave are shown as the RS01 recorded them. The nasal airflow is shown from its resting level, with breathing in upwards, and is not smoothed.</source>
-        <translation type="unfinished">OSCAR копіює кожен запис у ваш профіль перед читанням і ніколи нічого не записує на RS01. Кожен запис має власний час початку. SpO2, пульс і плетизмограма показуються так, як їх записав RS01. Носовий потік повітря показується відносно рівня спокою, вдих — угору, без згладжування.</translation>
+        <translation>OSCAR копіює кожен запис у ваш профіль перед читанням і ніколи нічого не записує на RS01. Кожен запис має власний час початку. SpO2, пульс і плетизмограма показуються так, як їх записав RS01. Носовий потік повітря показується відносно рівня спокою, вдих — угору, без згладжування.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="1499"/>
         <source>These recordings carry their own start time, so there is nothing to match to CPAP data.</source>
-        <translation type="unfinished">Ці записи мають власний час початку, тому зіставляти з даними CPAP нічого.</translation>
+        <translation>Ці записи мають власний час початку, тому зіставляти з даними CPAP нічого.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="1506"/>
         <source>Import finished</source>
-        <translation type="unfinished">Імпорт завершено</translation>
+        <translation>Імпорт завершено</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="1614"/>
         <source>it overlaps the recording by %1%.</source>
-        <translation type="unfinished">він перекриває запис на %1%.</translation>
+        <translation>він збігається із записом на %1%.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="1616"/>
         <source>its length is closest to the recording&apos;s, on the last night with CPAP data.</source>
-        <translation type="unfinished">його тривалість найближча до тривалості запису в останню ніч із даними CPAP.</translation>
+        <translation>його тривалість найближча до тривалості запису в останню ніч із даними CPAP.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="1618"/>
         <source>Suggested: the CPAP session starting %1, because %2 Choose another below if it isn&apos;t right.</source>
-        <translation type="unfinished">Пропонується: сеанс CPAP, що починається о %1, оскільки %2 Якщо це не той, виберіть інший нижче.</translation>
+        <translation>Пропонується: сеанс CPAP з початком %1, оскільки %2 Якщо це не той сеанс, виберіть інший нижче.</translation>
     </message>
     <message>
         <location filename="../oscar/oximeterimport.cpp" line="1728"/>
@@ -7843,187 +7843,187 @@ Older/Obsolete Models</source>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="66"/>
         <source>Combined PDF Report</source>
-        <translation type="unfinished">Зведений PDF-звіт</translation>
+        <translation>Зведений звіт PDF</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="72"/>
         <source>Period</source>
-        <translation type="unfinished">Період</translation>
+        <translation>Період</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="75"/>
         <source>Last 7 days</source>
-        <translation type="unfinished">Останні 7 днів</translation>
+        <translation>Останні 7 днів</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="75"/>
         <source>Last 30 days</source>
-        <translation type="unfinished">Останні 30 днів</translation>
+        <translation>Останні 30 днів</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="75"/>
         <source>Last 90 days</source>
-        <translation type="unfinished">Останні 90 днів</translation>
+        <translation>Останні 90 днів</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="75"/>
         <source>From</source>
-        <translation type="unfinished">З</translation>
+        <translation>З</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="78"/>
         <source>Counted back from the last night with CPAP data</source>
-        <translation type="unfinished">Відлічується від останньої ночі з даними CPAP</translation>
+        <translation>Відлічується від останньої ночі з даними CPAP</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="90"/>
         <source>to</source>
-        <translation type="unfinished">до</translation>
+        <translation>до</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="95"/>
         <source>Include</source>
-        <translation type="unfinished">Включити</translation>
+        <translation>Включити до звіту</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="98"/>
         <source>Statistics of the period</source>
-        <translation type="unfinished">Статистика за період</translation>
+        <translation>Статистика за період</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="101"/>
         <source>Changes to device settings</source>
-        <translation type="unfinished">Зміни налаштувань пристрою</translation>
+        <translation>Зміни налаштувань пристрою</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="102"/>
         <source>Oximetry (if there is data)</source>
-        <translation type="unfinished">Оксиметрія (якщо є дані)</translation>
+        <translation>Оксиметрія (якщо є дані)</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="103"/>
         <source>Device information</source>
-        <translation type="unfinished">Інформація про пристрій</translation>
+        <translation>Інформація про пристрій</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="109"/>
         <source>Overview: the graphs now shown on the Overview tab, over the period</source>
-        <translation type="unfinished">Огляд: графіки, що зараз показані на вкладці «Огляд», за період</translation>
+        <translation>Огляд: графіки, що зараз показані на вкладці «Огляд», за період</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="112"/>
         <source>Daily: each night as the Daily tab prints it</source>
-        <translation type="unfinished">Щоденно: кожна ніч у тому вигляді, як її друкує вкладка «Щоденно»</translation>
+        <translation>Щоденно: кожна ніч у тому вигляді, як її друкує вкладка «Щоденно»</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="116"/>
         <source>Last night</source>
-        <translation type="unfinished">Остання ніч</translation>
+        <translation>Остання ніч</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="116"/>
         <source>Last 3</source>
-        <translation type="unfinished">Останні 3</translation>
+        <translation>Останні 3</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="116"/>
         <source>Last 7</source>
-        <translation type="unfinished">Останні 7</translation>
+        <translation>Останні 7</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="116"/>
         <source>All nights of the period</source>
-        <translation type="unfinished">Усі ночі періоду</translation>
+        <translation>Усі ночі періоду</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="127"/>
         <source>Personal data</source>
-        <translation type="unfinished">Особисті дані</translation>
+        <translation>Особисті дані</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="129"/>
         <source>Device serial numbers</source>
-        <translation type="unfinished">Серійні номери пристроїв</translation>
+        <translation>Серійні номери пристроїв</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="133"/>
         <source>Your name and contact details are printed, because View &gt; Show Personal Data is on.</source>
-        <translation type="unfinished">Ваше ім&apos;я та контактні дані буде надруковано, оскільки параметр Вигляд &gt; Показувати особисті дані увімкнено.</translation>
+        <translation>Ваше ім&apos;я та контактні дані буде надруковано, оскільки параметр Вигляд &gt; Показувати особисті дані увімкнено.</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="134"/>
         <source>Your name and contact details are left out, because View &gt; Show Personal Data is off.</source>
-        <translation type="unfinished">Ваше ім&apos;я та контактні дані не буде включено, оскільки параметр Вигляд &gt; Показувати особисті дані вимкнено.</translation>
+        <translation>Ваше ім&apos;я та контактні дані не буде включено, оскільки параметр Вигляд &gt; Показувати особисті дані вимкнено.</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="143"/>
         <source>Cancel</source>
-        <translation type="unfinished">Скасувати</translation>
+        <translation>Скасувати</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="144"/>
         <source>Create Report...</source>
-        <translation type="unfinished">Створити звіт...</translation>
+        <translation>Створити звіт...</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="225"/>
         <source>All nights of the period (%1)</source>
-        <translation type="unfinished">Усі ночі періоду (%1)</translation>
+        <translation>Усі ночі періоду (%1)</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="231"/>
         <source>No nights with CPAP data in this period</source>
-        <translation type="unfinished">У цьому періоді немає ночей із даними CPAP</translation>
+        <translation>У цьому періоді немає ночей із даними CPAP</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="232"/>
         <source>About %1 pages</source>
-        <translation type="unfinished">Сторінок: близько %1</translation>
+        <translation>Сторінок: близько %1</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="244"/>
         <source>%1 to %2</source>
-        <translation type="unfinished">з %1 по %2</translation>
+        <translation>з %1 по %2</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="245"/>
         <source>OSCAR report %1</source>
-        <translation type="unfinished">Звіт OSCAR %1</translation>
+        <translation>Звіт OSCAR %1</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="246"/>
         <source>OSCAR report %1 %2</source>
-        <translation type="unfinished">Звіт OSCAR %1 %2</translation>
+        <translation>Звіт OSCAR %1 %2</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="261"/>
         <source>Save PDF Report</source>
-        <translation type="unfinished">Зберегти звіт PDF</translation>
+        <translation>Зберегти звіт PDF</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="262"/>
         <source>PDF files (*.pdf)</source>
-        <translation type="unfinished">Файли PDF (*.pdf)</translation>
+        <translation>Файли PDF (*.pdf)</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="267"/>
         <source>Creating the report...</source>
-        <translation type="unfinished">Створення звіту...</translation>
+        <translation>Створення звіту...</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="271"/>
         <source>Cancelling...</source>
-        <translation type="unfinished">Скасування...</translation>
+        <translation>Скасування...</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="294"/>
         <source>The report is saved.</source>
-        <translation type="unfinished">Звіт збережено.</translation>
+        <translation>Звіт збережено.</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="295"/>
         <source>Open</source>
-        <translation type="unfinished">Відкрити</translation>
+        <translation>Відкрити</translation>
     </message>
 </context>
 <context>
@@ -8031,12 +8031,12 @@ Older/Obsolete Models</source>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="105"/>
         <source>There are no CPAP nights between these dates.</source>
-        <translation type="unfinished">Між цими датами немає ночей із CPAP.</translation>
+        <translation>Між цими датами немає ночей із CPAP.</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="111"/>
         <source>Could not create a temporary PDF.</source>
-        <translation type="unfinished">Не вдалося створити тимчасовий PDF.</translation>
+        <translation>Не вдалося створити тимчасовий PDF.</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="122"/>
@@ -8045,91 +8045,91 @@ Older/Obsolete Models</source>
         <location filename="../oscar/pdfreportwriter.cpp" line="293"/>
         <location filename="../oscar/pdfreportwriter.cpp" line="295"/>
         <source>Could not write %1.</source>
-        <translation type="unfinished">Не вдалося записати %1.</translation>
+        <translation>Не вдалося записати %1.</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="160"/>
         <location filename="../oscar/pdfreportwriter.cpp" line="238"/>
         <source>Statistics...</source>
-        <translation type="unfinished">Статистика...</translation>
+        <translation>Статистика...</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="175"/>
         <location filename="../oscar/pdfreportwriter.cpp" line="245"/>
         <source>Overview...</source>
-        <translation type="unfinished">Огляд...</translation>
+        <translation>Огляд...</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="192"/>
         <source>OSCAR Report</source>
-        <translation type="unfinished">Звіт OSCAR</translation>
+        <translation>Звіт OSCAR</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="193"/>
         <source>%1 to %2</source>
-        <translation type="unfinished">з %1 по %2</translation>
+        <translation>з %1 по %2</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="200"/>
         <source>Nights with CPAP data</source>
-        <translation type="unfinished">Ночі з даними CPAP</translation>
+        <translation>Ночі з даними CPAP</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="203"/>
         <source>Created</source>
-        <translation type="unfinished">Створено</translation>
+        <translation>Створено</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="204"/>
         <source>Contents</source>
-        <translation type="unfinished">Зміст</translation>
+        <translation>Зміст</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="205"/>
         <location filename="../oscar/pdfreportwriter.cpp" line="274"/>
         <source>Page</source>
-        <translation type="unfinished">Сторінка</translation>
+        <translation>Сторінка</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="214"/>
         <source>Statistics</source>
-        <translation type="unfinished">Статистика</translation>
+        <translation>Статистика</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="219"/>
         <source>%1 nights, %2 to %3</source>
-        <translation type="unfinished">Ночей: %1, з %2 по %3</translation>
+        <translation>Ночей: %1, з %2 по %3</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="221"/>
         <location filename="../oscar/pdfreportwriter.cpp" line="274"/>
         <source>Index of nights</source>
-        <translation type="unfinished">Покажчик ночей</translation>
+        <translation>Покажчик ночей</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="221"/>
         <source>last page</source>
-        <translation type="unfinished">остання сторінка</translation>
+        <translation>остання сторінка</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="257"/>
         <source>Night %1 of %2...</source>
-        <translation type="unfinished">Ніч %1 з %2...</translation>
+        <translation>Ніч %1 з %2...</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="261"/>
         <source>Could not show the night of %1 on the Daily tab.</source>
-        <translation type="unfinished">Не вдалося показати ніч %1 на вкладці «Щоденно».</translation>
+        <translation>Не вдалося показати ніч %1 на вкладці «Щоденно».</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="273"/>
         <source>Index of nights...</source>
-        <translation type="unfinished">Покажчик ночей...</translation>
+        <translation>Покажчик ночей...</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportwriter.cpp" line="274"/>
         <source>Night</source>
-        <translation type="unfinished">Ніч</translation>
+        <translation>Ніч</translation>
     </message>
 </context>
 <context>
@@ -8209,45 +8209,45 @@ Older/Obsolete Models</source>
         <location filename="../oscar/preferencesdialog.cpp" line="315"/>
         <source>Follow system: light or dark as set in your operating system. Light or Dark: always that.
 The moon or sun button at the right end of the tabs also switches between Light and Dark.</source>
-        <translation type="unfinished">Як у системі: світла або темна, як задано в операційній системі. Світла або Темна: завжди така.
-Кнопка з місяцем або сонцем праворуч від вкладок теж перемикає між світлою і темною.</translation>
+        <translation>«Як у системі»: світла або темна, залежно від налаштувань операційної системи. «Світла» або «Темна»: завжди вибрана схема.
+Кнопка з місяцем або сонцем праворуч від вкладок також перемикає світлу й темну схеми.</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.cpp" line="317"/>
         <source>Follow system: light or dark as set in your operating system. Light or Dark: always that.
 OSCAR will restart when you click OK.</source>
-        <translation type="unfinished">Як у системі: світла або темна, як задано в операційній системі. Світла або Темна: завжди така.
-OSCAR перезапуститься після натискання OK.</translation>
+        <translation>«Як у системі»: світла або темна, залежно від налаштувань операційної системи. «Світла» або «Темна»: завжди вибрана схема.
+OSCAR перезапуститься після натискання «OK».</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.cpp" line="391"/>
         <source>On Linux, paste the screenshot before closing OSCAR: on some desktops the clipboard is emptied when OSCAR closes.</source>
-        <translation type="unfinished">У Linux вставте знімок екрана до закриття OSCAR: у деяких робочих середовищах буфер обміну очищується, коли OSCAR закривається.</translation>
+        <translation>У Linux вставте знімок екрана до закриття OSCAR: у деяких робочих середовищах буфер обміну очищується, коли OSCAR закривається.</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.cpp" line="410"/>
         <source>Choose the folder for screenshots</source>
-        <translation type="unfinished">Виберіть теку для знімків екрана</translation>
+        <translation>Виберіть теку для знімків екрана</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.cpp" line="553"/>
         <source>Rolling (recommended)</source>
-        <translation type="unfinished">Ковзний (рекомендовано)</translation>
+        <translation>Ковзний (рекомендовано)</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.cpp" line="554"/>
         <source>Whole night</source>
-        <translation type="unfinished">Уся ніч</translation>
+        <translation>Уся ніч</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.cpp" line="555"/>
         <source>First hour</source>
-        <translation type="unfinished">Перша година</translation>
+        <translation>Перша година</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.cpp" line="556"/>
         <source>Manual</source>
-        <translation type="unfinished">Вручну</translation>
+        <translation>Вручну</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.cpp" line="674"/>
@@ -8258,12 +8258,12 @@ OSCAR перезапуститься після натискання OK.</transl
     <message>
         <location filename="../oscar/preferencesdialog.cpp" line="1902"/>
         <source>(empty)</source>
-        <translation type="unfinished">(порожньо)</translation>
+        <translation>(порожньо)</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.cpp" line="1903"/>
         <source>Default: %1</source>
-        <translation type="unfinished">Стандартно: %1</translation>
+        <translation>За замовчуванням: %1</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2881"/>
@@ -8417,7 +8417,7 @@ Are you sure you want to make these changes?</source>
         <location filename="../oscar/preferencesdialog.cpp" line="1024"/>
         <location filename="../oscar/preferencesdialog.cpp" line="1033"/>
         <source>Resync Device Detected Events</source>
-        <translation type="unfinished">Пересинхронізувати виявлені пристроєм події</translation>
+        <translation>Пересинхронізувати виявлені пристроєм події</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.cpp" line="1025"/>
@@ -8426,9 +8426,9 @@ Are you sure you want to make these changes?</source>
 Turning this option off later will not restore the original positions and durations. Only purging the data and re-importing it from the SD card or OSCAR&apos;s backup will.
 
 Are you sure you want to turn it on?</source>
-        <translation type="unfinished">Пересинхронізація переміщує виявлені пристроєм події та змінює їхню тривалість, а зміни зберігаються разом із вашими даними.
+        <translation>Пересинхронізація переміщує виявлені пристроєм події та змінює їхню тривалість, а зміни зберігаються разом із вашими даними.
 
-Подальше вимкнення цього параметра не відновить початкові положення та тривалості. Це зробить лише видалення даних і повторний імпорт із SD-картки або з резервної копії OSCAR.
+Подальше вимкнення цього параметра не відновить початкові положення та тривалості. Це зробить лише видалення даних і повторний імпорт із SD-карти або з резервної копії OSCAR.
 
 Ви впевнені, що хочете його увімкнути?</translation>
     </message>
@@ -8437,16 +8437,16 @@ Are you sure you want to turn it on?</source>
         <source>Device detected events that have already been resynced keep their changed positions and durations.
 
 To restore them, purge the data and re-import it from the SD card or OSCAR&apos;s backup.</source>
-        <translation type="unfinished">Виявлені пристроєм події, які вже було пересинхронізовано, зберігають змінені положення та тривалості.
+        <translation>Виявлені пристроєм події, які вже було пересинхронізовано, зберігають змінені положення та тривалості.
 
-Щоб відновити їх, видаліть дані та знову імпортуйте їх із SD-картки або з резервної копії OSCAR.</translation>
+Щоб відновити їх, видаліть дані та знову імпортуйте їх із SD-карти або з резервної копії OSCAR.</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.cpp" line="1070"/>
         <source>A data re/decompression procedure is required to apply these changes. This operation may take a couple of minutes to complete.
 
 Are you sure you want to make these changes?</source>
-        <translation type="unfinished">Для застосування цих змін потрібне повторне стиснення/розпакування даних. Ця операція може тривати кілька хвилин.
+        <translation>Для застосування цих змін потрібне повторне стиснення/розпакування даних. Ця операція може тривати кілька хвилин.
 
 Ви впевнені, що хочете внести ці зміни?</translation>
     </message>
@@ -8455,7 +8455,7 @@ Are you sure you want to make these changes?</source>
         <source>A data reindexing procedure is required to apply these changes. This operation may take a couple of minutes to complete.
 
 Are you sure you want to make these changes?</source>
-        <translation type="unfinished">Для застосування цих змін потрібна переіндексація даних. Ця операція може тривати кілька хвилин.
+        <translation>Для застосування цих змін потрібна переіндексація даних. Ця операція може тривати кілька хвилин.
 
 Ви впевнені, що хочете внести ці зміни?</translation>
     </message>
@@ -8493,22 +8493,22 @@ Are you sure you want to make these changes?</source>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="412"/>
         <source>Oximetry, Sleep Stage and Position Data</source>
-        <translation type="unfinished">Дані оксиметрії, стадій сну та положення</translation>
+        <translation>Дані оксиметрії, стадій сну та положення</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="433"/>
         <source>&lt;p&gt;Cut oximetry, sleep stage and position recordings at the day split time, so that the part recorded after it appears on the next day.&lt;/p&gt;&lt;p&gt;Use this with CPAP devices that end their sessions at the day split time, such as ResMed devices, which split at noon. Then the oximetry and CPAP graphs for a day cover the same hours. With other CPAP devices, a session that runs past the split time stays whole, so leave this off.&lt;/p&gt;&lt;p&gt;Applies to data imported after the option is turned on. Data already imported is not changed; to split it, delete those sessions and import the files again.&lt;/p&gt;</source>
-        <translation type="unfinished">&lt;p&gt;Розрізати записи оксиметрії, стадій сну та положення в час поділу доби, щоб частина, записана після нього, відображалася наступного дня.&lt;/p&gt;&lt;p&gt;Використовуйте це з пристроями CPAP, які завершують сеанси в час поділу доби, наприклад із пристроями ResMed, які розділяють опівдні. Тоді графіки оксиметрії та CPAP за день охоплюють ті самі години. В інших пристроях CPAP сеанс, що триває після часу поділу, залишається цілим, тому залиште цей параметр вимкненим.&lt;/p&gt;&lt;p&gt;Застосовується до даних, імпортованих після ввімкнення параметра. Уже імпортовані дані не змінюються; щоб розділити їх, видаліть ці сеанси та знову імпортуйте файли.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Розділяти записи оксиметрії, стадій сну та положення в час поділу доби, щоб частина, записана після нього, відображалася наступного дня.&lt;/p&gt;&lt;p&gt;Використовуйте цей параметр із пристроями CPAP, які завершують сеанси в час поділу доби, наприклад із пристроями ResMed, що розділяють дані опівдні. Тоді графіки оксиметрії та CPAP за день охоплюють ті самі години. В інших пристроях CPAP сеанс, що триває після часу поділу, залишається цілим, тому залиште цей параметр вимкненим.&lt;/p&gt;&lt;p&gt;Застосовується до даних, імпортованих після ввімкнення параметра. Уже імпортовані дані не змінюються; щоб розділити їх, видаліть ці сеанси та знову імпортуйте файли.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="436"/>
         <source>Split recordings at the day split time</source>
-        <translation type="unfinished">Розрізати записи в час поділу доби</translation>
+        <translation>Розділяти записи в час поділу доби</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="443"/>
         <source>For CPAP devices that end their sessions at the day split time (ResMed splits at noon), so both kinds of data appear on the same day. Applies only to data imported after it is turned on.</source>
-        <translation type="unfinished">Для пристроїв CPAP, які завершують сеанси в час поділу доби (ResMed розділяє опівдні), щоб обидва види даних відображалися в той самий день. Застосовується лише до даних, імпортованих після ввімкнення.</translation>
+        <translation>Для пристроїв CPAP, які завершують сеанси в час поділу доби (ResMed розділяє дані опівдні), щоб обидва види даних відображалися в той самий день. Застосовується лише до даних, імпортованих після ввімкнення.</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="501"/>
@@ -8516,7 +8516,7 @@ Are you sure you want to make these changes?</source>
 A copy is removed when the other copies hold all of its nights,
 so Rebuild CPAP Data still restores the same nights.
 Turn this off to keep every card.</source>
-        <translation type="unfinished">OSCAR зберігає копію кожної імпортованої карти Weinmann, приблизно 1,6 МБ на день.
+        <translation>OSCAR зберігає копію кожної імпортованої карти Weinmann, приблизно 1,6 МБ на день.
 Копія видаляється, коли інші копії містять усі її ночі,
 тому «Перебудувати дані CPAP» і далі відновлює ті самі ночі.
 Вимкніть, щоб зберігати кожну карту.</translation>
@@ -8524,7 +8524,7 @@ Turn this off to keep every card.</source>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="507"/>
         <source>Remove Weinmann card backups that other backups make redundant</source>
-        <translation type="unfinished">Видаляти резервні копії карт Weinmann, які стали зайвими через інші копії</translation>
+        <translation>Видаляти резервні копії карт Weinmann, які стали зайвими через інші копії</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="736"/>
@@ -8551,7 +8551,7 @@ Turn this off to keep every card.</source>
         <source>This experimental option attempts to use OSCAR&apos;s event flagging system to improve device detected event positioning.
 
 It only applies to device events that have a duration, and only while duplicates near device events are not allowed. The changed positions and durations are saved with your data: turning the option off does not restore them, only purging and re-importing the data does.</source>
-        <translation type="unfinished">Цей експериментальний параметр намагається використати систему позначення подій OSCAR, щоб точніше розташувати виявлені пристроєм події.
+        <translation>Цей експериментальний параметр намагається використати систему позначення подій OSCAR, щоб точніше розташувати виявлені пристроєм події.
 
 Він застосовується лише до подій пристрою, які мають тривалість, і лише доки дублікати поблизу подій пристрою не дозволені. Змінені положення та тривалості зберігаються разом із вашими даними: вимкнення параметра не відновлює їх, це роблять лише видалення та повторний імпорт даних.</translation>
     </message>
@@ -8573,17 +8573,17 @@ It only applies to device events that have a duration, and only while duplicates
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="1778"/>
         <source>Oximetry Settings</source>
-        <translation type="unfinished">Налаштування оксиметрії</translation>
+        <translation>Налаштування оксиметрії</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="1802"/>
         <source>SpO2 Drop Baseline</source>
-        <translation type="unfinished">Базовий рівень падінь SpO2</translation>
+        <translation>Базовий рівень падінь SpO2</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="1808"/>
         <source>Method</source>
-        <translation type="unfinished">Метод</translation>
+        <translation>Метод</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="1818"/>
@@ -8591,7 +8591,7 @@ It only applies to device events that have a duration, and only while duplicates
 Rolling: the average of the readings just before, so the baseline follows slow changes through the night (recommended).
 Whole night / First hour: one value for the session, from the percentile set below.
 Manual: the fixed value set below.</source>
-        <translation type="unfinished">Рівень SpO2, від якого вимірюються падіння.
+        <translation>Рівень SpO2, від якого вимірюються падіння.
 Ковзний: середнє значення показів безпосередньо перед цим, тож базовий рівень відстежує повільні зміни протягом ночі (рекомендовано).
 Уся ніч / Перша година: одне значення для сеансу, за процентилем, заданим нижче.
 Вручну: фіксоване значення, задане нижче.</translation>
@@ -8599,51 +8599,51 @@ Manual: the fixed value set below.</source>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="1828"/>
         <source>Rolling window</source>
-        <translation type="unfinished">Ковзне вікно</translation>
+        <translation>Ковзне вікно</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="1838"/>
         <source>How far back the rolling baseline looks. Readings already part of a drop are left out.</source>
-        <translation type="unfinished">Наскільки далеко назад дивиться ковзний базовий рівень. Покази, які вже є частиною падіння, не враховуються.</translation>
+        <translation>Тривалість періоду, за який обчислюється ковзний базовий рівень. Покази, що вже належать до падіння, не враховуються.</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="1857"/>
         <source>Baseline percentile</source>
-        <translation type="unfinished">Процентиль базового рівня</translation>
+        <translation>Процентиль базового рівня</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="1867"/>
         <source>For the Whole night and First hour methods: the baseline is the SpO2 level the readings are at or below for this share of the time.
 The 50th percentile (the median) suits most nights.
 Higher percentiles cope better with nights spent mostly desaturated, but on steady nights they count normal variation as drops.</source>
-        <translation type="unfinished">Для методів «Уся ніч» і «Перша година»: базовий рівень — це рівень SpO2, на якому або нижче якого перебувають покази протягом цієї частки часу.
+        <translation>Для методів «Уся ніч» і «Перша година»: базовий рівень — це рівень SpO2, на якому або нижче якого перебувають покази протягом цієї частки часу.
 50-й процентиль (медіана) підходить для більшості ночей.
 Вищі процентилі краще справляються з ночами, проведеними переважно в десатурації, але в стабільні ночі вважають звичайні коливання падіннями.</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="1872"/>
         <source>th</source>
-        <translation type="unfinished">-й</translation>
+        <translation>-й</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="1888"/>
         <source>Manual baseline</source>
-        <translation type="unfinished">Ручний базовий рівень</translation>
+        <translation>Ручний базовий рівень</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="1898"/>
         <source>The fixed baseline used by the Manual method. This may be useful when the automatic baselines are not typical of your data, or to compare days more easily.</source>
-        <translation type="unfinished">Фіксований базовий рівень, який використовує метод «Вручну». Це може бути корисно, коли автоматичні базові рівні нетипові для ваших даних, або щоб легше порівнювати дні.</translation>
+        <translation>Фіксований базовий рівень, який використовує метод «Вручну». Це може бути корисно, коли автоматичні базові рівні нетипові для ваших даних, або щоб легше порівнювати дні.</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="1920"/>
         <source>Where the SpO2 Lower Threshold line is drawn on the SpO2 graph. Turn the line on from the graph&apos;s right-click menu, under Dotted Lines.</source>
-        <translation type="unfinished">Де на графіку SpO2 малюється лінія нижнього порогу SpO2. Увімкніть лінію в контекстному меню графіка, у розділі «Пунктирні лінії».</translation>
+        <translation>Рівень, на якому на графіку SpO2 відображається лінія нижнього порогу SpO2. Увімкнути лінію можна в контекстному меню графіка, розділ «Пунктирні лінії».</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="1930"/>
         <source>Where the Pulse Lower Threshold line is drawn on the Pulse graph. Turn the line on from the graph&apos;s right-click menu, under Dotted Lines.</source>
-        <translation type="unfinished">Де на графіку пульсу малюється лінія нижнього порогу пульсу. Увімкніть лінію в контекстному меню графіка, у розділі «Пунктирні лінії».</translation>
+        <translation>Рівень, на якому на графіку пульсу відображається лінія нижнього порогу пульсу. Увімкнути лінію можна в контекстному меню графіка, розділ «Пунктирні лінії».</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="1933"/>
@@ -8655,27 +8655,27 @@ Higher percentiles cope better with nights spent mostly desaturated, but on stea
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="1940"/>
         <source>When running Data → Automatic Oximetry Cleanup, segments of oximetry data shorter than this are discarded.</source>
-        <translation type="unfinished">Під час запуску «Дані → Автоматичне очищення даних оксиметрії» фрагменти даних оксиметрії, коротші за це значення, відкидаються.</translation>
+        <translation>Під час запуску «Дані → Автоматичне очищення даних оксиметрії» фрагменти даних оксиметрії, коротші за це значення, відкидаються.</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="1963"/>
         <source>Where the Pulse Upper Threshold line is drawn on the Pulse graph. Turn the line on from the graph&apos;s right-click menu, under Dotted Lines.</source>
-        <translation type="unfinished">Де на графіку пульсу малюється лінія верхнього порогу пульсу. Увімкніть лінію в контекстному меню графіка, у розділі «Пунктирні лінії».</translation>
+        <translation>Рівень, на якому на графіку пульсу відображається лінія верхнього порогу пульсу. Увімкнути лінію можна в контекстному меню графіка, розділ «Пунктирні лінії».</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="1976"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SpO&lt;span style=&quot; vertical-align:sub;&quot;&gt;2&lt;/span&gt; Lower Threshold&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Нижній поріг SpO&lt;span style=&quot; vertical-align:sub;&quot;&gt;2&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Нижній поріг SpO&lt;span style=&quot; vertical-align:sub;&quot;&gt;2&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="1986"/>
         <source>Pulse Lower Threshold</source>
-        <translation type="unfinished">Нижній поріг пульсу</translation>
+        <translation>Нижній поріг пульсу</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="1996"/>
         <source>Pulse Upper Threshold</source>
-        <translation type="unfinished">Верхній поріг пульсу</translation>
+        <translation>Верхній поріг пульсу</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2021"/>
@@ -8685,60 +8685,60 @@ Higher percentiles cope better with nights spent mostly desaturated, but on stea
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2060"/>
         <source>Time window within which the pulse rate must change by at least the amount set</source>
-        <translation type="unfinished">Часове вікно, протягом якого частота пульсу має змінитися щонайменше на задану величину</translation>
+        <translation>Часове вікно, протягом якого частота пульсу має змінитися щонайменше на задану величину</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2108"/>
         <source>Apply Changes To</source>
-        <translation type="unfinished">Застосовувати зміни</translation>
+        <translation>Застосовувати зміни до</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2111"/>
         <source>SpO2 drop and pulse change flags are calculated when data is imported and are saved with it. Choose whether changes to the settings above also recalculate the data you already have.</source>
-        <translation type="unfinished">Позначки падінь SpO2 і змін пульсу розраховуються під час імпорту даних і зберігаються разом із ними. Виберіть, чи мають зміни налаштувань вище також перераховувати дані, які у вас уже є.</translation>
+        <translation>Позначки падінь SpO2 і змін пульсу обчислюються під час імпорту даних і зберігаються разом із ними. Виберіть, чи потрібно після зміни наведених вище налаштувань перераховувати й наявні дані.</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2117"/>
         <source>New data only</source>
-        <translation type="unfinished">Лише до нових даних</translation>
+        <translation>Лише до нових даних</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2120"/>
         <source>Existing data keeps the flags it has. The new settings are used for data imported from now on.</source>
-        <translation type="unfinished">Наявні дані зберігають свої позначки. Нові налаштування застосовуються до даних, імпортованих відтепер.</translation>
+        <translation>Наявні дані зберігають свої позначки. Нові налаштування застосовуються до даних, імпортованих відтепер.</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2127"/>
         <source>Existing data too (recalculate)</source>
-        <translation type="unfinished">Також до наявних даних (перерахувати)</translation>
+        <translation>Також до наявних даних (перерахувати)</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2130"/>
         <source>Recalculates the SpO2 drop and pulse change flags of all your existing oximetry data with the new settings.</source>
-        <translation type="unfinished">Перераховує позначки падінь SpO2 і змін пульсу в усіх наявних даних оксиметрії з новими налаштуваннями.</translation>
+        <translation>Перераховує позначки падінь SpO2 і змін пульсу в усіх наявних даних оксиметрії за новими налаштуваннями.</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2140"/>
         <source>Note: depending on how much oximetry data you have, recalculating may take a while.</source>
-        <translation type="unfinished">Зверніть увагу: залежно від обсягу даних оксиметрії перерахунок може тривати певний час.</translation>
+        <translation>Зверніть увагу: залежно від обсягу даних оксиметрії перерахунок може тривати певний час.</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2244"/>
         <location filename="../oscar/preferencesdialog.ui" line="2343"/>
         <source>Show customized only</source>
-        <translation type="unfinished">Показувати лише змінені</translation>
+        <translation>Показувати лише змінені</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2271"/>
         <location filename="../oscar/preferencesdialog.ui" line="2370"/>
         <location filename="../oscar/preferencesdialog.cpp" line="2044"/>
         <source>Reset Channel</source>
-        <translation type="unfinished">Скинути канал</translation>
+        <translation>Скинути канал</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2473"/>
         <source>Save screenshots to:</source>
-        <translation type="unfinished">Зберігати знімки екрана в:</translation>
+        <translation>Зберігати знімки екрана в:</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2483"/>
@@ -8747,56 +8747,56 @@ Clipboard only: nothing is saved, paste the picture where you need it.
 Ask each time: choose the file name and folder for every screenshot.
 OSCAR Data folder: saved in the Screenshots folder of the OSCAR Data folder.
 A folder I choose: saved in the folder named below.</source>
-        <translation type="unfinished">Куди потрапляє знімок екрана (F12).
-Лише буфер обміну: нічого не зберігається, вставте зображення туди, де воно потрібне.
-Питати щоразу: вибирайте назву файлу й теку для кожного знімка.
-Тека даних OSCAR: зберігається в теці Screenshots у теці даних OSCAR.
-Вибрана мною тека: зберігається в теці, вказаній нижче.</translation>
+        <translation>Куди зберігається знімок екрана (F12).
+Лише буфер обміну: файл не зберігається, вставте зображення, куди потрібно.
+Запитувати щоразу: вибирайте назву файлу й теку для кожного знімка.
+Тека даних OSCAR: знімок зберігається в теці Screenshots у теці даних OSCAR.
+Тека на мій вибір: знімок зберігається в теці, вказаній нижче.</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2491"/>
         <source>Clipboard only</source>
-        <translation type="unfinished">Лише буфер обміну</translation>
+        <translation>Лише буфер обміну</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2496"/>
         <source>Ask each time</source>
-        <translation type="unfinished">Запитувати щоразу</translation>
+        <translation>Запитувати щоразу</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2501"/>
         <source>OSCAR Data folder</source>
-        <translation type="unfinished">Тека даних OSCAR</translation>
+        <translation>Тека даних OSCAR</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2506"/>
         <source>A folder I choose</source>
-        <translation type="unfinished">Вибрана мною тека</translation>
+        <translation>Тека на мій вибір</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2531"/>
         <source>Folder:</source>
-        <translation type="unfinished">Тека:</translation>
+        <translation>Тека:</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2541"/>
         <source>The folder screenshots are saved in. If it cannot be used when a screenshot is taken, OSCAR asks where to save instead.</source>
-        <translation type="unfinished">Тека, у яку зберігаються знімки екрана. Якщо її не вдасться використати під час створення знімка, OSCAR запитає, куди його зберегти.</translation>
+        <translation>Тека, у яку зберігаються знімки екрана. Якщо її не вдасться використати під час створення знімка, OSCAR запитає, куди його зберегти.</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2548"/>
         <source>Browse...</source>
-        <translation type="unfinished">Огляд...</translation>
+        <translation>Вибрати...</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2557"/>
         <source>Copies each saved screenshot to the clipboard as well, ready to paste.</source>
-        <translation type="unfinished">Також копіює кожен збережений знімок екрана до буфера обміну, щоб його можна було одразу вставити.</translation>
+        <translation>Також копіює кожен збережений знімок екрана до буфера обміну, щоб його можна було одразу вставити.</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2560"/>
         <source>Also copy the screenshot to the clipboard</source>
-        <translation type="unfinished">Також копіювати знімок екрана до буфера обміну</translation>
+        <translation>Також копіювати знімок екрана до буфера обміну</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2569"/>
@@ -8813,32 +8813,32 @@ Intended for support staff and developers.</source>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2580"/>
         <source>Show the Insights page: its tab, its Welcome tile and its View menu entry. Untick to hide Insights.</source>
-        <translation type="unfinished">Показувати сторінку «Спостереження»: її вкладку, плитку на сторінці «Вітаємо» та пункт у меню «Вигляд». Зніміть позначку, щоб приховати «Спостереження».</translation>
+        <translation>Показувати сторінку «Спостереження»: її вкладку, плитку на сторінці «Вітаємо» та пункт у меню «Вигляд». Зніміть позначку, щоб приховати «Спостереження».</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2583"/>
         <source>Show Insights page</source>
-        <translation type="unfinished">Показувати сторінку «Спостереження»</translation>
+        <translation>Показувати сторінку «Спостереження»</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2948"/>
         <source>Daily Graph Height</source>
-        <translation type="unfinished">Висота графіків «Щоденно»</translation>
+        <translation>Висота графіків «Щоденно»</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3141"/>
         <source>Default display height of Daily graphs in pixels</source>
-        <translation type="unfinished">Стандартна висота графіків «Щоденно» у пікселях</translation>
+        <translation>Стандартна висота графіків «Щоденно» у пікселях</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3160"/>
         <source>Overview Graph Height</source>
-        <translation type="unfinished">Висота графіків «Огляд»</translation>
+        <translation>Висота графіків «Огляд»</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3176"/>
         <source>Default display height of Overview graphs in pixels</source>
-        <translation type="unfinished">Стандартна висота графіків «Огляд» у пікселях</translation>
+        <translation>Стандартна висота графіків «Огляд» у пікселях</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3252"/>
@@ -8873,22 +8873,22 @@ Intended for support staff and developers.</source>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3440"/>
         <source>PDF page size</source>
-        <translation type="unfinished">Розмір сторінки PDF</translation>
+        <translation>Розмір сторінки PDF</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3450"/>
         <source>Page size of the PDF files OSCAR writes itself, such as the Combined PDF Report. A report sent to a printer uses the printer&apos;s own paper.</source>
-        <translation type="unfinished">Розмір сторінки PDF-файлів, які OSCAR створює самостійно, наприклад Об&apos;єднаного звіту PDF. Звіт, надісланий на принтер, друкується на папері, заданому в самому принтері.</translation>
+        <translation>Розмір сторінки PDF-файлів, які OSCAR створює самостійно, наприклад «Зведеного звіту PDF». Звіт, надісланий на принтер, друкується на папері, заданому в самому принтері.</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3454"/>
         <source>A4</source>
-        <translation type="unfinished">A4</translation>
+        <translation>A4</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3459"/>
         <source>US Letter</source>
-        <translation type="unfinished">US Letter</translation>
+        <translation>US Letter</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3482"/>
@@ -8903,22 +8903,22 @@ Intended for support staff and developers.</source>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3505"/>
         <source>Colour scheme</source>
-        <translation type="unfinished">Колірна схема</translation>
+        <translation>Колірна схема</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3513"/>
         <source>Follow system</source>
-        <translation type="unfinished">Як у системі</translation>
+        <translation>Як у системі</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3518"/>
         <source>Light</source>
-        <translation type="unfinished">Легкий</translation>
+        <translation>Світла</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3523"/>
         <source>Dark</source>
-        <translation type="unfinished">Темна</translation>
+        <translation>Темна</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3546"/>
@@ -8938,48 +8938,48 @@ OSCAR will restart when you click OK.</source>
         <location filename="../oscar/preferencesdialog.ui" line="3558"/>
         <source>Show tooltips, including those on graphs, in your system&apos;s colors instead of OSCAR&apos;s black on yellow.
 Follows high contrast themes, and dark mode if it was on when OSCAR started.</source>
-        <translation type="unfinished">Показувати спливні підказки, зокрема на графіках, у кольорах системи, а не чорним на жовтому, як в OSCAR.
+        <translation>Показувати спливні підказки, зокрема на графіках, у кольорах системи, а не чорним на жовтому, як в OSCAR.
 Враховує висококонтрастні теми, а також темний режим, якщо його було ввімкнено під час запуску OSCAR.</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3562"/>
         <source>Use system tooltip colors</source>
-        <translation type="unfinished">Використовувати системні кольори підказок</translation>
+        <translation>Використовувати системні кольори підказок</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3569"/>
         <source>Show the Modern Welcome, Daily and Overview pages. Untick to go back to the Classic pages.</source>
-        <translation type="unfinished">Показувати сучасні сторінки Вітаємо, За день і Огляд. Зніміть позначку, щоб повернутися до класичних сторінок.</translation>
+        <translation>Показувати сучасні сторінки «Вітаємо», «Щоденно» та «Огляд». Зніміть позначку, щоб повернутися до класичних сторінок.</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3572"/>
         <source>Use Modern design</source>
-        <translation type="unfinished">Використовувати сучасний дизайн</translation>
+        <translation>Використовувати сучасний дизайн</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3581"/>
         <source>Welcome card colour</source>
-        <translation type="unfinished">Колір карток на сторінці Вітаємо</translation>
+        <translation>Колір карток на сторінці «Вітаємо»</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3588"/>
         <source>Plain: no card colour. By group: tint shows the kind of number. By status: green or red when the night is better or worse than both averages.</source>
-        <translation type="unfinished">Простий: картки без кольору. За групою: відтінок показує тип числа. За станом: зелений або червоний, коли ніч краща або гірша за обидва середні.</translation>
+        <translation>Простий: картки без кольору. За групою: відтінок показує тип показника. За станом: зелений або червоний, якщо ніч краща або гірша за обидва середні значення.</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3592"/>
         <source>Plain</source>
-        <translation type="unfinished">Простий</translation>
+        <translation>Простий</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3597"/>
         <source>By group</source>
-        <translation type="unfinished">За групою</translation>
+        <translation>За групою</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="3602"/>
         <source>By status</source>
-        <translation type="unfinished">За станом</translation>
+        <translation>За станом</translation>
     </message>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="4119"/>
@@ -10173,22 +10173,22 @@ Are you sure you want to make these changes?</source>
     <message>
         <location filename="../oscar/preferencessearch.cpp" line="268"/>
         <source>Search settings...</source>
-        <translation type="unfinished">Пошук налаштувань...</translation>
+        <translation>Пошук налаштувань...</translation>
     </message>
     <message>
         <location filename="../oscar/preferencessearch.cpp" line="270"/>
         <source>Search settings</source>
-        <translation type="unfinished">Пошук налаштувань</translation>
+        <translation>Пошук налаштувань</translation>
     </message>
     <message>
         <location filename="../oscar/preferencessearch.cpp" line="272"/>
         <source>Settings found</source>
-        <translation type="unfinished">Знайдено налаштування</translation>
+        <translation>Знайдено налаштування</translation>
     </message>
     <message>
         <location filename="../oscar/preferencessearch.cpp" line="300"/>
         <source>Nothing found</source>
-        <translation type="unfinished">Нічого не знайдено</translation>
+        <translation>Нічого не знайдено</translation>
     </message>
 </context>
 <context>
@@ -10412,27 +10412,27 @@ Are you sure you want to make these changes?</source>
     <message>
         <location filename="../oscar/profileselector.cpp" line="104"/>
         <source>Load the selected profile&apos;s data</source>
-        <translation type="unfinished">Завантажити дані вибраного профілю</translation>
+        <translation>Завантажити дані вибраного профілю</translation>
     </message>
     <message>
         <location filename="../oscar/profileselector.cpp" line="106"/>
         <source>Change personal, device and doctor details</source>
-        <translation type="unfinished">Змінити особисті дані, дані пристрою та лікаря</translation>
+        <translation>Змінити особисті дані, дані пристрою та лікаря</translation>
     </message>
     <message>
         <location filename="../oscar/profileselector.cpp" line="108"/>
         <source>Set up another person or device</source>
-        <translation type="unfinished">Налаштувати іншу людину або пристрій</translation>
+        <translation>Додати іншу людину або пристрій</translation>
     </message>
     <message>
         <location filename="../oscar/profileselector.cpp" line="110"/>
         <source>Permanently delete the profile and its backups</source>
-        <translation type="unfinished">Остаточно видалити профіль і його резервні копії</translation>
+        <translation>Остаточно видалити профіль і його резервні копії</translation>
     </message>
     <message>
         <location filename="../oscar/profileselector.cpp" line="127"/>
         <source>Version %1</source>
-        <translation type="unfinished">Версія %1</translation>
+        <translation>Версія %1</translation>
     </message>
     <message>
         <location filename="../oscar/profileselector.cpp" line="277"/>
@@ -10442,12 +10442,12 @@ Are you sure you want to make these changes?</source>
     <message>
         <location filename="../oscar/profileselector.cpp" line="462"/>
         <source>Open</source>
-        <translation type="unfinished">Відкрити</translation>
+        <translation>Відкрити</translation>
     </message>
     <message>
         <location filename="../oscar/profileselector.cpp" line="525"/>
         <source>Close Profile</source>
-        <translation type="unfinished">Закрити профіль</translation>
+        <translation>Закрити профіль</translation>
     </message>
     <message>
         <location filename="../oscar/profileselector.cpp" line="683"/>
@@ -10472,42 +10472,42 @@ Are you sure you want to make these changes?</source>
     <message>
         <location filename="../oscar/profileselector.cpp" line="972"/>
         <source>Profile folder not found</source>
-        <translation type="unfinished">Теку профілю не знайдено</translation>
+        <translation>Теку профілю не знайдено</translation>
     </message>
     <message>
         <location filename="../oscar/profileselector.cpp" line="973"/>
         <source>The folder for profile &quot;%1&quot; is missing:</source>
-        <translation type="unfinished">Тека профілю «%1» відсутня:</translation>
+        <translation>Тека профілю «%1» відсутня:</translation>
     </message>
     <message>
         <location filename="../oscar/profileselector.cpp" line="976"/>
         <source>Your sleep data is stored in the database and is not affected. The folder only holds the backup copies of SD cards made during import.</source>
-        <translation type="unfinished">Ваші дані сну зберігаються в базі даних, тож це їх не стосується. У теці містяться лише резервні копії SD-карток, створені під час імпорту.</translation>
+        <translation>Ваші дані сну зберігаються в базі даних, і цей збій на них не впливає. У теці містяться лише резервні копії SD-карт, створені під час імпорту.</translation>
     </message>
     <message>
         <location filename="../oscar/profileselector.cpp" line="977"/>
         <source>If you still have this folder (for example on another computer or drive), click Cancel, copy it to the location above, then open the profile again.</source>
-        <translation type="unfinished">Якщо у вас ще є ця тека (наприклад, на іншому комп&apos;ютері чи диску), натисніть «Скасувати», скопіюйте її в зазначене вище розташування, а потім знову відкрийте профіль.</translation>
+        <translation>Якщо у вас ще є ця тека (наприклад, на іншому комп&apos;ютері чи диску), натисніть «Скасувати», скопіюйте її в зазначене вище розташування, а потім знову відкрийте профіль.</translation>
     </message>
     <message>
         <location filename="../oscar/profileselector.cpp" line="978"/>
         <source>Otherwise OSCAR can create a new empty folder. Backups of previously imported data will not be available.</source>
-        <translation type="unfinished">Інакше OSCAR може створити нову порожню теку. Резервні копії раніше імпортованих даних будуть недоступні.</translation>
+        <translation>Інакше OSCAR може створити нову порожню теку. Резервні копії раніше імпортованих даних будуть недоступні.</translation>
     </message>
     <message>
         <location filename="../oscar/profileselector.cpp" line="979"/>
         <source>Create Empty Folder</source>
-        <translation type="unfinished">Створити порожню теку</translation>
+        <translation>Створити порожню теку</translation>
     </message>
     <message>
         <location filename="../oscar/profileselector.cpp" line="994"/>
         <source>OSCAR could not create the folder:</source>
-        <translation type="unfinished">OSCAR не вдалося створити теку:</translation>
+        <translation>OSCAR не вдалося створити теку:</translation>
     </message>
     <message>
         <location filename="../oscar/profileselector.cpp" line="1001"/>
         <source>This profile has no name or no entry in the database and cannot be opened.</source>
-        <translation type="unfinished">Цей профіль не має назви або запису в базі даних, тому його неможливо відкрити.</translation>
+        <translation>Цей профіль не має назви або запису в базі даних, тому його неможливо відкрити.</translation>
     </message>
     <message>
         <source>Something went wrong</source>
@@ -10590,7 +10590,7 @@ Are you sure you want to make these changes?</source>
     <message>
         <location filename="../oscar/profileselector.cpp" line="863"/>
         <source>missing</source>
-        <translation type="unfinished">відсутній</translation>
+        <translation>відсутній</translation>
     </message>
     <message>
         <location filename="../oscar/profileselector.cpp" line="886"/>
@@ -11041,7 +11041,7 @@ Are you sure you want to make these changes?</source>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2854"/>
         <source>PC</source>
         <comment>Ventilator mode name (Pressure Control), not Pulse Change</comment>
-        <translation type="unfinished">PC</translation>
+        <translation>PC</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2855"/>
@@ -11415,7 +11415,7 @@ Are you sure you want to make these changes?</source>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="1297"/>
         <source>Backing up EDF Files...</source>
-        <translation type="unfinished">Резервне копіювання файлів EDF...</translation>
+        <translation>Резервне копіювання файлів EDF...</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/common.cpp" line="996"/>
@@ -11476,43 +11476,43 @@ Are you sure you want to make these changes?</source>
     <message>
         <location filename="../oscar/SleepLib/profiles.cpp" line="1606"/>
         <source>The profile name is empty.</source>
-        <translation type="unfinished">Назва профілю порожня.</translation>
+        <translation>Назва профілю порожня.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/profiles.cpp" line="1609"/>
         <source>The profile name can&apos;t start or end with a space.</source>
-        <translation type="unfinished">Назва профілю не може починатися або закінчуватися пробілом.</translation>
+        <translation>Назва профілю не може починатися або закінчуватися пробілом.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/profiles.cpp" line="1612"/>
         <source>The profile name can&apos;t be &quot;.&quot;, &quot;..&quot; or end with a dot.</source>
-        <translation type="unfinished">Назва профілю не може бути &quot;.&quot;, &quot;..&quot; або закінчуватися крапкою.</translation>
+        <translation>Назва профілю не може бути &quot;.&quot;, &quot;..&quot; або закінчуватися крапкою.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/profiles.cpp" line="1617"/>
         <source>The profile name can&apos;t contain any of these characters: %1</source>
-        <translation type="unfinished">Назва профілю не може містити жодного з цих символів: %1</translation>
+        <translation>Назва профілю не може містити жодного з цих символів: %1</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/profiles.cpp" line="1624"/>
         <source>&quot;%1&quot; is reserved by Windows and can&apos;t be used as a profile name.</source>
-        <translation type="unfinished">&quot;%1&quot; зарезервовано Windows, тому не може використовуватися як назва профілю.</translation>
+        <translation>«%1» — зарезервоване в Windows ім&apos;я, його не можна використовувати як назву профілю.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/profiles.cpp" line="3271"/>
         <location filename="../oscar/SleepLib/profiles.cpp" line="3367"/>
         <source>Repairing Respiratory Event Records</source>
-        <translation type="unfinished">Виправлення записів дихальних подій</translation>
+        <translation>Виправлення записів дихальних подій</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/profiles.cpp" line="3648"/>
         <source>Repairing BMC Session Times</source>
-        <translation type="unfinished">Виправлення часу сеансів BMC</translation>
+        <translation>Виправлення часу сеансів BMC</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/profiles.cpp" line="3782"/>
         <source>Recalculating Oximetry Events</source>
-        <translation type="unfinished">Перерахунок подій оксиметрії</translation>
+        <translation>Перерахунок подій оксиметрії</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2963"/>
@@ -11659,80 +11659,80 @@ Are you sure you want to make these changes?</source>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1312"/>
         <source>Humidifier Empty</source>
-        <translation type="unfinished">Порожній зволожувач</translation>
+        <translation>Зволожувач порожній</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1313"/>
         <source>Humidifier water ran out during therapy</source>
-        <translation type="unfinished">Вода у зволожувачі закінчилася під час терапії</translation>
+        <translation>Вода у зволожувачі закінчилася під час терапії</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1314"/>
         <source>HE</source>
-        <translation type="unfinished">HE</translation>
+        <translation>HE</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1320"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1322"/>
         <source>autoF</source>
-        <translation type="unfinished">autoF</translation>
+        <translation>autoF</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1321"/>
         <source>Automatic setting of the backup breathing frequency</source>
-        <translation type="unfinished">Автоматичне встановлення резервної частоти дихання</translation>
+        <translation>Автоматичне встановлення резервної частоти дихання</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1329"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1331"/>
         <source>F min</source>
-        <translation type="unfinished">F min</translation>
+        <translation>F мін</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1330"/>
         <source>Backup breathing frequency</source>
-        <translation type="unfinished">Резервна частота дихання</translation>
+        <translation>Резервна частота дихання</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1336"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1338"/>
         <source>Ti/T set</source>
-        <translation type="unfinished">Задане Ti/T</translation>
+        <translation>Задане Ti/T</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1337"/>
         <source>Inspiration time as a share of the breath cycle for backup breaths</source>
-        <translation type="unfinished">Час вдиху як частка дихального циклу для резервних вдихів</translation>
+        <translation>Час вдиху як частка дихального циклу для резервних вдихів</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1343"/>
         <source>Leakage alarm</source>
-        <translation type="unfinished">Сигнал витоку</translation>
+        <translation>Тривога витоку</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1344"/>
         <source>The device&apos;s leakage alarm was active</source>
-        <translation type="unfinished">Сигнал витоку пристрою був активний</translation>
+        <translation>На пристрої спрацювала тривога витоку</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1345"/>
         <source>LA</source>
-        <translation type="unfinished">LA</translation>
+        <translation>LA</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1350"/>
         <source>Hypopnea with high leakage</source>
-        <translation type="unfinished">Гіпопное з великим витоком</translation>
+        <translation>Гіпопное з великим витоком</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1351"/>
         <source>Hypopnea scored during very high leakage. Not counted in AHI.</source>
-        <translation type="unfinished">Гіпопное, зареєстроване під час дуже великого витоку. Не враховується в AHI.</translation>
+        <translation>Гіпопное, зареєстроване під час дуже великого витоку. Не враховується в AHI.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1352"/>
         <source>HL</source>
-        <translation type="unfinished">HL</translation>
+        <translation>HL</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/schema.cpp" line="150"/>
@@ -11869,12 +11869,12 @@ Are you sure you want to make these changes?</source>
     <message>
         <location filename="../oscar/Graphs/gTTIAChart.cpp" line="87"/>
         <source>Total time in apnea</source>
-        <translation type="unfinished">Загальний час в апное</translation>
+        <translation>Загальний час в апное</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gTTIAChart.cpp" line="92"/>
         <source>Total Time in Apnea</source>
-        <translation type="unfinished">Загальний час в апное</translation>
+        <translation>Загальний час в апное</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gSummaryChart.cpp" line="492"/>
@@ -11900,17 +11900,17 @@ Are you sure you want to make these changes?</source>
     <message>
         <location filename="../oscar/Graphs/gUsageChart.cpp" line="34"/>
         <source>Below the %1-hour compliance target</source>
-        <translation type="unfinished">Нижче за ціль комплаєнсу в %1 год</translation>
+        <translation>Нижче цільового рівня дотримання режиму (%1 год)</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gUsageChart.cpp" line="35"/>
         <source>Meets the %1-hour compliance target</source>
-        <translation type="unfinished">Досягає цілі комплаєнсу в %1 год</translation>
+        <translation>Відповідає цільовому рівню дотримання режиму (%1 год)</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gUsageChart.cpp" line="36"/>
         <source>Hours of use</source>
-        <translation type="unfinished">Години використання</translation>
+        <translation>Години використання</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gUsageChart.cpp" line="41"/>
@@ -11957,42 +11957,42 @@ Cleaning up, please wait...</source>
     <message>
         <location filename="../oscar/main.cpp" line="601"/>
         <source>OSCAR %1 needs to upgrade its database from version %2 to version %3.</source>
-        <translation type="unfinished">OSCAR %1 потребує оновлення своєї бази даних з версії %2 до версії %3.</translation>
+        <translation>OSCAR %1 має оновити базу даних з версії %2 до версії %3.</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="605"/>
         <source>Once upgraded, this database &lt;font size=+1&gt;cannot&lt;/font&gt; be opened by earlier versions of OSCAR, and the upgrade cannot be undone.</source>
-        <translation type="unfinished">Після оновлення цю базу даних &lt;font size=+1&gt;неможливо&lt;/font&gt; буде відкрити попередніми версіями OSCAR, і скасувати оновлення буде неможливо.</translation>
+        <translation>Після оновлення попередні версії OSCAR &lt;font size=+1&gt;не зможуть&lt;/font&gt; відкрити цю базу даних, а саме оновлення скасувати неможливо.</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="607"/>
         <source>&lt;b&gt;Back up and upgrade&lt;/b&gt; first saves a complete copy of the current database in %1, so you can go back to it if needed.</source>
-        <translation type="unfinished">&lt;b&gt;Створити резервну копію та оновити&lt;/b&gt; спочатку зберігає повну копію поточної бази даних у %1, щоб ви могли повернутися до неї за потреби.</translation>
+        <translation>&lt;b&gt;Створити резервну копію та оновити&lt;/b&gt; спочатку зберігає повну копію поточної бази даних у %1, щоб ви могли повернутися до неї за потреби.</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="609"/>
         <source>&lt;b&gt;Exit&lt;/b&gt; leaves the database unchanged, so you can back it up yourself before starting OSCAR again.</source>
-        <translation type="unfinished">&lt;b&gt;Вийти&lt;/b&gt; залишає базу даних без змін, щоб ви могли самостійно створити її резервну копію перед повторним запуском OSCAR.</translation>
+        <translation>&lt;b&gt;Вийти&lt;/b&gt; залишає базу даних без змін, щоб ви могли самостійно створити її резервну копію перед повторним запуском OSCAR.</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="611"/>
         <source>Are you ready to upgrade?</source>
-        <translation type="unfinished">Ви готові до оновлення?</translation>
+        <translation>Ви готові до оновлення?</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="613"/>
         <source>Database Upgrade Required</source>
-        <translation type="unfinished">Потрібне оновлення бази даних</translation>
+        <translation>Потрібне оновлення бази даних</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="614"/>
         <source>Back up and upgrade</source>
-        <translation type="unfinished">Створити резервну копію та оновити</translation>
+        <translation>Створити резервну копію та оновити</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="615"/>
         <source>Upgrade</source>
-        <translation type="unfinished">Оновити</translation>
+        <translation>Оновити</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="259"/>
@@ -12000,157 +12000,157 @@ Cleaning up, please wait...</source>
         <location filename="../oscar/main.cpp" line="616"/>
         <location filename="../oscar/main.cpp" line="668"/>
         <source>Exit</source>
-        <translation type="unfinished">Вихід</translation>
+        <translation>Вийти</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="631"/>
         <source>Upgrading Database</source>
-        <translation type="unfinished">Оновлення бази даних</translation>
+        <translation>Оновлення бази даних</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="652"/>
         <source>Backing up the database to %1...</source>
-        <translation type="unfinished">Створення резервної копії бази даних у %1...</translation>
+        <translation>Створення резервної копії бази даних у %1...</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="664"/>
         <source>Database Backup Failed</source>
-        <translation type="unfinished">Помилка резервного копіювання бази даних</translation>
+        <translation>Помилка резервного копіювання бази даних</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="665"/>
         <source>OSCAR could not save a copy of the database:</source>
-        <translation type="unfinished">OSCAR не вдалося зберегти копію бази даних:</translation>
+        <translation>OSCAR не вдалося зберегти копію бази даних:</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="666"/>
         <source>You can upgrade without a backup, or exit and back up the database yourself first.</source>
-        <translation type="unfinished">Ви можете оновити без резервного копіювання, або вийти та спочатку самостійно створити резервну копію бази даних.</translation>
+        <translation>Ви можете оновити без резервного копіювання або вийти й спочатку самостійно створити резервну копію бази даних.</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="667"/>
         <source>Upgrade without backup</source>
-        <translation type="unfinished">Оновити без резервного копіювання</translation>
+        <translation>Оновити без резервного копіювання</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="681"/>
         <source>Upgrading database from version %1 to version %2...</source>
-        <translation type="unfinished">Оновлення бази даних з версії %1 до версії %2...</translation>
+        <translation>Оновлення бази даних з версії %1 до версії %2...</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="688"/>
         <source>Upgrading database from version %1 to version %2 (step %3 of %4)...</source>
-        <translation type="unfinished">Оновлення бази даних з версії %1 до версії %2 (крок %3 з %4)...</translation>
+        <translation>Оновлення бази даних з версії %1 до версії %2 (крок %3 з %4)...</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="699"/>
         <source>OSCAR could not upgrade your database from version %1 to version %2.</source>
-        <translation type="unfinished">OSCAR не вдалося оновити вашу базу даних з версії %1 до версії %2.</translation>
+        <translation>OSCAR не вдалося оновити вашу базу даних з версії %1 до версії %2.</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="702"/>
         <source>The copy made before the upgrade is unchanged:</source>
-        <translation type="unfinished">Копія, зроблена перед оновленням, залишається незмінною:</translation>
+        <translation>Копія, створена перед оновленням, залишилася незмінною:</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="705"/>
         <source>Each completed step has been kept, and OSCAR will try the remaining steps the next time it starts. If the problem persists, restore the database from a backup or delete oscar.db and re-import your CPAP data.</source>
-        <translation type="unfinished">Кожен виконаний крок було збережено, і OSCAR спробує виконати решту кроків під час наступного запуску. Якщо проблема не зникає, відновіть базу даних з резервної копії або видаліть oscar.db і повторно імпортуйте дані CPAP.</translation>
+        <translation>Кожен виконаний крок було збережено, і OSCAR спробує виконати решту кроків під час наступного запуску. Якщо проблема не зникає, відновіть базу даних з резервної копії або видаліть oscar.db і повторно імпортуйте дані CPAP.</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="707"/>
         <source>OSCAR will now close.</source>
-        <translation type="unfinished">Зараз OSCAR закриється.</translation>
+        <translation>Зараз OSCAR закриється.</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="708"/>
         <source>Database Upgrade Failed</source>
-        <translation type="unfinished">Не вдалося оновити базу даних</translation>
+        <translation>Не вдалося оновити базу даних</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="1171"/>
         <source>OSCAR is set up to run as a portable application, but cannot write to its settings folder:</source>
-        <translation type="unfinished">OSCAR налаштовано для роботи як портативна програма, але він не може записувати до своєї папки налаштувань:</translation>
+        <translation>OSCAR налаштовано як портативну програму, але він не може записувати в теку налаштувань:</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="1173"/>
         <source>Copy the OSCAR folder to a location you can write to, such as a USB drive, or remove %1 from it to run OSCAR normally.</source>
-        <translation type="unfinished">Скопіюйте папку OSCAR у місце, доступне для запису, наприклад на USB-накопичувач, або видаліть із неї %1, щоб запускати OSCAR звичайним чином.</translation>
+        <translation>Скопіюйте теку OSCAR у місце, доступне для запису, наприклад на USB-накопичувач, або видаліть із неї %1, щоб запустити OSCAR у звичайному режимі.</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="1192"/>
         <source>OSCAR Portable</source>
-        <translation type="unfinished">OSCAR Portable</translation>
+        <translation>OSCAR Portable</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="1193"/>
         <source>The &quot;%1&quot; folder is inside a folder named after the download:</source>
-        <translation type="unfinished">Папка «%1» знаходиться всередині папки, названої за назвою завантаження:</translation>
+        <translation>Тека «%1» розташована всередині теки, названої так само, як завантажений архів:</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="1195"/>
         <source>OSCAR keeps your data and settings in a &quot;%1&quot; folder next to &quot;%2&quot;, so they would be kept in that folder too, and a newer version of OSCAR Portable extracted the same way would not find them.</source>
-        <translation type="unfinished">OSCAR зберігає ваші дані та налаштування в папці «%1» поруч із «%2», тож вони також зберігалися б у цій папці, і новіша версія OSCAR Portable, розпакована так само, не знайшла б їх.</translation>
+        <translation>OSCAR зберігає ваші дані та налаштування в теці «%1» поруч із «%2», тож вони також зберігалися б у цій теці, і новіша версія OSCAR Portable, розпакована так само, не знайшла б їх.</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="1198"/>
         <source>We recommend that you quit, move the &quot;%1&quot; folder to %2, and start OSCAR from there.</source>
-        <translation type="unfinished">Рекомендуємо вийти, перемістити папку «%1» до %2 і запускати OSCAR звідти.</translation>
+        <translation>Рекомендуємо вийти, перемістити теку «%1» до %2 і запустити OSCAR звідти.</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="1200"/>
         <source>Quit</source>
-        <translation type="unfinished">Вийти</translation>
+        <translation>Вийти</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="1201"/>
         <source>Continue Here</source>
-        <translation type="unfinished">Продовжити тут</translation>
+        <translation>Продовжити тут</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="1308"/>
         <source>Your graphics hardware does not support the version of OpenGL that OSCAR needs.</source>
-        <translation type="unfinished">Ваше графічне обладнання не підтримує версію OpenGL, яка потрібна OSCAR.</translation>
+        <translation>Ваше графічне обладнання не підтримує версію OpenGL, яка потрібна OSCAR.</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="1309"/>
         <source>OSCAR will restart using a slower but more compatible method of drawing.</source>
-        <translation type="unfinished">OSCAR перезапуститься, використовуючи повільніший, але більш сумісний метод малювання.</translation>
+        <translation>OSCAR перезапуститься й використовуватиме повільніший, але сумісніший спосіб відображення.</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="1313"/>
         <source>OSCAR was unable to restart itself. Please start OSCAR again.</source>
-        <translation type="unfinished">OSCAR не вдалося перезапустити самостійно. Будь ласка, запустіть OSCAR знову.</translation>
+        <translation>OSCAR не вдалося перезапуститися. Запустіть OSCAR вручну.</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="1391"/>
         <source>OSCAR will exit without changing your data folder.</source>
-        <translation type="unfinished">OSCAR завершить роботу, не змінюючи вашу папку даних.</translation>
+        <translation>OSCAR завершить роботу, не змінюючи вашу теку даних.</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="1416"/>
         <source>Locate your OSCAR 2 data folder</source>
-        <translation type="unfinished">Знайдіть свою теку даних OSCAR 2</translation>
+        <translation>Знайдіть свою теку даних OSCAR 2</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="1427"/>
         <source>This folder contains OSCAR 1.x data, not OSCAR 2 data.</source>
-        <translation type="unfinished">Ця тека містить дані OSCAR 1.x, а не дані OSCAR 2.</translation>
+        <translation>Ця тека містить дані OSCAR 1.x, а не дані OSCAR 2.</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="1428"/>
         <source>This folder does not contain an OSCAR 2 database.</source>
-        <translation type="unfinished">Ця тека не містить бази даних OSCAR 2.</translation>
+        <translation>Ця тека не містить бази даних OSCAR 2.</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="1429"/>
         <source>Not an OSCAR 2 data folder</source>
-        <translation type="unfinished">Це не тека даних OSCAR 2</translation>
+        <translation>Це не тека даних OSCAR 2</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="1431"/>
         <source>Choose another folder, or Cancel to return to the previous screen.</source>
-        <translation type="unfinished">Виберіть іншу теку або натисніть &quot;Скасувати&quot;, щоб повернутися до попереднього екрана.</translation>
+        <translation>Виберіть іншу теку або натисніть «Скасувати», щоб повернутися до попереднього екрана.</translation>
     </message>
     <message>
         <source>If you have been using an older version of OSCAR 1.x,</source>
@@ -12194,12 +12194,12 @@ Cleaning up, please wait...</source>
     <message>
         <location filename="../oscar/main.cpp" line="1449"/>
         <source>Portable mode:</source>
-        <translation type="unfinished">Портативний режим:</translation>
+        <translation>Портативний режим:</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="1450"/>
         <source>settings in %1</source>
-        <translation type="unfinished">налаштування в %1</translation>
+        <translation>налаштування в %1</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="1613"/>
@@ -12296,12 +12296,12 @@ You may continue, but some data may be incomplete or incorrect.</source>
     <message>
         <location filename="../oscar/reports.cpp" line="320"/>
         <source>OHI=%1 CHI=%2 </source>
-        <translation type="unfinished">OHI=%1 CHI=%2 </translation>
+        <translation>OHI=%1 CHI=%2 </translation>
     </message>
     <message>
         <location filename="../oscar/reports.cpp" line="321"/>
         <source>OAHI=%1 CAHI=%2 </source>
-        <translation type="unfinished">OAHI=%1 CAHI=%2 </translation>
+        <translation>OAHI=%1 CAHI=%2 </translation>
     </message>
     <message>
         <location filename="../oscar/reports.cpp" line="333"/>
@@ -12333,7 +12333,7 @@ You may continue, but some data may be incomplete or incorrect.</source>
     <message>
         <location filename="../oscar/Graphs/MinutesAtPressure.cpp" line="198"/>
         <source>%1 hours, %2 minutes and %3 seconds</source>
-        <translation type="unfinished">%1 год, %2 хв і %3 с</translation>
+        <translation>%1 год, %2 хв і %3 с</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/MinutesAtPressure.cpp" line="202"/>
@@ -12420,7 +12420,7 @@ You may continue, but some data may be incomplete or incorrect.</source>
     <message>
         <location filename="../oscar/statistics.cpp" line="2427"/>
         <source>Not available for all devices in this period</source>
-        <translation type="unfinished">Недоступно для всіх пристроїв за цей період</translation>
+        <translation>Доступно не для всіх пристроїв за цей період</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="1560"/>
@@ -12966,22 +12966,22 @@ You may continue, but some data may be incomplete or incorrect.</source>
     <message>
         <location filename="../oscar/Graphs/gSessionTimesChart.cpp" line="122"/>
         <source>Mask off</source>
-        <translation type="unfinished">Маска знята</translation>
+        <translation>Маску знято</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gSessionTimesChart.cpp" line="122"/>
         <source>Mask on</source>
-        <translation type="unfinished">Маска надіта</translation>
+        <translation>Маску надіто</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gSessionTimesChart.cpp" line="123"/>
         <source>%1 to %2</source>
-        <translation type="unfinished">з %1 по %2</translation>
+        <translation>з %1 по %2</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gSessionTimesChart.cpp" line="132"/>
         <source>Session Times</source>
-        <translation type="unfinished">Час сеансів</translation>
+        <translation>Час сеансів</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gSessionTimesChart.cpp" line="285"/>
@@ -13041,83 +13041,83 @@ You may continue, but some data may be incomplete or incorrect.</source>
         <location filename="../oscar/SleepLib/loader_plugins/viatom_loader.cpp" line="479"/>
         <location filename="../oscar/SleepLib/loader_plugins/viatom_loader.cpp" line="481"/>
         <source>O2 Score</source>
-        <translation type="unfinished">Оцінка O2</translation>
+        <translation>Оцінка O2</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/viatom_loader.cpp" line="480"/>
         <source>Oxygen score calculated by the oximeter (0-10)</source>
-        <translation type="unfinished">Киснева оцінка, розрахована оксиметром (0-10)</translation>
+        <translation>Оцінка O2, розрахована оксиметром (0–10)</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/viatom_loader.cpp" line="485"/>
         <source>3% SpO2 drops</source>
-        <translation type="unfinished">Зниження SpO2 на 3%</translation>
+        <translation>Падіння SpO2 на 3%</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/viatom_loader.cpp" line="486"/>
         <source>Number of SpO2 drops of 3% or more counted by the oximeter</source>
-        <translation type="unfinished">Кількість знижень SpO2 на 3% і більше, підрахованих оксиметром</translation>
+        <translation>Кількість падінь SpO2 на 3% і більше, підрахованих оксиметром</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/viatom_loader.cpp" line="487"/>
         <source>3% drops</source>
-        <translation type="unfinished">Зниження 3%</translation>
+        <translation>Падіння на 3%</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/viatom_loader.cpp" line="491"/>
         <source>4% SpO2 drops</source>
-        <translation type="unfinished">Зниження SpO2 на 4%</translation>
+        <translation>Падіння SpO2 на 4%</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/viatom_loader.cpp" line="492"/>
         <source>Number of SpO2 drops of 4% or more counted by the oximeter</source>
-        <translation type="unfinished">Кількість знижень SpO2 на 4% і більше, підрахованих оксиметром</translation>
+        <translation>Кількість падінь SpO2 на 4% і більше, підрахованих оксиметром</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/viatom_loader.cpp" line="493"/>
         <source>4% drops</source>
-        <translation type="unfinished">Зниження 4%</translation>
+        <translation>Падіння на 4%</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/viatom_loader.cpp" line="497"/>
         <source>Time below 90% SpO2</source>
-        <translation type="unfinished">Час із SpO2 нижче 90%</translation>
+        <translation>Час із SpO2 нижче 90%</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/viatom_loader.cpp" line="498"/>
         <source>Time with SpO2 below 90% according to the oximeter</source>
-        <translation type="unfinished">Час із SpO2 нижче 90% за даними оксиметра</translation>
+        <translation>Час із SpO2 нижче 90% за даними оксиметра</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/viatom_loader.cpp" line="499"/>
         <source>Time &lt; 90%</source>
-        <translation type="unfinished">Час &lt; 90%</translation>
+        <translation>Час &lt; 90%</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/viatom_loader.cpp" line="503"/>
         <source>Asleep time</source>
-        <translation type="unfinished">Час сну</translation>
+        <translation>Час сну</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/viatom_loader.cpp" line="504"/>
         <source>Time asleep according to the oximeter</source>
-        <translation type="unfinished">Час сну за даними оксиметра</translation>
+        <translation>Час сну за даними оксиметра</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/viatom_loader.cpp" line="505"/>
         <source>Asleep</source>
-        <translation type="unfinished">Сон</translation>
+        <translation>Сон</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/viatom_loader.cpp" line="509"/>
         <location filename="../oscar/SleepLib/loader_plugins/viatom_loader.cpp" line="511"/>
         <source>Steps</source>
-        <translation type="unfinished">Кроки</translation>
+        <translation>Кроки</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/viatom_loader.cpp" line="510"/>
         <source>Steps counted by the oximeter during the recording</source>
-        <translation type="unfinished">Кроки, підраховані оксиметром під час запису</translation>
+        <translation>Кроки, підраховані оксиметром під час запису</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1101"/>
@@ -13312,12 +13312,12 @@ You may continue, but some data may be incomplete or incorrect.</source>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1008"/>
         <source>Heated 19mm</source>
-        <translation type="unfinished">Підігрівана 19 мм</translation>
+        <translation>Підігрівана 19 мм</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1009"/>
         <source>Heated 15mm</source>
-        <translation type="unfinished">Підігрівана 15 мм</translation>
+        <translation>Підігрівана 15 мм</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1015"/>
@@ -13336,43 +13336,43 @@ You may continue, but some data may be incomplete or incorrect.</source>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1078"/>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1089"/>
         <source>Very Low</source>
-        <translation type="unfinished">Дуже низький</translation>
+        <translation>Дуже низький</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1079"/>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1090"/>
         <source>Low</source>
-        <translation type="unfinished">Низький</translation>
+        <translation>Низький</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1080"/>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1091"/>
         <source>Medium Low</source>
-        <translation type="unfinished">Середньо низький</translation>
+        <translation>Нижче середнього</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1081"/>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1092"/>
         <source>Medium</source>
-        <translation type="unfinished">Середній</translation>
+        <translation>Середній</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1082"/>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1093"/>
         <source>Medium High</source>
-        <translation type="unfinished">Середньо високий</translation>
+        <translation>Вище середнього</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1083"/>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1094"/>
         <source>High</source>
-        <translation type="unfinished">Високий</translation>
+        <translation>Високий</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1084"/>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1095"/>
         <source>Very High</source>
-        <translation type="unfinished">Дуже високий</translation>
+        <translation>Дуже високий</translation>
     </message>
     <message>
         <source>TiMin</source>
@@ -13414,28 +13414,28 @@ You may continue, but some data may be incomplete or incorrect.</source>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1127"/>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1127"/>
         <source>Pres. Response</source>
-        <translation type="unfinished">Реакція тиску</translation>
+        <translation>Реакція тиску</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1127"/>
         <source>Shape of the pressure change the device applies as it adjusts</source>
-        <translation type="unfinished">Форма зміни тиску, яку застосовує апарат під час регулювання</translation>
+        <translation>Форма зміни тиску, яку застосовує пристрій під час регулювання</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1130"/>
         <source>Fast</source>
-        <translation type="unfinished">Швидко</translation>
+        <translation>Швидкий</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1356"/>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1409"/>
         <source>BMC Backup</source>
-        <translation type="unfinished">Резервна копія BMC</translation>
+        <translation>Резервна копія BMC</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1375"/>
         <source>Backing up new nights...</source>
-        <translation type="unfinished">Резервне копіювання нових ночей...</translation>
+        <translation>Резервне копіювання нових ночей...</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2918"/>
@@ -13744,7 +13744,7 @@ You may continue, but some data may be incomplete or incorrect.</source>
     <message>
         <location filename="../oscar/htmlpages.cpp" line="96"/>
         <source>Page %1</source>
-        <translation type="unfinished">Сторінка %1</translation>
+        <translation>Сторінка %1</translation>
     </message>
     <message>
         <location filename="../oscar/main.cpp" line="1787"/>
@@ -14006,7 +14006,7 @@ Please Rebuild CPAP Data</source>
     <message>
         <location filename="../oscar/SleepLib/common.cpp" line="974"/>
         <source>Severity</source>
-        <translation type="unfinished">Тяжкість</translation>
+        <translation>Тяжкість</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/common.cpp" line="977"/>
@@ -14084,13 +14084,13 @@ Please Rebuild CPAP Data</source>
         <location filename="../oscar/SleepLib/common.cpp" line="1038"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="187"/>
         <source>OH</source>
-        <translation type="unfinished">OH</translation>
+        <translation>OH</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/common.cpp" line="1039"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="189"/>
         <source>CH</source>
-        <translation type="unfinished">CH</translation>
+        <translation>CH</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/common.cpp" line="1041"/>
@@ -14198,12 +14198,12 @@ Please Rebuild CPAP Data</source>
     <message>
         <location filename="../oscar/SleepLib/common.cpp" line="1065"/>
         <source>OAHI</source>
-        <translation type="unfinished">OAHI</translation>
+        <translation>OAHI</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/common.cpp" line="1066"/>
         <source>CAHI</source>
-        <translation type="unfinished">CAHI</translation>
+        <translation>CAHI</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/common.cpp" line="1072"/>
@@ -15600,7 +15600,7 @@ TTIA: %1</translation>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1006"/>
         <source>Normal 19mm</source>
-        <translation type="unfinished">Норма 19мм</translation>
+        <translation>Звичайна 19 мм</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1048"/>
@@ -15802,7 +15802,7 @@ TTIA: %1</translation>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/apex_loader.cpp" line="349"/>
         <source>Reading Apex Medical card...</source>
-        <translation type="unfinished">Читання картки Apex Medical...</translation>
+        <translation>Зчитування карти Apex Medical...</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="976"/>
@@ -16355,22 +16355,22 @@ Starting import...</source>
     <message>
         <location filename="../oscar/SleepLib/schema.cpp" line="187"/>
         <source>Obstructive Hypopnea (OH)</source>
-        <translation type="unfinished">Обструктивне гіпопное (OH)</translation>
+        <translation>Обструктивне гіпопное (OH)</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/schema.cpp" line="187"/>
         <source>A hypopnea caused by airway obstruction</source>
-        <translation type="unfinished">Гіпопное, спричинене обструкцією дихальних шляхів</translation>
+        <translation>Гіпопное, спричинене обструкцією дихальних шляхів</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/schema.cpp" line="189"/>
         <source>Central Hypopnea (CH)</source>
-        <translation type="unfinished">Центральне гіпопное (CH)</translation>
+        <translation>Центральне гіпопное (CH)</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/schema.cpp" line="189"/>
         <source>A hypopnea where respiratory effort is reduced rather than obstructed</source>
-        <translation type="unfinished">Гіпопное, при якому дихальне зусилля зменшене, а не обструковане</translation>
+        <translation>Гіпопное, за якого дихальне зусилля знижене, а дихальні шляхи не обструковані</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/schema.cpp" line="197"/>
@@ -16391,18 +16391,18 @@ Starting import...</source>
         <location filename="../oscar/SleepLib/schema.cpp" line="239"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="239"/>
         <source>Nasal Flow</source>
-        <translation type="unfinished">Носовий потік</translation>
+        <translation>Носовий потік</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/schema.cpp" line="239"/>
         <source>Nasal airflow from a sleep screener&apos;s cannula, as pressure: zero at rest, breathing in upwards</source>
-        <translation type="unfinished">Носовий потік повітря з канюлі пристрою для скринінгу сну у вигляді тиску: нуль у спокої, вдих — угору</translation>
+        <translation>Носовий потік повітря, виміряний через носову канюлю скринінгового приладу як тиск: нуль у стані спокою, вдих — угору</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/schema.cpp" line="240"/>
         <location filename="../oscar/tests/rs01importtests.cpp" line="105"/>
         <source>Pa</source>
-        <translation type="unfinished">Па</translation>
+        <translation>Па</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/schema.cpp" line="249"/>
@@ -16443,54 +16443,54 @@ Starting import...</source>
     <message>
         <location filename="../oscar/SleepLib/schema.cpp" line="390"/>
         <source>Respiratory Rate (Watch)</source>
-        <translation type="unfinished">Частота дихання (Watch)</translation>
+        <translation>Частота дихання (Watch)</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/schema.cpp" line="390"/>
         <source>Breaths per minute measured by Apple Watch</source>
-        <translation type="unfinished">Кількість вдихів за хвилину, виміряна Apple Watch</translation>
+        <translation>Кількість вдихів за хвилину, виміряна Apple Watch</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/schema.cpp" line="390"/>
         <source>Resp. Rate (Watch)</source>
-        <translation type="unfinished">Частота дихання (Watch)</translation>
+        <translation>Частота дихання (Watch)</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/schema.cpp" line="392"/>
         <source>Heart Rate Variability (SDNN)</source>
-        <translation type="unfinished">Варіабельність серцевого ритму (SDNN)</translation>
+        <translation>Варіабельність серцевого ритму (SDNN)</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/schema.cpp" line="392"/>
         <source>Heart rate variability measured by Apple Watch</source>
-        <translation type="unfinished">Варіабельність серцевого ритму, виміряна Apple Watch</translation>
+        <translation>Варіабельність серцевого ритму, виміряна Apple Watch</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/schema.cpp" line="392"/>
         <source>HRV (SDNN)</source>
-        <translation type="unfinished">ВСР (SDNN)</translation>
+        <translation>ВСР (SDNN)</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/schema.cpp" line="393"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="393"/>
         <source>Breathing Disturbances</source>
-        <translation type="unfinished">Порушення дихання</translation>
+        <translation>Порушення дихання</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/schema.cpp" line="393"/>
         <source>Apple&apos;s per-night sleep-breathing-disturbance count</source>
-        <translation type="unfinished">Кількість порушень дихання уві сні за ніч від Apple</translation>
+        <translation>Кількість порушень дихання під час сну за ніч (за даними Apple)</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/schema.cpp" line="394"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="394"/>
         <source>Wrist Temperature</source>
-        <translation type="unfinished">Температура зап&apos;ястя</translation>
+        <translation>Температура зап&apos;ястя</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/schema.cpp" line="394"/>
         <source>Wrist temperature measured by Apple Watch, stored in Celsius</source>
-        <translation type="unfinished">Температура зап&apos;ястя, виміряна Apple Watch, зберігається у градусах Цельсія</translation>
+        <translation>Температура зап&apos;ястя, виміряна Apple Watch, зберігається у градусах Цельсія</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/schema.cpp" line="859"/>
@@ -17012,7 +17012,7 @@ Length: %1</source>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.h" line="116"/>
         <source>SOMNObalance</source>
-        <translation type="unfinished">SOMNObalance</translation>
+        <translation>SOMNObalance</translation>
     </message>
     <message>
         <source>SOMNOsoft2</source>
@@ -17137,22 +17137,22 @@ Dreem data must be formatted as a semicolon-delimited CSV file. Please ensure yo
     <message>
         <location filename="../oscar/Graphs/gPressureChart.cpp" line="240"/>
         <source>Lowest pressure</source>
-        <translation type="unfinished">Найнижчий тиск</translation>
+        <translation>Найнижчий тиск</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gPressureChart.cpp" line="241"/>
         <source>Highest pressure</source>
-        <translation type="unfinished">Найвищий тиск</translation>
+        <translation>Найвищий тиск</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gPressureChart.cpp" line="242"/>
         <source>The middle of the night&apos;s pressures</source>
-        <translation type="unfinished">Середина значень тиску за ніч</translation>
+        <translation>Медіана тиску за ніч</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gPressureChart.cpp" line="243"/>
         <source>At or below this %1% of the time</source>
-        <translation type="unfinished">На цьому рівні або нижче %1% часу</translation>
+        <translation>%1% часу тиск був на цьому рівні або нижче</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gPressureChart.cpp" line="352"/>
@@ -17162,756 +17162,756 @@ Dreem data must be formatted as a semicolon-delimited CSV file. Please ensure yo
     <message>
         <location filename="../oscar/Graphs/gSleepStageChart.cpp" line="35"/>
         <source>Awake</source>
-        <translation type="unfinished">Неспання</translation>
+        <translation>Неспання</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gSleepStageChart.cpp" line="36"/>
         <source>REM</source>
-        <translation type="unfinished">REM</translation>
+        <translation>REM</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gSleepStageChart.cpp" line="37"/>
         <source>Light</source>
-        <translation type="unfinished">Легкий</translation>
+        <translation>Поверхневий</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gSleepStageChart.cpp" line="38"/>
         <source>Deep</source>
-        <translation type="unfinished">Глибокий</translation>
+        <translation>Глибокий</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gSleepStageChart.cpp" line="273"/>
         <source>Duration: %1</source>
-        <translation type="unfinished">Тривалість: %1</translation>
+        <translation>Тривалість: %1</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/applehealth_loader.h" line="53"/>
         <location filename="../oscar/SleepLib/loader_plugins/applehealth_loader.h" line="57"/>
         <source>Apple</source>
-        <translation type="unfinished">Apple</translation>
+        <translation>Apple</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/applehealth_loader.h" line="53"/>
         <source>Watch</source>
-        <translation type="unfinished">Watch</translation>
+        <translation>Watch</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/applehealth_loader.h" line="53"/>
         <location filename="../oscar/SleepLib/loader_plugins/applehealth_loader.h" line="57"/>
         <source>Apple Health</source>
-        <translation type="unfinished">Apple Health</translation>
+        <translation>Apple Health</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/applehealth_loader.h" line="57"/>
         <source>Watch Sleep</source>
-        <translation type="unfinished">Watch Sleep</translation>
+        <translation>Watch Sleep</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="200"/>
         <source>Mask Leak Setting</source>
-        <translation type="unfinished">Налаштування витоку маски</translation>
+        <translation>Налаштування витоку маски</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="201"/>
         <source>Theoretical mask leak at 12 cmH2O</source>
-        <translation type="unfinished">Теоретичний виток маски при 12 см H2O</translation>
+        <translation>Теоретичний виток маски при 12 cmH2O</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="202"/>
         <source>Mask Leak</source>
-        <translation type="unfinished">Виток маски</translation>
+        <translation>Виток маски</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="213"/>
         <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="215"/>
         <source>Comfort Control Plus</source>
-        <translation type="unfinished">Comfort Control Plus</translation>
+        <translation>Comfort Control Plus</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="214"/>
         <source>Comfort Control Plus level</source>
-        <translation type="unfinished">Рівень Comfort Control Plus</translation>
+        <translation>Рівень Comfort Control Plus</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="225"/>
         <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="227"/>
         <source>Patient Circuit</source>
-        <translation type="unfinished">Контур пацієнта</translation>
+        <translation>Контур пацієнта</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="226"/>
         <source>Patient circuit diameter</source>
-        <translation type="unfinished">Діаметр контуру пацієнта</translation>
+        <translation>Діаметр контуру пацієнта</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="227"/>
         <source>mm</source>
-        <translation type="unfinished">мм</translation>
+        <translation>мм</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="233"/>
         <source>15 mm</source>
-        <translation type="unfinished">15 мм</translation>
+        <translation>15 мм</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="234"/>
         <source>22 mm</source>
-        <translation type="unfinished">22 мм</translation>
+        <translation>22 мм</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="967"/>
         <source>Reading %1 card...</source>
-        <translation type="unfinished">Зчитування картки %1...</translation>
+        <translation>Зчитування карти %1...</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.h" line="94"/>
         <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.h" line="95"/>
         <source>Sefam</source>
-        <translation type="unfinished">Sefam</translation>
+        <translation>Sefam</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="55"/>
         <source>Enter a name for the data folder.</source>
-        <translation type="unfinished">Введіть назву для теки даних.</translation>
+        <translation>Введіть назву для теки даних.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="57"/>
         <source>A folder name cannot begin or end with a space.</source>
-        <translation type="unfinished">Назва теки не може починатися або закінчуватися пробілом.</translation>
+        <translation>Назва теки не може починатися або закінчуватися пробілом.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="59"/>
         <source>&quot;%1&quot; is not a valid folder name.</source>
-        <translation type="unfinished">&quot;%1&quot; не є допустимою назвою теки.</translation>
+        <translation>«%1» не є допустимою назвою теки.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="61"/>
         <source>A folder name cannot end with a period.</source>
-        <translation type="unfinished">Назва теки не може закінчуватися крапкою.</translation>
+        <translation>Назва теки не може закінчуватися крапкою.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="66"/>
         <source>A folder name cannot contain any of these characters: %1</source>
-        <translation type="unfinished">Назва теки не може містити жодного з цих символів: %1</translation>
+        <translation>Назва теки не може містити жодного з цих символів: %1</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="75"/>
         <source>&quot;%1&quot; is a name reserved by Windows and cannot be used.</source>
-        <translation type="unfinished">&quot;%1&quot; — це зарезервована назва Windows і не може бути використана.</translation>
+        <translation>«%1» — зарезервоване в Windows ім&apos;я, його не можна використати.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="211"/>
         <source>You are seeing this message because either</source>
-        <translation type="unfinished">Ви бачите це повідомлення з однієї з таких причин</translation>
+        <translation>Ви бачите це повідомлення з однієї з таких причин</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="212"/>
         <source>This is the first time you have used OSCAR 2.</source>
-        <translation type="unfinished">Це перший раз, коли ви використовуєте OSCAR 2.</translation>
+        <translation>Ви вперше використовуєте OSCAR 2.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="213"/>
         <source>OSCAR will need to create a data folder for you.</source>
-        <translation type="unfinished">OSCAR потрібно буде створити для вас теку даних.</translation>
+        <translation>OSCAR потрібно буде створити для вас теку даних.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="214"/>
         <source>OSCAR 2 could not find the OSCAR 2 data folder you last used.</source>
-        <translation type="unfinished">OSCAR 2 не вдалося знайти теку даних OSCAR 2, яку ви використовували востаннє.</translation>
+        <translation>OSCAR 2 не вдалося знайти теку даних OSCAR 2, яку ви використовували востаннє.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="215"/>
         <source>You will need to help OSCAR find the OSCAR 2 data folder.</source>
-        <translation type="unfinished">Вам потрібно буде допомогти OSCAR знайти папку даних OSCAR 2.</translation>
+        <translation>Вам потрібно буде допомогти OSCAR знайти теку даних OSCAR 2.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="216"/>
         <source>or</source>
-        <translation type="unfinished">або</translation>
+        <translation>або</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="223"/>
         <source>OSCAR was looking for:</source>
-        <translation type="unfinished">OSCAR шукав:</translation>
+        <translation>OSCAR шукав:</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="230"/>
         <source>OSCAR 2 Startup</source>
-        <translation type="unfinished">Запуск OSCAR 2</translation>
+        <translation>Запуск OSCAR 2</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="231"/>
         <location filename="../oscar/datafolderdialog.cpp" line="280"/>
         <source>Create OSCAR 2 data folder</source>
-        <translation type="unfinished">Створити папку даних OSCAR 2</translation>
+        <translation>Створити теку даних OSCAR 2</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="232"/>
         <location filename="../oscar/datafolderdialog.cpp" line="257"/>
         <location filename="../oscar/datafolderdialog.cpp" line="281"/>
         <source>Find my OSCAR 2 data folder</source>
-        <translation type="unfinished">Знайти мою папку даних OSCAR 2</translation>
+        <translation>Знайти мою теку даних OSCAR 2</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="247"/>
         <source>OSCAR&apos;s data folder is still there, but the database file it contains (oscar.db) is missing:</source>
-        <translation type="unfinished">Папка даних OSCAR на місці, але файл бази даних, який вона містить (oscar.db), відсутній:</translation>
+        <translation>Тека даних OSCAR на місці, але файлу бази даних у ній (oscar.db) немає:</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="249"/>
         <source>The file may have been moved, renamed or deleted, or removed by a cloud synchronization or disk clean-up tool.</source>
-        <translation type="unfinished">Можливо, файл було переміщено, перейменовано чи видалено або видалено програмою хмарної синхронізації чи очищення диска.</translation>
+        <translation>Можливо, файл було переміщено, перейменовано чи видалено вручну або його видалила програма хмарної синхронізації чи очищення диска.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="251"/>
         <source>If you have a backup copy of oscar.db (for example in Time Machine, File History, or your cloud service&apos;s deleted files), choose Exit, put the copy back in this folder, and start OSCAR again.</source>
-        <translation type="unfinished">Якщо у вас є резервна копія oscar.db (наприклад, у Time Machine, Історії файлів або видалених файлах вашого хмарного сервісу), виберіть «Вихід», поверніть копію до цієї папки та знову запустіть OSCAR.</translation>
+        <translation>Якщо у вас є резервна копія oscar.db (наприклад, у Time Machine, «Історії файлів» або в кошику вашого хмарного сервісу), виберіть «Вихід», поверніть копію до цієї теки та знову запустіть OSCAR.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="253"/>
         <source>If your data folder is somewhere else, choose Find.</source>
-        <translation type="unfinished">Якщо ваша папка даних розташована деінде, виберіть «Знайти».</translation>
+        <translation>Якщо ваша тека даних розташована деінде, виберіть «Знайти».</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="254"/>
         <source>Choose Create only if you want to start again with an empty database; your CPAP data will then need to be imported again.</source>
-        <translation type="unfinished">Вибирайте «Створити», лише якщо хочете почати заново з порожньою базою даних; тоді ваші дані CPAP доведеться імпортувати знову.</translation>
+        <translation>Вибирайте «Створити», лише якщо хочете почати заново з порожньою базою даних; тоді ваші дані CPAP доведеться імпортувати знову.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="256"/>
         <source>OSCAR Database Not Found</source>
-        <translation type="unfinished">Базу даних OSCAR не знайдено</translation>
+        <translation>Базу даних OSCAR не знайдено</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="258"/>
         <source>Create new empty database</source>
-        <translation type="unfinished">Створити нову порожню базу даних</translation>
+        <translation>Створити нову порожню базу даних</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="272"/>
         <source>This folder contains OSCAR 1.x data, not an OSCAR 2 database:</source>
-        <translation type="unfinished">Ця тека містить дані OSCAR 1.x, а не базу даних OSCAR 2:</translation>
+        <translation>Ця тека містить дані OSCAR 1.x, а не базу даних OSCAR 2:</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="274"/>
         <source>OSCAR 1.x and 2.x cannot use the same data folder as the data structures are different.</source>
-        <translation type="unfinished">OSCAR 1.x та 2.x не можуть використовувати одну й ту саму папку даних, оскільки структури даних різні.</translation>
+        <translation>OSCAR 1.x та 2.x не можуть використовувати одну й ту саму теку даних, оскільки структури даних різні.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="275"/>
         <source>Choose Create to make a new OSCAR 2 data folder; you will then be offered to migrate your OSCAR 1.x data into it.</source>
-        <translation type="unfinished">Виберіть «Створити», щоб створити нову теку даних OSCAR 2; після цього вам буде запропоновано перенести до неї дані OSCAR 1.x.</translation>
+        <translation>Виберіть «Створити», щоб створити нову теку даних OSCAR 2; після цього вам буде запропоновано перенести до неї дані OSCAR 1.x.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="276"/>
         <source>If your OSCAR 2 data folder is somewhere else, choose Find.</source>
-        <translation type="unfinished">Якщо ваша тека даних OSCAR 2 розташована деінде, виберіть «Знайти».</translation>
+        <translation>Якщо ваша тека даних OSCAR 2 розташована деінде, виберіть «Знайти».</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="277"/>
         <source>Your OSCAR 1.x data folder will not be changed.</source>
-        <translation type="unfinished">Вашу теку даних OSCAR 1.x не буде змінено.</translation>
+        <translation>Вашу теку даних OSCAR 1.x не буде змінено.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="279"/>
         <source>OSCAR 1.x Data Folder</source>
-        <translation type="unfinished">Тека даних OSCAR 1.x</translation>
+        <translation>Тека даних OSCAR 1.x</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="294"/>
         <source>OSCAR 2 uses a different data folder than OSCAR 1.x, so it cannot share the folder used by OSCAR 1.x.</source>
-        <translation type="unfinished">OSCAR 2 використовує іншу папку даних, ніж OSCAR 1.x, тому він не може використовувати спільну папку з OSCAR 1.x.</translation>
+        <translation>OSCAR 2 використовує іншу теку даних, ніж OSCAR 1.x, тому не може спільно використовувати теку OSCAR 1.x.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="295"/>
         <source>OSCAR can migrate your OSCAR 1.x data into the new OSCAR 2 data folder.</source>
-        <translation type="unfinished">OSCAR може перенести ваші дані OSCAR 1.x до нової папки даних OSCAR 2.</translation>
+        <translation>OSCAR може перенести ваші дані OSCAR 1.x до нової теки даних OSCAR 2.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="296"/>
         <source>Click Migrate to select the OSCAR 1.x folder that you wish to migrate to your new OSCAR 2 data folder.</source>
-        <translation type="unfinished">Натисніть «Перенести», щоб вибрати папку OSCAR 1.x, яку ви бажаєте перенести до нової папки даних OSCAR 2.</translation>
+        <translation>Натисніть «Перенести», щоб вибрати теку OSCAR 1.x, яку потрібно перенести до нової теки даних OSCAR 2.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="297"/>
         <source>Your old OSCAR 1.x data folder will not be changed, so you can still run OSCAR 1.x.</source>
-        <translation type="unfinished">Ваша стара папка даних OSCAR 1.x не буде змінена, тому ви все ще можете використовувати OSCAR 1.x.</translation>
+        <translation>Вашу стару теку даних OSCAR 1.x не буде змінено, тож OSCAR 1.x і далі можна запускати.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="298"/>
         <source>Cancel removes the new OSCAR 2 data folder and exits OSCAR.</source>
-        <translation type="unfinished">Скасувати видаляє нову папку даних OSCAR 2 і завершує роботу OSCAR.</translation>
+        <translation>Кнопка «Скасувати» видаляє нову теку даних OSCAR 2 і завершує роботу OSCAR.</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="300"/>
         <source>OSCAR 1.x Data Migration</source>
-        <translation type="unfinished">Перенесення даних OSCAR 1.x</translation>
+        <translation>Перенесення даних OSCAR 1.x</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="301"/>
         <source>Migrate</source>
-        <translation type="unfinished">Перенести</translation>
+        <translation>Перенести</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="302"/>
         <source>Skip migration</source>
-        <translation type="unfinished">Пропустити перенесення</translation>
+        <translation>Пропустити перенесення</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="882"/>
         <source>Ventilation mode</source>
-        <translation type="unfinished">Режим вентиляції</translation>
+        <translation>Режим вентиляції</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="886"/>
         <source>Mode %1</source>
-        <translation type="unfinished">Режим %1</translation>
+        <translation>Режим %1</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="889"/>
         <source>autoS/T</source>
-        <translation type="unfinished">autoS/T</translation>
+        <translation>autoS/T</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="890"/>
         <source>MPVp</source>
-        <translation type="unfinished">MPVp</translation>
+        <translation>MPVp</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="893"/>
         <source>Therapy program</source>
-        <translation type="unfinished">Програма терапії</translation>
+        <translation>Програма терапії</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="894"/>
         <source>Therapy program in use</source>
-        <translation type="unfinished">Використовувана програма терапії</translation>
+        <translation>Поточна програма терапії</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="895"/>
         <source>Program</source>
-        <translation type="unfinished">Програма</translation>
+        <translation>Програма</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="899"/>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="901"/>
         <source>Backup rate</source>
-        <translation type="unfinished">Резервна частота</translation>
+        <translation>Резервна частота</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="900"/>
         <source>Breath rate below which the device delivers timed breaths</source>
-        <translation type="unfinished">Частота дихання, нижче якої пристрій подає примусові вдихи</translation>
+        <translation>Частота дихання, нижче якої пристрій подає примусові вдихи</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="905"/>
         <source>Inspiration time</source>
-        <translation type="unfinished">Час вдиху</translation>
+        <translation>Час вдиху</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="906"/>
         <source>Inspiration time of a timed breath</source>
-        <translation type="unfinished">Час вдиху примусового вдиху</translation>
+        <translation>Тривалість примусового вдиху</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="907"/>
         <source>Ti</source>
-        <translation type="unfinished">Ti</translation>
+        <translation>Ti</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="911"/>
         <source>Minimum inspiration time</source>
-        <translation type="unfinished">Мінімальний час вдиху</translation>
+        <translation>Мінімальний час вдиху</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="912"/>
         <source>Shortest inspiration the device allows</source>
-        <translation type="unfinished">Найкоротший вдих, який дозволяє пристрій</translation>
+        <translation>Найменша тривалість вдиху, яку допускає пристрій</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="913"/>
         <source>Ti min</source>
-        <translation type="unfinished">Ti мін</translation>
+        <translation>Ti мін</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="917"/>
         <source>Maximum inspiration time</source>
-        <translation type="unfinished">Максимальний час вдиху</translation>
+        <translation>Максимальний час вдиху</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="918"/>
         <source>Longest inspiration the device allows</source>
-        <translation type="unfinished">Найдовший вдих, який дозволяє пристрій</translation>
+        <translation>Найбільша тривалість вдиху, яку допускає пристрій</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="919"/>
         <source>Ti max</source>
-        <translation type="unfinished">Ti макс</translation>
+        <translation>Ti макс</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="923"/>
         <source>Inspiratory trigger</source>
-        <translation type="unfinished">Тригер вдиху</translation>
+        <translation>Тригер вдиху</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="924"/>
         <source>Inspiratory trigger sensitivity level</source>
-        <translation type="unfinished">Рівень чутливості тригера вдиху</translation>
+        <translation>Рівень чутливості тригера вдиху</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="925"/>
         <source>Insp. trigger</source>
-        <translation type="unfinished">Тригер вд.</translation>
+        <translation>Тригер вд.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="930"/>
         <source>Whether the breath triggers are set manually or automatically</source>
-        <translation type="unfinished">Чи задано тригери дихання вручну чи автоматично</translation>
+        <translation>Чи тригери дихання задано вручну, чи автоматично</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="937"/>
         <source>Expiratory trigger</source>
-        <translation type="unfinished">Тригер видиху</translation>
+        <translation>Тригер видиху</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="938"/>
         <source>Expiratory trigger, as a percentage of peak inspiratory flow</source>
-        <translation type="unfinished">Тригер видиху у відсотках від пікового потоку вдиху</translation>
+        <translation>Тригер видиху у відсотках від пікового потоку вдиху</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="939"/>
         <source>Exp. trigger</source>
-        <translation type="unfinished">Тригер вид.</translation>
+        <translation>Тригер вид.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="943"/>
         <source>Inspiratory rise</source>
-        <translation type="unfinished">Наростання на вдиху</translation>
+        <translation>Наростання на вдиху</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="944"/>
         <source>Speed of the pressure rise at the start of inspiration</source>
-        <translation type="unfinished">Швидкість наростання тиску на початку вдиху</translation>
+        <translation>Швидкість наростання тиску на початку вдиху</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="945"/>
         <source>Insp. rise</source>
-        <translation type="unfinished">Наростання вд.</translation>
+        <translation>Наростання вд.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="951"/>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="953"/>
         <source>ePC</source>
-        <translation type="unfinished">ePC</translation>
+        <translation>ePC</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="952"/>
         <source>Epoch (2 mins) with premature cycling</source>
-        <translation type="unfinished">Епоха (2 хв) з передчасним перемиканням</translation>
+        <translation>Епоха (2 хв) з передчасним перемиканням</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="958"/>
         <source>Disconnection</source>
-        <translation type="unfinished">Від&apos;єднання</translation>
+        <translation>Від&apos;єднання</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="959"/>
         <source>The breathing circuit was disconnected</source>
-        <translation type="unfinished">Дихальний контур було від&apos;єднано</translation>
+        <translation>Дихальний контур було від&apos;єднано</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="960"/>
         <source>DC</source>
-        <translation type="unfinished">DC</translation>
+        <translation>DC</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="964"/>
         <source>Sudden decline of leakage</source>
-        <translation type="unfinished">Раптове зниження витоку</translation>
+        <translation>Раптове зниження витоку</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="965"/>
         <source>Leakage dropped suddenly, as when a mouth leak closes</source>
-        <translation type="unfinished">Витік раптово знизився, як під час закриття витоку через рот</translation>
+        <translation>Витік раптово зменшився, наприклад коли припинився витік через рот</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="966"/>
         <source>SEL</source>
-        <translation type="unfinished">SEL</translation>
+        <translation>SEL</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="970"/>
         <source>Expiratory fall</source>
-        <translation type="unfinished">Зниження на видиху</translation>
+        <translation>Спад тиску на видиху</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="971"/>
         <source>Speed of the pressure fall at the start of expiration</source>
-        <translation type="unfinished">Швидкість зниження тиску на початку видиху</translation>
+        <translation>Швидкість спаду тиску на початку видиху</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="972"/>
         <source>Exp. fall</source>
-        <translation type="unfinished">Зниження вид.</translation>
+        <translation>Спад вид.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.h" line="180"/>
         <source>prisma VENT</source>
-        <translation type="unfinished">prisma VENT</translation>
+        <translation>prisma VENT</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="169"/>
         <source>SoftPAP: </source>
-        <translation type="unfinished">SoftPAP: </translation>
+        <translation>SoftPAP: </translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="846"/>
         <source>unknown device</source>
-        <translation type="unfinished">невідомий пристрій</translation>
+        <translation>невідомий пристрій</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1879"/>
         <source>OSCAR&apos;s backup of this device holds the nights from %1 on. Older nights cannot be restored from it.</source>
-        <translation type="unfinished">Резервна копія цього пристрою в OSCAR містить ночі починаючи з %1. Старіші ночі відновити з неї неможливо.</translation>
+        <translation>Резервна копія цього пристрою в OSCAR містить ночі починаючи з %1. Старіші ночі відновити з неї неможливо.</translation>
     </message>
     <message numerus="yes">
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1916"/>
         <source>%n night(s) are not in OSCAR&apos;s backup of this device (%1) and will be missing after rebuilding.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n ніч відсутня в резервній копії цього пристрою в OSCAR (%1), тож її не буде після перебудови.</numerusform>
+            <numerusform>%n ночі відсутні в резервній копії цього пристрою в OSCAR (%1), тож їх не буде після перебудови.</numerusform>
+            <numerusform>%n ночей відсутні в резервній копії цього пристрою в OSCAR (%1), тож їх не буде після перебудови.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1920"/>
         <source>%n night(s) with detailed data are only in the summary data of the backup (%1). After rebuilding they will have no flow waveform, and pressure, leak and events only at low resolution.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n ніч із детальними даними є лише у зведених даних резервної копії (%1). Після перебудови в ній не буде кривої потоку, а тиск, витік і події будуть лише в низькій роздільності.</numerusform>
+            <numerusform>%n ночі з детальними даними є лише у зведених даних резервної копії (%1). Після перебудови в них не буде кривої потоку, а тиск, витік і події будуть лише в низькій роздільності.</numerusform>
+            <numerusform>%n ночей із детальними даними є лише у зведених даних резервної копії (%1). Після перебудови в них не буде кривої потоку, а тиск, витік і події будуть лише в низькій роздільності.</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1924"/>
         <source>Before rebuilding, import saved copies of the cards that hold these nights, so they are added to the backup.</source>
-        <translation type="unfinished">Перед перебудовою імпортуйте збережені копії карт, що містять ці ночі, щоб їх було додано до резервної копії.</translation>
+        <translation>Перед перебудовою імпортуйте збережені копії карт, що містять ці ночі, щоб їх було додано до резервної копії.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1936"/>
         <source>Falsification of a signal which stops event detection. e.g. change in position, coughing, speaking, swallowing etc.</source>
-        <translation type="unfinished">Спотворення сигналу, що зупиняє виявлення подій, наприклад зміна положення, кашель, розмова, ковтання тощо.</translation>
+        <translation>Артефакт: спотворення сигналу, що зупиняє виявлення подій, наприклад зміна положення тіла, кашель, мовлення, ковтання тощо.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1938"/>
         <source>Art</source>
         <extracomment>Displayname on the events-graph - keep this short!</extracomment>
-        <translation type="unfinished">Art</translation>
+        <translation>Art</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1942"/>
         <source>Epoch flow limitation</source>
-        <translation type="unfinished">Епоха з обмеженням потоку</translation>
+        <translation>Епоха з обмеженням потоку</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1943"/>
         <source>An epoch with flowlimitation.</source>
-        <translation type="unfinished">Епоха з обмеженням потоку.</translation>
+        <translation>Епоха з обмеженням потоку.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1949"/>
         <source>Epoch Snore</source>
-        <translation type="unfinished">Епоха з хропінням</translation>
+        <translation>Епоха з хропінням</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1950"/>
         <source>An epoch with snoring.</source>
-        <translation type="unfinished">Епоха з хропінням.</translation>
+        <translation>Епоха з хропінням.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1952"/>
         <source>eSN</source>
         <extracomment>Displayname for &quot;epoch with snoring&quot; on the events-graph - keep this short!</extracomment>
-        <translation type="unfinished">eSN</translation>
+        <translation>eSN</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1955"/>
         <source>Epoch mild Obstruction</source>
-        <translation type="unfinished">Епоха з легкою обструкцією</translation>
+        <translation>Епоха з легкою обструкцією</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1956"/>
         <source>An epoch with mild obstruction.</source>
-        <translation type="unfinished">Епоха з легкою обструкцією.</translation>
+        <translation>Епоха з легкою обструкцією.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1958"/>
         <source>emO</source>
         <extracomment>Displayname for &quot;epoch with mild obstruction&quot; on the graph-legend - keep this short!</extracomment>
-        <translation type="unfinished">emO</translation>
+        <translation>emO</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1961"/>
         <source>Epoch severe Obstruction</source>
-        <translation type="unfinished">Епоха з тяжкою обструкцією</translation>
+        <translation>Епоха з тяжкою обструкцією</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1962"/>
         <source>An epoch with severe obstruction.</source>
-        <translation type="unfinished">Епоха з тяжкою обструкцією.</translation>
+        <translation>Епоха з тяжкою обструкцією.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1964"/>
         <source>esO</source>
         <extracomment>Displayname for &quot;epoch with severe Obstruction&quot; on the events-graph - keep this short!</extracomment>
-        <translation type="unfinished">esO</translation>
+        <translation>esO</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1970"/>
         <source>Relative respiratory minute volume (100 = reference value of the device)</source>
-        <translation type="unfinished">Відносний хвилинний об&apos;єм дихання (100 = еталонне значення пристрою)</translation>
+        <translation>Відносний хвилинний об&apos;єм дихання (100 = референсне значення пристрою)</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2000"/>
         <source>Humid. Usage</source>
-        <translation type="unfinished">Вик. зволож.</translation>
+        <translation>Вик. зволож.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2001"/>
         <source>Percentage of time the humidifier was used (for the entire day)</source>
-        <translation type="unfinished">Частка часу, протягом якого використовувався зволожувач (за весь день)</translation>
+        <translation>Частка часу, протягом якого використовувався зволожувач (за весь день)</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2002"/>
         <source>Humidifier Usage</source>
-        <translation type="unfinished">Використання зволожувача</translation>
+        <translation>Використання зволожувача</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2006"/>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2008"/>
         <source>SoftPAP Lock</source>
-        <translation type="unfinished">Блокування SoftPAP</translation>
+        <translation>Блокування SoftPAP</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2007"/>
         <source>Shows if the SoftPAP setting can be changed</source>
-        <translation type="unfinished">Показує, чи можна змінити налаштування SoftPAP</translation>
+        <translation>Показує, чи можна змінити налаштування SoftPAP</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2011"/>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2064"/>
         <source>Available</source>
-        <translation type="unfinished">Доступно</translation>
+        <translation>Доступно</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2012"/>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2065"/>
         <source>Locked</source>
-        <translation type="unfinished">Заблоковано</translation>
+        <translation>Заблоковано</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2015"/>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2017"/>
         <source>SoftPAP Level</source>
-        <translation type="unfinished">Рівень SoftPAP</translation>
+        <translation>Рівень SoftPAP</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2016"/>
         <source>Breathing Relief Level</source>
-        <translation type="unfinished">Рівень полегшення дихання</translation>
+        <translation>Рівень полегшення дихання</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2021"/>
         <source>Gentle</source>
-        <translation type="unfinished">М&apos;який</translation>
+        <translation>М&apos;який</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2022"/>
         <source>Normal</source>
-        <translation type="unfinished">Звичайний</translation>
+        <translation>Звичайний</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2023"/>
         <source>Breathing relief with inhalation assistance</source>
-        <translation type="unfinished">Полегшення дихання з підтримкою вдиху</translation>
+        <translation>Полегшення дихання з підтримкою вдиху</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2026"/>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2028"/>
         <source>Soft Start</source>
-        <translation type="unfinished">Плавний старт</translation>
+        <translation>Плавний старт</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2027"/>
         <source>Soft Start (Ramp) Status</source>
-        <translation type="unfinished">Стан плавного старту (рампи)</translation>
+        <translation>Стан плавного старту (рампи)</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2038"/>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2040"/>
         <source>Pressure Rise</source>
-        <translation type="unfinished">Зростання тиску</translation>
+        <translation>Наростання тиску</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2039"/>
         <source>Speed of pressure increase</source>
-        <translation type="unfinished">Швидкість зростання тиску</translation>
+        <translation>Швидкість наростання тиску</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2041"/>
         <source>cmH2O/s</source>
-        <translation type="unfinished">cmH2O/s</translation>
+        <translation>cmH2O/s</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2044"/>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2046"/>
         <source>Masktest Pressure</source>
-        <translation type="unfinished">Тиск тесту маски</translation>
+        <translation>Тиск під час тесту маски</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2045"/>
         <source>Pressure for the Masktest at startup</source>
-        <translation type="unfinished">Тиск для тесту маски під час запуску</translation>
+        <translation>Тиск для тесту маски під час увімкнення</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2050"/>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2051"/>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2052"/>
         <source>Automatic Start</source>
-        <translation type="unfinished">Автоматичний запуск</translation>
+        <translation>Автоматичний запуск</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2059"/>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2061"/>
         <source>Patient Information Menu</source>
-        <translation type="unfinished">Меню інформації для пацієнта</translation>
+        <translation>Меню інформації для пацієнта</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2060"/>
         <source>Shows if the patient menu is available</source>
-        <translation type="unfinished">Показує, чи доступне меню пацієнта</translation>
+        <translation>Показує, чи доступне меню пацієнта</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2068"/>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2070"/>
         <source>Therapy Diary</source>
-        <translation type="unfinished">Щоденник терапії</translation>
+        <translation>Щоденник терапії</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2069"/>
         <source>Shows if the therapy diary is saved on the SD card</source>
-        <translation type="unfinished">Показує, чи зберігається щоденник терапії на SD-карті</translation>
+        <translation>Показує, чи зберігається щоденник терапії на SD-карті</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2077"/>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2079"/>
         <source>Automatic Storage</source>
-        <translation type="unfinished">Автоматичне збереження</translation>
+        <translation>Автоматичне збереження</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2078"/>
         <source>Shows which information is automatically saved to the SD card after each session</source>
-        <translation type="unfinished">Показує, яка інформація автоматично зберігається на SD-карту після кожного сеансу</translation>
+        <translation>Показує, яка інформація автоматично записується на SD-карту після кожного сеансу</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gUsageChart.cpp" line="134"/>
@@ -17919,52 +17919,52 @@ Dreem data must be formatted as a semicolon-delimited CSV file. Please ensure yo
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2092"/>
         <location filename="../oscar/overviewstats.cpp" line="97"/>
         <source>Compliance</source>
-        <translation type="unfinished">Комплаєнс</translation>
+        <translation>Дотримання режиму</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2083"/>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2093"/>
         <source>Compliance + efficacy</source>
-        <translation type="unfinished">Комплаєнс + ефективність</translation>
+        <translation>Дотримання режиму + ефективність</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2084"/>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2094"/>
         <source>Detailed signal data</source>
-        <translation type="unfinished">Детальні дані сигналу</translation>
+        <translation>Детальні дані сигналу</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2087"/>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2089"/>
         <source>Manual Storage</source>
-        <translation type="unfinished">Ручне збереження</translation>
+        <translation>Ручне збереження</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2088"/>
         <source>Shows which information is saved to the SD card by holding down the Info key</source>
-        <translation type="unfinished">Показує, яка інформація зберігається на SD-карту утриманням кнопки Info</translation>
+        <translation>Показує, яка інформація записується на SD-карту, якщо утримувати кнопку Info</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2097"/>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2099"/>
         <source>Total usage time</source>
-        <translation type="unfinished">Загальний час використання</translation>
+        <translation>Загальний час використання</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2098"/>
         <source>Total usage time of this device by you (at import)</source>
-        <translation type="unfinished">Загальний час використання вами цього пристрою (на момент імпорту)</translation>
+        <translation>Загальний час використання вами цього пристрою (на момент імпорту)</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2103"/>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2105"/>
         <source>Total therapy time</source>
-        <translation type="unfinished">Загальний час терапії</translation>
+        <translation>Загальний час терапії</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2104"/>
         <source>Total therapy time of this device by you (at import)</source>
-        <translation type="unfinished">Загальний час терапії на цьому пристрої (на момент імпорту)</translation>
+        <translation>Загальний час терапії на цьому пристрої (на момент імпорту)</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2111"/>
@@ -17973,221 +17973,221 @@ Dreem data must be formatted as a semicolon-delimited CSV file. Please ensure yo
         <extracomment>Name
 ----------
 Displayname</extracomment>
-        <translation type="unfinished">Загальний час зволожувача</translation>
+        <translation>Загальний час роботи зволожувача</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2113"/>
         <source>Total usage time of the humidifier by you (at import)</source>
         <extracomment>Explanation</extracomment>
-        <translation type="unfinished">Загальний час використання вами зволожувача (на момент імпорту)</translation>
+        <translation>Загальний час використання вами зволожувача (на момент імпорту)</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2121"/>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2122"/>
         <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2123"/>
         <source>Firmware Version</source>
-        <translation type="unfinished">Версія мікропрограми</translation>
+        <translation>Версія мікропрограми</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gAHIChart.cpp" line="194"/>
         <source>%1 /h</source>
-        <translation type="unfinished">%1 /год</translation>
+        <translation>%1 /год</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gAHIChart.cpp" line="197"/>
         <source>%1 events · %2% of %3</source>
-        <translation type="unfinished">Подій: %1 · %2% від %3</translation>
+        <translation>Подій: %1 · %2% від %3</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gAHIChart.cpp" line="214"/>
         <source>Events per hour, over %1 of use</source>
-        <translation type="unfinished">Подій на годину за %1 використання</translation>
+        <translation>Подій на годину за %1 використання</translation>
     </message>
     <message numerus="yes">
         <location filename="../oscar/SleepLib/loader_plugins/bmc_archive.cpp" line="344"/>
         <source>and %n more</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>і ще %n</numerusform>
+            <numerusform>і ще %n</numerusform>
+            <numerusform>і ще %n</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <location filename="../oscar/SleepLib/loader_plugins/bmc_archive.cpp" line="463"/>
         <source>%n night(s) in the backup could not be read and were restored without detailed graphs. If the SD card still holds them, import the card and then rebuild again to get the graphs back.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n ніч у резервній копії не вдалося прочитати, тому її відновлено без детальних графіків. Якщо SD-карта ще містить її, імпортуйте картку, а потім знову виконайте перебудову, щоб повернути графіки.</numerusform>
+            <numerusform>%n ночі в резервній копії не вдалося прочитати, тому їх відновлено без детальних графіків. Якщо SD-карта ще містить їх, імпортуйте картку, а потім знову виконайте перебудову, щоб повернути графіки.</numerusform>
+            <numerusform>%n ночей у резервній копії не вдалося прочитати, тому їх відновлено без детальних графіків. Якщо SD-карта ще містить їх, імпортуйте картку, а потім знову виконайте перебудову, щоб повернути графіки.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <location filename="../oscar/SleepLib/loader_plugins/bmc_archive.cpp" line="468"/>
         <source>%n night(s) in the backup have no matching index record and were not imported.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n ніч у резервній копії не має відповідного запису в індексі, тому її не імпортовано.</numerusform>
+            <numerusform>%n ночі в резервній копії не мають відповідного запису в індексі, тому їх не імпортовано.</numerusform>
+            <numerusform>%n ночей у резервній копії не мають відповідного запису в індексі, тому їх не імпортовано.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <location filename="../oscar/SleepLib/loader_plugins/bmc_archive.cpp" line="614"/>
         <source>%n night(s) now have detailed graphs that this backup cannot restore (%1 to %2). After rebuilding they will show events and statistics only.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n ніч тепер має детальні графіки, які ця резервна копія не може відновити (з %1 по %2). Після перебудови в ній будуть лише події та статистика.</numerusform>
+            <numerusform>%n ночі тепер мають детальні графіки, які ця резервна копія не може відновити (з %1 по %2). Після перебудови в них будуть лише події та статистика.</numerusform>
+            <numerusform>%n ночей тепер мають детальні графіки, які ця резервна копія не може відновити (з %1 по %2). Після перебудови в них будуть лише події та статистика.</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_archive.cpp" line="621"/>
         <source>This backup holds only the most recent contents of the SD card. Older nights that now have detailed graphs will show events and statistics only after rebuilding.</source>
-        <translation type="unfinished">Ця резервна копія містить лише найновіший вміст SD-картки. Старіші ночі, які зараз мають докладні графіки, після перебудови показуватимуть лише події та статистику.</translation>
+        <translation>Ця резервна копія містить лише найновіший вміст SD-карти. Старіші ночі, які зараз мають докладні графіки, після перебудови показуватимуть лише події та статистику.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_archive.cpp" line="632"/>
         <source>This backup holds no detailed graph data. After rebuilding, every night will show events and statistics only.</source>
-        <translation type="unfinished">У цій резервній копії немає докладних даних графіків. Після перебудови всі ночі показуватимуть лише події та статистику.</translation>
+        <translation>У цій резервній копії немає докладних даних графіків. Після перебудови всі ночі показуватимуть лише події та статистику.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_archive.cpp" line="638"/>
         <source>This backup holds detailed graph data from %1 on. Earlier nights will show events and statistics only after rebuilding.</source>
-        <translation type="unfinished">Ця резервна копія містить докладні дані графіків починаючи з %1. Раніші ночі після перебудови показуватимуть лише події та статистику.</translation>
+        <translation>Ця резервна копія містить докладні дані графіків починаючи з %1. Раніші ночі після перебудови показуватимуть лише події та статистику.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_archive.cpp" line="655"/>
         <source>Files left by an earlier, unfinished backup of this device could not be read. They were moved to the &quot;%1&quot; folder inside its Backup folder; nothing was deleted.</source>
-        <translation type="unfinished">Не вдалося прочитати файли, що залишилися від попереднього незавершеного резервного копіювання цього пристрою. Їх переміщено до теки &quot;%1&quot; у його теці Backup; нічого не видалено.</translation>
+        <translation>Не вдалося прочитати файли, що залишилися від попереднього незавершеного резервного копіювання цього пристрою. Їх переміщено до теки «%1» у його теці Backup; нічого не видалено.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_archive.cpp" line="659"/>
         <source>OSCAR could not finish converting this device&apos;s earlier backup to the new format, so the nights from this import have not been backed up yet. The imported data itself is not affected. OSCAR will try again at the next import; if this message keeps appearing, check that the disk holding OSCAR&apos;s data has free space and that the backup files can be read.</source>
-        <translation type="unfinished">OSCAR не зміг завершити перетворення попередньої резервної копії цього пристрою в новий формат, тому ночі з цього імпорту ще не скопійовано. Самі імпортовані дані не зачеплено. OSCAR спробує знову під час наступного імпорту; якщо це повідомлення з&apos;являється й надалі, перевірте, чи є вільне місце на диску з даними OSCAR і чи читаються файли резервної копії.</translation>
+        <translation>OSCAR не зміг завершити перетворення попередньої резервної копії цього пристрою в новий формат, тому ночі з цього імпорту ще не скопійовано. Самі імпортовані дані не зачеплено. OSCAR спробує знову під час наступного імпорту; якщо це повідомлення з&apos;являється й надалі, перевірте, чи є вільне місце на диску з даними OSCAR і чи можна прочитати файли резервної копії.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_archive.cpp" line="661"/>
         <source>OSCAR could not bring this device&apos;s backup up to date. The imported data itself is not affected. OSCAR will try again at the next import; if this message keeps appearing, check that the disk holding OSCAR&apos;s data has free space.</source>
-        <translation type="unfinished">OSCAR не зміг оновити резервну копію цього пристрою. Самі імпортовані дані не зачеплено. OSCAR спробує знову під час наступного імпорту; якщо це повідомлення з&apos;являється й надалі, перевірте, чи є вільне місце на диску з даними OSCAR.</translation>
+        <translation>OSCAR не зміг оновити резервну копію цього пристрою. Самі імпортовані дані не зачеплено. OSCAR спробує знову під час наступного імпорту; якщо це повідомлення з&apos;являється й надалі, перевірте, чи є вільне місце на диску з даними OSCAR.</translation>
     </message>
     <message>
         <location filename="../oscar/overviewstats.cpp" line="50"/>
         <source>no change</source>
-        <translation type="unfinished">без змін</translation>
+        <translation>без змін</translation>
     </message>
     <message>
         <location filename="../oscar/overviewstats.cpp" line="86"/>
         <source>events/hour</source>
-        <translation type="unfinished">подій/год</translation>
+        <translation>подій/год</translation>
     </message>
     <message>
         <location filename="../oscar/overviewstats.cpp" line="89"/>
         <source>Average usage</source>
-        <translation type="unfinished">Середнє використання</translation>
+        <translation>Середнє використання</translation>
     </message>
     <message>
         <location filename="../oscar/overviewstats.cpp" line="91"/>
         <source>hours/night</source>
-        <translation type="unfinished">годин/ніч</translation>
+        <translation>год/ніч</translation>
     </message>
     <message>
         <location filename="../oscar/overviewstats.cpp" line="99"/>
         <source>% (%1 of %2 days)</source>
-        <translation type="unfinished">% (%1 з %2 дн.)</translation>
+        <translation>% (%1 з %2 дн.)</translation>
     </message>
     <message>
         <location filename="../oscar/overviewstats.cpp" line="102"/>
         <source>Leak rate (%1)</source>
-        <translation type="unfinished">Швидкість витоку (%1)</translation>
+        <translation>Швидкість витоку (%1)</translation>
     </message>
     <message>
         <location filename="../oscar/overviewstats.cpp" line="112"/>
         <source>Pressure (%1)</source>
-        <translation type="unfinished">Тиск (%1)</translation>
+        <translation>Тиск (%1)</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/icon_loader.cpp" line="1018"/>
         <source>Humidifier setting</source>
-        <translation type="unfinished">Налаштування зволожувача</translation>
+        <translation>Налаштування зволожувача</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_import.cpp" line="113"/>
         <source>%1: the header can&apos;t be read (%2).</source>
-        <translation type="unfinished">%1: не вдається прочитати заголовок (%2).</translation>
+        <translation>%1: не вдається прочитати заголовок (%2).</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_import.cpp" line="119"/>
         <source>Could not create the folder %1.</source>
-        <translation type="unfinished">Не вдалося створити теку %1.</translation>
+        <translation>Не вдалося створити теку %1.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_import.cpp" line="124"/>
         <source>%1: could not copy %2.</source>
-        <translation type="unfinished">%1: не вдалося скопіювати %2.</translation>
+        <translation>%1: не вдалося скопіювати %2.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_import.cpp" line="128"/>
         <source>%1: %2</source>
-        <translation type="unfinished">%1: %2</translation>
+        <translation>%1: %2</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_import.cpp" line="155"/>
         <source>%1: the recording contains no usable samples.</source>
-        <translation type="unfinished">%1: запис не містить придатних для використання вимірювань.</translation>
+        <translation>%1: запис не містить придатних вимірювань.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_import.cpp" line="167"/>
         <source>%1: the session could not be added.</source>
-        <translation type="unfinished">%1: не вдалося додати сеанс.</translation>
+        <translation>%1: не вдалося додати сеанс.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_import.cpp" line="172"/>
         <source>%1: that night already has another oximeter&apos;s recording.</source>
-        <translation type="unfinished">%1: для цієї ночі вже є запис іншого оксиметра.</translation>
+        <translation>%1: для цієї ночі вже є запис іншого оксиметра.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_import.cpp" line="176"/>
         <source>%1: the recording could not be saved.</source>
-        <translation type="unfinished">%1: не вдалося зберегти запис.</translation>
+        <translation>%1: не вдалося зберегти запис.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_reader.cpp" line="100"/>
         <source>header too short (%1 bytes)</source>
-        <translation type="unfinished">заголовок занадто короткий (%1 байт)</translation>
+        <translation>заголовок занадто короткий (%1 байт)</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_reader.cpp" line="103"/>
         <source>no start time in the header</source>
-        <translation type="unfinished">у заголовку немає часу початку</translation>
+        <translation>у заголовку немає часу початку</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_reader.cpp" line="111"/>
         <source>unreadable record layout in the header</source>
-        <translation type="unfinished">нечитабельна структура записів у заголовку</translation>
+        <translation>неможливо прочитати структуру записів у заголовку</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_reader.cpp" line="112"/>
         <source>header too short for %1 signals</source>
-        <translation type="unfinished">заголовок занадто короткий для %1 сигналів</translation>
+        <translation>заголовок занадто короткий для %1 сигналів</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_reader.cpp" line="128"/>
         <source>unreadable signal description in the header</source>
-        <translation type="unfinished">нечитабельний опис сигналу в заголовку</translation>
+        <translation>неможливо прочитати опис сигналу в заголовку</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_reader.cpp" line="140"/>
         <source>no header (.HD) in %1</source>
-        <translation type="unfinished">немає заголовка (.HD) у %1</translation>
+        <translation>немає заголовка (.HD) у %1</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_reader.cpp" line="195"/>
         <source>no segments (.SEG)</source>
-        <translation type="unfinished">немає сегментів (.SEG)</translation>
+        <translation>немає сегментів (.SEG)</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_reader.cpp" line="195"/>
         <source>no readable records</source>
-        <translation type="unfinished">немає записів, які можна прочитати</translation>
+        <translation>немає придатних для читання записів</translation>
     </message>
 </context>
 <context>
@@ -18195,42 +18195,42 @@ Displayname</extracomment>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_clocksetter.cpp" line="175"/>
         <source>setting the clock is not available on this system</source>
-        <translation type="unfinished">встановлення годинника недоступне в цій системі</translation>
+        <translation>встановлення годинника недоступне в цій системі</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_clocksetter.cpp" line="176"/>
         <source>the RS01 was not found on USB (switch it on before plugging in the cable)</source>
-        <translation type="unfinished">RS01 не знайдено на USB (увімкніть його, перш ніж під&apos;єднувати кабель)</translation>
+        <translation>RS01 не знайдено на USB (увімкніть його, перш ніж під&apos;єднувати кабель)</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_clocksetter.cpp" line="177"/>
         <source>OSCAR needs your permission to use the RS01&apos;s USB connection</source>
-        <translation type="unfinished">OSCAR потребує вашого дозволу на використання USB-з&apos;єднання RS01</translation>
+        <translation>OSCAR потрібен ваш дозвіл на використання USB-з&apos;єднання RS01</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_clocksetter.cpp" line="178"/>
         <source>the RS01 could not be opened (another program may be using it)</source>
-        <translation type="unfinished">не вдалося відкрити RS01 (можливо, його використовує інша програма)</translation>
+        <translation>не вдалося відкрити RS01 (можливо, його використовує інша програма)</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_clocksetter.cpp" line="179"/>
         <source>the device did not answer as an RS01</source>
-        <translation type="unfinished">пристрій не відповів як RS01</translation>
+        <translation>пристрій відповів не так, як RS01</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_clocksetter.cpp" line="180"/>
         <source>the RS01 did not answer</source>
-        <translation type="unfinished">RS01 не відповів</translation>
+        <translation>RS01 не відповів</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_clocksetter.cpp" line="181"/>
         <source>the RS01 did not confirm the new time</source>
-        <translation type="unfinished">RS01 не підтвердив новий час</translation>
+        <translation>RS01 не підтвердив новий час</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/rs01_clocksetter.cpp" line="182"/>
         <source>the computer&apos;s date is outside the years the RS01 keeps (2000–2127)</source>
-        <translation type="unfinished">дата комп&apos;ютера виходить за межі років, які підтримує RS01 (2000–2127)</translation>
+        <translation>системна дата комп&apos;ютера виходить за межі діапазону, який підтримує RS01 (2000–2127)</translation>
     </message>
 </context>
 <context>
@@ -18238,143 +18238,143 @@ Displayname</extracomment>
     <message>
         <location filename="../oscar/rs01page.cpp" line="69"/>
         <source>Recording</source>
-        <translation type="unfinished">Запис</translation>
+        <translation>Запис</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="69"/>
         <source>Status</source>
-        <translation type="unfinished">Стан</translation>
+        <translation>Стан</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="75"/>
         <source>Choose folder…</source>
-        <translation type="unfinished">Вибрати теку…</translation>
+        <translation>Вибрати теку…</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="77"/>
         <source>A folder with the device&apos;s recordings (MMDDhhmm folders), or the device itself</source>
-        <translation type="unfinished">Тека із записами пристрою (теки MMDDhhmm) або сам пристрій</translation>
+        <translation>Тека із записами пристрою (теки MMDDhhmm) або сам пристрій</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="79"/>
         <source>Set the RS01&apos;s clock</source>
-        <translation type="unfinished">Встановити годинник RS01</translation>
+        <translation>Встановити годинник RS01</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="81"/>
         <source>Sets the RS01&apos;s clock to this computer&apos;s time, over its USB cable. Recordings already made keep the time they were made at.</source>
-        <translation type="unfinished">Встановлює годинник RS01 за часом цього комп’ютера через його USB-кабель. Уже зроблені записи зберігають час, коли їх було зроблено.</translation>
+        <translation>Встановлює годинник RS01 за часом цього комп&apos;ютера через USB-кабель. Час уже створених записів не змінюється.</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="85"/>
         <source>Allow OSCAR to use the RS01</source>
-        <translation type="unfinished">Дозволити OSCAR використовувати RS01</translation>
+        <translation>Дозволити OSCAR використовувати RS01</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="121"/>
         <source>The device is mounted with write access. macOS may then write its own files to it, and the device damages its recordings after that. Unplugging is not enough: unmount it and mount it read-only in Terminal, then press Choose folder…:</source>
-        <translation type="unfinished">Пристрій змонтовано з правом запису. Тоді macOS може записати на нього власні файли, після чого пристрій пошкоджує свої записи. Просто від’єднати його недостатньо: відмонтуйте його та змонтуйте лише для читання в Terminal, а потім натисніть «Вибрати теку…»:</translation>
+        <translation>Пристрій змонтовано з правом запису. У такому разі macOS може записати на нього власні файли, через що пристрій згодом пошкоджує свої записи. Просто від&apos;єднати його недостатньо: відмонтуйте його та змонтуйте лише для читання в Terminal, а потім натисніть «Вибрати теку…»:</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="125"/>
         <source>OSCAR itself never writes to the device.</source>
-        <translation type="unfinished">OSCAR сам ніколи не записує на пристрій.</translation>
+        <translation>Сам OSCAR ніколи нічого не записує на пристрій.</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="130"/>
         <source>The RS01&apos;s clock was set to %1.</source>
-        <translation type="unfinished">Годинник RS01 встановлено на %1.</translation>
+        <translation>Годинник RS01 встановлено на %1.</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="132"/>
         <source>The clock was not set: %1.</source>
-        <translation type="unfinished">Годинник не встановлено: %1.</translation>
+        <translation>Годинник не встановлено: %1.</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="140"/>
         <source>Setting the clock…</source>
-        <translation type="unfinished">Встановлення годинника…</translation>
+        <translation>Встановлення годинника…</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="149"/>
         <source>Waiting for your password...</source>
-        <translation type="unfinished">Очікування пароля...</translation>
+        <translation>Очікування пароля...</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="162"/>
         <source>Not changed: the password prompt was cancelled.</source>
-        <translation type="unfinished">Без змін: запит пароля скасовано.</translation>
+        <translation>Без змін: запит пароля скасовано.</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="163"/>
         <source>The permission could not be set up (%1).</source>
-        <translation type="unfinished">Не вдалося налаштувати дозвіл (%1).</translation>
+        <translation>Не вдалося налаштувати дозвіл (%1).</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="164"/>
         <source>exit code %1</source>
-        <translation type="unfinished">код виходу %1</translation>
+        <translation>код виходу %1</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="218"/>
         <source>Plug the RS01 in (switched on before the cable): OSCAR lists its recordings when its disk appears. Or choose a folder with a copy of its recordings.</source>
-        <translation type="unfinished">Підключіть RS01 (увімкнувши його перед підключенням кабелю): OSCAR покаже список його записів, коли з’явиться його диск. Або виберіть теку з копією його записів.</translation>
+        <translation>Під&apos;єднайте RS01 (його треба ввімкнути до під&apos;єднання кабелю): OSCAR покаже список записів, щойно з&apos;явиться диск пристрою. Або виберіть теку з копією його записів.</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="233"/>
         <source>RS01 recordings</source>
-        <translation type="unfinished">Записи RS01</translation>
+        <translation>Записи RS01</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="252"/>
         <source>the header can&apos;t be read</source>
-        <translation type="unfinished">не вдається прочитати заголовок</translation>
+        <translation>не вдається прочитати заголовок</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="256"/>
         <source>%1, %2</source>
-        <translation type="unfinished">%1, %2</translation>
+        <translation>%1, %2</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="260"/>
         <location filename="../oscar/rs01page.cpp" line="301"/>
         <location filename="../oscar/tests/rs01importtests.cpp" line="229"/>
         <source>already in OSCAR</source>
-        <translation type="unfinished">уже є в OSCAR</translation>
+        <translation>уже є в OSCAR</translation>
     </message>
     <message numerus="yes">
         <location filename="../oscar/rs01page.cpp" line="264"/>
         <source>%n recording(s) in %1. Tick the ones to import.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n запис у %1. Позначте ті, які треба імпортувати.</numerusform>
+            <numerusform>%n записи в %1. Позначте ті, які треба імпортувати.</numerusform>
+            <numerusform>%n записів у %1. Позначте ті, які треба імпортувати.</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="265"/>
         <source>No RS01 recordings in %1.</source>
-        <translation type="unfinished">У %1 немає записів RS01.</translation>
+        <translation>У %1 немає записів RS01.</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="289"/>
         <source>importing…</source>
-        <translation type="unfinished">імпортування…</translation>
+        <translation>імпортування…</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="297"/>
         <source>imported</source>
-        <translation type="unfinished">імпортовано</translation>
+        <translation>імпортовано</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="314"/>
         <source>Imported %1, failed %2: see the list.</source>
-        <translation type="unfinished">Імпортовано: %1, не вдалося: %2. Див. список.</translation>
+        <translation>Імпортовано: %1, не вдалося: %2. Див. список.</translation>
     </message>
     <message>
         <location filename="../oscar/rs01page.cpp" line="315"/>
         <source>Imported %1.</source>
-        <translation type="unfinished">Імпортовано: %1.</translation>
+        <translation>Імпортовано: %1.</translation>
     </message>
 </context>
 <context>
@@ -19592,7 +19592,7 @@ Are you sure you want to replace it?</source>
         <source>Profile &quot;%1&quot; was restored, but its SD card data could not be copied. Any files the profile folder already had were left unchanged.
 
 %2</source>
-        <translation type="unfinished">Профіль «%1» відновлено, але не вдалося скопіювати дані його SD-картки. Файли, які вже були в теці профілю, залишено без змін.
+        <translation>Профіль «%1» відновлено, але не вдалося скопіювати дані його SD-карти. Файли, які вже були в теці профілю, залишено без змін.
 
 %2</translation>
     </message>
@@ -19616,7 +19616,7 @@ Are you sure you want to replace it?</source>
     <message>
         <location filename="../oscar/restoredialog.ui" line="80"/>
         <source>Browse...</source>
-        <translation>Огляд...</translation>
+        <translation>Вибрати...</translation>
     </message>
     <message>
         <location filename="../oscar/restoredialog.cpp" line="534"/>
@@ -19821,14 +19821,14 @@ Click Validate to continue.</source>
         <source>Please choose a different profile name.
 
 %1</source>
-        <translation type="unfinished">Будь ласка, виберіть іншу назву профілю.
+        <translation>Будь ласка, виберіть іншу назву профілю.
 
 %1</translation>
     </message>
     <message>
         <location filename="../oscar/restoredialog.cpp" line="721"/>
         <source>The profile &quot;%1&quot; is open. Open a different profile (or close this one) before replacing it, or choose Rename.</source>
-        <translation type="unfinished">Профіль &quot;%1&quot; відкрито. Перш ніж замінити його, відкрийте інший профіль (або закрийте цей) чи виберіть «Перейменувати».</translation>
+        <translation>Профіль «%1» відкрито. Перш ніж замінити його, відкрийте інший профіль (або закрийте цей) чи виберіть «Перейменувати».</translation>
     </message>
     <message>
         <location filename="../oscar/restoredialog.cpp" line="813"/>
@@ -20551,22 +20551,22 @@ Common tables: daily_summaries, session_summaries, sessions, machines, session_s
     <message>
         <location filename="../oscar/sharedialog.ui" line="186"/>
         <source>Each device&apos;s serial number is replaced with a random value. Untick this if the person helping you needs the real serial number, or will import your data card into the restored profile: with replaced numbers the card is imported as a second device.</source>
-        <translation type="unfinished">Серійний номер кожного пристрою замінюється випадковим значенням. Зніміть позначку, якщо людині, яка вам допомагає, потрібен справжній серійний номер або якщо вона імпортуватиме вашу карту даних у відновлений профіль: із заміненими номерами карту буде імпортовано як другий пристрій.</translation>
+        <translation>Серійний номер кожного пристрою замінюється випадковим значенням. Зніміть позначку, якщо людині, яка вам допомагає, потрібен справжній серійний номер або якщо вона імпортуватиме вашу карту даних у відновлений профіль: із заміненими номерами карту буде імпортовано як другий пристрій.</translation>
     </message>
     <message>
         <location filename="../oscar/sharedialog.ui" line="189"/>
         <source>Replace device serial numbers</source>
-        <translation type="unfinished">Замінити серійні номери пристроїв</translation>
+        <translation>Замінити серійні номери пристроїв</translation>
     </message>
     <message>
         <location filename="../oscar/sharedialog.ui" line="199"/>
         <source>Leaves your journal (notes, bookmarks, weight) out of the file. Notes are shared exactly as you wrote them, so tick this if they hold anything the recipient does not need to see.</source>
-        <translation type="unfinished">Не включає ваш журнал (нотатки, закладки, вагу) до файлу. Нотатки передаються точно так, як ви їх написали, тож позначте цей пункт, якщо вони містять щось, чого одержувачу бачити не потрібно.</translation>
+        <translation>Не включає ваш щоденник (нотатки, закладки, вагу) до файлу. Нотатки передаються точно так, як ви їх написали, тож позначте цей пункт, якщо вони містять щось, чого одержувачу бачити не потрібно.</translation>
     </message>
     <message>
         <location filename="../oscar/sharedialog.ui" line="202"/>
         <source>Exclude the journal</source>
-        <translation type="unfinished">Не включати журнал</translation>
+        <translation>Не включати щоденник</translation>
     </message>
     <message>
         <location filename="../oscar/sharedialog.ui" line="212"/>
@@ -20629,7 +20629,7 @@ Common tables: daily_summaries, session_summaries, sessions, machines, session_s
     <message>
         <location filename="../oscar/sharedialog.ui" line="259"/>
         <source>Browse...</source>
-        <translation>Огляд...</translation>
+        <translation>Вибрати...</translation>
     </message>
     <message>
         <location filename="../oscar/sharedialog.ui" line="266"/>
@@ -20661,37 +20661,37 @@ Common tables: daily_summaries, session_summaries, sessions, machines, session_s
     <message>
         <location filename="../oscar/sharedialog.cpp" line="427"/>
         <source>The file contains session data, events, and machine settings for the selected date range</source>
-        <translation type="unfinished">Файл містить дані сеансів, події та налаштування апарата за вибраний діапазон дат</translation>
+        <translation>Файл містить дані сеансів, події та налаштування пристрою за вибраний діапазон дат</translation>
     </message>
     <message>
         <location filename="../oscar/sharedialog.cpp" line="428"/>
         <source>Personal information (name, date of birth, contact and doctor details, folder paths) is removed, and the profile is given a neutral name</source>
-        <translation type="unfinished">Особисту інформацію (ім&apos;я, дату народження, контактні дані та дані лікаря, шляхи до папок) видалено, а профілю надано нейтральну назву</translation>
+        <translation>Особисту інформацію (ім&apos;я, дату народження, контактні дані та дані лікаря, шляхи до тек) видалено, а профілю надано нейтральну назву</translation>
     </message>
     <message>
         <location filename="../oscar/sharedialog.cpp" line="430"/>
         <source>Device serial numbers are replaced with random values</source>
-        <translation type="unfinished">Серійні номери пристроїв замінено випадковими значеннями</translation>
+        <translation>Серійні номери пристроїв замінено випадковими значеннями</translation>
     </message>
     <message>
         <location filename="../oscar/sharedialog.cpp" line="431"/>
         <source>Device serial numbers are included</source>
-        <translation type="unfinished">Серійні номери пристроїв включено</translation>
+        <translation>Серійні номери пристроїв включено</translation>
     </message>
     <message>
         <location filename="../oscar/sharedialog.cpp" line="433"/>
         <source>Your journal (notes, bookmarks, weight) is included. Notes are shared exactly as you wrote them</source>
-        <translation type="unfinished">Ваш журнал (нотатки, закладки, вагу) включено. Нотатки передаються точно так, як ви їх написали</translation>
+        <translation>Ваш щоденник (нотатки, закладки, вагу) включено. Нотатки передаються точно так, як ви їх написали</translation>
     </message>
     <message>
         <location filename="../oscar/sharedialog.cpp" line="437"/>
         <source>You are about to share a file containing your sleep therapy data.</source>
-        <translation type="unfinished">Ви збираєтеся поділитися файлом, що містить дані вашої терапії сну.</translation>
+        <translation>Ви збираєтеся поділитися файлом, що містить дані вашої терапії сну.</translation>
     </message>
     <message>
         <location filename="../oscar/sharedialog.cpp" line="441"/>
         <source>Make sure you trust the recipient before sharing this data.</source>
-        <translation type="unfinished">Перш ніж ділитися цими даними, переконайтеся, що ви довіряєте одержувачу.</translation>
+        <translation>Перш ніж ділитися цими даними, переконайтеся, що ви довіряєте одержувачу.</translation>
     </message>
     <message>
         <location filename="../oscar/sharedialog.cpp" line="453"/>
@@ -20988,12 +20988,12 @@ Make sure you trust the recipient before sharing this data.</source>
     <message>
         <location filename="../oscar/statistics.cpp" line="1662"/>
         <source>Last 60 Days</source>
-        <translation type="unfinished">Останні 60 днів</translation>
+        <translation>Останні 60 днів</translation>
     </message>
     <message>
         <location filename="../oscar/statistics.cpp" line="1663"/>
         <source>Last 90 Days</source>
-        <translation type="unfinished">Останні 90 днів</translation>
+        <translation>Останні 90 днів</translation>
     </message>
     <message>
         <location filename="../oscar/statistics.cpp" line="2063"/>
@@ -21487,37 +21487,37 @@ Make sure you trust the recipient before sharing this data.</source>
     <message>
         <location filename="../oscar/exports/system_report_strings.cpp" line="59"/>
         <source>Individual sessions, one row per session, no aggregation. Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.</source>
-        <translation type="unfinished">Окремі сеанси, один рядок на сеанс, без агрегації. Дати розділяються опівдні. Якщо змінено межу доби, сеанси об&apos;єднано або застосовано корекцію часу, на вкладці «Щоденно» сеанс може відображатися в інший день.</translation>
+        <translation>Окремі сеанси, один рядок на сеанс, без агрегації. Дати розділяються опівдні. Якщо змінено межу доби, сеанси об&apos;єднано або застосовано корекцію часу, на вкладці «Щоденно» сеанс може відображатися в інший день.</translation>
     </message>
     <message>
         <location filename="../oscar/exports/system_report_strings.cpp" line="60"/>
         <source>Daily aggregation of session summaries. Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.</source>
-        <translation type="unfinished">Щоденна агрегація підсумків сеансів. Дати розділяються опівдні. Якщо змінено межу доби, сеанси об&apos;єднано або застосовано корекцію часу, на вкладці «Щоденно» сеанс може відображатися в інший день.</translation>
+        <translation>Щоденна агрегація підсумків сеансів. Дати розділяються опівдні. Якщо змінено межу доби, сеанси об&apos;єднано або застосовано корекцію часу, на вкладці «Щоденно» сеанс може відображатися в інший день.</translation>
     </message>
     <message>
         <location filename="../oscar/exports/system_report_strings.cpp" line="61"/>
         <source>Weekly aggregation of session summaries. Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.</source>
-        <translation type="unfinished">Щотижнева агрегація підсумків сеансів. Дати розділяються опівдні. Якщо змінено межу доби, сеанси об&apos;єднано або застосовано корекцію часу, на вкладці «Щоденно» сеанс може відображатися в інший день.</translation>
+        <translation>Щотижнева агрегація підсумків сеансів. Дати розділяються опівдні. Якщо змінено межу доби, сеанси об&apos;єднано або застосовано корекцію часу, на вкладці «Щоденно» сеанс може відображатися в інший день.</translation>
     </message>
     <message>
         <location filename="../oscar/exports/system_report_strings.cpp" line="62"/>
         <source>Monthly aggregation of session summaries. Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.</source>
-        <translation type="unfinished">Щомісячна агрегація підсумків сеансів. Дати розділяються опівдні. Якщо змінено межу доби, сеанси об&apos;єднано або застосовано корекцію часу, на вкладці «Щоденно» сеанс може відображатися в інший день.</translation>
+        <translation>Щомісячна агрегація підсумків сеансів. Дати розділяються опівдні. Якщо змінено межу доби, сеанси об&apos;єднано або застосовано корекцію часу, на вкладці «Щоденно» сеанс може відображатися в інший день.</translation>
     </message>
     <message>
         <location filename="../oscar/exports/system_report_strings.cpp" line="64"/>
         <source>Machine configuration settings for all sessions. Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.</source>
-        <translation type="unfinished">Параметри конфігурації апарата для всіх сеансів. Дати розділяються опівдні. Якщо змінено межу доби, сеанси об&apos;єднано або застосовано корекцію часу, на вкладці «Щоденно» сеанс може відображатися в інший день.</translation>
+        <translation>Параметри конфігурації пристрою для всіх сеансів. Дати розділяються опівдні. Якщо змінено межу доби, сеанси об&apos;єднано або застосовано корекцію часу, на вкладці «Щоденно» сеанс може відображатися в інший день.</translation>
     </message>
     <message>
         <location filename="../oscar/exports/system_report_strings.cpp" line="66"/>
         <source>Profiles that have imported CPAP data with date ranges. Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.</source>
-        <translation type="unfinished">Профілі з імпортованими даними CPAP і діапазонами дат. Дати розділяються опівдні. Якщо змінено межу доби, сеанси об&apos;єднано або застосовано корекцію часу, на вкладці «Щоденно» сеанс може відображатися в інший день.</translation>
+        <translation>Профілі з імпортованими даними CPAP і діапазонами дат. Дати розділяються опівдні. Якщо змінено межу доби, сеанси об&apos;єднано або застосовано корекцію часу, на вкладці «Щоденно» сеанс може відображатися в інший день.</translation>
     </message>
     <message>
         <location filename="../oscar/exports/system_report_strings.cpp" line="67"/>
         <source>Individual respiratory events with timestamps (AHI-contributing only). Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.</source>
-        <translation type="unfinished">Окремі респіраторні події з позначками часу (лише ті, що враховуються в AHI). Дати розділяються опівдні. Якщо змінено межу доби, сеанси об&apos;єднано або застосовано корекцію часу, на вкладці «Щоденно» сеанс може відображатися в інший день.</translation>
+        <translation>Окремі дихальні події з позначками часу (лише ті, що враховуються в AHI). Дати розділяються опівдні. Якщо змінено межу доби, сеанси об&apos;єднано або застосовано корекцію часу, на вкладці «Щоденно» сеанс може відображатися в інший день.</translation>
     </message>
     <message>
         <location filename="../oscar/exports/system_report_strings.cpp" line="68"/>
@@ -21527,7 +21527,7 @@ Make sure you trust the recipient before sharing this data.</source>
     <message>
         <location filename="../oscar/exports/system_report_strings.cpp" line="69"/>
         <source>Detailed per-session channel statistics (selected respiratory channels). Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.</source>
-        <translation type="unfinished">Детальна статистика каналів для кожного сеансу (вибрані дихальні канали). Дати розділяються опівдні. Якщо змінено межу дня, сеанси об&apos;єднано або виправлено час, на вкладці «Щоденно» сеанс може відображатися в інший день.</translation>
+        <translation>Детальна статистика каналів для кожного сеансу (вибрані дихальні канали). Дати розділяються опівдні. Якщо змінено межу доби, сеанси об&apos;єднано або застосовано корекцію часу, на вкладці «Щоденно» сеанс може відображатися в інший день.</translation>
     </message>
     <message>
         <source>Detailed per-session channel statistics (selected respiratory channels)</source>
@@ -21577,7 +21577,7 @@ Make sure you trust the recipient before sharing this data.</source>
     <message>
         <location filename="../oscar/timealignmentwelcomedialog.cpp" line="37"/>
         <source>&lt;h3&gt;Time Alignment Instructions&lt;/h3&gt;&lt;p&gt;All devices should be aligned to the CPAP timeline as the reference. Apply corrections in this order:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;&lt;b&gt;Correct the CPAP device first&lt;/b&gt; &amp;mdash; fix any timezone misconfigurations, DST offsets, or travel time differences.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Correct the other devices&lt;/b&gt; &amp;mdash; apply the same DST or travel corrections to any additional devices.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Fine-tune alignment&lt;/b&gt; &amp;mdash; apply offsets to bring all devices into sync with the CPAP data.&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;For precise alignment, use short-duration events as reference points. The most reliable markers are those associated with physical movement, such as sudden irregular changes in flow rate, sleep stage transitions, and movement spikes. An example of these events is shown below.&lt;/p&gt;</source>
-        <translation type="unfinished">&lt;h3&gt;Інструкція з вирівнювання часу&lt;/h3&gt;&lt;p&gt;Усі пристрої слід вирівнювати за шкалою часу CPAP як еталоном. Застосовуйте корекції в такому порядку:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;&lt;b&gt;Спершу виправте пристрій CPAP&lt;/b&gt; &amp;mdash; усуньте неправильно задані часові пояси, зсуви літнього часу або різницю в часі через подорожі.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Виправте інші пристрої&lt;/b&gt; &amp;mdash; застосуйте ті самі корекції літнього часу чи подорожей до додаткових пристроїв.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Точно налаштуйте вирівнювання&lt;/b&gt; &amp;mdash; застосуйте зсуви, щоб синхронізувати всі пристрої з даними CPAP.&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Для точного вирівнювання використовуйте короткочасні події як опорні точки. Найнадійніші мітки пов&apos;язані з фізичним рухом: різкі нерегулярні зміни потоку, переходи між стадіями сну та сплески руху. Приклад таких подій показано нижче.&lt;/p&gt;</translation>
+        <translation>&lt;h3&gt;Інструкція з вирівнювання часу&lt;/h3&gt;&lt;p&gt;Усі пристрої слід вирівнювати за шкалою часу CPAP як еталоном. Застосовуйте корекції в такому порядку:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;&lt;b&gt;Спершу виправте пристрій CPAP&lt;/b&gt; &amp;mdash; усуньте неправильно задані часові пояси, зсуви літнього часу або різницю в часі через подорожі.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Виправте інші пристрої&lt;/b&gt; &amp;mdash; застосуйте ті самі корекції літнього часу чи подорожей до додаткових пристроїв.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Точно налаштуйте вирівнювання&lt;/b&gt; &amp;mdash; застосуйте зсуви, щоб синхронізувати всі пристрої з даними CPAP.&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Для точного вирівнювання використовуйте короткочасні події як опорні точки. Найнадійніші мітки пов&apos;язані з фізичним рухом: різкі нерегулярні зміни потоку, переходи між стадіями сну та сплески руху. Приклад таких подій показано нижче.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../oscar/timealignmentwelcomedialog.cpp" line="67"/>
@@ -21600,22 +21600,22 @@ Make sure you trust the recipient before sharing this data.</source>
     <message>
         <location filename="../oscar/uikit/comparison.cpp" line="59"/>
         <source>same</source>
-        <translation type="unfinished">так само</translation>
+        <translation>так само</translation>
     </message>
     <message>
         <location filename="../oscar/uikit/formatting.cpp" line="20"/>
         <source>%1h %2m</source>
-        <translation type="unfinished">%1 год %2 хв</translation>
+        <translation>%1 год %2 хв</translation>
     </message>
     <message>
         <location filename="../oscar/uikit/formatting.cpp" line="35"/>
         <source>%1s</source>
-        <translation type="unfinished">%1 с</translation>
+        <translation>%1 с</translation>
     </message>
     <message>
         <location filename="../oscar/uikit/formatting.cpp" line="38"/>
         <source>%1m %2s</source>
-        <translation type="unfinished">%1 хв %2 с</translation>
+        <translation>%1 хв %2 с</translation>
     </message>
 </context>
 <context>
@@ -21690,17 +21690,17 @@ Make sure you trust the recipient before sharing this data.</source>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_availability.cpp" line="72"/>
         <source>This build of OSCAR has no Bluetooth support</source>
-        <translation type="unfinished">Ця збірка OSCAR не підтримує Bluetooth</translation>
+        <translation>Ця збірка OSCAR не підтримує Bluetooth</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_availability.cpp" line="74"/>
         <source>No Bluetooth adapter found</source>
-        <translation type="unfinished">Адаптер Bluetooth не знайдено</translation>
+        <translation>Адаптер Bluetooth не знайдено</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_availability.cpp" line="76"/>
         <source>Bluetooth is turned off</source>
-        <translation type="unfinished">Bluetooth вимкнено</translation>
+        <translation>Bluetooth вимкнено</translation>
     </message>
 </context>
 <context>
@@ -21708,17 +21708,17 @@ Make sure you trust the recipient before sharing this data.</source>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_dialect.cpp" line="26"/>
         <source>The device refused the request for its information.</source>
-        <translation type="unfinished">Пристрій відхилив запит відомостей про себе.</translation>
+        <translation>Пристрій відхилив запит відомостей про себе.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_dialect.cpp" line="30"/>
         <source>The device&apos;s information could not be read.</source>
-        <translation type="unfinished">Не вдалося прочитати відомості про пристрій.</translation>
+        <translation>Не вдалося прочитати відомості про пристрій.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_dialect.cpp" line="37"/>
         <source>The device did not answer. It may need an encrypted connection, which OSCAR does not support yet.</source>
-        <translation type="unfinished">Пристрій не відповів. Можливо, йому потрібне зашифроване з&apos;єднання, яке OSCAR поки не підтримує.</translation>
+        <translation>Пристрій не відповів. Можливо, йому потрібне зашифроване з&apos;єднання, яке OSCAR поки не підтримує.</translation>
     </message>
 </context>
 <context>
@@ -21726,12 +21726,12 @@ Make sure you trust the recipient before sharing this data.</source>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_dialect.cpp" line="78"/>
         <source>The device refused the opening request.</source>
-        <translation type="unfinished">Пристрій відхилив запит на відкриття.</translation>
+        <translation>Пристрій відхилив запит на відкриття.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_dialect.cpp" line="85"/>
         <source>The device did not answer over USB. Check that the cable is plugged in firmly and that the oximeter is switched on.</source>
-        <translation type="unfinished">Пристрій не відповів через USB. Перевірте, що кабель щільно підключено й оксиметр увімкнено.</translation>
+        <translation>Пристрій не відповів через USB. Переконайтеся, що кабель щільно під&apos;єднано й оксиметр увімкнено.</translation>
     </message>
 </context>
 <context>
@@ -21740,59 +21740,59 @@ Make sure you trust the recipient before sharing this data.</source>
         <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="807"/>
         <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="822"/>
         <source>the oximeter refused</source>
-        <translation type="unfinished">оксиметр відмовив</translation>
+        <translation>оксиметр відхилив запит</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="824"/>
         <source>The oximeter refused the request (step %1).</source>
-        <translation type="unfinished">Оксиметр відхилив запит (крок %1).</translation>
+        <translation>Оксиметр відхилив запит (крок %1).</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="941"/>
         <source>The oximeter stores its recordings in a form OSCAR doesn&apos;t know (%1).</source>
-        <translation type="unfinished">Оксиметр зберігає записи у форматі, невідомому OSCAR (%1).</translation>
+        <translation>Оксиметр зберігає записи у форматі, невідомому OSCAR (%1).</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1055"/>
         <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1076"/>
         <source>the oximeter didn&apos;t answer</source>
-        <translation type="unfinished">оксиметр не відповів</translation>
+        <translation>оксиметр не відповів</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1058"/>
         <source>the oximeter stopped sending</source>
-        <translation type="unfinished">оксиметр припинив передавання</translation>
+        <translation>оксиметр припинив передавання</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1088"/>
         <source>The oximeter didn&apos;t answer (step %1). Check that it is switched on and close to the computer, and that its phone app isn&apos;t connected to it.</source>
-        <translation type="unfinished">Оксиметр не відповів (крок %1). Переконайтеся, що він увімкнений і розташований поблизу комп&apos;ютера, а також що до нього не під&apos;єднано застосунок на телефоні.</translation>
+        <translation>Оксиметр не відповів (крок %1). Переконайтеся, що він увімкнений і розташований поблизу комп&apos;ютера, а також що до нього не під&apos;єднано застосунок на телефоні.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1134"/>
         <source>not on the oximeter</source>
-        <translation type="unfinished">немає на оксиметрі</translation>
+        <translation>немає на оксиметрі</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1229"/>
         <source>the data did not arrive intact</source>
-        <translation type="unfinished">дані надійшли пошкодженими</translation>
+        <translation>дані надійшли пошкодженими</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1286"/>
         <source>the recording is empty</source>
-        <translation type="unfinished">запис порожній</translation>
+        <translation>запис порожній</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1294"/>
         <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1301"/>
         <source>could not write %1</source>
-        <translation type="unfinished">не вдалося записати %1</translation>
+        <translation>не вдалося записати %1</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1336"/>
         <source>cancelled</source>
-        <translation type="unfinished">скасовано</translation>
+        <translation>скасовано</translation>
     </message>
 </context>
 <context>
@@ -21801,52 +21801,52 @@ Make sure you trust the recipient before sharing this data.</source>
         <location filename="../oscar/SleepLib/viatomble/viatomble_device.cpp" line="160"/>
         <location filename="../oscar/SleepLib/viatomble/viatomble_device.cpp" line="494"/>
         <source>The device disconnected.</source>
-        <translation type="unfinished">Пристрій від&apos;єднався.</translation>
+        <translation>Пристрій від&apos;єднався.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_device.cpp" line="160"/>
         <source>The device disconnected while connecting.</source>
-        <translation type="unfinished">Пристрій від&apos;єднався під час підключення.</translation>
+        <translation>Пристрій від&apos;єднався під час підключення.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_device.cpp" line="167"/>
         <source>Bluetooth error: %1</source>
-        <translation type="unfinished">Помилка Bluetooth: %1</translation>
+        <translation>Помилка Bluetooth: %1</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_device.cpp" line="172"/>
         <source>The device did not respond. Make sure it is awake and not connected to the phone app.</source>
-        <translation type="unfinished">Пристрій не відповідає. Переконайтеся, що він активний і не підключений до застосунку на телефоні.</translation>
+        <translation>Пристрій не відповідає. Переконайтеся, що він не в режимі сну й не підключений до застосунку на телефоні.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_device.cpp" line="194"/>
         <source>This device does not offer the Viatom data service OSCAR expected. It may be a model OSCAR cannot download from yet.</source>
-        <translation type="unfinished">Цей пристрій не надає службу даних Viatom, на яку очікував OSCAR. Можливо, це модель, з якої OSCAR поки не вміє завантажувати дані.</translation>
+        <translation>Цей пристрій не надає службу даних Viatom, яку очікував OSCAR. Можливо, це модель, з якої OSCAR поки не вміє завантажувати дані.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_device.cpp" line="201"/>
         <source>The Viatom data service could not be opened.</source>
-        <translation type="unfinished">Не вдалося відкрити службу даних Viatom.</translation>
+        <translation>Не вдалося відкрити службу даних Viatom.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_device.cpp" line="210"/>
         <source>The Viatom data service reported an error (%1).</source>
-        <translation type="unfinished">Служба даних Viatom повідомила про помилку (%1).</translation>
+        <translation>Служба даних Viatom повідомила про помилку (%1).</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_device.cpp" line="247"/>
         <source>The Viatom data service is missing its characteristics.</source>
-        <translation type="unfinished">У служби даних Viatom немає її характеристик.</translation>
+        <translation>Служба даних Viatom не містить потрібних характеристик.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_device.cpp" line="267"/>
         <source>Notifications cannot be enabled on this device.</source>
-        <translation type="unfinished">На цьому пристрої не можна ввімкнути сповіщення.</translation>
+        <translation>На цьому пристрої не можна ввімкнути сповіщення.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_device.cpp" line="497"/>
         <source>The Bluetooth connection failed: %1</source>
-        <translation type="unfinished">Не вдалося встановити з&apos;єднання Bluetooth: %1</translation>
+        <translation>Не вдалося встановити з&apos;єднання Bluetooth: %1</translation>
     </message>
 </context>
 <context>
@@ -21856,63 +21856,63 @@ Make sure you trust the recipient before sharing this data.</source>
         <location filename="../oscar/SleepLib/viatomble/viatomble_downloader.cpp" line="323"/>
         <location filename="../oscar/SleepLib/viatomble/viatomble_downloader.cpp" line="355"/>
         <source>Cancelled</source>
-        <translation type="unfinished">Скасовано</translation>
+        <translation>Скасовано</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_downloader.cpp" line="212"/>
         <source>The device refused the new time.</source>
-        <translation type="unfinished">Пристрій відхилив новий час.</translation>
+        <translation>Пристрій відхилив новий час.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_downloader.cpp" line="306"/>
         <source>The device refused to open the file (code 0x%1).</source>
-        <translation type="unfinished">Пристрій відмовився відкрити файл (код 0x%1).</translation>
+        <translation>Пристрій відмовився відкрити файл (код 0x%1).</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_downloader.cpp" line="313"/>
         <source>The device&apos;s reply did not include the file size.</source>
-        <translation type="unfinished">Відповідь пристрою не містила розміру файлу.</translation>
+        <translation>Відповідь пристрою не містила розміру файлу.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_downloader.cpp" line="327"/>
         <location filename="../oscar/SleepLib/viatomble/viatomble_downloader.cpp" line="350"/>
         <source>Could not write %1: %2</source>
-        <translation type="unfinished">Не вдалося записати %1: %2</translation>
+        <translation>Не вдалося записати %1: %2</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_downloader.cpp" line="346"/>
         <source>The device reported an error while sending the file.</source>
-        <translation type="unfinished">Пристрій повідомив про помилку під час надсилання файлу.</translation>
+        <translation>Пристрій повідомив про помилку під час надсилання файлу.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_downloader.cpp" line="348"/>
         <source>The device sent an empty block before the end of the file.</source>
-        <translation type="unfinished">Пристрій надіслав порожній блок до кінця файлу.</translation>
+        <translation>Пристрій надіслав порожній блок до кінця файлу.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_downloader.cpp" line="385"/>
         <source>Received %1 bytes, but the device announced %2.</source>
-        <translation type="unfinished">Отримано байтів: %1, але пристрій повідомив про %2.</translation>
+        <translation>Отримано байтів: %1, але пристрій повідомив про %2.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_downloader.cpp" line="390"/>
         <source>Could not rename %1 to %2.</source>
-        <translation type="unfinished">Не вдалося перейменувати %1 на %2.</translation>
+        <translation>Не вдалося перейменувати %1 на %2.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_downloader.cpp" line="447"/>
         <source>The device did not answer the request to set its clock.</source>
-        <translation type="unfinished">Пристрій не відповів на запит установлення годинника.</translation>
+        <translation>Пристрій не відповів на запит установлення годинника.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_downloader.cpp" line="453"/>
         <source>The device did not answer the request to open the file.</source>
-        <translation type="unfinished">Пристрій не відповів на запит відкриття файлу.</translation>
+        <translation>Пристрій не відповів на запит відкриття файлу.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_downloader.cpp" line="456"/>
         <source>The device stopped sending the file.</source>
-        <translation type="unfinished">Пристрій припинив надсилання файлу.</translation>
+        <translation>Пристрій припинив надсилання файлу.</translation>
     </message>
 </context>
 <context>
@@ -21920,54 +21920,54 @@ Make sure you trust the recipient before sharing this data.</source>
     <message>
         <location filename="../oscar/SleepLib/viatomble/emay.cpp" line="330"/>
         <source>The oximeter didn&apos;t send its details (status %1).</source>
-        <translation type="unfinished">Оксиметр не надіслав свої відомості (стан %1).</translation>
+        <translation>Оксиметр не надіслав свої відомості (стан %1).</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/emay.cpp" line="363"/>
         <source>The oximeter&apos;s list of recordings could not be read.</source>
-        <translation type="unfinished">Не вдалося прочитати список записів оксиметра.</translation>
+        <translation>Не вдалося прочитати список записів оксиметра.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/emay.cpp" line="381"/>
         <location filename="../oscar/SleepLib/viatomble/emay.cpp" line="386"/>
         <source>the oximeter refused (status %1)</source>
-        <translation type="unfinished">оксиметр відмовив (стан %1)</translation>
+        <translation>оксиметр відхилив запит (стан %1)</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/emay.cpp" line="438"/>
         <source>the oximeter didn&apos;t answer</source>
-        <translation type="unfinished">оксиметр не відповів</translation>
+        <translation>оксиметр не відповів</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/emay.cpp" line="442"/>
         <source>the oximeter stopped sending</source>
-        <translation type="unfinished">оксиметр припинив передавання</translation>
+        <translation>оксиметр припинив передавання</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/emay.cpp" line="450"/>
         <source>The oximeter didn&apos;t answer. Check that it is switched on and close to the computer, and that EMAY&apos;s phone app isn&apos;t connected to it.</source>
-        <translation type="unfinished">Оксиметр не відповів. Перевірте, що він увімкнений і розташований поруч із комп&apos;ютером і що до нього не підключено застосунок EMAY на телефоні.</translation>
+        <translation>Оксиметр не відповів. Переконайтеся, що він увімкнений і розташований поруч із комп&apos;ютером і що до нього не підключено застосунок EMAY на телефоні.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/emay.cpp" line="495"/>
         <source>not on the oximeter</source>
-        <translation type="unfinished">немає на оксиметрі</translation>
+        <translation>немає на оксиметрі</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/emay.cpp" line="529"/>
         <source>cancelled</source>
-        <translation type="unfinished">скасовано</translation>
+        <translation>скасовано</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/emay.cpp" line="535"/>
         <source>the recording is empty</source>
-        <translation type="unfinished">запис порожній</translation>
+        <translation>запис порожній</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/emay.cpp" line="543"/>
         <location filename="../oscar/SleepLib/viatomble/emay.cpp" line="550"/>
         <source>could not write %1</source>
-        <translation type="unfinished">не вдалося записати %1</translation>
+        <translation>не вдалося записати %1</translation>
     </message>
 </context>
 <context>
@@ -21975,42 +21975,42 @@ Make sure you trust the recipient before sharing this data.</source>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_dialect.cpp" line="170"/>
         <source>The device refused the encrypted connection (code %1).</source>
-        <translation type="unfinished">Пристрій відхилив зашифроване з&apos;єднання (код %1).</translation>
+        <translation>Пристрій відхилив зашифроване з&apos;єднання (код %1).</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_dialect.cpp" line="173"/>
         <source>The device refused the request for its information (code %1).</source>
-        <translation type="unfinished">Пристрій відхилив запит відомостей про себе (код %1).</translation>
+        <translation>Пристрій відхилив запит відомостей про себе (код %1).</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_dialect.cpp" line="175"/>
         <source>The device refused the request for its list of recordings (code %1).</source>
-        <translation type="unfinished">Пристрій відхилив запит списку записів (код %1).</translation>
+        <translation>Пристрій відхилив запит списку записів (код %1).</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_dialect.cpp" line="183"/>
         <source>The device&apos;s answer to the encrypted connection could not be understood.</source>
-        <translation type="unfinished">Не вдалося зрозуміти відповідь пристрою на зашифроване з&apos;єднання.</translation>
+        <translation>Не вдалося зрозуміти відповідь пристрою на зашифроване з&apos;єднання.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_dialect.cpp" line="191"/>
         <source>The device&apos;s information could not be read.</source>
-        <translation type="unfinished">Не вдалося прочитати відомості про пристрій.</translation>
+        <translation>Не вдалося прочитати відомості про пристрій.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_dialect.cpp" line="204"/>
         <source>The device did not answer, neither to plain requests nor to the request for an encrypted connection.</source>
-        <translation type="unfinished">Пристрій не відповів ні на звичайні запити, ні на запит зашифрованого з&apos;єднання.</translation>
+        <translation>Пристрій не відповів ні на звичайні запити, ні на запит зашифрованого з&apos;єднання.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_dialect.cpp" line="208"/>
         <source>The device did not answer the request for its information.</source>
-        <translation type="unfinished">Пристрій не відповів на запит відомостей про себе.</translation>
+        <translation>Пристрій не відповів на запит відомостей про себе.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_dialect.cpp" line="210"/>
         <source>The device did not answer the request for its list of recordings.</source>
-        <translation type="unfinished">Пристрій не відповів на запит списку записів.</translation>
+        <translation>Пристрій не відповів на запит списку записів.</translation>
     </message>
 </context>
 <context>
@@ -22018,22 +22018,22 @@ Make sure you trust the recipient before sharing this data.</source>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_probe.cpp" line="23"/>
         <source>The oximeter took too long to answer.</source>
-        <translation type="unfinished">Оксиметр надто довго не відповідав.</translation>
+        <translation>Оксиметр надто довго не відповідав.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_probe.cpp" line="58"/>
         <source>Bluetooth error: %1</source>
-        <translation type="unfinished">Помилка Bluetooth: %1</translation>
+        <translation>Помилка Bluetooth: %1</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_probe.cpp" line="61"/>
         <source>The oximeter disconnected.</source>
-        <translation type="unfinished">Оксиметр від&apos;єднався.</translation>
+        <translation>Оксиметр від&apos;єднався.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_probe.cpp" line="123"/>
         <source>One of its services could not be read (error %1).</source>
-        <translation type="unfinished">Не вдалося прочитати одну з його служб (помилка %1).</translation>
+        <translation>Не вдалося прочитати одну з його служб (помилка %1).</translation>
     </message>
 </context>
 <context>
@@ -22042,7 +22042,7 @@ Make sure you trust the recipient before sharing this data.</source>
         <location filename="../oscar/SleepLib/viatomble/viatomble_scanner.cpp" line="175"/>
         <location filename="../oscar/SleepLib/viatomble/viatomble_scanner.cpp" line="181"/>
         <source>OSCAR is not allowed to use Bluetooth. You can allow it in the system&apos;s privacy settings.</source>
-        <translation type="unfinished">OSCAR не дозволено використовувати Bluetooth. Дозволити можна в налаштуваннях конфіденційності системи.</translation>
+        <translation>OSCAR не дозволено використовувати Bluetooth. Дозволити можна в налаштуваннях конфіденційності системи.</translation>
     </message>
 </context>
 <context>
@@ -22050,24 +22050,24 @@ Make sure you trust the recipient before sharing this data.</source>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="508"/>
         <source>Could not open %1: %2</source>
-        <translation type="unfinished">Не вдалося відкрити %1: %2</translation>
+        <translation>Не вдалося відкрити %1: %2</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="530"/>
         <source>The USB cable is in use by another program, or by a virtual machine.</source>
-        <translation type="unfinished">USB-кабель використовує інша програма або віртуальна машина.</translation>
+        <translation>USB-кабель використовує інша програма або віртуальна машина.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="531"/>
         <source>Could not claim the USB cable: %1</source>
-        <translation type="unfinished">Не вдалося захопити USB-кабель: %1</translation>
+        <translation>Не вдалося отримати монопольний доступ до USB-кабелю: %1</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="553"/>
         <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="720"/>
         <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="978"/>
         <source>The USB cable did not accept its setup: %1</source>
-        <translation type="unfinished">USB-кабель не прийняв налаштування: %1</translation>
+        <translation>USB-кабель не прийняв налаштування: %1</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="576"/>
@@ -22076,13 +22076,13 @@ Make sure you trust the recipient before sharing this data.</source>
         <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="752"/>
         <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="932"/>
         <source>The USB cable stopped working: %1</source>
-        <translation type="unfinished">USB-кабель перестав працювати: %1</translation>
+        <translation>USB-кабель перестав працювати: %1</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="577"/>
         <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="932"/>
         <source>unplugged</source>
-        <translation type="unfinished">від&apos;єднано</translation>
+        <translation>від&apos;єднано</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="618"/>
@@ -22090,39 +22090,39 @@ Make sure you trust the recipient before sharing this data.</source>
         <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="805"/>
         <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="1015"/>
         <source>Could not send to the USB cable: %1</source>
-        <translation type="unfinished">Не вдалося надіслати дані в USB-кабель: %1</translation>
+        <translation>Не вдалося надіслати дані в USB-кабель: %1</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="690"/>
         <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="959"/>
         <source>The USB cable is in use by another program, such as O2 Insight Pro. Close it and try again.</source>
-        <translation type="unfinished">USB-кабель використовує інша програма, наприклад O2 Insight Pro. Закрийте її та спробуйте знову.</translation>
+        <translation>USB-кабель використовує інша програма, наприклад O2 Insight Pro. Закрийте її та спробуйте знову.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="691"/>
         <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="960"/>
         <source>Could not open the USB cable: %1</source>
-        <translation type="unfinished">Не вдалося відкрити USB-кабель: %1</translation>
+        <translation>Не вдалося відкрити USB-кабель: %1</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="795"/>
         <source>timed out</source>
-        <translation type="unfinished">час очікування минув</translation>
+        <translation>час очікування минув</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="946"/>
         <source>The USB cable is no longer connected.</source>
-        <translation type="unfinished">USB-кабель більше не підключено.</translation>
+        <translation>USB-кабель від&apos;єднано.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="952"/>
         <source>Could not open the USB cable.</source>
-        <translation type="unfinished">Не вдалося відкрити USB-кабель.</translation>
+        <translation>Не вдалося відкрити USB-кабель.</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="1045"/>
         <source>This version of OSCAR can&apos;t use the USB cable.</source>
-        <translation type="unfinished">Ця версія OSCAR не може використовувати USB-кабель.</translation>
+        <translation>Ця версія OSCAR не може використовувати USB-кабель.</translation>
     </message>
 </context>
 <context>
@@ -22130,196 +22130,196 @@ Make sure you trust the recipient before sharing this data.</source>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="130"/>
         <source>Bluetooth search failed: %1</source>
-        <translation type="unfinished">Пошук Bluetooth не вдався: %1</translation>
+        <translation>Не вдалося виконати пошук Bluetooth: %1</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="146"/>
         <source>&lt;h3&gt;Choose your oximeter&lt;/h3&gt;</source>
-        <translation type="unfinished">&lt;h3&gt;Виберіть оксиметр&lt;/h3&gt;</translation>
+        <translation>&lt;h3&gt;Виберіть оксиметр&lt;/h3&gt;</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="151"/>
         <location filename="../oscar/viatomimportpanel.cpp" line="260"/>
         <source>Search again</source>
-        <translation type="unfinished">Шукати знову</translation>
+        <translation>Шукати знову</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="153"/>
         <location filename="../oscar/viatomimportpanel.cpp" line="292"/>
         <source>Connect</source>
-        <translation type="unfinished">Підключити</translation>
+        <translation>Підключити</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="159"/>
         <source>Set the oximeter&apos;s clock to this computer&apos;s time when connecting</source>
-        <translation type="unfinished">Під час підключення встановлювати годинник оксиметра за часом цього комп&apos;ютера</translation>
+        <translation>Під час підключення встановлювати годинник оксиметра за часом цього комп&apos;ютера</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="167"/>
         <source>Allow OSCAR to use the cable...</source>
-        <translation type="unfinished">Дозволити OSCAR використовувати кабель...</translation>
+        <translation>Дозволити OSCAR використовувати кабель...</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="168"/>
         <source>Installs a rule that lets you use the oximeter&apos;s USB cable (%1). You are asked for your password once.</source>
-        <translation type="unfinished">Встановлює правило, яке дає змогу використовувати USB-кабель оксиметра (%1). Пароль запитується один раз.</translation>
+        <translation>Встановлює правило, яке дає змогу використовувати USB-кабель оксиметра (%1). Пароль запитується один раз.</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="191"/>
         <source>&lt;h3&gt;Choose recordings to download&lt;/h3&gt;</source>
-        <translation type="unfinished">&lt;h3&gt;Виберіть записи для завантаження&lt;/h3&gt;</translation>
+        <translation>&lt;h3&gt;Виберіть записи для завантаження&lt;/h3&gt;</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="199"/>
         <source>Download again recordings already downloaded</source>
-        <translation type="unfinished">Завантажити знову вже завантажені записи</translation>
+        <translation>Завантажити знову вже завантажені записи</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="209"/>
         <source>Import into OSCAR as files arrive</source>
-        <translation type="unfinished">Імпортувати в OSCAR у міру надходження файлів</translation>
+        <translation>Імпортувати в OSCAR у міру надходження файлів</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="217"/>
         <location filename="../oscar/viatomimportpanel.cpp" line="294"/>
         <source>Download</source>
-        <translation type="unfinished">Завантажити</translation>
+        <translation>Завантажити</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="239"/>
         <source>&lt;h3&gt;Downloading&lt;/h3&gt;</source>
-        <translation type="unfinished">&lt;h3&gt;Завантаження&lt;/h3&gt;</translation>
+        <translation>&lt;h3&gt;Завантаження&lt;/h3&gt;</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="246"/>
         <source>Cancel download</source>
-        <translation type="unfinished">Скасувати завантаження</translation>
+        <translation>Скасувати завантаження</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="250"/>
         <source>Stopping after the current block...</source>
-        <translation type="unfinished">Зупинка після поточного блоку...</translation>
+        <translation>Зупинка після поточного блоку...</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="256"/>
         <source>Choose more recordings</source>
-        <translation type="unfinished">Вибрати ще записи</translation>
+        <translation>Вибрати ще записи</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="273"/>
         <source>This recording:</source>
-        <translation type="unfinished">Цей запис:</translation>
+        <translation>Цей запис:</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="275"/>
         <source>All selected recordings:</source>
-        <translation type="unfinished">Усі вибрані записи:</translation>
+        <translation>Усі вибрані записи:</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="292"/>
         <source>Read details</source>
-        <translation type="unfinished">Прочитати відомості</translation>
+        <translation>Прочитати відомості</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="296"/>
         <source>Next</source>
-        <translation type="unfinished">Далі</translation>
+        <translation>Далі</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="355"/>
         <source>(unnamed)</source>
-        <translation type="unfinished">(без назви)</translation>
+        <translation>(без назви)</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="357"/>
         <source>   signal %1 dBm</source>
-        <translation type="unfinished">   сигнал %1 dBm</translation>
+        <translation>   сигнал %1 dBm</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="378"/>
         <source>No oximeter on a USB cable, and Bluetooth can&apos;t be used: %1</source>
-        <translation type="unfinished">На USB-кабелі немає оксиметра, а Bluetooth використати неможливо: %1</translation>
+        <translation>Оксиметр на USB-кабелі не виявлено, а Bluetooth використати неможливо: %1</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="379"/>
         <source>Choose your oximeter and click Connect. (Bluetooth can&apos;t be used: %1)</source>
-        <translation type="unfinished">Виберіть оксиметр і натисніть «Підключити». (Bluetooth використати неможливо: %1)</translation>
+        <translation>Виберіть оксиметр і натисніть «Підключити». (Bluetooth використати неможливо: %1)</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="384"/>
         <source>Searching for oximeters...</source>
-        <translation type="unfinished">Пошук оксиметрів...</translation>
+        <translation>Пошук оксиметрів...</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="406"/>
         <source>Contec oximeter on the USB cable   %1</source>
-        <translation type="unfinished">Оксиметр Contec, під&apos;єднаний USB-кабелем   %1</translation>
+        <translation>Оксиметр Contec на USB-кабелі   %1</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="408"/>
         <source>Checkme O2 on the USB cable   %1</source>
-        <translation type="unfinished">Checkme O2 на USB-кабелі   %1</translation>
+        <translation>Checkme O2 на USB-кабелі   %1</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="409"/>
         <source>Viatom/Wellue oximeter on the USB cable   %1</source>
-        <translation type="unfinished">Оксиметр Viatom/Wellue на USB-кабелі   %1</translation>
+        <translation>Оксиметр Viatom/Wellue на USB-кабелі   %1</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="412"/>
         <source>   (no permission)</source>
-        <translation type="unfinished">   (немає дозволу)</translation>
+        <translation>   (немає дозволу)</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="431"/>
         <source>Waiting for your password...</source>
-        <translation type="unfinished">Очікування пароля...</translation>
+        <translation>Очікування пароля...</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="438"/>
         <source>Done: OSCAR can now use the cable.</source>
-        <translation type="unfinished">Готово: тепер OSCAR може використовувати кабель.</translation>
+        <translation>Готово: тепер OSCAR може використовувати кабель.</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="445"/>
         <source>Not changed: the password prompt was cancelled.</source>
-        <translation type="unfinished">Без змін: запит пароля скасовано.</translation>
+        <translation>Без змін: запит пароля скасовано.</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="447"/>
         <source>The permission could not be set up (%1). %2</source>
-        <translation type="unfinished">Не вдалося налаштувати дозвіл (%1). %2</translation>
+        <translation>Не вдалося налаштувати дозвіл (%1). %2</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="448"/>
         <source>exit code %1</source>
-        <translation type="unfinished">код виходу %1</translation>
+        <translation>код виходу %1</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="469"/>
         <source>Waiting for the oximeter on its USB cable. Plug in the cable; if the oximeter is already on it, take it off the cable and put it back.</source>
-        <translation type="unfinished">Очікування оксиметра на його USB-кабелі. Підключіть кабель; якщо оксиметр уже на ньому, зніміть його з кабелю й під&apos;єднайте знову.</translation>
+        <translation>Очікування оксиметра на USB-кабелі. Під&apos;єднайте кабель; якщо оксиметр уже під&apos;єднано, від&apos;єднайте його від кабелю й під&apos;єднайте знову.</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="482"/>
         <source>OSCAR needs your permission to use the oximeter&apos;s USB cable. Click &quot;Allow OSCAR to use the cable&quot;; you are asked for your password once.</source>
-        <translation type="unfinished">OSCAR потрібен ваш дозвіл на використання USB-кабелю оксиметра. Натисніть «Дозволити OSCAR використовувати кабель»; пароль запитується один раз.</translation>
+        <translation>OSCAR потрібен ваш дозвіл на використання USB-кабелю оксиметра. Натисніть «Дозволити OSCAR використовувати кабель»; пароль запитується один раз.</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="486"/>
         <location filename="../oscar/viatomimportpanel.cpp" line="596"/>
         <source>Choose your oximeter and click Connect.</source>
-        <translation type="unfinished">Виберіть оксиметр і натисніть «Підключити».</translation>
+        <translation>Виберіть оксиметр і натисніть «Підключити».</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="506"/>
         <source>: not supported yet</source>
-        <translation type="unfinished">: поки не підтримується</translation>
+        <translation>: поки не підтримується</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="511"/>
         <source>   (used last time)</source>
-        <translation type="unfinished">   (використано минулого разу)</translation>
+        <translation>   (використано минулого разу)</translation>
     </message>
     <message>
         <source>This oximeter uses Contec&apos;s Bluetooth protocol, which OSCAR can&apos;t download from yet.</source>
@@ -22328,282 +22328,282 @@ Make sure you trust the recipient before sharing this data.</source>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="544"/>
         <source>This oximeter uses Contec&apos;s Bluetooth protocol, which OSCAR can&apos;t download from yet. Choose it and click &quot;Read details&quot; to record what it offers in OSCAR&apos;s log, which helps the developers add it. Nothing is changed on the oximeter.</source>
-        <translation type="unfinished">Цей оксиметр використовує протокол Bluetooth від Contec, з якого OSCAR поки що не вміє завантажувати дані. Виберіть його й натисніть «Прочитати відомості», щоб записати в журнал OSCAR, що він пропонує. Це допоможе розробникам додати його підтримку. На оксиметрі нічого не змінюється.</translation>
+        <translation>Цей оксиметр використовує Bluetooth-протокол Contec, через який OSCAR поки що не вміє завантажувати дані. Виберіть його й натисніть «Прочитати відомості», щоб записати його можливості в журнал OSCAR. Це допоможе розробникам додати підтримку. На оксиметрі нічого не змінюється.</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="579"/>
         <source>Still searching for oximeters...</source>
-        <translation type="unfinished">Пошук оксиметрів триває...</translation>
+        <translation>Пошук оксиметрів триває...</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="589"/>
         <source>No oximeter found. Check that it is switched on or in standby, close to the computer, and not connected to a phone app, then search again.</source>
-        <translation type="unfinished">Оксиметр не знайдено. Перевірте, що він увімкнений або в режимі очікування, розташований поруч із комп&apos;ютером і не підключений до застосунку на телефоні, потім повторіть пошук.</translation>
+        <translation>Оксиметр не знайдено. Переконайтеся, що він увімкнений або в режимі очікування, розташований поруч із комп&apos;ютером і не підключений до застосунку на телефоні, а потім повторіть пошук.</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="593"/>
         <source>No oximeter OSCAR can download from was found. To help the developers add one marked &quot;not supported yet&quot;, select it and click &quot;Read details&quot;.</source>
-        <translation type="unfinished">Не знайдено жодного оксиметра, з якого OSCAR може завантажити дані. Щоб допомогти розробникам додати оксиметр із позначкою «ще не підтримується», виберіть його й натисніть «Прочитати відомості».</translation>
+        <translation>Не знайдено жодного оксиметра, з якого OSCAR може завантажити дані. Щоб допомогти розробникам додати оксиметр із позначкою «поки не підтримується», виберіть його й натисніть «Прочитати відомості».</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="680"/>
         <location filename="../oscar/viatomimportpanel.cpp" line="687"/>
         <source>The device disconnected: %1</source>
-        <translation type="unfinished">Пристрій від&apos;єднався: %1</translation>
+        <translation>Пристрій від&apos;єднався: %1</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="701"/>
         <source>Another program seems to be using the oximeter&apos;s USB cable, such as O2 Insight Pro. Close it for a reliable download.</source>
-        <translation type="unfinished">Схоже, USB-кабель оксиметра використовує інша програма, наприклад O2 Insight Pro. Закрийте її для надійного завантаження.</translation>
+        <translation>Схоже, USB-кабель оксиметра використовує інша програма, наприклад O2 Insight Pro. Закрийте її для надійного завантаження.</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="713"/>
         <source>Connecting to the USB cable...</source>
-        <translation type="unfinished">Підключення до USB-кабелю...</translation>
+        <translation>Підключення до USB-кабелю...</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="719"/>
         <source>Connecting to %1...</source>
-        <translation type="unfinished">Підключення до %1...</translation>
+        <translation>Підключення до %1...</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="733"/>
         <source>Connected. Reading the list of recordings...</source>
-        <translation type="unfinished">Підключено. Читання списку записів...</translation>
+        <translation>Підключено. Читання списку записів...</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="744"/>
         <source>Could not connect: %1</source>
-        <translation type="unfinished">Не вдалося підключитися: %1</translation>
+        <translation>Не вдалося підключитися: %1</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="773"/>
         <source>This oximeter</source>
-        <translation type="unfinished">Цей оксиметр</translation>
+        <translation>Цей оксиметр</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="780"/>
         <source>To help the developers add it, send them OSCAR&apos;s log: Help &gt; Troubleshooting &gt; Create zip of OSCAR diagnostic logs.</source>
-        <translation type="unfinished">Щоб допомогти розробникам додати його підтримку, надішліть їм журнал OSCAR: Довідка &gt; Усунення несправностей &gt; Створити zip-архів діагностичних журналів OSCAR.</translation>
+        <translation>Щоб допомогти розробникам додати його підтримку, надішліть їм журнал OSCAR: Довідка &gt; Усунення несправностей &gt; Створити zip-архів діагностичних журналів OSCAR.</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="783"/>
         <source>%1 can&apos;t be downloaded from yet. OSCAR has recorded what it offers (%2 services, %3 characteristics) in its log.</source>
-        <translation type="unfinished">З %1 поки що не можна завантажувати дані. OSCAR записав у свій журнал, що він пропонує (служб: %2, характеристик: %3).</translation>
+        <translation>З %1 поки що не можна завантажувати дані. OSCAR записав у свій журнал його можливості (служб: %2, характеристик: %3).</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="789"/>
         <source>%1 can&apos;t be downloaded from yet, and its details could not be read: %2 Check that it is switched on and not connected to a phone app, then try again.</source>
-        <translation type="unfinished">З %1 поки що не можна завантажувати дані, і не вдалося прочитати відомості про нього: %2 Переконайтеся, що він увімкнений і не під&apos;єднаний до застосунку на телефоні, а потім повторіть спробу.</translation>
+        <translation>З %1 поки що не можна завантажувати дані, і не вдалося прочитати відомості про нього: %2 Переконайтеся, що він увімкнений і не під&apos;єднаний до застосунку на телефоні, а потім повторіть спробу.</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="796"/>
         <source>Reading the details of %1 for OSCAR&apos;s log...</source>
-        <translation type="unfinished">Читання відомостей про %1 для журналу OSCAR...</translation>
+        <translation>Читання відомостей про %1 для журналу OSCAR...</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="849"/>
         <source>%1 h %2 min</source>
-        <translation type="unfinished">%1 год %2 хв</translation>
+        <translation>%1 год %2 хв</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="850"/>
         <source>%1 min</source>
-        <translation type="unfinished">%1 хв</translation>
+        <translation>%1 хв</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="851"/>
         <source>The oximeter&apos;s clock was %1 fast.</source>
-        <translation type="unfinished">Годинник оксиметра поспішав на %1.</translation>
+        <translation>Годинник оксиметра поспішав на %1.</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="851"/>
         <source>The oximeter&apos;s clock was %1 slow.</source>
-        <translation type="unfinished">Годинник оксиметра відставав на %1.</translation>
+        <translation>Годинник оксиметра відставав на %1.</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="854"/>
         <source>Recordings already on it are timed by the old clock; Data &gt; Time Corrections can shift them after import.</source>
-        <translation type="unfinished">Записи, які вже є на ньому, мають час за старим годинником; Дані &gt; Корекції часу може зсунути їх після імпорту.</translation>
+        <translation>Записи, які вже є на ньому, мають час за старим годинником; після імпорту їх можна зсунути через Дані &gt; Корекції часу.</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="858"/>
         <source>Setting the oximeter&apos;s clock...</source>
-        <translation type="unfinished">Встановлення годинника оксиметра...</translation>
+        <translation>Встановлення годинника оксиметра...</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="867"/>
         <source>Its clock has been set to this computer&apos;s time.</source>
-        <translation type="unfinished">Його годинник встановлено за часом цього комп&apos;ютера.</translation>
+        <translation>Його годинник встановлено за часом цього комп&apos;ютера.</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="870"/>
         <source>Its clock could not be set: %1</source>
-        <translation type="unfinished">Не вдалося встановити його годинник: %1</translation>
+        <translation>Не вдалося встановити його годинник: %1</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="881"/>
         <source>Model %1</source>
-        <translation type="unfinished">Модель %1</translation>
+        <translation>Модель %1</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="884"/>
         <source>serial number %1</source>
-        <translation type="unfinished">серійний номер %1</translation>
+        <translation>серійний номер %1</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="887"/>
         <source>battery %1</source>
-        <translation type="unfinished">батарея %1</translation>
+        <translation>батарея %1</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="890"/>
         <source>firmware %1</source>
-        <translation type="unfinished">прошивка %1</translation>
+        <translation>мікропрограма %1</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="894"/>
         <source>Files are saved in %1</source>
-        <translation type="unfinished">Файли зберігаються в %1</translation>
+        <translation>Файли зберігаються в %1</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="901"/>
         <source>   already downloaded</source>
-        <translation type="unfinished">   уже завантажено</translation>
+        <translation>   уже завантажено</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="913"/>
         <source>There are no recordings on this device.</source>
-        <translation type="unfinished">На цьому пристрої немає записів.</translation>
+        <translation>На цьому пристрої немає записів.</translation>
     </message>
     <message numerus="yes">
         <location filename="../oscar/viatomimportpanel.cpp" line="914"/>
         <source>%n recording(s) on the device.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n запис на пристрої.</numerusform>
+            <numerusform>%n записи на пристрої.</numerusform>
+            <numerusform>%n записів на пристрої.</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="921"/>
         <source>Stopped: %1</source>
-        <translation type="unfinished">Зупинено: %1</translation>
+        <translation>Зупинено: %1</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="947"/>
         <source>Tick the recordings you want to download.</source>
-        <translation type="unfinished">Позначте записи, які хочете завантажити.</translation>
+        <translation>Позначте записи, які хочете завантажити.</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="966"/>
         <source>Downloading. Keep the oximeter close to the computer.</source>
-        <translation type="unfinished">Завантаження. Тримайте оксиметр поруч із комп&apos;ютером.</translation>
+        <translation>Завантаження. Тримайте оксиметр поруч із комп&apos;ютером.</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="989"/>
         <source>Downloaded %1</source>
-        <translation type="unfinished">Завантажено: %1</translation>
+        <translation>Завантажено: %1</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="996"/>
         <source>    imported into OSCAR</source>
-        <translation type="unfinished">    імпортовано в OSCAR</translation>
+        <translation>    імпортовано в OSCAR</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="999"/>
         <source>    could not be imported; the file is kept</source>
-        <translation type="unfinished">    не вдалося імпортувати; файл збережено</translation>
+        <translation>    не вдалося імпортувати; файл збережено</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="1008"/>
         <source>Skipped %1: already downloaded</source>
-        <translation type="unfinished">Пропущено %1: уже завантажено</translation>
+        <translation>Пропущено %1: уже завантажено</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="1016"/>
         <source>    imported the saved copy into OSCAR (if it was already there, it is unchanged)</source>
-        <translation type="unfinished">    збережену копію імпортовано в OSCAR (якщо вона вже була там, вона не змінилася)</translation>
+        <translation>    збережену копію імпортовано в OSCAR (якщо вона вже там була, її не змінено)</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="1019"/>
         <source>    the saved copy could not be imported</source>
-        <translation type="unfinished">    не вдалося імпортувати збережену копію</translation>
+        <translation>    не вдалося імпортувати збережену копію</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="1028"/>
         <source>Failed %1: %2</source>
-        <translation type="unfinished">Помилка %1: %2</translation>
+        <translation>Помилка під час завантаження %1: %2</translation>
     </message>
     <message numerus="yes">
         <location filename="../oscar/viatomimportpanel.cpp" line="1039"/>
         <source>%n downloaded</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>завантажено: %n</numerusform>
+            <numerusform>завантажено: %n</numerusform>
+            <numerusform>завантажено: %n</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <location filename="../oscar/viatomimportpanel.cpp" line="1041"/>
         <source>%n already downloaded</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>уже завантажено: %n</numerusform>
+            <numerusform>уже завантажено: %n</numerusform>
+            <numerusform>уже завантажено: %n</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <location filename="../oscar/viatomimportpanel.cpp" line="1044"/>
         <source>%n failed</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>не вдалося: %n</numerusform>
+            <numerusform>не вдалося: %n</numerusform>
+            <numerusform>не вдалося: %n</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <location filename="../oscar/viatomimportpanel.cpp" line="1047"/>
         <source>%n imported</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>імпортовано: %n</numerusform>
+            <numerusform>імпортовано: %n</numerusform>
+            <numerusform>імпортовано: %n</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <location filename="../oscar/viatomimportpanel.cpp" line="1049"/>
         <source>%n could not be imported</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>не вдалося імпортувати: %n</numerusform>
+            <numerusform>не вдалося імпортувати: %n</numerusform>
+            <numerusform>не вдалося імпортувати: %n</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="1052"/>
         <source>Download cancelled: %1.</source>
-        <translation type="unfinished">Завантаження скасовано: %1.</translation>
+        <translation>Завантаження скасовано: %1.</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="1052"/>
         <source>Finished: %1.</source>
-        <translation type="unfinished">Завершено: %1.</translation>
+        <translation>Завершено: %1.</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="1055"/>
         <source>Files are in %1.</source>
-        <translation type="unfinished">Файли розташовані в %1.</translation>
+        <translation>Файли розташовані в %1.</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="1061"/>
         <source>Oximeter Download</source>
-        <translation type="unfinished">Завантаження з оксиметра</translation>
+        <translation>Завантаження з оксиметра</translation>
     </message>
     <message>
         <location filename="../oscar/viatomimportpanel.cpp" line="1062"/>
         <source>A download is in progress. Stop it?</source>
-        <translation type="unfinished">Триває завантаження. Зупинити його?</translation>
+        <translation>Триває завантаження. Зупинити його?</translation>
     </message>
 </context>
 <context>
@@ -22809,106 +22809,106 @@ Make sure you trust the recipient before sharing this data.</source>
         <location filename="../oscar/welcomemetrics.cpp" line="272"/>
         <location filename="../oscar/welcomemetrics.cpp" line="374"/>
         <source>events/hr</source>
-        <translation type="unfinished">подій/год</translation>
+        <translation>подій/год</translation>
     </message>
     <message>
         <location filename="../oscar/welcomemetrics.cpp" line="273"/>
         <source>Respiratory Disturbance Index</source>
-        <translation type="unfinished">Індекс дихальних розладів</translation>
+        <translation>Індекс дихальних розладів</translation>
     </message>
     <message>
         <location filename="../oscar/welcomemetrics.cpp" line="273"/>
         <source>Apnea-Hypopnea Index</source>
-        <translation type="unfinished">Індекс апное-гіпопное</translation>
+        <translation>Індекс апное-гіпопное</translation>
     </message>
     <message>
         <location filename="../oscar/welcomemetrics.cpp" line="296"/>
         <source>total</source>
-        <translation type="unfinished">усього</translation>
+        <translation>усього</translation>
     </message>
     <message>
         <location filename="../oscar/welcomemetrics.cpp" line="324"/>
         <source>Averages compare IPAP.</source>
-        <translation type="unfinished">Середні порівнюють IPAP.</translation>
+        <translation>Для порівняння середніх використано IPAP.</translation>
     </message>
     <message>
         <location filename="../oscar/welcomemetrics.cpp" line="341"/>
         <source>Average · %1 %2</source>
-        <translation type="unfinished">Середнє · %1 %2</translation>
+        <translation>Середнє · %1 %2</translation>
     </message>
     <message numerus="yes">
         <location filename="../oscar/welcomemetrics.cpp" line="358"/>
         <source>%n episode(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n епізод</numerusform>
+            <numerusform>%n епізоди</numerusform>
+            <numerusform>%n епізодів</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../oscar/welcomemetrics.cpp" line="359"/>
         <source>%1% of the night</source>
-        <translation type="unfinished">%1% ночі</translation>
+        <translation>%1% ночі</translation>
     </message>
     <message>
         <location filename="../oscar/welcomemetrics.cpp" line="375"/>
         <source>Flow limitation events per hour</source>
-        <translation type="unfinished">Події обмеження потоку на годину</translation>
+        <translation>Події обмеження потоку на годину</translation>
     </message>
     <message>
         <location filename="../oscar/welcomemetrics.cpp" line="377"/>
         <source>%1 of the flow limitation signal</source>
-        <translation type="unfinished">%1 сигналу обмеження потоку</translation>
+        <translation>%1 сигналу обмеження потоку</translation>
     </message>
     <message>
         <location filename="../oscar/welcomemetrics.cpp" line="386"/>
         <source>mask on/off</source>
-        <translation type="unfinished">маска надіта/знята</translation>
+        <translation>маска надіта/знята</translation>
     </message>
     <message>
         <location filename="../oscar/welcomemetrics.cpp" line="393"/>
         <source>Longest %1</source>
-        <translation type="unfinished">Найдовше %1</translation>
+        <translation>Найдовше %1</translation>
     </message>
     <message>
         <location filename="../oscar/welcomemetrics.cpp" line="413"/>
         <source>Time used</source>
-        <translation type="unfinished">Час використання</translation>
+        <translation>Час використання</translation>
     </message>
     <message>
         <location filename="../oscar/welcomemetrics.cpp" line="415"/>
         <source>Events</source>
-        <translation type="unfinished">Події</translation>
+        <translation>Події</translation>
     </message>
     <message>
         <location filename="../oscar/welcomemetrics.cpp" line="416"/>
         <source>Pressure</source>
-        <translation type="unfinished">Тиск</translation>
+        <translation>Тиск</translation>
     </message>
     <message>
         <location filename="../oscar/welcomemetrics.cpp" line="417"/>
         <source>Leak rate</source>
-        <translation type="unfinished">Швидкість витоку</translation>
+        <translation>Швидкість витоку</translation>
     </message>
     <message>
         <location filename="../oscar/welcomemetrics.cpp" line="418"/>
         <source>Large leaks</source>
-        <translation type="unfinished">Великі витоки</translation>
+        <translation>Великі витоки</translation>
     </message>
     <message>
         <location filename="../oscar/welcomemetrics.cpp" line="419"/>
         <source>Flow limitation</source>
-        <translation type="unfinished">Обмеження потоку</translation>
+        <translation>Обмеження потоку</translation>
     </message>
     <message>
         <location filename="../oscar/welcomemetrics.cpp" line="420"/>
         <source>Sessions</source>
-        <translation type="unfinished">Сеанси</translation>
+        <translation>Сеанси</translation>
     </message>
     <message>
         <location filename="../oscar/welcomemetrics.cpp" line="421"/>
         <source>Oximetry</source>
-        <translation type="unfinished">Оксиметрія</translation>
+        <translation>Оксиметрія</translation>
     </message>
 </context>
 <context>
@@ -22916,72 +22916,72 @@ Make sure you trust the recipient before sharing this data.</source>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="185"/>
         <source>Welcome to the Open Source CPAP Analysis Reporter</source>
-        <translation type="unfinished">Вітаємо в Open Source CPAP Analysis Reporter</translation>
+        <translation>Вітаємо в Open Source CPAP Analysis Reporter</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="187"/>
         <source>What would you like to do?</source>
-        <translation type="unfinished">Що бажаєте зробити?</translation>
+        <translation>Що бажаєте зробити?</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="200"/>
         <source>Import CPAP data</source>
-        <translation type="unfinished">Імпортувати дані CPAP</translation>
+        <translation>Імпортувати дані CPAP</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="200"/>
         <source>Read your device&apos;s SD card</source>
-        <translation type="unfinished">Прочитати SD-картку пристрою</translation>
+        <translation>Прочитати SD-карту пристрою</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="203"/>
         <source>Oximetry wizard</source>
-        <translation type="unfinished">Майстер оксиметрії</translation>
+        <translation>Майстер оксиметрії</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="203"/>
         <source>Import pulse oximeter data</source>
-        <translation type="unfinished">Імпортувати дані пульсоксиметра</translation>
+        <translation>Імпортувати дані пульсоксиметра</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="206"/>
         <source>Daily view</source>
-        <translation type="unfinished">Подання За день</translation>
+        <translation>Вигляд «Щоденно»</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="206"/>
         <source>One night in detail</source>
-        <translation type="unfinished">Одна ніч докладно</translation>
+        <translation>Одна ніч докладно</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="211"/>
         <source>Overview</source>
-        <translation type="unfinished">Огляд</translation>
+        <translation>Огляд</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="211"/>
         <source>Trends across nights</source>
-        <translation type="unfinished">Тенденції за ночами</translation>
+        <translation>Тенденції за багато ночей</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="216"/>
         <source>Statistics</source>
-        <translation type="unfinished">Статистика</translation>
+        <translation>Статистика</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="216"/>
         <source>Summary tables</source>
-        <translation type="unfinished">Підсумкові таблиці</translation>
+        <translation>Підсумкові таблиці</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="225"/>
         <source>Insights</source>
-        <translation type="unfinished">Спостереження</translation>
+        <translation>Спостереження</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="225"/>
         <source>Patterns and highlights</source>
-        <translation type="unfinished">Закономірності й головне</translation>
+        <translation>Закономірності та ключові моменти</translation>
     </message>
     <message>
         <source>Coming later</source>
@@ -22990,143 +22990,143 @@ Make sure you trust the recipient before sharing this data.</source>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="250"/>
         <source>Warning: ResMed S9 SD cards need to be locked before inserting them into your computer. Some operating systems write index files to the card without asking, which can make the card unreadable by your CPAP device.</source>
-        <translation type="unfinished">Увага: SD-картки ResMed S9 потрібно блокувати перед установленням у комп&apos;ютер. Деякі операційні системи без запиту записують на картку індексні файли, через що пристрій CPAP може перестати читати картку.</translation>
+        <translation>Увага: SD-карти ResMed S9 перед вставлянням у комп&apos;ютер потрібно захистити від запису. Деякі операційні системи без запиту записують на карту індексні файли, через що пристрій CPAP може перестати її читати.</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="282"/>
         <source>Your most recent night on the %1</source>
-        <translation type="unfinished">Ваша остання ніч на %1</translation>
+        <translation>Ваша остання ніч на %1</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="293"/>
         <source>Mode: %1</source>
-        <translation type="unfinished">Режим: %1</translation>
+        <translation>Режим: %1</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="307"/>
         <source>7-day avg</source>
-        <translation type="unfinished">Сер. за 7 дн.</translation>
+        <translation>Сер. за 7 дн.</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="308"/>
         <source>30-day avg</source>
-        <translation type="unfinished">Сер. за 30 дн.</translation>
+        <translation>Сер. за 30 дн.</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="339"/>
         <source>% SpO₂ (%1)</source>
-        <translation type="unfinished">% SpO₂ (%1)</translation>
+        <translation>% SpO₂ (%1)</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="340"/>
         <source>Lowest SpO₂ %1%</source>
-        <translation type="unfinished">Мінімум SpO₂ %1%</translation>
+        <translation>Мінімум SpO₂ %1%</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="345"/>
         <source>Pulse %1 %2</source>
-        <translation type="unfinished">Пульс %1 %2</translation>
+        <translation>Пульс %1 %2</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="364"/>
         <source>MMMM d</source>
         <comment>date format for the cards heading</comment>
-        <translation type="unfinished">d MMMM</translation>
+        <translation>d MMMM</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="365"/>
         <source>%1 compared with your averages</source>
-        <translation type="unfinished">%1 порівняно з вашими середніми</translation>
+        <translation>%1 порівняно з вашими середніми</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="367"/>
         <source>Better than average</source>
-        <translation type="unfinished">Краще за середнє</translation>
+        <translation>Краще за середнє</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="368"/>
         <source>Worse than average</source>
-        <translation type="unfinished">Гірше за середнє</translation>
+        <translation>Гірше за середнє</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="369"/>
         <source>Neither better nor worse</source>
-        <translation type="unfinished">Ні краще, ні гірше</translation>
+        <translation>Ні краще, ні гірше</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="370"/>
         <source>Choose which cards to show</source>
-        <translation type="unfinished">Виберіть, які картки показувати</translation>
+        <translation>Виберіть, які картки показувати</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="376"/>
         <source>Breathing</source>
-        <translation type="unfinished">Дихання</translation>
+        <translation>Дихання</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="377"/>
         <source>Mask and pressure</source>
-        <translation type="unfinished">Маска й тиск</translation>
+        <translation>Маска й тиск</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="378"/>
         <source>Usage</source>
-        <translation type="unfinished">Використання</translation>
+        <translation>Використання</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="397"/>
         <source>All cards are hidden. Use the gear button to choose cards to show.</source>
-        <translation type="unfinished">Усі картки приховано. Виберіть картки для показу кнопкою з шестернею.</translation>
+        <translation>Усі картки приховано. Виберіть картки для показу кнопкою з шестірнею.</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="406"/>
         <source>Welcome Page Cards</source>
-        <translation type="unfinished">Картки сторінки Вітаємо</translation>
+        <translation>Картки сторінки «Вітаємо»</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="408"/>
         <source>Show these cards on the Welcome page:</source>
-        <translation type="unfinished">Показувати ці картки на сторінці Вітаємо:</translation>
+        <translation>Показувати ці картки на сторінці «Вітаємо»:</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="418"/>
         <source>Cards are only shown when your device records that information.</source>
-        <translation type="unfinished">Картки показуються, лише якщо ваш пристрій записує ці відомості.</translation>
+        <translation>Картки показуються, лише якщо ваш пристрій записує ці відомості.</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="445"/>
         <source>Let&apos;s get your first night into OSCAR</source>
-        <translation type="unfinished">Завантажмо вашу першу ніч в OSCAR</translation>
+        <translation>Додаймо вашу першу ніч в OSCAR</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="449"/>
         <source>Check your preferences</source>
-        <translation type="unfinished">Перевірте налаштування</translation>
+        <translation>Перевірте налаштування</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="450"/>
         <source>Some options in File › Preferences affect how data is imported. Some are set for you when a ResMed device is detected.</source>
-        <translation type="unfinished">Деякі параметри у Файл › Налаштування впливають на імпорт даних. Частина з них задається автоматично, коли виявлено пристрій ResMed.</translation>
+        <translation>Деякі параметри в меню Файл › Налаштування впливають на імпорт даних. Частина з них налаштовується автоматично, коли виявлено пристрій ResMed.</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="452"/>
         <source>Insert your SD card</source>
-        <translation type="unfinished">Вставте SD-картку</translation>
+        <translation>Вставте SD-карту</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="453"/>
         <source>Use a card reader, then choose Import CPAP data above. OSCAR finds the card for you.</source>
-        <translation type="unfinished">Скористайтеся кардридером, потім виберіть вище «Імпортувати дані CPAP». OSCAR сам знайде картку.</translation>
+        <translation>Скористайтеся кардридером, потім виберіть вище «Імпортувати дані CPAP». OSCAR сам знайде карту.</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="454"/>
         <source>Give it a few minutes</source>
-        <translation type="unfinished">Зачекайте кілька хвилин</translation>
+        <translation>Зачекайте кілька хвилин</translation>
     </message>
     <message>
         <location filename="../oscar/welcomepage.cpp" line="455"/>
         <source>The first import reads your whole history and can take a few minutes. Later imports are quick.</source>
-        <translation type="unfinished">Перший імпорт читає всю вашу історію й може тривати кілька хвилин. Наступні імпорти проходять швидко.</translation>
+        <translation>Перший імпорт читає всю вашу історію й може тривати кілька хвилин. Наступні імпорти проходять швидко.</translation>
     </message>
 </context>
 <context>
@@ -23192,92 +23192,92 @@ Make sure you trust the recipient before sharing this data.</source>
     <message>
         <location filename="../oscar/Graphs/gGraphView.cpp" line="492"/>
         <source>Show Settings Changes</source>
-        <translation type="unfinished">Показувати зміни налаштувань</translation>
+        <translation>Показувати зміни налаштувань</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gGraphView.cpp" line="494"/>
         <source>Marks each change of device settings with a dashed line in the Overview graphs.</source>
-        <translation type="unfinished">Позначає кожну зміну налаштувань пристрою пунктирною лінією на графіках вкладки «Огляд».</translation>
+        <translation>Позначає кожну зміну налаштувань пристрою пунктирною лінією на графіках вкладки «Огляд».</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gGraphView.cpp" line="742"/>
         <source>Display</source>
-        <translation type="unfinished">Відображення</translation>
+        <translation>Відображення</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gGraphView.cpp" line="747"/>
         <source>Close</source>
-        <translation type="unfinished">Закрити</translation>
+        <translation>Закрити</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gGraphView.cpp" line="751"/>
         <source>Y-axis</source>
-        <translation type="unfinished">Вісь Y</translation>
+        <translation>Вісь Y</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gGraphView.cpp" line="752"/>
         <source>Auto scale</source>
-        <translation type="unfinished">Автомасштаб</translation>
+        <translation>Автомасштаб</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gGraphView.cpp" line="754"/>
         <source>Default scale</source>
-        <translation type="unfinished">Стандартний масштаб</translation>
+        <translation>Стандартний масштаб</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gGraphView.cpp" line="763"/>
         <source>Dynamic scale</source>
-        <translation type="unfinished">Динамічний масштаб</translation>
+        <translation>Динамічний масштаб</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gGraphView.cpp" line="771"/>
         <source>Override scale...</source>
-        <translation type="unfinished">Власний масштаб...</translation>
+        <translation>Власний масштаб...</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gGraphView.cpp" line="777"/>
         <source>Overlays</source>
-        <translation type="unfinished">Накладання</translation>
+        <translation>Накладання</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gGraphView.cpp" line="817"/>
         <source>Show settings changes</source>
-        <translation type="unfinished">Показувати зміни налаштувань</translation>
+        <translation>Показувати зміни налаштувань</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gGraphView.cpp" line="821"/>
         <source>Reset graph heights</source>
-        <translation type="unfinished">Скинути висоту графіків</translation>
+        <translation>Скинути висоту графіків</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gGraphView.cpp" line="823"/>
         <source>Unpin</source>
-        <translation type="unfinished">Відкріпити</translation>
+        <translation>Відкріпити</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gGraphView.cpp" line="823"/>
         <source>Pin</source>
-        <translation type="unfinished">Закріпити</translation>
+        <translation>Закріпити</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gGraphView.cpp" line="825"/>
         <source>Pop out</source>
-        <translation type="unfinished">Відкрити в окремому вікні</translation>
+        <translation>Відкрити в окремому вікні</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gGraphView.cpp" line="828"/>
         <source>Remove clone</source>
-        <translation type="unfinished">Видалити клон</translation>
+        <translation>Видалити клон</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gGraphView.cpp" line="828"/>
         <source>Clone</source>
-        <translation type="unfinished">Клонувати</translation>
+        <translation>Клонувати</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gGraphView.cpp" line="830"/>
         <source>100% zoom</source>
-        <translation type="unfinished">Масштаб 100%</translation>
+        <translation>Масштаб 100%</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gGraphView.cpp" line="2205"/>
@@ -23333,7 +23333,7 @@ Click and drag to reorder graphs</source>
     <message>
         <location filename="../oscar/Graphs/gSummaryChart.cpp" line="382"/>
         <source>Details</source>
-        <translation type="unfinished">Подробиці</translation>
+        <translation>Подробиці</translation>
     </message>
 </context>
 </TS>
