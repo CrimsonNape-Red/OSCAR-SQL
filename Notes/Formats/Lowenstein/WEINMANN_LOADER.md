@@ -72,7 +72,7 @@ The loader takes the duration of each session from the I/O table and its offset 
 of the sessions before it. The pointers into the slots are checked against the block sizes.
 
 **Only the first `+78` events of the event slot belong to the day.** The device keeps 60 week records and reuses the slots of a
-record 60 days later without clearing them, so behind the events of the day the slot still holds those of older days, up to an
+record 60 usage days later without clearing them, so behind the events of the day the slot holds those of older days, up to an
 `FF FF` end marker (on 32 cards it followed the events of the day directly in only 13 of 1920 records). They are the ends of
 the event lists of older nights that used the slot (runs of them were found among the events of nights on a card from 2020,
 for example the night of 2020-11-10 in the slot of the night of 2026-10-11, 2161 days later), so their times usually fall
@@ -257,10 +257,18 @@ def crc16(data, c=0xFFFF):
 Checked on `WM_PARA.TPG` and on the settings block of two `WM_DATA.TDF` files; the calculated value matched the stored
 one in all three cases.
 
-Consequence: editing a value by hand without recalculating `CRC__00` makes the file inconsistent. It is not known whether the
-device itself checks the CRC when it reads the card. The loader does not check it (yet); a mismatch could be reported as a
-damaged card together with the index checks of section 6. The settings block holds therapy settings (pressure, mode, storage),
-so it should only be changed through WEINMANNadjust.
+A `WM_PARA.TPG` written by WEINMANNadjust has the same checksum, and `CFGST00 = 2`: a new parameter file, which the device
+reads once (WEINMANNadjust online help, notes on the SOMNObalance). WEINMANNadjust writes `CFWVE00` and `USETM00` as 0. The
+files the device writes itself have `CFGST00 = 3`, its firmware version and its usage time; they report the settings and do
+not count as a new configuration.
+
+The device checks the checksum. On the test device a `WM_PARA.TPG` with a wrong `CRC__00` (all values unchanged) gave `CONF1`
+when the card was inserted. The message stayed after the correct file was put back, with another card and after switching
+the device off and on: it went away only when the device read a new parameter file. Reading the parameters from the card in
+WEINMANNadjust and writing them back unchanged gave `CONF0` at the end of the save, and `c   0` after switching off and on.
+Editing a value by hand without recalculating `CRC__00` therefore leaves the device showing `CONF1`; the settings block holds
+therapy settings (pressure, mode, storage), so it should only be changed through WEINMANNadjust. The loader does not check
+the checksum (yet); a mismatch could be reported as a damaged card together with the index checks of section 6.
 
 ---
 
@@ -391,6 +399,52 @@ section 3), which also holds the therapy settings, so change only these two:
 
 Days recorded before keep their times: on the test device the week data of the following cards still had the nights before
 2026-10-26 at the old clock time.
+
+The times of the files on the card are not a check of the clock on Linux: the vfat driver reads FAT times as UTC when the
+kernel time zone is UTC (the usual setting), so they appear shifted by the offset from UTC. `mdir -i /dev/sdX1 ::` (mtools)
+shows them as the device wrote them.
+
+### SD card
+
+The device writes the card when a session ends, when the Info key is held (above) and when a card is inserted while the device
+is on standby. Each save rewrites all three files `WM_DATA.TDF`, `WM_PARA.TPG` and `WM_DIARY.CSV`; on the test device a save
+took one to two minutes. During a save the card holds an empty file `WM_TEMP`, which the device deletes at the end.
+
+After a save the display shows `c   0` (no digit in the middle). The other messages, from the instructions for use
+(section 10.2, "Display messages"). According to them every message except the configuration messages (`CONF...`) goes
+away with any key; on the test device `c 3 0` and `c 5 0` flashed, and `c 3 0` went away with a key.
+
+| Display | Meaning (instructions for use) | For OSCAR |
+|---|---|---|
+| `c 1 0` | The card holds foreign data and is not accepted. | On the test device this meant too little free space: with other files on the card and 0 or 10 MiB free the device showed `c 1 0` and wrote nothing, with 20 MiB free it saved normally (WEINMANNadjust asks for more than 10 MB free). Other files as such did not cause it: Windows' `System Volume Information` folder, a file in the root, a folder with a copy of `WM_DATA.TDF` and a file of 450 MB stayed on the card and the device saved normally. Delete files that are not `WM_*`. |
+| `c 2 0` | The card is full. | Not seen on the test device: a full card gave `c 1 0`. Import the card before deleting anything from it. |
+| `c 3 0` | The card is write-protected. | Nothing is written to the card. Move the lock switch back (it can move when the card is pushed into the slot) and insert the card again: the device then saves normally. |
+| `c 4 0` | Error while saving. | Not seen on the test device. Save again; replace a defective card. |
+| `c 5 0` | The card was removed during a save. | See below. Insert the card again and remove it only when the red LED is off. |
+| `CONF1` | The configuration file on the card is defective. | Also caused by a wrong `CRC__00` in `WM_PARA.TPG` (section 5a). It stays until the device reads a new parameter file from WEINMANNadjust; putting back a good `WM_PARA.TPG` does not clear it. |
+
+The other configuration messages (`CONF2` ... `CONF5`) are listed in the instructions for use. On the test device `CONF0`
+appeared at the end of the save in which the device read a new parameter file.
+
+`c 5 0` on the test device: after a save interrupted half way the card held a `WM_DATA.TDF` of 12 KB with only its header
+(the index lists no records), an empty `WM_TEMP` and a file system with errors (`fsck.vfat`: clusters of `WM_TEMP`, free
+cluster count). OSCAR rejects such a card ("the index of WM_DATA.TDF is damaged", then "Couldn't find any valid Device Data"):
+nothing is imported, the data already in OSCAR stay as they are, and no backup is made. After a save interrupted after about
+30 s the card was inserted again without repairing it: the device rewrote all files, deleted `WM_TEMP` and left a file system
+without errors. Nothing was lost, because the device also keeps the data in its own memory.
+
+A card without the files (deleted) gets all three files without a message, `WM_DATA.TDF` complete. The patient fields of
+`WM_PARA.TPG` (`FINAM00`, `LANAM00`, `DOB__00`, `SEX__00`, `PID__00`) are then empty: the device carries them over from the
+`WM_PARA.TPG` it finds on the card, where the physician's software wrote them. OSCAR does not use these fields, but the
+physician's software may, so after formatting a card or deleting its files put back `WM_PARA.TPG` from the newest backup
+(section 6a) before the card goes into the device.
+
+The card of the test device (4 GB, SDHC) has the FAT32 layout of the SD standard (32 KB clusters). A 2 GB card works both
+formatted as FAT32 with `mkfs.vfat` (4 KB clusters, data area not aligned) and with the SD Association's SD Memory Card
+Formatter (FAT16, 32 KB clusters, data area aligned), which is the better choice. With `WM_PARA.TPG` put back from the backup
+after formatting, the device kept the patient fields. The two copies of the FAT on the card differed a few times without loss of
+data; `fsck.vfat` repaired them. Check a card with `fsck.vfat -n` only when it is not mounted: Linux marks a mounted FAT file
+system as not cleanly unmounted until it is unmounted.
 
 ---
 
