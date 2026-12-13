@@ -126,14 +126,14 @@ What the test cards show instead (32 cards: one from 2020, and 31 cards written 
 | Pressure (day) | 2 Hz | `CPAP_Pressure` | Stored as `CPAP_Pressure` (like week data), because Overview takes median/95 % from this channel. |
 | Pressure (week) | 1/min | `CPAP_Pressure` | |
 | Leak (week) | 1/min | `CPAP_Leak` | Unintentional leak, same compression as the flow (`wmDecompressFlow()`); byte 75 = 0.5 l/min, values below 0 are clamped to 0. |
-| Leak (day) | 2 Hz | `CPAP_Leak` | **Not on the card**: derived from flow and pressure like WEINMANNsupport does, see section 3a. |
+| Leak (day) | 1/min | `CPAP_Leak` | **Not in the day data**: the leak of the week data of the same night, see section 3a. |
 | Relative minute volume (day) | 0.5 Hz | `WM_rRMV` (0xd140) | One byte per 2 s, 0-255, **100 = reference value**. The signal is *relative*, it is not l/min, do not store it as `CPAP_MinuteVent`. Daily does not draw channels automatically: `WM_rRMV` is listed in `cpapcodes`, in both graph order lists, in the line chart layers and in the statistics channel list of `daily.cpp`. |
 | Status bits | 2 Hz | `CPAP_LargeLeak`, `CPAP_VSnore`, `WM_Artefact` | Bit 6 large leak, bit 7 snoring, bit 2 artefact (merged with event code 100). A span runs from the first sample with the bit to the first sample without it (or to the end of the session). |
 
 ### 3a. Flow and leak of detailed days
 
-The signals are derived so that the result matches the values shown by WEINMANNsupport (`wmDecompressFlow()` and
-`wmFlowAndLeak()`). All values are in 0.1 l/min and 0.1 hPa.
+The respiratory flow is derived so that the result matches the values shown by WEINMANNsupport (`wmDecompressFlow()` and
+`wmRespiratoryFlow()`). All values are in 0.1 l/min.
 
 **Flow compression.** One byte per sample:
 
@@ -154,18 +154,32 @@ The leak of the week data uses the same compression.
    smoothed again by 1/32 per sample and sampled at 2 Hz: this is the mean total flow (vent flow + leak).
 3. Respiratory flow = flow - mean total flow.
 
-**Leak** (stored as `CPAP_Leak`, 2 Hz):
+The baseline starts fresh for every record.
 
-1. Mean pressure = the pressure smoothed by 1/16 per sample.
-2. Every 15 s a 30 s window (60 samples) is checked; if the summed absolute deviation is at most 120 l/min for the mean flow and
-   at most 25 hPa for the pressure, its means are a point of the vent curve. Per pressure class of 0.5 hPa (3 ... 20 hPa) the point with
-   the lowest flow relative to a typical vent curve (11 l/min at 4 hPa, 45 l/min at 30 hPa) is kept.
-3. The lowest of these points, and the lowest one at least 1.5 hPa away from it, define the vent curve of the night: a parabola
-   pressure = a flow^2 + b flow through both points (or through one point and an assumed second point 20 l/min and 10 hPa higher).
-4. Leak = mean total flow - vent flow at the mean pressure, not below 0.
+**Leak** (stored as `CPAP_Leak`, 1/min): the day data hold no leak. A detailed night takes the leak of the week data of the same
+night (`wmCopyWeekLeak()`): the week session with the same start, which the detailed session replaces. That is the session the
+week data of the card just created, or a stored week-only session when a newer card was imported first. On all test cards every
+day record had a week session with the same start. The week session counts whole minutes and is up to a minute shorter, so the
+leak may end up to 2 minutes before the detailed session. Large leaks still come from the status bits (2 Hz); a night without
+such bits gets them from OSCAR's leak threshold (`flagLargeLeaks()`), like a week-only night.
 
-A night without any quiet window uses the typical curve. The baseline starts fresh for every record.
-No settings of the OSCAR profile (mask leak profile) are used.
+The graph "Leakage autom." of the WEINMANNsupport report is this leak of the week data, also for detailed nights: on the reports
+of 10./11.12. and 12./13.12.2026 it matches it minute by minute (10./11.12.: mean difference 0.4 l/min, about the width of the
+line).
+
+Earlier versions of the loader derived a 2 Hz leak from the mean total flow and a vent curve of the mask, built from quiet 30 s
+windows of the night. That leak did not match the device (l/min, median / 95th percentile):
+
+| Night | Week data (device) | Derived |
+|---|---|---|
+| 9./10.12. | 0.5 / 17.5 | 3.2 / 28.0 |
+| 10./11.12. | 2.5 / 20.5 | 17.4 / 45.1 |
+| 11./12.12. (main session, 6.9 h) | 0.5 / 10.5 | 3.8 / 18.9 |
+| 12./13.12. | 0.5 / 14.5 | 0.0 / 14.4 |
+
+A few quiet windows decide the vent curve: one window with leak in it bends the curve, and the leak becomes 0 for most of the
+night (12./13.12.: 81 % of the time) or far too high. In four of the 49 detailed test sessions the derived leak also crossed
+OSCAR's large leak threshold, so `flagLargeLeaks()` added large leaks that the device did not flag.
 
 ---
 
@@ -338,12 +352,13 @@ else the file time). Only the files of the device (`WM_*`: `WM_DATA.TDF`, `WM_PA
 * Cancel discards the import of the current card (nothing of it is saved, no stored session is replaced), so the import can simply
   be repeated. In a folder of cards (section 6a) the cards before it stay imported.
 * `weinmann_data_version` stays at 3 (see the header of this note). Users with data imported by the old loader can delete the old device (serial `141819`) by hand.
-* The fix of the week events (section 2) changes data imported before, but the version stays at 3: an upgrade purges the device
-  and rebuilds it from the card backups, which exist only since 2026-11, so most users would lose nights. Week-only nights
-  imported before the fix keep their extra events until Rebuild CPAP Data, followed by an import of the saved cards.
+* The fix of the week events (section 2) and the leak of detailed nights (section 3a) change data imported before, but the version
+  stays at 3: an upgrade purges the device and rebuilds it from the card backups, which exist only since 2026-11, so most users
+  would lose nights. Week-only nights imported before the fix keep their extra events, and detailed nights their derived leak,
+  until Rebuild CPAP Data, followed by an import of the saved cards.
 * Mask open events (96/97) are not imported (no OSCAR channel).
 * Codes 0x0B / 0x0C as RERA are taken from Weinmann's table, not verified with real data.
-* The card holds no leak curve for detailed days; the leak is derived as in section 3a.
+* The day data hold no leak; detailed nights show the leak of the week data (1/min), see section 3a.
 * `PopulateSettings()` applies the *current* settings block of the device to all sessions of the week data (up to 60 days). A pressure change within that period is therefore attributed to earlier nights too: the week records carry no per-day settings that the loader decodes. Detailed days read pressure mode and limits from their own day record.
 * Prisma devices use different formats (`.pdat` ZIP, `.wmedf` EDF, `statistic.psstat`) and are not supported by this loader.
 * Classification of central/obstructive events is done by the device via OPP; it is unreliable below about 6 cmH2O.

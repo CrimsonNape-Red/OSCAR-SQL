@@ -590,58 +590,6 @@ static int wmRound(double value)
 
 namespace {
 
-// Flow (0.1 l/min) and pressure (0.1 hPa) of a point of the vent curve of the mask.
-struct WmPoint {
-    int flow;
-    int pressure;
-};
-
-// Intentional (vent) flow of the mask as a function of the pressure. Through two points it is the parabola
-// pressure = a * flow^2 + b * flow (flow = sqrt(factor * pressure + offset^2) - offset); if the two points do
-// not allow that, it is the straight line flow = pressure / resistance.
-struct WmVentCurve {
-    float resistance = 0.0f;
-    float factor = 0.0f;
-    float offset = 0.0f;
-
-    int flowAt(int pressure) const
-    {
-        if (resistance > 0.0f) {
-            return wmRound(pressure / resistance);
-        }
-        return wmRound(std::sqrt(double(factor) * pressure + double(offset) * offset) - offset);
-    }
-
-    // first must have the lower pressure. With only one point (or a second point of lower flow) a second
-    // point 20 l/min and 10 hPa higher is assumed.
-    static WmVentCurve through(WmPoint first, const WmPoint *second)
-    {
-        WmPoint p1 = first;
-        if (second && p1.flow >= second->flow) {
-            p1 = *second;
-            second = nullptr;
-        }
-        const WmPoint p2 = second ? *second : WmPoint{p1.flow + 200, p1.pressure + 100};
-        const double r1 = double(p1.pressure) / p1.flow;
-        const double r2 = double(p2.pressure) / p2.flow;
-        const double dr = r2 - r1;
-
-        WmVentCurve curve;
-        if (dr < 0.001) {
-            curve.resistance = float(r2);
-        } else {
-            curve.factor = float((p2.flow - p1.flow) / dr);
-            curve.offset = float((p2.flow * r1 - p1.flow * r2) / (2.0 * dr));
-        }
-        return curve;
-    }
-};
-
-// Typical vent curve (11 l/min at 4 hPa, 45 l/min at 30 hPa), used to rank the measured points and when a
-// night has no quiet periods.
-const WmPoint wmDefaultLow{110, 40};
-const WmPoint wmDefaultHigh{450, 300};
-
 // Baseline of the total flow that follows the slow changes (leak) but not the breaths: it moves slowly
 // while the flow crosses it, and faster the longer the flow stays more than 40 l/min on one side.
 class WmFlowBaseline
@@ -668,18 +616,15 @@ private:
 
 } // namespace
 
-// Respiratory flow and unintentional leak of a detailed night, derived the way WEINMANNsupport derives them
-// from the total flow (5 Hz) and the pressure (2 Hz) of the card. All values in 0.1 l/min.
+// Respiratory flow of a detailed night, derived the way WEINMANNsupport derives it from the total flow (5 Hz) of
+// the card. All values in 0.1 l/min.
 //
 // 1. The flow is interpolated to 10 Hz; a slow baseline of it (WmFlowBaseline, smoothed again by 1/32)
 //    sampled at 2 Hz is the mean total flow (intentional vent flow + leak).
 // 2. Respiratory flow = total flow - mean total flow.
-// 3. 30 s windows (half overlapping) with little variation of mean flow and pressure give points of the
-//    vent curve. Per 0.5 hPa class between 3 and 20 hPa the point with the lowest flow (relative to the
-//    typical curve) is kept; the lowest two of them at least 1.5 hPa apart define the vent curve.
-// 4. Leak = mean total flow - vent flow at the (smoothed) pressure, not below 0.
-static void wmFlowAndLeak(const unsigned char *flowData, int flowCount, const unsigned char *pressureData, int pressureCount,
-                          QVector<qint16> &respFlow, QVector<qint16> &leak)
+//
+// The day data hold no leak: a detailed night takes the leak of the week data (wmCopyWeekLeak()).
+static QVector<qint16> wmRespiratoryFlow(const unsigned char *flowData, int flowCount)
 {
     QVector<qint16> flow(flowCount);
     for (int i = 0; i < flowCount; i++) {
@@ -691,7 +636,7 @@ static void wmFlowAndLeak(const unsigned char *flowData, int flowCount, const un
         flow10[2 * i + 1] = (i + 1 < flowCount) ? qint16(wmRound((flow[i] + flow[i + 1]) / 2.0)) : flow[i];
     }
 
-    const int meanCount = qMax(pressureCount, flow10.size() / 5 + 1);
+    const int meanCount = flow10.size() / 5 + 1;
     QVector<qint16> meanFlow(meanCount, 0);
     WmFlowBaseline baseline;
     int smooth = 0;
@@ -705,69 +650,29 @@ static void wmFlowAndLeak(const unsigned char *flowData, int flowCount, const un
         }
     }
 
-    respFlow.resize(flowCount);
+    QVector<qint16> respFlow(flowCount);
     for (int i = 0; i < flowCount; i++) {
         respFlow[i] = qint16(flow[i] - meanFlow[wmRound(2.0 * i / 5.0)]);
     }
+    return respFlow;
+}
 
-    QVector<qint16> meanPressure(pressureCount);
-    float p = pressureData[0];
-    for (int i = 0; i < pressureCount; i++) {
-        p += (pressureData[i] - p) / 16.0f;
-        meanPressure[i] = qint16(wmRound(p));
+// Gives the detailed session day the leak (1/min) of the week session of the same night. The graph "Leakage autom."
+// of WEINMANNsupport shows this leak for detailed nights too. week is the session that the week data of the card
+// just created, or a stored week-only session (a newer card was imported first).
+static bool wmCopyWeekLeak(Session *week, Session *day)
+{
+    if (!week || !week->OpenEvents()) {
+        return false;
     }
-
-    const WmVentCurve typical = WmVentCurve::through(wmDefaultLow, &wmDefaultHigh);
-    auto excess = [&typical](const WmPoint &pt) { return pt.flow - typical.flowAt(pt.pressure); };
-
-    QMap<int, WmPoint> lowest; // per pressure class
-    const int window = 60;
-    for (int start = 0; start + window <= pressureCount; start += window / 2) {
-        double sumFlow = 0.0, sumPressure = 0.0;
-        for (int i = start; i < start + window; i++) {
-            sumFlow += meanFlow[i];
-            sumPressure += meanPressure[i];
-        }
-        const WmPoint pt{wmRound(sumFlow / window), wmRound(sumPressure / window)};
-        double devFlow = 0.0, devPressure = 0.0;
-        for (int i = start; i < start + window; i++) {
-            devFlow += qAbs(meanFlow[i] - pt.flow);
-            devPressure += qAbs(meanPressure[i] - pt.pressure);
-        }
-        const int pclass = wmRound(pt.pressure / 5.0);
-        if (devFlow > 1200.0 || devPressure > 250.0 || pclass < 6 || pclass > 40 || pt.flow <= 0) {
-            continue;
-        }
-        if (!lowest.contains(pclass) || excess(pt) < excess(lowest[pclass])) {
-            lowest[pclass] = pt;
-        }
+    const QVector<EventList *> lists = week->eventlist.value(CPAP_Leak);
+    if (lists.isEmpty() || (lists.first()->count() == 0)) {
+        return false;
     }
-
-    WmVentCurve vent = typical;
-    const WmPoint *first = nullptr;
-    for (const WmPoint &pt : std::as_const(lowest)) {
-        if (!first || excess(pt) < excess(*first)) {
-            first = &pt;
-        }
-    }
-    if (first) {
-        const WmPoint *second = nullptr;
-        for (const WmPoint &pt : std::as_const(lowest)) {
-            if (qAbs(pt.pressure - first->pressure) >= 15 && (!second || excess(pt) < excess(*second))) {
-                second = &pt;
-            }
-        }
-        if (second && second->pressure < first->pressure) {
-            vent = WmVentCurve::through(*second, first);
-        } else {
-            vent = WmVentCurve::through(*first, second);
-        }
-    }
-
-    leak.resize(pressureCount);
-    for (int i = 0; i < pressureCount; i++) {
-        leak[i] = qint16(qMax(0, meanFlow[i] - vent.flowAt(meanPressure[i])));
-    }
+    EventList *src = lists.first();
+    EventList *leak = day->AddEventList(CPAP_Leak, EVL_Waveform, src->gain(), 0.0, 0.0, 0.0, src->rate());
+    leak->AddWaveform(src->first(), src->rawData(), int(src->count()), src->last() - src->first());
+    return true;
 }
 
 
@@ -1413,13 +1318,17 @@ int WeinmannLoader::OpenCard(const QString &path)
         }
 
         // the week data above may just have created a low resolution session for this very night
-        if (new_sessions.contains(ts)) {
-            delete new_sessions.take(ts);
-        }
+        Session *week = new_sessions.contains(ts) ? new_sessions.take(ts) : nullptr;
         if (known) {
             replaced.append(known);
         }
         Session *sess = new Session(mach, ts);
+
+        // The day data hold no leak (WEINMANN_LOADER.md, section 3a).
+        if (!wmCopyWeekLeak(week ? week : known, sess)) {
+            qWarning() << "WMLoader: no leak in the week data for the detailed session of" << date.toString(Qt::ISODate);
+        }
+        delete week;
 
         sess->SetChanged(true);
 
@@ -1552,9 +1461,7 @@ int WeinmannLoader::OpenCard(const QString &path)
 
         qDebug() << "new Session " << QDateTime::fromMSecsSinceEpoch(sess->realFirst()).toString("dd.MM. HH:mm:ss") << " - " << QDateTime::fromMSecsSinceEpoch(sess->realLast()).toString("dd.MM. HH:mm:ss");
 
-        QVector<qint16> respFlow, leak;
-        wmFlowAndLeak((const unsigned char *)&data[ci.flow_start], ci.flow_size, (const unsigned char *)&pres[ci.pres_start], ci.pres_size,
-                      respFlow, leak);
+        QVector<qint16> respFlow = wmRespiratoryFlow((const unsigned char *)&data[ci.flow_start], ci.flow_size);
 
         EventList *flow = sess->AddEventList(CPAP_FlowRate, EVL_Waveform, 0.1F, 0.0F, 0.0F, 0.0F, flow_sample_duration);
         flow->AddWaveform(ti, respFlow.data(), ci.flow_size, ci.flow_size * flow_sample_duration);
@@ -1569,10 +1476,6 @@ int WeinmannLoader::OpenCard(const QString &path)
         // 100 is the reference value of the device, the range is 0 - 255
         EventList *RMV = sess->AddEventList(WM_rRMV, EVL_Waveform, 1.0f, 0.0, 0.0, 0.0, rmv_sample_duration);
         RMV->AddWaveform(ti, (unsigned char *)&amv[ci.amv_start], ci.amv_size, ci.amv_size * rmv_sample_duration);
-
-        EventList *LE = sess->AddEventList(CPAP_Leak, EVL_Waveform, 0.1f, 0.0, 0.0, 0.0, pressure_sample_duration);
-        LE->AddWaveform(ti, leak.data(), ci.pres_size, ci.pres_size * pressure_sample_duration);
-
 
         QHash<ChannelID, EventList *> evlists;
 
