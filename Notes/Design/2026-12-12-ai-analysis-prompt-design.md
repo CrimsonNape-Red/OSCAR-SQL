@@ -120,8 +120,54 @@ anywhere and that AI advice is not a substitute for the clinician.
 
 ## Size
 
-30 nights plus 12-24 months comes to about 4-6 KB, which fits any chat box. Keep N and M
-adjustable rather than adding more columns.
+A sample filled in by hand (30 nights, 24 months, all blocks) came to 7.4 KB, which fits any
+chat box. Most of it is the nightly table. Keep N and M adjustable rather than adding more
+columns.
+
+## Phase 2: read-only access for AIs with tools
+
+The prompt works with any AI but carries a fixed summary. An AI that can run tools (Claude
+Code, Claude Desktop and others through MCP, the Model Context Protocol) could instead query
+the data itself and follow a hunch, e.g. "what was the pressure when the central apneas
+happened?". Phase 2 offers that, for users who want it.
+
+**Shape:** a small local MCP server, started by the user's AI client over stdio, that opens
+`oscar.db` read-only and offers named tools rather than raw SQL. Named tools keep the model
+away from the parts that are easy to get wrong: BLOB decoding, gains, change-point series,
+the noon-to-noon day, and the #212 percentile columns.
+
+**Tools (first cut):**
+
+| Tool | Returns |
+|---|---|
+| `list_profiles` | Profile names and their CPAP machines (brand, model, data range); no serials |
+| `nightly_summary(profile, from, to)` | The prompt's nightly rows |
+| `monthly_trend(profile, months)` | The prompt's monthly rows |
+| `settings(profile, date)` / `settings_history(profile)` | Settings in force on a date; changes over time, with option names, not raw values |
+| `events(profile, night, types)` | Flagged events with times |
+| `channel_series(profile, night, channel, resolution)` | A decoded, time-weighted series (pressure, leak, flow limitation, ...) at a chosen resolution, e.g. 10 s |
+| `pressure_at_events(profile, from, to)` | The prompt's event context block |
+| `channel_stats(profile, from, to, channel)` | Time-weighted median / 90th / max and time above a value |
+
+**Rules:**
+- Opens the database with `mode=ro`; never writes, so it can run while OSCAR is open.
+- Takes the profile as a parameter. Every profile is `active`, so "first active profile" is
+  not a usable default.
+- Returns no serial numbers, `user_info` or `doctor_info`.
+- Reports what the machine reports; no built-in verdicts ("AHI under 5 is excellent").
+  Interpretation is the AI's and the user's.
+- Results stay small: a night's series is decimated to the requested resolution, never the
+  raw 25 Hz flow waveform.
+
+**Where it lives:** probably a Python script shipped beside OSCAR or in `UserResources/`
+(needs Python plus the `mcp` package; bring-your-own Python, as for the script library). A
+version built into OSCAR itself would avoid the Python dependency but needs MCP plumbing in
+C++; decide later.
+
+**Prior art:** a user-written MCP server seen in 2026 read only `daily_summaries`, always
+picked the first profile, opened the database read-write, passed serial numbers to the model
+and hard-coded verdicts. It shows how little code the transport needs; the rules above
+address what it got wrong.
 
 ## Open questions
 
@@ -131,3 +177,5 @@ adjustable rather than adding more columns.
 - Translation: the prompt text in the user's language, or always English? Most AI services
   answer in the prompt's language.
 - Whether to ship the "Event context" block at all, or keep the prompt to SQL-only data.
+- Phase 2: Python script or built into OSCAR; whether the decoding code can be shared with
+  the prompt export so both report the same numbers.
