@@ -161,6 +161,12 @@ Weinmann::~Weinmann() = default;
 
 WeinmannLoader::WeinmannLoader()
 {
+    // MachineLoader::getPixmap() keys on the series, which PeekInfo() takes from CTUBS00 (219 on a SOMNObalance e).
+    // Other Weinmann devices keep the generic CPAP picture.
+    const QString SOMNOBALANCE_E_ICON = ":/icons/somnobalance-e.png";
+
+    m_pixmap_paths[GetDeviceName(219)] = SOMNOBALANCE_E_ICON;
+    m_pixmaps[GetDeviceName(219)] = QPixmap(SOMNOBALANCE_E_ICON);
     m_type = MT_CPAP;
 }
 

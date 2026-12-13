@@ -332,8 +332,9 @@ else the file time). Only the files of the device (`WM_*`: `WM_DATA.TDF`, `WM_PA
 
 ## 7. Known gaps / ideas
 
-* Outside the loader files: `daily.cpp` (the graph for `WM_rRMV`) and the preference for pruning the card backups
-  (`profiles.h`, `preferencesdialog.cpp`/`.ui`, `database/preferences_repository.cpp`).
+* Outside the loader files: `daily.cpp` (the graph for `WM_rRMV`), the preference for pruning the card backups
+  (`profiles.h`, `preferencesdialog.cpp`/`.ui`, `database/preferences_repository.cpp`) and the device picture
+  (`icons/somnobalance-e.png`, `Resources.qrc`).
 * Cancel discards the import of the current card (nothing of it is saved, no stored session is replaced), so the import can simply
   be repeated. In a folder of cards (section 6a) the cards before it stay imported.
 * `weinmann_data_version` stays at 3 (see the header of this note). Users with data imported by the old loader can delete the old device (serial `141819`) by hand.
@@ -347,7 +348,8 @@ else the file time). Only the files of the device (`WM_*`: `WM_DATA.TDF`, `WM_PA
 * Prisma devices use different formats (`.pdat` ZIP, `.wmedf` EDF, `statistic.psstat`) and are not supported by this loader.
 * Classification of central/obstructive events is done by the device via OPP; it is unreliable below about 6 cmH2O.
 * The device splits sessions after 10 h.
-* Icon `wmsb2.png` is not part of the loader and is meant for a separate patch.
+* The device picture `icons/somnobalance-e.png` is shown only for the series `SOMNObalanceE` (`CTUBS00` through
+  `GetDeviceName()`, 219 on the tested device). Other Weinmann devices show the generic CPAP picture.
 
 ---
 
