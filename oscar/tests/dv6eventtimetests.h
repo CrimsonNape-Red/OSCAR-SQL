@@ -3,7 +3,7 @@
  * Tests where the DeVilbiss DV6 loader flags an event from E.BIN: at the event's end, which for
  * apneas and hypopneas is 40 s before the end the device records (#462).
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

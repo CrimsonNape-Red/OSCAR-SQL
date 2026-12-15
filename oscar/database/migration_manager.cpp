@@ -1,6 +1,6 @@
 /* Migration Manager Implementation
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file implements the MigrationManager class for migrating
  * legacy XML data to the SQLite database.

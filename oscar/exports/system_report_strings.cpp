@@ -1,6 +1,6 @@
 /* System Report Translation Strings
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file exists solely so that lupdate can extract system report
  * names and descriptions for translation via Qt Linguist. It produces

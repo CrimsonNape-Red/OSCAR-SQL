@@ -34,7 +34,7 @@ Usage:
 --report S prints every translation collected for source S (with its language file) and
 writes nothing; it needs no database.
 
-Copyright (c) 2026 The OSCAR Team
+Copyright (c) 2026-2027 The OSCAR Team
 """
 
 import argparse

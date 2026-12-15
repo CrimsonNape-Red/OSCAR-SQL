@@ -1,6 +1,6 @@
 /* Import Profile Dialog Implementation
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file contains the ImportProfile dialog implementation for importing
  * profiles from file-based OSCAR (OSCAR_Data) to SQL-based OSCAR 2.0.

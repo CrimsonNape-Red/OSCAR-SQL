@@ -3,7 +3,7 @@
  * Tests the one-time repair of BMC legacy sessions that the loader stretched past their
  * waveforms on multi-session nights (#342).
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

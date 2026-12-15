@@ -4,7 +4,7 @@
  * the bar as a shaded swatch beside its value. Several can be open at once for comparing; each
  * stays until closed and can be dragged by its header.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

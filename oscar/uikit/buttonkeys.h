@@ -4,7 +4,7 @@
  * only clicks a dialog's default button; on a page of tiles users expect Enter to click
  * the focused one too.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

@@ -3,7 +3,7 @@
 # Publishes a nightly OSCAR build to the nightly download page
 # (https://seeker4.gitlab.io/oscar-nightly, repo Seeker4/oscar-nightly).
 #
-# Copyright (c) 2026 The OSCAR Team
+# Copyright (c) 2026-2027 The OSCAR Team
 #
 # Called by nightly-build.bat after a successful build. The download files are kept in the
 # oscar-nightly project's GitLab package registry under their original names, one package

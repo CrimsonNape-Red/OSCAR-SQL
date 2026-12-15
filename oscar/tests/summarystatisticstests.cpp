@@ -4,7 +4,7 @@
  * (unintentional leak) and the same percentile level (95th), and that the one-time
  * load-time repair rewrites rows stored before that was made consistent (#212).
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

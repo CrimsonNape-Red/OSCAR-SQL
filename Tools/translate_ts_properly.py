@@ -28,7 +28,7 @@ wrote it.
 Catalogues are translated in parallel, one thread each; each thread writes only its
 own file.  Token usage is totalled and printed at the end, with the cost it implies.
 
-Copyright (c) 2026 The OSCAR Team
+Copyright (c) 2026-2027 The OSCAR Team
 """
 import sys
 import threading

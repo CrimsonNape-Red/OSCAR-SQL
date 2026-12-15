@@ -3,7 +3,7 @@
  * Tests that the Steady Breathing settings belong to each profile, and that the old
  * app-wide values are copied into a profile once, the first time it loads.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

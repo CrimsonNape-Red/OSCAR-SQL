@@ -1,6 +1,6 @@
 /* Report Contents Repository Implementation
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file implements the ReportContentsRepository class for managing CSV export
  * report content variations in the database.

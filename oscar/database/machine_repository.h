@@ -1,6 +1,6 @@
 /* Machine Repository Header
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file contains the MachineRepository class which provides
  * database CRUD operations for CPAP machines and related devices.

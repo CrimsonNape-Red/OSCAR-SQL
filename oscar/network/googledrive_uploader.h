@@ -1,6 +1,6 @@
 /* Google Drive Uploader Header
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * Uploads .oscar files to the authenticated user's Google Drive and creates
  * a publicly-readable share link.  Uses OAuth2Handler for authentication

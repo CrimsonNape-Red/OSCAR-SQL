@@ -1,6 +1,6 @@
 /* SQL Exporter Header
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file contains the SqlExporter class which exports SQLite table data
  * to SQL INSERT statement files for use in profile backup packages.

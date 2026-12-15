@@ -4,7 +4,7 @@
  * themselves (gToolTip): OSCAR's black on yellow, or the system's when the user asks for that
  * in Preferences > Appearance.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

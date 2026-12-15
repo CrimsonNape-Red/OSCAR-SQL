@@ -1,6 +1,6 @@
 /* Report Contents Repository Header
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file contains the ReportContentsRepository class for managing CSV export
  * report content variations (varieties/resolutions) in the database.

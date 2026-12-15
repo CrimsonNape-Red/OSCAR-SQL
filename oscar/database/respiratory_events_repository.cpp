@@ -1,6 +1,6 @@
 /* Respiratory Events Repository Implementation
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file manages database operations for individual respiratory events
  * (Obstructive Apnea, Hypopnea, RERA, Clear Airway, etc.)

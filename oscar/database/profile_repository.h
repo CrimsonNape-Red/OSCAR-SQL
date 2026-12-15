@@ -1,6 +1,6 @@
 /* Profile Repository Header
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file contains the ProfileRepository class which provides
  * database CRUD operations for user profiles.

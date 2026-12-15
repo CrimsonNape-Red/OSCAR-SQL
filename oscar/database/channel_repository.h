@@ -4,7 +4,7 @@
  * channel_defaults table, the sparse per-profile profile_channel_overrides table, and
  * channels_legacy, which holds pre-v20 per-profile full copies until they are converted.
  *
- * Copyright (c) 2025-2026 The OSCAR Team
+ * Copyright (c) 2025-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

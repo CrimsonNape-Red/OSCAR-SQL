@@ -31,7 +31,7 @@ defaults to the Translations folder beside this script's repository root.
 Exit status is 0 when every catalogue is clean and 1 when anything is reported,
 so it can be used as a release gate.
 
-Copyright (c) 2026 The OSCAR Team
+Copyright (c) 2026-2027 The OSCAR Team
 """
 
 import os

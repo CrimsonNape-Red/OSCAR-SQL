@@ -1,6 +1,6 @@
 /* ORF File I/O Implementation
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file implements the OrfFileIO class for reading and writing
  * OSCAR Report File (.orf) format files.

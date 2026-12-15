@@ -1,6 +1,6 @@
 /* User Info Repository Implementation
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file implements the UserInfoRepository class for database
  * access to user personal information.

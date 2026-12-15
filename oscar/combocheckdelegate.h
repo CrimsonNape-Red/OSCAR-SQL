@@ -1,6 +1,6 @@
 /* ComboCheckDelegate — styled checkbox delegate for QComboBox dropdowns.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * Items with Qt::CheckStateRole set receive a 16px rounded checkbox indicator
  * (matching the context-menu style); items without it are drawn normally. */

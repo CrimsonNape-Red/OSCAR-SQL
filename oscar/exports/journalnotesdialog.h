@@ -1,6 +1,6 @@
 /* Journal Notes Export Dialog Header
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * Modal dialog that exports journal notes for a date range to an HTML
  * or Markdown file.  Reads entirely from the database so no profile

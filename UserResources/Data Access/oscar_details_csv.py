@@ -44,7 +44,7 @@ Usage:
         [--start YYYY-MM-DD] [--end YYYY-MM-DD] \
         [--output out.csv] [--day-split-hour 12]
 
-Copyright (c) 2026 The OSCAR Team. GPL (see COPYING).
+Copyright (c) 2026-2027 The OSCAR Team. GPL (see COPYING).
 """
 
 import argparse

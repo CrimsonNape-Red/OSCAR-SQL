@@ -5,7 +5,7 @@
  * colours, so the page follows the system's light or dark palette like the redesigned
  * Welcome page and the Profile tab. Light mode keeps the report's own colours.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

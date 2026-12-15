@@ -1,6 +1,6 @@
 /* Profile Backup Implementation
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * Implements ProfileBackup: orchestrates the export of a single OSCAR user
  * profile to a self-contained .oscar backup package (ZIP archive).

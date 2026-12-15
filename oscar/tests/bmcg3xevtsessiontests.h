@@ -5,7 +5,7 @@
  * a session that the waveform does not cover (#467); and on a real card
  * (OSCAR_BMC_G3X_CARD) whether every waveform packet is kept in place (#460).
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

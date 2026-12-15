@@ -1,6 +1,6 @@
 /* OAuth2 PKCE Handler Header
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * Generic OAuth2 Authorization Code flow with PKCE (Proof Key for Code
  * Exchange).  Opens the system browser for user consent, runs a temporary

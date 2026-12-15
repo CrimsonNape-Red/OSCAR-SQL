@@ -4,7 +4,7 @@
  * data folder: its information panel, the disk usage link, and the question asked before an
  * empty folder is created (GitLab #495).
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

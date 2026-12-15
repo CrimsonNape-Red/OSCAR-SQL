@@ -1,6 +1,6 @@
 /* SleepLib Weinmann SOMNOsoft/Balance Loader Header
  *
- * Copyright (c) 2019-2026 The OSCAR Team
+ * Copyright (c) 2019-2027 The OSCAR Team
  * Copyright (c) 2011-2018 Mark Watkins
  * Copyright (c) 2016-2017 "TBM" (Weinmann support for the SleepyHead fork this is based on)
  *

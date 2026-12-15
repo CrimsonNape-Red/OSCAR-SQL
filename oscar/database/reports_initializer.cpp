@@ -1,6 +1,6 @@
 /* Reports Initializer Implementation
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file implements the ReportsInitializer class which creates and
  * maintains the hierarchical CSV export report tree.

@@ -4,7 +4,7 @@
  * Plots, Overlays and Dotted Lines sub-menus (a QWidgetAction holding a QCheckBox), opens it
  * and sends it the mouse and key events a user would. Based on the tests of merge request !151.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

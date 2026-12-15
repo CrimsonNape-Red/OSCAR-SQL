@@ -2,7 +2,7 @@
  *
  * Tests the SpO2 drop and pulse change flags calculated from oximetry data.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

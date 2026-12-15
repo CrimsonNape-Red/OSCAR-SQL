@@ -1,6 +1,6 @@
 /* Preferences Repository Header
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file contains the PreferencesRepository class which provides
  * database access for profile preferences (key-value storage).

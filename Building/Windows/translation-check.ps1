@@ -17,7 +17,7 @@
 #
 # Design: Notes/Design/2026-12-10-translation-status-check-design.md
 #
-# Copyright (c) 2026 The OSCAR Team
+# Copyright (c) 2026-2027 The OSCAR Team
 
 param(
     [switch]$DryRun,

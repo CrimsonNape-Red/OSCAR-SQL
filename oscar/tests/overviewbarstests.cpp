@@ -5,7 +5,7 @@
  * colour stops of the bar shading, the lighter plain fill, the flat top with rounded corners, the text colour
  * on a title strip, and which day a mouse position is in and where that day's cursor line goes.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

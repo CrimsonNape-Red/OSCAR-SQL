@@ -3,7 +3,7 @@
  * Tests the time a channel spends above a threshold (the "time over leak redline" figure)
  * when the channel's first time is missing or wrong.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

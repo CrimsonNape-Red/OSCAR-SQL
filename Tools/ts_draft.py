@@ -32,7 +32,7 @@ of plural forms depends on the language.
 The .ts files are edited through ts_splice, so everything but the translation bodies is
 left byte for byte as lupdate wrote it.
 
-Copyright (c) 2026 The OSCAR Team
+Copyright (c) 2026-2027 The OSCAR Team
 """
 
 import glob

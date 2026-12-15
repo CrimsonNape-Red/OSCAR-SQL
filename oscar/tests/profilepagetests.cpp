@@ -3,7 +3,7 @@
  * Checks that the Profile tab's stylesheet is built from the palette (so it follows light
  * and dark themes) and that the icons its buttons use are drawn.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

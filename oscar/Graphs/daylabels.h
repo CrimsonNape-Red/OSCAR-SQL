@@ -3,7 +3,7 @@
  * Works out which dates an Overview date axis labels and where, apart from drawing them, so
  * the axis under each graph and the one shared axis of the redesigned page follow one rule.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

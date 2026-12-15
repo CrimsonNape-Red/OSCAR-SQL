@@ -1,6 +1,6 @@
 /* Contec oximeter protocol over Bluetooth LE (CMS50 family, EMAY's Contec-made models)
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

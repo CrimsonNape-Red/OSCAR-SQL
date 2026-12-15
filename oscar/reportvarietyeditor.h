@@ -1,6 +1,6 @@
 /* Report Variety Editor Header
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This dialog allows users to create new report varieties by copying
  * existing ones or creating from scratch. Users can edit the SQL query,

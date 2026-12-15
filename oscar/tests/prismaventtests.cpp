@@ -6,7 +6,7 @@
  * serial numbers and cannot be committed. Its expected values are those of the
  * single VENT50-C night described in Notes/Formats/Lowenstein/PRISMA_VENT_CARD_ANALYSIS.md.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

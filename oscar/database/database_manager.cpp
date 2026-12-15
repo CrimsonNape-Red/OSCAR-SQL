@@ -1,6 +1,6 @@
 /* Database Manager Implementation
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file implements the DatabaseManager singleton class for SQLite
  * database connection management and transaction handling.

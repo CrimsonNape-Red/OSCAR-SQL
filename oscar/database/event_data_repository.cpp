@@ -1,6 +1,6 @@
 /* EventData Repository Implementation
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file implements the EventDataRepository class which handles
  * database operations for compressed binary event/waveform data.

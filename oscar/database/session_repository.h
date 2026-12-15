@@ -1,6 +1,6 @@
 /* Session Repository Header
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file defines the SessionRepository class for database access
  * to session data (core session metadata and timing).

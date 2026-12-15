@@ -1,6 +1,6 @@
 /* Machine Repository Implementation
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file implements the MachineRepository class for machine
  * database operations.

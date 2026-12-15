@@ -6,7 +6,7 @@
  * Notes/Formats/Sefam/SEFAM_SBOX_CARD_ANALYSIS.md for the format. Also covers where the
  * events of a card's log are flagged.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

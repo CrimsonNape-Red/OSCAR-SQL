@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Copyright (c) 2026 The OSCAR Team
+Copyright (c) 2026-2027 The OSCAR Team
 
 Bring the OSCAR Team's copyright notices up to a given year.
 

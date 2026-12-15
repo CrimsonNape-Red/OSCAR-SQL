@@ -5,7 +5,7 @@
  * replace a stored night that has waveform (#419), and a night the card holds with less
  * waveform than is stored must not replace it either (#472).
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

@@ -5,7 +5,7 @@
  * them too close to it. Text must reach the usual minimum contrast for text, a grey must be at
  * least as legible as it is in light mode, and lines must keep their quieter grey.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

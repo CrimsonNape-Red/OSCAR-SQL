@@ -1,6 +1,6 @@
 /* Profile Backup Header
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file contains the ProfileBackup class which orchestrates the export of
  * a single OSCAR user profile to a self-contained .oscar backup package.

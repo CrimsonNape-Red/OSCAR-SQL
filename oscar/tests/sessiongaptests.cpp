@@ -3,7 +3,7 @@
  * Covers SessionGaps::gaps(): the spaces between a night's sessions, after sessions that
  * touch or overlap are merged, with nothing before the first or after the last.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

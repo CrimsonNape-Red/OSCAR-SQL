@@ -3,7 +3,7 @@
  * Tests that a device's purge date reaches the database when it is set and when it is
  * cleared, so that it survives a restart of OSCAR (GitLab #415).
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

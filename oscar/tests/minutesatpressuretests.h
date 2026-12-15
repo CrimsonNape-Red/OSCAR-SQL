@@ -5,7 +5,7 @@
  * newer one never overwrites the newer totals, and that changing the day, cloning the layer
  * and destroying it are safe while a calculation is under way (#276).
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

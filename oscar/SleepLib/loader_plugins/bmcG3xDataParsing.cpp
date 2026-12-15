@@ -15,7 +15,7 @@
 /// See Notes/Formats/BMC/G3X/BMC_G3X_EVT_FORMAT.md and BMC_G3X_00X_FORMAT.md for detailed
 /// offset maps and confidence levels for each field.
 ///
-/// Copyright (c) 2026 The OSCAR Team
+/// Copyright (c) 2026-2027 The OSCAR Team
 
 #include "SleepLib/loader_plugins/bmcG3xDataParsing.h"
 

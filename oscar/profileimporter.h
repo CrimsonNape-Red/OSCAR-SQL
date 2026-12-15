@@ -1,6 +1,6 @@
 /* Profile Importer Header
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file contains the ProfileImporter class which handles
  * importing profiles from file-based OSCAR (OSCAR_Data) to

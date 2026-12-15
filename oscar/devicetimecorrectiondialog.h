@@ -4,7 +4,7 @@
  * profile and the time corrections saved for them (those for the day the Daily page shows,
  * or all of them), and edits one correction at a time with a live preview on the Daily graphs.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

@@ -8,7 +8,7 @@
  * OSCAR_RESTORE_PACKAGE environment variable, and is skipped when it is unset (such packages
  * hold someone's health data and are not committed). Based on merge request !144.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

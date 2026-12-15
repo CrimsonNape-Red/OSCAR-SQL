@@ -4,7 +4,7 @@
  * around a wide device. These helpers find the visible part so a picture can be shown
  * without its margins, leaving the image files themselves unchanged.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Make an anonymized copy of an OSCAR data folder for the Therapy Insights tests.
 
-Copyright (c) 2026 The OSCAR Team
+Copyright (c) 2026-2027 The OSCAR Team
 This file is subject to the terms and conditions of the GNU General Public License.
 See the file COPYING in the main directory of the source code for more details.
 

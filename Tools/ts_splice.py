@@ -15,7 +15,7 @@ each <translation> element -- or of its first <lengthvariant> -- is replaced;
 attributes, indentation, comments, the DOCTYPE and the line endings survive
 untouched.
 
-Copyright (c) 2026 The OSCAR Team
+Copyright (c) 2026-2027 The OSCAR Team
 """
 
 import re

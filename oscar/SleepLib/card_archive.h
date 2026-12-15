@@ -11,7 +11,7 @@
  * record is stored, skipped or replaced. Design: Notes/Design/
  * 2026-11-19-ring-buffer-backup-archive-design.md (GitLab #380).
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

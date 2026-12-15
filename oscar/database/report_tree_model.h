@@ -1,6 +1,6 @@
 /* Report Tree Model Header
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file contains the ReportTreeModel class which provides a
  * QStandardItemModel-based tree view of the hierarchical report structure.

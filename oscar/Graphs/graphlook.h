@@ -5,7 +5,7 @@
  * Card is the redesigned look: each graph is an outlined card with its title and a menu button
  * in a header along the top.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

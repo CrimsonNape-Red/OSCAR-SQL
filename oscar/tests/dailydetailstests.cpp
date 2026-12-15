@@ -4,7 +4,7 @@
  * tab draws differently (no data, an ordinary CPAP night, compliance-only data, sessions all
  * off, a zero-length session, and data from other devices only).
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

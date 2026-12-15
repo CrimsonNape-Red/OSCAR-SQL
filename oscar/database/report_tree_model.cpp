@@ -1,6 +1,6 @@
 /* Report Tree Model Implementation
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file implements the ReportTreeModel class for the hierarchical
  * report tree using QStandardItemModel.

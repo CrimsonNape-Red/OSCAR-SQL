@@ -1,6 +1,6 @@
 /* Backup Dialog Header
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * Modal dialog for creating a .oscar profile backup package.  Wraps
  * ProfileBackup with a UI providing profile selection, date-range

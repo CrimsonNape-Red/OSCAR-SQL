@@ -3,7 +3,7 @@
  * Tests dv6EventFlagTimeMs(): where the DeVilbiss DV6 loader flags an event from E.BIN.
  * See Notes/Investigations/EVENT_FLAG_TIME_SURVEY_2026-11-30.md for the measurements behind it.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

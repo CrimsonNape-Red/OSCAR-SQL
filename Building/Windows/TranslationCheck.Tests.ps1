@@ -3,7 +3,7 @@
 # translation status check (translation-check.ps1).
 # Run: powershell -NoProfile -Command "Invoke-Pester .\Building\Windows\TranslationCheck.Tests.ps1"
 #
-# Copyright (c) 2026 The OSCAR Team
+# Copyright (c) 2026-2027 The OSCAR Team
 
 Import-Module (Join-Path $PSScriptRoot 'TranslationCheck.psm1') -Force
 

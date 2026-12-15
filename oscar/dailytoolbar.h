@@ -5,7 +5,7 @@
  * the right, the event and graph drop-downs and the Layout and Help buttons that sit in the bar
  * under the graphs on the Classic page.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

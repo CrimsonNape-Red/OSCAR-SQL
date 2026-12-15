@@ -4,7 +4,7 @@
  * mode its light fills are replaced by theme colours, with sub-headings standing out more
  * than the tinted rows and the tinted rows clearly green.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

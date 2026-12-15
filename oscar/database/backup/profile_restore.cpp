@@ -1,6 +1,6 @@
 /* Profile Restore Implementation
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * Implements ProfileRestore: imports a .oscar backup package into the current
  * OSCAR database with full ID remapping and transactional atomicity.

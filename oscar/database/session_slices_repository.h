@@ -1,6 +1,6 @@
 /* Session Slices Repository Header
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file defines the SessionSlicesRepository class for database
  * access to session slices (mask on/off periods).

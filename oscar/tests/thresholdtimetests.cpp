@@ -7,7 +7,7 @@
  * scaled by the 50 years from 0 to the channel's last reading: one night showed 6772 % of
  * its time over the leak redline.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

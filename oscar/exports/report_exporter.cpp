@@ -1,6 +1,6 @@
 /* Report Exporter Dialog Implementation
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file implements the ReportExporter dialog per the design
  * specification in REPORT_TREE_UI_REDESIGN.md.

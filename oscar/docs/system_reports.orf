@@ -24,7 +24,7 @@
 # place a session on another day. The descriptions of those reports say so. Storing
 # the assigned day needs a schema change.
 #
-# Copyright (c) 2026 The OSCAR Team
+# Copyright (c) 2026-2027 The OSCAR Team
 
 # ============================================================================
 # Daily Summaries

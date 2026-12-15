@@ -4,7 +4,7 @@
  * boxes, a scroll area, channel trees) and searches them, shows what was found, and types into
  * the search field. Based on the tests of merge request !110.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

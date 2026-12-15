@@ -5,7 +5,7 @@
 # No network, git or lupdate calls here, so everything is testable with Pester
 # (see TranslationCheck.Tests.ps1).
 #
-# Copyright (c) 2026 The OSCAR Team
+# Copyright (c) 2026-2027 The OSCAR Team
 
 Set-StrictMode -Version 2.0
 

@@ -1,6 +1,6 @@
 /* Backup Manifest Header
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file contains the BackupManifest class which handles creation and
  * parsing of the manifest.json file embedded in a .oscar backup package.

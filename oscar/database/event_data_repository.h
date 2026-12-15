@@ -1,6 +1,6 @@
 /* EventData Repository Header
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file contains the EventDataRepository class which handles
  * database operations for the event_data table. This includes storing

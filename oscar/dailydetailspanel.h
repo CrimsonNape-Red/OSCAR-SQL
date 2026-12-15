@@ -5,7 +5,7 @@
  * callout for a day that is not an ordinary CPAP night. The tab scrolls as a whole; no card
  * scrolls by itself.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

@@ -3,7 +3,7 @@
  * A card in theme colours with a header that opens and closes it. Used by the Modern Daily
  * page's Details tab for the sections the user can fold away.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

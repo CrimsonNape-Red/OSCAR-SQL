@@ -1,6 +1,6 @@
 /* ExportCSV module implementation — Version 1 (1.7.x-style) CSV export
  *
- * Copyright (c) 2019-2026 The OSCAR Team
+ * Copyright (c) 2019-2027 The OSCAR Team
  * Copyright (c) 2011-2018 Mark Watkins
  *
  * This file is subject to the terms and conditions of the GNU General Public

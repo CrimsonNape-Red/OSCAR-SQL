@@ -3,7 +3,7 @@
  * Makes the whole application light or dark as chosen in Preferences > Appearance (or with the
  * moon/sun button on the main tab bar), or lets it follow the operating system.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

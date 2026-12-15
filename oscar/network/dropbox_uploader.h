@@ -1,6 +1,6 @@
 /* Dropbox Uploader Header
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * Uploads .oscar files to Dropbox via the Dropbox API and creates
  * a shared link.  Uses OAuth2Handler for authentication.

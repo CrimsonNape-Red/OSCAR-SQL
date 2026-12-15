@@ -1,6 +1,6 @@
 /* Purge Range of Days Dialog Header
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * Modal dialog for selecting a date range and data type for a range purge.
  *

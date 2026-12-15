@@ -4,7 +4,7 @@
  * so the graph crossing the bottom of the left sidebar is drawn whole, the cap on the page's
  * height, and the lengthening of the window grab that the tall page is painted onto.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

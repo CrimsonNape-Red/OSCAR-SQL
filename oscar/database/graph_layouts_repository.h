@@ -1,6 +1,6 @@
 /* Graph Layouts Repository Header
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * Database access for the graph_layouts table. This unified table stores:
  *   - Per-profile "current" layout (profile_id NOT NULL, is_current = 1)

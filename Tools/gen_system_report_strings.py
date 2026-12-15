@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate oscar/exports/system_report_strings.cpp from oscar/docs/system_reports.orf.
 
-Copyright (c) 2026 The OSCAR Team
+Copyright (c) 2026-2027 The OSCAR Team
 
 This script parses system_reports.orf and extracts the folder names, report
 names, and descriptions that need to be available to Qt Linguist (lupdate) for
@@ -93,7 +93,7 @@ def parse_orf(path: Path):
 FILE_HEADER = """\
 /* System Report Translation Strings
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file exists solely so that lupdate can extract system report
  * names and descriptions for translation via Qt Linguist. It produces

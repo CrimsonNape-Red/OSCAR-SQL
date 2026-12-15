@@ -3,7 +3,7 @@
  * Tests that Profile::recalculateOximetryEvents() recalculates and saves the SpO2 drop and
  * pulse change flags of stored sessions.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

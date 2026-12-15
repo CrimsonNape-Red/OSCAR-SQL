@@ -3,7 +3,7 @@
  * Tests that channel overrides survive a profile backup and restore, and that a backup
  * made before schema v20 (which holds a channels.sql) is still restorable.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

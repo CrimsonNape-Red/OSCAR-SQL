@@ -3,7 +3,7 @@
  * Covers the comparison period (the same number of days just before the dates on screen)
  * and the rule that decides whether a change is shown as good, bad or neither.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

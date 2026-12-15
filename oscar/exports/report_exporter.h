@@ -1,6 +1,6 @@
 /* Report Exporter Dialog Header
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file contains the ReportExporter dialog which provides a unified
  * interface for managing and exporting CSV reports according to the

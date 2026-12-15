@@ -1,6 +1,6 @@
 /* Performance Timer Utility
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * Lightweight performance instrumentation for identifying bottlenecks
  * during SD card import operations.

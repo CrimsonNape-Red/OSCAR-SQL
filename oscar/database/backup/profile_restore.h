@@ -1,6 +1,6 @@
 /* Profile Restore Header
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file contains the ProfileRestore class which imports a .oscar backup
  * package into the current OSCAR database, together with the ConflictStatus

@@ -4,7 +4,7 @@
  * profile name, device serial numbers and the journal; that a share restores; and the Share
  * dialog's two tick boxes and its warning. Based on the test in merge request !142.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

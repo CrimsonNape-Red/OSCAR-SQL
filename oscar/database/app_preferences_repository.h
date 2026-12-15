@@ -1,6 +1,6 @@
 /* App Preferences Repository Header
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * Database access for global application preferences (app_preferences table).
  * These are app-wide settings stored as key-value pairs, replacing Preferences.xml.

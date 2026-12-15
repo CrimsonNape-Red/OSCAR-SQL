@@ -1,6 +1,6 @@
 /* ORF File I/O Header
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file contains the OrfFileIO class for reading and writing
  * OSCAR Report File (.orf) format files.

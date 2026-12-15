@@ -1,6 +1,6 @@
 /* Restore Dialog Header
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * Modal dialog for restoring a user profile from a .oscar backup package.
  * Wraps ProfileRestore with a UI providing file selection (local or cloud

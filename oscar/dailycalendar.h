@@ -4,7 +4,7 @@
  * rather than a filled cell, so the colour, shading and lines that mark what each day holds
  * stay readable on it. Today's date is not marked.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

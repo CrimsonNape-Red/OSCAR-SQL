@@ -3,7 +3,7 @@
  * A graph layer that draws a dashed vertical line between two days of an Overview graph
  * wherever the device settings changed, and the calculations behind it.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

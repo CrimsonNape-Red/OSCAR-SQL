@@ -3,7 +3,7 @@
  * Checks that the visible part of a device picture is found whether its empty margins are
  * transparent or white, and that the trim margin stays inside the image.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

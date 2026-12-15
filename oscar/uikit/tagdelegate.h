@@ -4,7 +4,7 @@
  * theme's accent colours. The tag text comes from the cell's TagRole data; cells without it
  * are drawn as usual.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

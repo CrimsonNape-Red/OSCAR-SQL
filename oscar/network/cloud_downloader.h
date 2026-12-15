@@ -1,6 +1,6 @@
 /* Cloud Downloader Header
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * Downloads .oscar backup files from cloud service share URLs.
  * Recognizes share-link patterns for supported cloud services,

@@ -4,7 +4,7 @@
  * the day under the mouse, the underlined label of a day with a details popup, and that
  * ordinary labels keep their place when the mouse moves or the axis scrolls.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

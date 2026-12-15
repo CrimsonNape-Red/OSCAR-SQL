@@ -1,6 +1,6 @@
 /* Database Schema Header
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file contains the DatabaseSchema class which defines the SQL
  * schema for OSCAR's SQLite database, including tables, indexes, and

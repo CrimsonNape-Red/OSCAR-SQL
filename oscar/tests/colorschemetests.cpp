@@ -3,7 +3,7 @@
  * Checks that progress bars keep their active fill colour while OSCAR's window is inactive
  * (GitLab #490), and that other widgets keep the platform's greyed inactive selection.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

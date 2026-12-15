@@ -4,7 +4,7 @@
  * English and in every translation. Converting the pre-v20 per-profile channel copies uses
  * it to tell a name the user typed from a default an older build wrote.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

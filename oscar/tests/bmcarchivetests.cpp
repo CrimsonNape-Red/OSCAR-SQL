@@ -4,7 +4,7 @@
  * over each night's raw packets, and read the same packets back from a CardArchive when
  * the ring files are gone (GitLab #380).
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

@@ -1,6 +1,6 @@
 /* Backup Manifest Implementation
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * Implements BackupManifest: serialization/deserialization of the
  * manifest.json file embedded in every .oscar backup package.

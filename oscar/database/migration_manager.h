@@ -1,6 +1,6 @@
 /* Migration Manager Header
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file contains the MigrationManager class which handles
  * migration of existing XML-based profile and machine data to

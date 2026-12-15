@@ -1,6 +1,6 @@
 /* SQL Exporter Implementation
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * Implements SqlExporter: exports SQLite table rows to SQL INSERT statement
  * files for use in profile backup packages.

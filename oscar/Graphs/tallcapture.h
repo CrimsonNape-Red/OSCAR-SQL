@@ -4,7 +4,7 @@
  * to be, the cap on the page's height, and the lengthening of the window grab that the tall
  * page is painted onto. These are plain functions, without widgets, so they can be unit tested.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

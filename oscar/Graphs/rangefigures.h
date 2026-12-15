@@ -5,7 +5,7 @@
  * line that share a name always show the same value. Every figure is calculated once over
  * all the data in the range; none is an average of nightly figures.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

@@ -1,6 +1,6 @@
  /* Report Manager Header
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This dialog allows users to view system reports, copy reports/varieties,
  * create custom reports, and manage their report library. System reports

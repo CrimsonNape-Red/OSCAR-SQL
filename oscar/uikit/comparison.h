@@ -3,7 +3,7 @@
  * Compares a night's value with an average and decides whether the change is better,
  * worse, or too small to matter; combines two comparisons into a card tint.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

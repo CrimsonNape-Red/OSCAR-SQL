@@ -1,6 +1,6 @@
 /* Share Dialog Header
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * Modal dialog for preparing and delivering a .oscar profile package
  * optimized for sharing with another user.  The user selects a destination

@@ -9,7 +9,7 @@
  * add a card: add a MetricId, write its builder in welcomemetrics.cpp, and add one row to
  * the card table there. The card chooser and the stored list pick it up from the table.
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code

@@ -1,6 +1,6 @@
 /* Report Tree Repository Header
  *
- * Copyright (c) 2026 The OSCAR Team
+ * Copyright (c) 2026-2027 The OSCAR Team
  *
  * This file contains the ReportTreeRepository class for managing the
  * hierarchical report tree in the database.
