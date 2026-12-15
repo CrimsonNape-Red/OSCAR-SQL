@@ -7,6 +7,11 @@ model) and gets a plain-language reading of how therapy is going.
 OSCAR itself never talks to an AI service: no accounts, no API keys, no cost, no network code,
 and the user decides what leaves their computer.
 
+**Decided 2026-12-15:** OSCAR only drafts the prompt. The user can change any of it, and must
+paste it into an AI themselves; OSCAR has no "send to" button and no link to any particular AI.
+The question and the choice of AI are then the user's, which lessens the "OSCAR told me to ..."
+problem.
+
 ## Background
 
 A hand-run analysis of one profile's last four months (AirSense 10 AutoSet) used roughly the
@@ -52,11 +57,11 @@ SETTINGS HISTORY (date a setting changed: old -> new)
 {settings_changes}
 
 NIGHTLY DATA, MOST RECENT {N} NIGHTS (CSV)
-date,hours,sessions,AHI,OA,CA,H,UA,RERA,p_median,p_90,p_max,pct_time_at_max,leak_median,leak_90,leak_max,flow_lim_90,snore_90,spo2_avg,spo2_min
+date,hours,sessions,AHI,OA,CA,H,UA,RERA,p_median,p_95,p_max,pct_time_at_max,leak_median,leak_95,leak_max,flow_lim_95,snore_95,spo2_avg,spo2_min
 {nightly_rows}
 
 MONTHLY TRENDS, LAST {M} MONTHS (CSV; indices are events per hour)
-month,nights,avg_hours,AHI,OAI,CAI,HI,UAI,p_90,leak_90
+month,nights,avg_hours,AHI,OAI,CAI,HI,UAI,p_95,leak_95
 {monthly_rows}
 
 EVENT CONTEXT, LAST {N} NIGHTS
@@ -77,11 +82,14 @@ PLEASE RESPOND WITH
 1. A short overall verdict: is therapy working?
 2. What is going well.
 3. Problems or trends, each with the evidence from the data.
-4. Suggested changes or experiments to discuss with my clinician, ranked by expected
-   benefit, each marked with strength of evidence (strong / moderate / weak).
+4. Questions worth raising with my clinician, most important first, each with the evidence
+   behind it and how strong that evidence is (strong / moderate / weak).
 5. Questions for me, if any.
 Use plain language. Keep it under about 500 words unless I ask for more.
 ```
+
+Item 4 asks for questions, not setting changes, on purpose: the default text is OSCAR's, so it
+should not ask an AI for treatment advice. A user who wants suggestions can add that.
 
 ## Where the data comes from
 
@@ -95,8 +103,11 @@ Use plain language. Keep it under about 500 words unless I ask for more.
 | Event context | Decoded Pressure event list (`event_data`) plus `respiratory_events` times. The only block that needs BLOB decoding; can be left out of a first version |
 
 Gotchas:
-- `daily_summaries.pressure_95th` and `leak_total_95th` hold the **90th** percentile (#212),
-  hence the `_90` column names.
+- `daily_summaries.pressure_95th` and `leak_total_95th` hold a true 95th percentile since
+  85d350c6 (#212; they held the 90th before). Existing rows are repaired once per profile at
+  load, so a profile not opened since that fix still has the old values.
+- The `leak_total_*` columns hold the *unintentional* leak, despite the name. Total leak is in
+  `session_channels` (channel `LeakTotal`).
 - Use `Machine::hasChannel()` to decide "n/a" versus 0; zero-count channels are not stored.
 - ResMed summary-only nights have fractional event counts; print them rounded.
 - `{leak_note}` needs a small per-loader table: which leak the machine reports (total or
@@ -106,17 +117,24 @@ Gotchas:
 
 - No name, serial number, date of birth, user or doctor details anywhere in the prompt.
   Dates stay; trends need them.
-- Show the finished prompt in a read-only box before it is copied, so the user sees exactly
-  what will leave the computer.
+- Show the finished prompt in editable boxes before it is copied, so the user sees exactly
+  what will leave the computer and can change or delete any of it.
 - The "About me" answers are typed into fields in the dialog, not left as placeholders in the
   text; nothing typed there is saved unless the user asks.
 
 ## UI sketch
 
 A menu item (e.g. under File or Help) opens a dialog: period (last 30 / 90 nights), months of
-trend (12 / 24), the four "About me" fields, a preview of the prompt, and **Copy to
-clipboard** / **Save as text file**. A short note in the dialog says OSCAR sends nothing
-anywhere and that AI advice is not a substitute for the clinician.
+trend (12 / 24), the four "About me" fields, the prompt, and **Copy to clipboard** / **Save as
+text file**. A short note in the dialog says OSCAR sends nothing anywhere and that AI advice is
+not a substitute for the clinician.
+
+The prompt is shown in two boxes, both editable; copying or saving joins them:
+
+- **Instructions:** the ground rules and what to respond with. Edits are remembered for next
+  time; **Reset to default** restores OSCAR's text.
+- **Data:** everything OSCAR fills in, plus the "About me" answers. Rebuilt when the period or
+  an answer changes, after asking if the user has edited it. Never remembered.
 
 ## Size
 
@@ -124,7 +142,11 @@ A sample filled in by hand (30 nights, 24 months, all blocks) came to 7.4 KB, wh
 chat box. Most of it is the nightly table. Keep N and M adjustable rather than adding more
 columns.
 
-## Phase 2: read-only access for AIs with tools
+## Phase 2 (parked): read-only access for AIs with tools
+
+**Parked 2026-12-15.** An official MCP server would plug OSCAR directly into an AI, with no
+paste step, which works against the decision at the top of this note. MCP access is left to
+third-party projects (see Prior art). The design is kept below for reference.
 
 The prompt works with any AI but carries a fixed summary. An AI that can run tools (Claude
 Code, Claude Desktop and others through MCP, the Model Context Protocol) could instead query
@@ -134,7 +156,7 @@ happened?". Phase 2 offers that, for users who want it.
 **Shape:** a small local MCP server, started by the user's AI client over stdio, that opens
 `oscar.db` read-only and offers named tools rather than raw SQL. Named tools keep the model
 away from the parts that are easy to get wrong: BLOB decoding, gains, change-point series,
-the noon-to-noon day, and the #212 percentile columns.
+the noon-to-noon day, and the misnamed leak columns (#212).
 
 **Tools (first cut):**
 
@@ -147,7 +169,7 @@ the noon-to-noon day, and the #212 percentile columns.
 | `events(profile, night, types)` | Flagged events with times |
 | `channel_series(profile, night, channel, resolution)` | A decoded, time-weighted series (pressure, leak, flow limitation, ...) at a chosen resolution, e.g. 10 s |
 | `pressure_at_events(profile, from, to)` | The prompt's event context block |
-| `channel_stats(profile, from, to, channel)` | Time-weighted median / 90th / max and time above a value |
+| `channel_stats(profile, from, to, channel)` | Time-weighted median / 95th / max and time above a value |
 
 **Rules:**
 - Opens the database with `mode=ro`; never writes, so it can run while OSCAR is open.
@@ -169,6 +191,18 @@ picked the first profile, opened the database read-write, passed serial numbers 
 and hard-coded verdicts. It shows how little code the transport needs; the rules above
 address what it got wrong.
 
+Two public servers read `oscar.db` (source read in part 2026-12-15, neither one run). Both are
+Python, use stdio and open the database with `mode=ro`:
+
+- [Barbaroso/oscar-mcp](https://github.com/Barbaroso/oscar-mcp) (GPL-3.0): 11 tools, including
+  settings history, events and a guarded `run_sql`. Withholds serial numbers and personal
+  fields by default. Adds AHI severity bands. The better starting point of the two.
+- [mikemcg87/oscar-mcp](https://github.com/mikemcg87/oscar-mcp) (MIT): 8 summary tools.
+  Returns serial numbers, defaults to the first active profile and prompts for a UARS review.
+
+Neither decodes `event_data`, so neither can answer "what was the pressure when the central
+apneas happened?", and neither says that `leak_total_*` is unintentional leak.
+
 ## Open questions
 
 - Profile scope: one machine or every CPAP machine in the period? Settings history only makes
@@ -177,5 +211,3 @@ address what it got wrong.
 - Translation: the prompt text in the user's language, or always English? Most AI services
   answer in the prompt's language.
 - Whether to ship the "Event context" block at all, or keep the prompt to SQL-only data.
-- Phase 2: Python script or built into OSCAR; whether the decoding code can be shared with
-  the prompt export so both report the same numbers.
