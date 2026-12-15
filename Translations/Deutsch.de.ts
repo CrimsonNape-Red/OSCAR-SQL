@@ -6473,8 +6473,8 @@ Datendatei: %2</translation>
     </message>
     <message>
         <location filename="../oscar/newprofile.cpp" line="188"/>
-        <source>OSCAR is copyright &amp;copy;2011-2018 Mark Watkins and portions &amp;copy;2019-2026 The OSCAR Team</source>
-        <translation>OSCAR ist urheberrechtlich geschützt © 2011–2018 Mark Watkins und Teile davon © 2019–2026 The OSCAR Team</translation>
+        <source>OSCAR is copyright &amp;copy;2011-2018 Mark Watkins and portions &amp;copy;2019-2027 The OSCAR Team</source>
+        <translation>OSCAR ist urheberrechtlich geschützt © 2011–2018 Mark Watkins und Teile davon © 2019–2027 The OSCAR Team</translation>
     </message>
     <message>
         <location filename="../oscar/newprofile.cpp" line="340"/>

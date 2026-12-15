@@ -6484,8 +6484,8 @@ Adatfájl: %2</translation>
     </message>
     <message>
         <location filename="../oscar/newprofile.cpp" line="188"/>
-        <source>OSCAR is copyright &amp;copy;2011-2018 Mark Watkins and portions &amp;copy;2019-2026 The OSCAR Team</source>
-        <translation type="unfinished">OSCAR copyright &amp;copy;2011-2018 Mark Watkins és részben &amp;copy;2019-2024 az OSCAR Csapat számára {2011-2018 ?} {2019-2026 ?}</translation>
+        <source>OSCAR is copyright &amp;copy;2011-2018 Mark Watkins and portions &amp;copy;2019-2027 The OSCAR Team</source>
+        <translation type="unfinished">OSCAR copyright &amp;copy;2011-2018 Mark Watkins és részben &amp;copy;2019-2027 az OSCAR Csapat számára</translation>
     </message>
     <message>
         <location filename="../oscar/newprofile.cpp" line="224"/>

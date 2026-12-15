@@ -6436,8 +6436,8 @@ No space was reclaimed — the database was already compact.</source>
     </message>
     <message>
         <location filename="../oscar/newprofile.cpp" line="188"/>
-        <source>OSCAR is copyright &amp;copy;2011-2018 Mark Watkins and portions &amp;copy;2019-2026 The OSCAR Team</source>
-        <translation type="unfinished">OSCAR é copyright  &amp;copy;2011-2018 Mark Watkins e porções &amp;copy;2019-2022 A Equipe OSCAR {2011-2018 ?} {2019-2024 ?} {2011-2018 ?} {2019-2025 ?} {2011-2018 ?} {2019-2026 ?}</translation>
+        <source>OSCAR is copyright &amp;copy;2011-2018 Mark Watkins and portions &amp;copy;2019-2027 The OSCAR Team</source>
+        <translation type="unfinished">OSCAR é copyright  &amp;copy;2011-2018 Mark Watkins e porções &amp;copy;2019-2027 A Equipe OSCAR</translation>
     </message>
     <message>
         <location filename="../oscar/newprofile.cpp" line="224"/>
