@@ -104,7 +104,10 @@ QString nights(int n)
 
 QString date(const QDate &d)
 {
-    return QLocale().toString(d, MedDateFormat);
+    // Same short date as the Overview page: the system's short format with a 4-digit year
+    QString f = QLocale::system().dateFormat(QLocale::ShortFormat);
+    if (!f.contains("yyyy")) { f.replace("yy", "yyyy"); }
+    return d.toString(f);
 }
 
 //! \brief Nights with the same key are on one device, as Statistics groups them
