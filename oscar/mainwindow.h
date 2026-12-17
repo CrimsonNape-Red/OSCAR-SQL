@@ -597,24 +597,28 @@ private:
     void rebuildDailyPage();
 
     Ui::MainWindow *ui;
-    Daily *daily;
-    Overview *overview;
-    ProfileSelector *profileSelector;
-    WelcomePageBase * welcome;
+    // main() builds this window before the database is opened, but SetupGUI() creates the pages
+    // much later. Startup dialogs (database upgrade, integrity check) run an event loop in
+    // between, and a theme change delivered there reaches applyPageThemes(), so these must be
+    // null until the pages exist.
+    Daily *daily = nullptr;
+    Overview *overview = nullptr;
+    ProfileSelector *profileSelector = nullptr;
+    WelcomePageBase * welcome = nullptr;
     class InsightsPage *insights = nullptr;
 #ifndef helpless
-    Help * help;
+    Help * help = nullptr;
 #endif
-    bool first_load;
-    PreferencesDialog *prefdialog;
+    bool first_load = true;
+    PreferencesDialog *prefdialog = nullptr;
     class DeviceTimeCorrectionDialog *m_correctionDialog = nullptr;
     class DriftAnalysisDialog *m_driftDialog = nullptr;
     QTime logtime;
-    QSystemTrayIcon *systray;
-    QMenu *systraymenu;
+    QSystemTrayIcon *systray = nullptr;
+    QMenu *systraymenu = nullptr;
 //    gGraphView *SnapshotGraph;
     QString bookmarkFilter;
-    bool m_restartRequired;
+    bool m_restartRequired = false;
     bool m_reprocessEvents = true;
     bool m_reprocessOximetry = true;
     bool m_clinicalMode = false;

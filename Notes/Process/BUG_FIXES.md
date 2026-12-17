@@ -4,6 +4,34 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-12-16 - Crash while the database upgrade prompt is open (2.2.0, Linux; #500)
+
+**File:** `oscar/mainwindow.h` (member initializers).
+
+**Symptom:** Starting 2.2.0 on a schema 19 database showed the upgrade prompt, then OSCAR
+crashed with a segmentation fault. The last log lines were "Tooltip colors: ..." and "p_pref not
+set in setApplicationFont". A new, empty database was fine.
+
+**Root cause:** `main()` builds `MainWindow` before it opens the database, but the page pointers
+(`welcome`, `daily` and others) were first set in `SetupGUI()`, much later. The upgrade prompt
+runs an event loop in between. If the desktop delivers a theme change then,
+`MainWindow::changeEvent()` queues `applyPageThemes()`, which does a `dynamic_cast` on the
+uninitialized `welcome` (and would then call `daily->applyTheme()`). Added with dark mode in
+`dd0c86d8`, so 2.1.1 is not affected.
+
+**Fix:** The pointers and flags that had no initial value now have one in the class, so
+`applyPageThemes()` finds no pages and does nothing.
+
+**Non-obvious:**
+- Any event loop before `SetupGUI()` is exposed, on any platform: the upgrade prompt and its
+  progress dialog, and the integrity check after a crash. An empty database shows none of them.
+- It depends on what the heap held: on Windows the pointers happened to be zero, so the same
+  event did no harm. Filling the window's memory with 0xCD first reproduced the crash, with the
+  same last log lines, in 3 of 3 runs; with the fix, 3 of 3 runs upgraded normally.
+- The crash at the prompt comes before the upgrade starts, so the database is unchanged.
+
+---
+
 ## 2026-12-16 - Nightly build failed on a final-release commit
 
 **File:** `Building/Windows/nightly-build.bat` (step 7).
