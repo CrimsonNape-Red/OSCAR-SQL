@@ -998,6 +998,15 @@ int main(int argc, char *argv[]) {
     }
 #endif
 
+    // Where the Software engine cannot draw (Apple Silicon with macOS 26 or later), go back to
+    // OpenGL, whether Software was saved by an earlier run or has just been asked for with
+    // Shift or --legacy. Anything but GFX_OpenGL selects Software in the switch below.
+    if (!gfxEgnineIsSupported(GFX_Software)
+            && settings.value(GFXEngineSetting, (unsigned int)GFX_OpenGL).toUInt() != GFX_OpenGL) {
+        settings.setValue(GFXEngineSetting, (unsigned int)GFX_OpenGL);
+        forcedEngine = "OpenGL Engine forced: the Software Engine was selected, but it cannot draw on this version of macOS";
+    }
+
     GFXEngine gfxEngine = (GFXEngine)qMin((unsigned int)settings.value(GFXEngineSetting, (unsigned int)GFX_OpenGL).toUInt(), (unsigned int)MaxGFXEngine);
     switch (gfxEngine) {
     case GFX_OpenGL:

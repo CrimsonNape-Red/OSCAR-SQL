@@ -4,6 +4,34 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-12-16 - macOS: blank graphs on Apple Silicon with the Software graphics engine (#501)
+
+**Files:** `oscar/SleepLib/common.cpp`, `common.h` (`gfxEgnineIsSupported()`), `oscar/main.cpp`.
+
+**Symptom:** On an M1 Mac the Overview page was blank, with "QOpenGLWidget is not supported on
+this platform." in the log. Printing the page worked, and so did the previous version. Starting
+OSCAR with Shift held down cured it.
+
+**Root cause:** The Software engine asks Qt for Apple's software OpenGL, which crashes on Apple
+Silicon from macOS 26 on. Qt 6.12 therefore reports OpenGL as unsupported when it gets a software
+context there (`QCocoaIntegration::hasCapability()`, `qcocoaintegration.mm`), and a
+`QOpenGLWidget` then draws nothing. Qt 6.10.2 has no such check. That the reporter was on
+Software is inferred, not seen in a log: Shift toggles the engine, and Qt would still have
+refused Software, so Shift must have moved them to OpenGL.
+
+**Fix:** `gfxEgnineIsSupported()` says no to Software on an ARM build running macOS 26 or later,
+so Preferences no longer lists it. At startup `main()` changes the engine back to OpenGL, saves
+that and logs it, whether Software was saved earlier or asked for with Shift or `--legacy`. Intel
+Macs, Windows and Linux are unchanged.
+
+**Non-obvious:**
+- The version test is for macOS 16, not 26: macOS 26 reports itself as 16 to a program built with
+  an older SDK. There is no real macOS 16 to 25.
+- Not tested on a Mac. The startup part was checked on Windows with Software temporarily marked
+  unsupported: a saved Software setting and `--legacy` both came back to OpenGL.
+
+---
+
 ## 2026-12-16 - Crash while the database upgrade prompt is open (2.2.0, Linux; #500)
 
 **File:** `oscar/mainwindow.h` (member initializers).

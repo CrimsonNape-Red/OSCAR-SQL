@@ -58,6 +58,12 @@ Qt::DayOfWeek firstDayOfWeekFromLocale();
 
 QString getGFXEngine();
 
+/*! \brief True if OSCAR can draw with this graphics engine on this computer.
+ *
+ * Software is not supported on Apple Silicon with macOS 26 or later, where Qt refuses to
+ * draw a QOpenGLWidget with it and every graph stays blank (GitLab #501). Usable before
+ * QApplication exists; main() calls it to replace a saved engine that cannot draw.
+ */
 bool gfxEgnineIsSupported(GFXEngine e);
 GFXEngine currentGFXEngine();
 void setCurrentGFXEngine(GFXEngine e);

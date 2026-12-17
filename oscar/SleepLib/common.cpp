@@ -34,6 +34,7 @@
 #include <QSettings>
 #include <QFontDatabase>
 #include <QStandardPaths>
+#include <QOperatingSystemVersion>
 #include <QMenuBar>
 #include <QDirIterator>
 #include <atomic>
@@ -146,8 +147,19 @@ bool gfxEgnineIsSupported(GFXEngine e)
     // an empty third entry in the Preferences graphics-engine drop-down.
     switch(e) {
     case GFX_OpenGL:
-    case GFX_Software:
        return true;
+    case GFX_Software:
+#if defined(Q_OS_MACOS) && defined(Q_PROCESSOR_ARM)
+       // Apple's software OpenGL crashes on Apple Silicon from macOS 26 on. Qt 6.12 blocks it
+       // there (QCocoaIntegration::hasCapability()): it warns "QOpenGLWidget is not supported
+       // on this platform" and the graphs stay blank. The test is for 16, not 26, because
+       // macOS 26 calls itself 16 to a program built with an older SDK; there is no real
+       // macOS 16 to 25.
+       return QOperatingSystemVersion::current() <
+              QOperatingSystemVersion(QOperatingSystemVersion::MacOS, 16);
+#else
+       return true;
+#endif
     default:
        return false;
     }
