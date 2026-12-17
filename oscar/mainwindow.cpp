@@ -1678,9 +1678,16 @@ void MainWindow::on_action_Import_OSCAR_Data_triggered()
             }
         }
 
-        QMessageBox::information(this, tr("Import Complete"),
-            tr("Profile '%1' has been successfully imported.\n\n"
-               "You can now select it from the profile selector.").arg(newName));
+        const QString imported = tr("Profile '%1' has been successfully imported.\n\n"
+                                    "You can now select it from the profile selector.").arg(newName);
+        const QStringList unmatched = importer.unmatchedFolders();
+        if (unmatched.isEmpty()) {
+            QMessageBox::information(this, tr("Import Complete"), imported);
+        } else {
+            QMessageBox::warning(this, tr("Import Complete"), imported + "\n\n" +
+                tr("The sessions in these folders were not imported, because the OSCAR 1.x profile "
+                   "has no device that matches them:") + "\n" + unmatched.join("\n"));
+        }
 
         // IMPORTANT: Rescan profiles to load the new profile into memory
         // This adds it to Profiles::profiles map so it can be selected

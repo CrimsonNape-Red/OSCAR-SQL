@@ -1100,6 +1100,7 @@ test {
         tests/imagetrimtests.cpp \
         tests/profilepagetests.cpp \
         tests/profileimporttests.cpp \
+        tests/profileimportruntests.cpp \
         tests/statisticsstyletests.cpp \
         tests/sidebarstyletests.cpp \
         tests/buttontabstests.cpp \
@@ -1196,6 +1197,7 @@ test {
         tests/imagetrimtests.h \
         tests/profilepagetests.h \
         tests/profileimporttests.h \
+        tests/profileimportruntests.h \
         tests/statisticsstyletests.h \
         tests/sidebarstyletests.h \
         tests/buttontabstests.h \

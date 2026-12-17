@@ -15,6 +15,8 @@
 
 #include <QString>
 #include <QList>
+#include <QPair>
+#include <QStringList>
 #include <QObject>
 #include <QElapsedTimer>
 
@@ -84,6 +86,35 @@ public:
      */
     static Machine* matchMachineFolder(const QList<Machine*>& machines, const QString& folderName);
 
+    /*! \brief Which folders of a file-based profile are read, and into which device */
+    struct FolderPlan {
+        QList<QPair<QString, Machine*>> matched; //!< Folder name and the device its sessions go to.
+        QStringList unmatched;                   //!< Folders with sessions that belong to no device.
+    };
+
+    /*!
+     * \brief Decide which device each device folder of a file-based profile belongs to
+     * \param machines    the devices of the profile being imported into
+     * \param profilePath the file-based profile's folder
+     * \return the folders to read, and those with sessions that belong to no device
+     *
+     * A folder without session files is passed over: OSCAR 1.7.1 leaves one behind, with
+     * only a Backup folder in it, when a device is purged, and users keep folders of their
+     * own there (GitLab #504). The others are matched by name (matchMachineFolder()), then
+     * by elimination among the devices of the folder's brand. The profile's only CPAP
+     * device takes a single folder that is still left, unless it has one already. The
+     * journal, which is a device of the profile too, never takes part.
+     */
+    static FolderPlan planMachineFolders(const QList<Machine*>& machines, const QString& profilePath);
+
+    /*!
+     * \brief Folders the last import left out because no device in the profile matches them
+     * \return folder names; empty if everything was imported
+     *
+     * Such folders do not make the import fail, so the caller has to tell the user.
+     */
+    QStringList unmatchedFolders() const { return m_unmatchedFolders; }
+
     /*! \brief What a folder offered as the source of an import turns out to be */
     enum class SourceFolderKind {
         Oscar1Profile,      //!< An OSCAR 1.x profile folder (holds machines.xml): can be imported.
@@ -120,6 +151,7 @@ signals:
     
 private:
     QString m_lastError;
+    QStringList m_unmatchedFolders; // see unmatchedFolders()
     ProgressDialog* m_progress;
     bool m_cancelled;
     int m_totalSessions;
@@ -153,9 +185,6 @@ private:
     // Rollback on failure
     bool rollbackImport(const QString& profilePath);
     
-    // Helper to find machine by folder name; see matchMachineFolder()
-    Machine* findMachineByFolderName(Profile* profile, const QString& folderName);
-
     // Read Sessions.info (primary) or Summaries.xml (fallback) from a 1.7.1 machine
     // folder and return a map of SessionID → enabled state (true = enabled).
     // Sessions.info is authoritative: 1.7.1 writes it on every exit; Summaries.xml

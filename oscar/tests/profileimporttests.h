@@ -13,7 +13,8 @@
 
 /*! \class ProfileImportTests
     \brief How the importer of file-based (OSCAR 1.7.1) profiles matches a device folder to
-    a device (ProfileImporter::matchMachineFolder()), and what it makes of the folder the
+    a device (ProfileImporter::matchMachineFolder()), which folders it reads
+    (ProfileImporter::planMachineFolders()), and what it makes of the folder the
     user picked as the source (ProfileImporter::classifySourceFolder()) */
 class ProfileImportTests : public QObject
 {
@@ -23,6 +24,11 @@ private slots:
     void testFolderOfDeviceWithSerial();
     void testFoldersNamedAnotherWay();
     void testNoMatch();
+    void testPlanPassesOverFoldersWithoutSessions();
+    void testPlanReportsFolderOfNoDevice();
+    void testPlanNeverUsesTheJournal();
+    void testPlanMatchesByElimination();
+    void testPlanOnlyCpapDevice();
     void testSourceFolderOscar1();
     void testSourceFolderOscar2();
     void testSourceFolderOther();

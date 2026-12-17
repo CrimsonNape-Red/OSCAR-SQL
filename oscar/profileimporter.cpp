@@ -30,6 +30,19 @@
 #include <QDebug>
 #include <QApplication>
 
+#include <algorithm>
+
+namespace {
+
+/*! \brief True if \a name, a folder in a file-based profile, can be a device's folder:
+    anything but the journal's folder and stray Summaries and Events folders */
+bool isMachineFolderName(const QString& name)
+{
+    return !name.startsWith("Journal_") && (name != "Summaries") && (name != "Events");
+}
+
+} // namespace
+
 ProfileImporter::ProfileImporter(QObject *parent)
     : QObject(parent)
     , m_progress(nullptr)
@@ -51,6 +64,7 @@ bool ProfileImporter::importProfile(const QString& sourcePath,
 {
     m_progress = progress;
     m_lastError.clear();
+    m_unmatchedFolders.clear();
     m_cancelled = false;
     m_totalSessions = 0;
     m_loadedSessions = 0;
@@ -724,64 +738,42 @@ bool ProfileImporter::loadSessionsFromFiles(Profile* profile,
     DatabaseManager& dbMgr = DatabaseManager::instance();
 
     // Scan for machine folders in old profile
-    QDir oldDir(oldPath);
-    QStringList entries = oldDir.entryList(QDir::Dirs | QDir::NoDotAndDotDot);
-    
-    int machineCount = 0;
-    for (const QString& entry : entries) {
-        // Skip non-machine folders
-        if (entry.startsWith("Journal_") || 
-            entry == "Summaries" || 
-            entry == "Events") {
-            continue;
-        }
-        machineCount++;
-    }
-
-    // Prevent possible divide by zero error if this should-be-impossible condition occurs
-    if (machineCount == 0) {
+    const QStringList entries = QDir(oldPath).entryList(QDir::Dirs | QDir::NoDotAndDotDot);
+    if (std::none_of(entries.cbegin(), entries.cend(), isMachineFolderName)) {
         m_lastError = tr("No machine folders found in source profile");
         return false;
     }
-    
-    int currentMachine = 0;
-    QStringList skippedFolders;
 
-    for (const QString& entry : entries) {
-        // Skip non-machine folders
-        if (entry.startsWith("Journal_") ||
-            entry == "Summaries" ||
-            entry == "Events") {
-            continue;
+    const FolderPlan plan = planMachineFolders(profile->m_machlist, oldPath);
+    m_unmatchedFolders = plan.unmatched;
+    if (!plan.unmatched.isEmpty()) {
+        qWarning() << "ProfileImporter: No machine for folder(s)" << plan.unmatched
+                   << "- available machines:" << profile->m_machlist.size();
+        for (Machine* m : profile->m_machlist) {
+            qWarning() << "  - Machine hexid:" << m->hexid() << "serial:" << m->serial()
+                       << "loader:" << m->loaderName() << "type:" << m->type();
         }
+        if (plan.matched.isEmpty()) {
+            m_lastError = tr("Could not match machine folder(s) to imported profile: %1")
+                              .arg(plan.unmatched.join(", "));
+            return false;
+        }
+    }
 
+    const int machineCount = plan.matched.size();
+    int currentMachine = 0;
+    for (const auto& [folder, machine] : plan.matched) {
         currentMachine++;
-        QString oldMachinePath = oldPath + "/" + entry;
-
         reportProgress(40 + (currentMachine * 45 / machineCount), 100,
             tr("Loading machine %1 of %2...").arg(currentMachine).arg(machineCount));
-
-        // Find corresponding machine in profile
-        Machine* machine = findMachineByFolderName(profile, entry);
-        if (!machine) {
-            qWarning() << "Could not find machine for folder" << entry;
-            qWarning() << "Available machines:" << profile->m_machlist.size();
-            for (Machine* m : profile->m_machlist) {
-                qWarning() << "  - Machine hexid:" << m->hexid() << "serial:" << m->serial()
-                           << "loader:" << m->loaderName() << "type:" << m->type();
-            }
-            skippedFolders << entry;
-            continue;
-        }
-
 
         // Each machine gets its own transaction so the commit covers only one machine's
         // session data, keeping individual commits small and the UI responsive.
         if (!dbMgr.transaction()) {
-            m_lastError = tr("Failed to start transaction for machine: %1").arg(entry);
+            m_lastError = tr("Failed to start transaction for machine: %1").arg(folder);
             return false;
         }
-        if (!loadMachineSessions(machine, oldMachinePath)) {
+        if (!loadMachineSessions(machine, oldPath + "/" + folder)) {
             dbMgr.rollback();
             return false;
         }
@@ -789,89 +781,10 @@ bool ProfileImporter::loadSessionsFromFiles(Profile* profile,
         reportProgress(saveProgress, 100,
             tr("Saving sessions for machine %1 of %2...").arg(currentMachine).arg(machineCount));
         if (!dbMgr.commit()) {
-            m_lastError = tr("Failed to commit sessions for machine: %1").arg(entry);
-            return false;
-        }
-
-    }
-
-    if (!skippedFolders.isEmpty()) {
-        // Second pass: process-of-elimination matching.
-        // Collect machines that were not matched by any folder in the first pass.
-        QSet<Machine*> matchedMachines;
-        for (const QString& entry : entries) {
-            if (entry.startsWith("Journal_") || entry == "Summaries" || entry == "Events") {
-                continue;
-            }
-            if (skippedFolders.contains(entry)) {
-                continue;  // This folder failed to match
-            }
-            Machine* m = findMachineByFolderName(profile, entry);
-            if (m) {
-                matchedMachines.insert(m);
-            }
-        }
-
-        QList<Machine*> unmatchedMachines;
-        for (Machine* m : profile->m_machlist) {
-            if (!matchedMachines.contains(m)) {
-                unmatchedMachines.append(m);
-            }
-        }
-
-        // If the number of unmatched machines equals the number of skipped folders,
-        // try to assign them by machine type.
-        if (unmatchedMachines.size() == skippedFolders.size()) {
-            QStringList stillSkipped;
-            for (const QString& skipped : skippedFolders) {
-                QString oldMachinePath = oldPath + "/" + skipped;
-                // Find an unmatched machine of type MT_CPAP (ResMed folders are always CPAP)
-                Machine* assigned = nullptr;
-                for (Machine* candidate : unmatchedMachines) {
-                    if (candidate->type() == MT_CPAP) {
-                        assigned = candidate;
-                        break;
-                    }
-                }
-                if (!assigned && !unmatchedMachines.isEmpty()) {
-                    assigned = unmatchedMachines.first();
-                }
-                if (assigned) {
-                    qWarning() << "ProfileImporter: Using process-of-elimination to assign folder"
-                               << skipped << "to machine serial:" << assigned->serial()
-                               << "hexid:" << assigned->hexid();
-                    unmatchedMachines.removeOne(assigned);
-                    if (!dbMgr.transaction()) {
-                        m_lastError = tr("Failed to start transaction for machine: %1").arg(skipped);
-                        return false;
-                    }
-                    if (!loadMachineSessions(assigned, oldMachinePath)) {
-                        dbMgr.rollback();
-                        return false;
-                    }
-                    int saveProgress = 40 + (m_loadedSessions * 45 / qMax(1, m_totalSessions));
-                    reportProgress(saveProgress, 100, tr("Saving sessions..."));
-                    if (!dbMgr.commit()) {
-                        m_lastError = tr("Failed to commit sessions for machine: %1").arg(skipped);
-                        return false;
-                    }
-                } else {
-                    stillSkipped << skipped;
-                }
-            }
-            if (!stillSkipped.isEmpty()) {
-                m_lastError = tr("Could not match machine folder(s) to imported profile: %1")
-                                  .arg(stillSkipped.join(", "));
-                return false;
-            }
-        } else {
-            m_lastError = tr("Could not match machine folder(s) to imported profile: %1")
-                              .arg(skippedFolders.join(", "));
+            m_lastError = tr("Failed to commit sessions for machine: %1").arg(folder);
             return false;
         }
     }
-
-    // Debug: Check profile's overall daylist
 
     return true;
 }
@@ -1125,15 +1038,6 @@ bool ProfileImporter::rollbackImport(const QString& profilePath)
     return true;
 }
 
-Machine* ProfileImporter::findMachineByFolderName(Profile* profile, const QString& folderName)
-{
-    Machine* machine = matchMachineFolder(profile->m_machlist, folderName);
-    if (!machine) {
-        qWarning() << "Could not find machine for folder:" << folderName;
-    }
-    return machine;
-}
-
 Machine* ProfileImporter::matchMachineFolder(const QList<Machine*>& machines, const QString& folderName)
 {
     // The name OSCAR 1.7.1 gives the folder (Machine::getDataPath()): the loader name, then
@@ -1178,19 +1082,83 @@ Machine* ProfileImporter::matchMachineFolder(const QList<Machine*>& machines, co
         }
     }
 
-    // Last resort: if there's only one CPAP machine, use it
-    QList<Machine*> cpapMachines;
+    return nullptr;
+}
+
+ProfileImporter::FolderPlan ProfileImporter::planMachineFolders(const QList<Machine*>& machines, const QString& profilePath)
+{
+    FolderPlan plan;
+    QSet<Machine*> taken;       // devices that have a folder
+    QStringList leftOver;       // folders with sessions, not matched by name
+
+    // The journal has no device folder; migrateJournalFromSource() reads its data.
+    QList<Machine*> devices;
     for (Machine* machine : machines) {
-        if (machine->type() == MT_CPAP) {
-            cpapMachines.append(machine);
+        if (machine->type() != MT_JOURNAL) {
+            devices.append(machine);
         }
     }
 
-    if (cpapMachines.size() == 1) {
-        return cpapMachines.first();
+    const QStringList entries = QDir(profilePath).entryList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name);
+    for (const QString& entry : entries) {
+        if (!isMachineFolderName(entry)) {
+            continue;
+        }
+        const QDir summaries(profilePath + "/" + entry + "/Summaries");
+        if (summaries.entryList(QStringList("*.000"), QDir::Files).isEmpty()) {
+            qDebug() << "ProfileImporter: No session files in folder" << entry;
+            continue;
+        }
+        if (Machine* machine = matchMachineFolder(devices, entry)) {
+            plan.matched.append({ entry, machine });
+            taken.insert(machine);
+        } else {
+            leftOver.append(entry);
+        }
     }
 
-    return nullptr;
+    // Process of elimination: the only folder left of a brand goes to the only device of
+    // that brand without a folder.
+    for (const QString& entry : leftOver) {
+        const QString prefix = entry.section('_', 0, -2);
+        QList<Machine*> candidates;
+        for (Machine* machine : devices) {
+            if (!taken.contains(machine) && (machine->loaderName().compare(prefix, Qt::CaseInsensitive) == 0)) {
+                candidates.append(machine);
+            }
+        }
+        const auto samePrefix = [&prefix](const QString& other) {
+            return other.section('_', 0, -2).compare(prefix, Qt::CaseInsensitive) == 0;
+        };
+        const auto rivals = std::count_if(leftOver.cbegin(), leftOver.cend(), samePrefix);
+        if ((candidates.size() == 1) && (rivals == 1)) {
+            qWarning() << "ProfileImporter: Using process of elimination to assign folder" << entry
+                       << "to machine serial:" << candidates.first()->serial()
+                       << "hexid:" << candidates.first()->hexid();
+            plan.matched.append({ entry, candidates.first() });
+            taken.insert(candidates.first());
+        } else {
+            plan.unmatched.append(entry);
+        }
+    }
+
+    // Last resort: a single folder still left goes to the profile's only CPAP device, if
+    // that has no folder of its own.
+    if (plan.unmatched.size() == 1) {
+        QList<Machine*> cpapMachines;
+        for (Machine* machine : devices) {
+            if (machine->type() == MT_CPAP) {
+                cpapMachines.append(machine);
+            }
+        }
+        if ((cpapMachines.size() == 1) && !taken.contains(cpapMachines.first())) {
+            qWarning() << "ProfileImporter: Assigning folder" << plan.unmatched.first()
+                       << "to the only CPAP device, serial:" << cpapMachines.first()->serial();
+            plan.matched.append({ plan.unmatched.takeFirst(), cpapMachines.first() });
+        }
+    }
+
+    return plan;
 }
 
 void ProfileImporter::reportProgress(int current, int total, const QString& message)

@@ -214,6 +214,7 @@ bool migrateFromOSCAR(QString destDir) {
     bool importCancelled = false;
     QStringList failedProfiles;
     QStringList successfulProfiles;
+    QStringList unmatchedFolders;   // "profile: folder" for sessions of no known device
     auto startTime = std::chrono::steady_clock::now();
 
     for (int i = 0; i < profileList.size(); i++) {
@@ -282,6 +283,10 @@ bool migrateFromOSCAR(QString destDir) {
         if (migrationSuccess) {
             profilesSucceeded++;
             successfulProfiles.append(profileDir);
+            const QStringList unmatched = importer.unmatchedFolders();
+            for (const QString& folder : unmatched) {
+                unmatchedFolders.append(profileDir + ": " + folder);
+            }
             qDebug() << "Successfully migrated profile:" << profileDir;
         } else {
             if (!importCancelled) {
@@ -305,6 +310,12 @@ bool migrateFromOSCAR(QString destDir) {
 
     // Report results
     QString resultMessage;
+    QString unmatchedMessage;
+    if (!unmatchedFolders.isEmpty()) {
+        unmatchedMessage = "\n\n" + QObject::tr("The sessions in these folders were not imported, because "
+                                                 "their profile has no device that matches them:")
+                         + "\n" + unmatchedFolders.join("\n");
+    }
     if (importCancelled) {
         resultMessage = QObject::tr("Migration cancelled.");
         if (profilesSucceeded > 0) {
@@ -313,6 +324,7 @@ bool migrateFromOSCAR(QString destDir) {
         } else {
             resultMessage += "\n\n" + QObject::tr("No profiles were imported.");
         }
+        resultMessage += unmatchedMessage;
         qDebug() << resultMessage;
         QMessageBox::information(nullptr, QObject::tr("Migration Cancelled"), resultMessage);
         success = profilesSucceeded > 0;
@@ -321,8 +333,13 @@ bool migrateFromOSCAR(QString destDir) {
                        .arg(profilesSucceeded)
                        .arg(elapsed.count());
         resultMessage += "\n\n" + QObject::tr("Imported profiles:") + "\n" + successfulProfiles.join("\n");
+        resultMessage += unmatchedMessage;
         qDebug() << resultMessage;
-        QMessageBox::information(nullptr, QObject::tr("Migration Complete"), resultMessage);
+        if (unmatchedFolders.isEmpty()) {
+            QMessageBox::information(nullptr, QObject::tr("Migration Complete"), resultMessage);
+        } else {
+            QMessageBox::warning(nullptr, QObject::tr("Migration Complete"), resultMessage);
+        }
         success = true;
     } else if (profilesSucceeded > 0 && profilesFailed > 0) {
         resultMessage = QObject::tr("Migrated %1 profile(s) successfully, but %2 profile(s) failed in %3 seconds.")
@@ -335,6 +352,7 @@ bool migrateFromOSCAR(QString destDir) {
         if (!failedProfiles.isEmpty()) {
             resultMessage += "\n\n" + QObject::tr("Failed profiles:") + "\n" + failedProfiles.join("\n");
         }
+        resultMessage += unmatchedMessage;
         qWarning() << resultMessage;
         QMessageBox::warning(nullptr, QObject::tr("Migration Partially Complete"), resultMessage);
         success = true; // Partial success

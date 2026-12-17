@@ -1,8 +1,9 @@
 /* Profile Import Unit Tests
  *
  * Tests ProfileImporter::matchMachineFolder(): which device of the new profile a device
- * folder of a file-based (OSCAR 1.7.1) profile belongs to; and
- * ProfileImporter::classifySourceFolder(): what the folder picked as the source is.
+ * folder of a file-based (OSCAR 1.7.1) profile belongs to;
+ * ProfileImporter::classifySourceFolder(): what the folder picked as the source is;
+ * and ProfileImporter::planMachineFolders(): which folders are read and which are left out.
  *
  * Copyright (c) 2026-2027 The OSCAR Team
  *
@@ -74,6 +75,37 @@ QString sandbox(const QTemporaryDir & tmp)
 }
 
 using Kind = ProfileImporter::SourceFolderKind;
+using Plan = ProfileImporter::FolderPlan;
+
+/*! \brief Give the profile folder \a profile a device folder \a name with one session file */
+bool sessionFolder(const QString & profile, const QString & name)
+{
+    return touch(profile + "/" + name + "/Summaries/5f000000.000");
+}
+
+/*! \brief The device \a plan reads folder \a name into, or nullptr if it is not read */
+Machine * target(const Plan & plan, const QString & name)
+{
+    for (const auto & entry : plan.matched) {
+        if (entry.first == name)
+            return entry.second;
+    }
+    return nullptr;
+}
+
+/*! \brief ThreeDevices with a second CPAP device and a journal, as a 1.x profile has them */
+struct FiveDevices : ThreeDevices
+{
+    FiveDevices() : second(&profile, 0x2002), journal(&profile, 0x4004)
+    {
+        identify(second, MT_CPAP, "PRS1", "22222222222");
+        identify(journal, MT_JOURNAL, "Journal", "00004004");
+        machines = { &journal, &second, &cpap, &position, &oximeter };
+    }
+
+    CPAP second;
+    Machine journal;
+};
 
 } // namespace
 
@@ -138,6 +170,103 @@ void ProfileImportTests::testNoMatch()
 
     QCOMPARE(ProfileImporter::matchMachineFolder(machines, "Zeo_0000beef"), nullptr);
     QCOMPARE(ProfileImporter::matchMachineFolder(machines, "Unknown_"), nullptr);
+}
+
+// GitLab #504: purging a device in OSCAR 1.7.1 leaves its folder if there is a Backup in it.
+// That folder, and any the user made, has no sessions to import and is not a problem.
+void ProfileImportTests::testPlanPassesOverFoldersWithoutSessions()
+{
+    FiveDevices d;
+    QTemporaryDir tmp;
+    QVERIFY(sessionFolder(tmp.path(), "ResMed_11111111111"));
+    QVERIFY(sessionFolder(tmp.path(), "PRS1_22222222222"));
+    QVERIFY(touch(tmp.path() + "/ResMed_33333333333/Backup/STR.edf"));
+    QVERIFY(touch(tmp.path() + "/PRS1_44444444444/Backup/PROP.TXT"));
+    QVERIFY(touch(tmp.path() + "/My screenshots/night.png"));
+
+    const Plan plan = ProfileImporter::planMachineFolders(d.machines, tmp.path());
+    QCOMPARE(plan.unmatched, QStringList());
+    QCOMPARE(plan.matched.size(), 2);
+    QCOMPARE(target(plan, "ResMed_11111111111"), &d.cpap);
+    QCOMPARE(target(plan, "PRS1_22222222222"), &d.second);
+}
+
+// Sessions of a device the profile does not have are reported, not given to another device,
+// even when some device (here the oximeter and the position sensor) has no folder.
+void ProfileImportTests::testPlanReportsFolderOfNoDevice()
+{
+    FiveDevices d;
+    QTemporaryDir tmp;
+    QVERIFY(sessionFolder(tmp.path(), "ResMed_11111111111"));
+    QVERIFY(sessionFolder(tmp.path(), "PRS1_22222222222"));
+    QVERIFY(sessionFolder(tmp.path(), "Zeo_0000beef"));
+    QVERIFY(sessionFolder(tmp.path(), "ResMed_33333333333"));
+    QVERIFY(sessionFolder(tmp.path(), "Dreem_0000f00d"));
+
+    const Plan plan = ProfileImporter::planMachineFolders(d.machines, tmp.path());
+    QCOMPARE(plan.unmatched, QStringList({ "Dreem_0000f00d", "ResMed_33333333333", "Zeo_0000beef" }));
+    QCOMPARE(plan.matched.size(), 2);
+
+    // The same with a single one of them, and only the oximeter left without a folder.
+    QTemporaryDir one;
+    QVERIFY(sessionFolder(one.path(), "ResMed_11111111111"));
+    QVERIFY(sessionFolder(one.path(), "PRS1_22222222222"));
+    QVERIFY(sessionFolder(one.path(), "Somnopose_00003fa9"));
+    QVERIFY(sessionFolder(one.path(), "Zeo_0000beef"));
+    const QList<Machine *> noJournal = { &d.second, &d.cpap, &d.position, &d.oximeter };
+    QCOMPARE(ProfileImporter::planMachineFolders(noJournal, one.path()).unmatched,
+             QStringList("Zeo_0000beef"));
+}
+
+// The journal has no device folder, which must not make it the home of a stray one.
+void ProfileImportTests::testPlanNeverUsesTheJournal()
+{
+    FiveDevices d;
+    QTemporaryDir tmp;
+    QVERIFY(sessionFolder(tmp.path(), "ResMed_11111111111"));
+    QVERIFY(sessionFolder(tmp.path(), "PRS1_22222222222"));
+    QVERIFY(sessionFolder(tmp.path(), "Somnopose_00003fa9"));
+    QVERIFY(sessionFolder(tmp.path(), "Viatom_000030e8"));
+    QVERIFY(sessionFolder(tmp.path(), "Zeo_0000beef"));
+    QVERIFY(sessionFolder(tmp.path(), "Journal_00004004"));
+
+    const Plan plan = ProfileImporter::planMachineFolders(d.machines, tmp.path());
+    QCOMPARE(plan.unmatched, QStringList("Zeo_0000beef"));
+    QCOMPARE(plan.matched.size(), 4);
+}
+
+// A folder whose serial number is not the device's belongs to the one device of its brand
+// that has no folder, whatever other devices are without one.
+void ProfileImportTests::testPlanMatchesByElimination()
+{
+    FiveDevices d;
+    QTemporaryDir tmp;
+    QVERIFY(sessionFolder(tmp.path(), "PRS1_22222222222"));
+    QVERIFY(sessionFolder(tmp.path(), "ResMed_99999999999"));
+
+    Plan plan = ProfileImporter::planMachineFolders(d.machines, tmp.path());
+    QCOMPARE(plan.unmatched, QStringList());
+    QCOMPARE(target(plan, "ResMed_99999999999"), &d.cpap);
+
+    // With two such folders there is no telling which is the right one.
+    QVERIFY(sessionFolder(tmp.path(), "ResMed_88888888888"));
+    plan = ProfileImporter::planMachineFolders(d.machines, tmp.path());
+    QCOMPARE(plan.unmatched, QStringList({ "ResMed_88888888888", "ResMed_99999999999" }));
+}
+
+// An only CPAP device takes a folder nothing else matches, unless it has its own already.
+void ProfileImportTests::testPlanOnlyCpapDevice()
+{
+    ThreeDevices d;
+    QTemporaryDir tmp;
+    QVERIFY(sessionFolder(tmp.path(), "Old name"));
+    Plan plan = ProfileImporter::planMachineFolders(d.machines, tmp.path());
+    QCOMPARE(target(plan, "Old name"), &d.cpap);
+
+    QVERIFY(sessionFolder(tmp.path(), "ResMed_11111111111"));
+    plan = ProfileImporter::planMachineFolders(d.machines, tmp.path());
+    QCOMPARE(target(plan, "ResMed_11111111111"), &d.cpap);
+    QCOMPARE(plan.unmatched, QStringList("Old name"));
 }
 
 // GitLab #479: an OSCAR 1.x profile is the folder with machines.xml. The data folder and its

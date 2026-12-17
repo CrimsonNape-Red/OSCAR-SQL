@@ -31,6 +31,43 @@ follows a change made in Windows. Windows 11, macOS, Linux and the Fusion prefer
 
 ---
 
+## 2026-12-17 - Import from OSCAR 1.x failed when a folder in the profile belonged to no device (#504)
+
+**Files:** `oscar/profileimporter.cpp/.h` (new `planMachineFolders()` and `unmatchedFolders()`;
+`loadSessionsFromFiles()`, `matchMachineFolder()`), `oscar/mainwindow.cpp`, `oscar/main.cpp`
+(messages), `oscar/tests/profileimporttests.*`, new `oscar/tests/profileimportruntests.*`.
+
+**Symptom:** Importing a 1.x profile stopped with "Could not match machine folder(s) to imported
+profile", and nothing was imported.
+
+**Root cause:** Purging a device in 1.7.1 removes it from `machines.xml` but leaves its folder if
+there is a `Backup` folder in it. The importer wanted a device for every folder in the profile.
+A folder without one went to the only CPAP device if there was exactly one, and otherwise to a
+process of elimination that:
+1. needed as many devices without a folder as folders without a device, or gave up on the import;
+2. counted the journal, which never has a device folder, so a stray folder could be given to the
+   journal, and the count was wrong for real devices.
+
+**Fix:** `planMachineFolders()` decides up front which folders are read:
+- A folder without session files is passed over.
+- Elimination only pairs the one folder left of a brand with the one device left of that brand.
+- The only CPAP device takes a leftover folder only if it has none of its own.
+- Folders with sessions that still have no device are left out and named in the completion message.
+  The import fails only if no folder with sessions matches any device.
+
+**Non-obvious:**
+- Present since 2.0.0. Since #440 (2.2.0) a device without a serial number no longer takes every
+  stray folder, so more profiles could reach the error.
+- Changed on purpose: sessions in a stray folder used to be mixed into the only CPAP device's.
+- Reproduced with a made-up profile (two CPAP devices and a purged one), which gives the reported
+  message. The reporter's own profile was not seen.
+- Checked: eight new unit tests, seven of which fail with the old rules; copies of two real
+  1.x profiles with leftover folders (three `Backup`-only, one with 32 sessions) imported with
+  every device's session count equal to its number of summary files, and only the folder with
+  sessions reported. Not checked: the messages on screen, Linux, macOS.
+
+---
+
 ## 2026-12-16 - macOS: blank graphs on Apple Silicon with the Software graphics engine (#501)
 
 **Files:** `oscar/SleepLib/common.cpp`, `common.h` (`gfxEgnineIsSupported()`), `oscar/main.cpp`.
