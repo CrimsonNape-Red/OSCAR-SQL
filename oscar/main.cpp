@@ -1029,6 +1029,7 @@ int main(int argc, char *argv[]) {
     // store and AppDataLocation; changing it would orphan existing settings. The name users
     // see (e.g. appended to window titles on Linux) covers every 2.x release.
     QGuiApplication::setApplicationDisplayName(getAppName() + " 2");
+    ColorScheme::captureStartupStyle();    // before ToolTipColors::apply() sets a style sheet
     // Dark-mode trial (ui-next only): the forced light colour scheme is off, so OSCAR follows
     // the system's light or dark setting.
 #if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)

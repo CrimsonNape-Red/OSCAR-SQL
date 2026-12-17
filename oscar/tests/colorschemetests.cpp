@@ -1,7 +1,8 @@
 /* Colour scheme Unit Tests
  *
  * Checks that progress bars keep their active fill colour while OSCAR's window is inactive
- * (GitLab #490), and that other widgets keep the platform's greyed inactive selection.
+ * (GitLab #490), that other widgets keep the platform's greyed inactive selection, and that dark
+ * mode works with the widget style Windows 10 uses (GitLab #503).
  *
  * Copyright (c) 2026-2027 The OSCAR Team
  *
@@ -17,6 +18,14 @@
 #include <QListView>
 #include <QPalette>
 #include <QProgressBar>
+#include <QPushButton>
+#include <QStyle>
+#include <QStyleFactory>
+#include <QStyleHints>
+
+#include "SleepLib/appsettings.h"
+#include "SleepLib/profiles.h"
+#include "uikit/theme.h"
 
 namespace {
 
@@ -111,4 +120,64 @@ void ColorSchemeTests::testProgressBarsKeepColourWhenInactive()
     QCOMPARE(restored->palette().color(QPalette::Inactive, kFillRole), kAccent);
 
     qApp->setStyleSheet(QString());
+}
+
+void ColorSchemeTests::testDarkModeWithWindows10Style()
+{
+#if defined(Q_OS_WIN) && QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
+    if (QGuiApplication::styleHints()->colorScheme() == Qt::ColorScheme::Unknown) {
+        QSKIP("Windows high contrast is on, which has no light or dark mode");
+    }
+    Preferences *oldPref = p_pref;
+    AppWideSetting *oldSetting = AppSetting;
+    p_pref = new Preferences("ColorSchemeTests");      // never opened or saved
+    AppSetting = new AppWideSetting(p_pref);
+
+    QApplication::setPalette(QPalette());               // drop the palette set by the test above
+    // Windows 10's default style. As in main(): the style sheet is there before the first apply()
+    QApplication::setStyle(QStyleFactory::create("windowsvista"));
+    ColorScheme::captureStartupStyle();
+    qApp->setStyleSheet(QStringLiteral("QComboBox QAbstractItemView::item { padding: 0px 0px; margin: 0px; }"));
+    AppSetting->setColorScheme(CSC_Light);
+    ColorScheme::apply();
+    QPushButton button;
+    button.ensurePolished();
+    const QPalette light = QApplication::palette();
+    const bool lightAtStart = !Theme::isDark(light);
+    const bool nativeAtStart = !ColorScheme::fusionForDarkMode();
+
+    AppSetting->setColorScheme(CSC_Dark);               // the moon button
+    ColorScheme::apply();
+    const bool darkAfterMoon = Theme::isDark(QApplication::palette());
+    const bool fusionAfterMoon = ColorScheme::fusionForDarkMode();
+
+    AppSetting->setColorScheme(CSC_Light);              // the sun button
+    ColorScheme::apply();
+    const bool lightAfterSun = !Theme::isDark(QApplication::palette());
+    const QColor baseAfterSun = QApplication::palette().color(QPalette::Base);
+    const bool nativeAfterSun = !ColorScheme::fusionForDarkMode();
+
+    // Qt reports a light/dark change made in Windows itself the same way as this one, without
+    // a call to apply()
+    QGuiApplication::styleHints()->setColorScheme(Qt::ColorScheme::Dark);
+    const bool darkAfterSystem = Theme::isDark(QApplication::palette());
+
+    QGuiApplication::styleHints()->setColorScheme(Qt::ColorScheme::Unknown);
+    qApp->setStyleSheet(QString());
+    delete AppSetting;
+    delete p_pref;
+    AppSetting = oldSetting;
+    p_pref = oldPref;
+
+    QVERIFY(lightAtStart);
+    QVERIFY(nativeAtStart);
+    QVERIFY(darkAfterMoon);
+    QVERIFY(fusionAfterMoon);
+    QVERIFY(lightAfterSun);
+    QCOMPARE(baseAfterSun, light.color(QPalette::Base));
+    QVERIFY(nativeAfterSun);
+    QVERIFY(darkAfterSystem);
+#else
+    QSKIP("Only Windows with Qt 6.8 or later switches between the native style and Fusion");
+#endif
 }

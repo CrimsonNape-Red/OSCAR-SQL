@@ -4,6 +4,33 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-12-17 - Dark mode does nothing on Windows 10 (#503)
+
+**Files:** `oscar/colorscheme.cpp`, `.h`; `oscar/main.cpp` (one call); `oscar/tooltipcolors.cpp`
+(`nativePanelColor()`); `oscar/tests/colorschemetests.cpp`, `.h`.
+
+**Symptom:** On Windows 10 with "Use Fusion theme" off, the moon button had no effect; nor did
+"Dark", or "Follow system" with Windows in dark mode.
+
+**Root cause:** Windows 10's native Qt style, `windowsvista`, can't draw dark. While the scheme is
+dark its `polish(QPalette &)` replaces the palette with the light system one. Windows 11 gets the
+`windows11` style, which can, so the fault never showed there.
+
+**Fix:** While the scheme is dark, OSCAR uses Fusion in place of `windowsvista`, and goes back to
+the native style when it is light. The swap hangs on Qt's `colorSchemeChanged` signal, so it also
+follows a change made in Windows. Windows 11, macOS, Linux and the Fusion preference are unchanged.
+
+**Non-obvious:**
+- Windows 10 users on "Follow system" (the default) with Windows in dark mode now get a dark OSCAR;
+  until now they got a light one.
+- An application style sheet hides the style's name (`QApplication::style()->name()` is empty), and
+  `main()` sets one long before the preferences load. So `captureStartupStyle()` reads the name
+  straight after the QApplication is created.
+- To reproduce on Windows 11, set the environment variable `QT_STYLE_OVERRIDE=windowsvista`. Checked
+  that way, by unit test and in the app (start in dark, switch both ways); not on a real Windows 10.
+
+---
+
 ## 2026-12-16 - macOS: blank graphs on Apple Silicon with the Software graphics engine (#501)
 
 **Files:** `oscar/SleepLib/common.cpp`, `common.h` (`gfxEgnineIsSupported()`), `oscar/main.cpp`.

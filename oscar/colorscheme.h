@@ -20,11 +20,22 @@
     Qt 6.8 and later can change the colour scheme while OSCAR runs, so the choice takes effect at
     once. Older Qt cannot, so there the choice is applied with the Fusion style and a light or dark
     palette: on Linux this is done again at once when the choice changes, elsewhere only at
-    startup, and changing it means restarting OSCAR. */
+    startup, and changing it means restarting OSCAR.
+
+    Windows 10's native style (windowsvista) can't draw dark: Qt gives it light colours whatever the
+    scheme. So while the scheme is dark, OSCAR uses the Fusion style instead of it (GitLab #503). */
 namespace ColorScheme {
 
 //! \brief True when the colour scheme can change while OSCAR runs (Qt 6.8+, or Linux with older Qt)
 bool canSwitchLive();
+
+/*! \brief Remembers the widget style Qt chose for this system
+ *
+ *  Call once, straight after creating the QApplication: an application style sheet, which
+ *  ToolTipColors::apply() sets on Windows, hides the name of the style. Without this call apply()
+ *  doesn't know that it is on Windows 10's native style, and dark mode does nothing there.
+ */
+void captureStartupStyle();
 
 /*! \brief Applies the saved choice to the application
  *
@@ -33,6 +44,13 @@ bool canSwitchLive();
  *  as a palette or theme change event.
  */
 void apply();
+
+/*! \brief True while Fusion stands in for Windows 10's native style because the scheme is dark
+ *
+ *  Not for Fusion chosen in Preferences (AppSetting->useFusionTheme()). Always false where the
+ *  native style can draw dark itself (Windows 11, macOS, Linux) and with Qt older than 6.8.
+ */
+bool fusionForDarkMode();
 
 /*! \brief True when dialogs drawn by the operating system appear in the scheme OSCAR is showing
  *

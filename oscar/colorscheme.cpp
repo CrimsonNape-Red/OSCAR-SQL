@@ -12,6 +12,7 @@
 #include <QDebug>
 #include <QEvent>
 #include <QPalette>
+#include <QString>
 #include <QStyle>
 #include <QStyleFactory>
 #include <QStyleHints>
@@ -25,6 +26,12 @@ namespace {
 
 //! \brief True while OSCAR shows a different scheme from the system's; set by apply()
 bool s_differsFromSystem = false;
+
+//! \brief True while Fusion stands in for Windows 10's native style; see fusionForDarkMode()
+bool s_fusionForDarkMode = false;
+
+//! \brief Name of the widget style OSCAR started with; set by captureStartupStyle()
+QString s_startupStyle;
 
 #if QT_VERSION < QT_VERSION_CHECK(6, 8, 0)
 //! \brief A dark palette for the Fusion style, used where Qt can't switch the scheme itself
@@ -95,6 +102,25 @@ void sendThemeChange()
         delete fusion;
     }
 }
+
+/*! \brief Swaps Windows 10's native style for Fusion while the scheme is dark, and back when light
+
+    The windowsvista style replaces a dark palette with the light system one (see its
+    polish(QPalette &) in Qt), so with it OSCAR stays light whatever scheme is set. Windows 11's
+    own style and Fusion draw dark themselves and are left alone. */
+[[maybe_unused]] void matchWindowsStyleToScheme()
+{
+    if (AppSetting->useFusionTheme()) return;
+    if (s_startupStyle.compare(QLatin1String("windowsvista"), Qt::CaseInsensitive) != 0) return;
+
+    const bool dark = QGuiApplication::styleHints()->colorScheme() == Qt::ColorScheme::Dark;
+    if (dark == s_fusionForDarkMode) return;
+    QStyle *style = QStyleFactory::create(dark ? QStringLiteral("Fusion") : s_startupStyle);
+    if (!style) return;
+    s_fusionForDarkMode = dark;
+    QApplication::setStyle(style);      // also takes the palette again, from the new style
+    qDebug() << "Colour scheme: widget style is now" << (dark ? "Fusion" : "windowsvista");
+}
 #endif
 
 //! \brief Applies the saved choice; apply() without the progress bar palette
@@ -111,6 +137,12 @@ bool canSwitchLive()
 #else
     return false;
 #endif
+}
+
+void captureStartupStyle()
+{
+    s_startupStyle = QApplication::style()->name();
+    s_fusionForDarkMode = false;
 }
 
 void apply()
@@ -139,6 +171,17 @@ void applyScheme()
     }
     s_differsFromSystem = scheme != Qt::ColorScheme::Unknown
                           && systemScheme != Qt::ColorScheme::Unknown && scheme != systemScheme;
+#ifdef Q_OS_WIN
+    static bool watchingStyle = false;
+    if (!watchingStyle) {
+        // Qt sends this signal before the widgets hear of the change, so they see it in the
+        // right style. It comes for OSCAR's own choice and for a change made in Windows.
+        watchingStyle = true;
+        QObject::connect(QGuiApplication::styleHints(), &QStyleHints::colorSchemeChanged,
+                         qApp, [](Qt::ColorScheme) { matchWindowsStyleToScheme(); });
+    }
+    matchWindowsStyleToScheme();        // at startup the scheme may be dark already, with no signal
+#endif
 #ifdef Q_OS_LINUX
     static bool watching = false;
     if (!watching) {
@@ -207,6 +250,11 @@ QPalette progressBarPalette(const QPalette &palette)
 void applyProgressBarPalette()
 {
     QApplication::setPalette(progressBarPalette(QApplication::palette()), "QProgressBar");
+}
+
+bool fusionForDarkMode()
+{
+    return s_fusionForDarkMode;
 }
 
 bool nativeDialogsMatch()

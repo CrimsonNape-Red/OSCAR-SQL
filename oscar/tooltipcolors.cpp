@@ -19,6 +19,7 @@
 #include <QToolTip>
 
 #include "SleepLib/appsettings.h"
+#include "colorscheme.h"
 
 namespace {
 
@@ -56,7 +57,7 @@ QColor nativePanelColor()
 {
     QPalette palette = s_themePalette;
 #ifdef Q_OS_WIN
-    if (!AppSetting->useFusionTheme()) {
+    if (!AppSetting->useFusionTheme() && !ColorScheme::fusionForDarkMode()) {
         palette = QApplication::palette();
     }
 #endif
