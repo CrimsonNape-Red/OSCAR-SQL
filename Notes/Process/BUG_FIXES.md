@@ -2662,7 +2662,6 @@ overwritten.
 The card's `.dat` file holds 10 Hz flow and mask pressure for the most recent ~11 h of
 therapy. It is decoded in `Notes/Formats/BMC/G3X/BMC_G3X_DAT_FORMAT.md` but not imported: the EVT-only
 import already shows the same data as PAP-Link.
->>>>>>> upstream/master
 
 ---
 

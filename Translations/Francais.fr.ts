@@ -3957,7 +3957,7 @@ Veuillez patienter...</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.ui" line="1185"/>
-        <location filename="../oscar/mainwindow.cpp" line="3432"/>
+        <location filename="../oscar/mainwindow.cpp" line="3439"/>
         <source>CPAP</source>
         <translation>PPC</translation>
     </message>
@@ -3993,14 +3993,14 @@ Veuillez patienter...</translation>
         <translation>Insérez la carte de données PPC svp...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5566"/>
-        <location filename="../oscar/mainwindow.cpp" line="5581"/>
-        <location filename="../oscar/mainwindow.cpp" line="5612"/>
-        <location filename="../oscar/mainwindow.cpp" line="5658"/>
-        <location filename="../oscar/mainwindow.cpp" line="5704"/>
-        <location filename="../oscar/mainwindow.cpp" line="5720"/>
-        <location filename="../oscar/mainwindow.cpp" line="5731"/>
-        <location filename="../oscar/mainwindow.cpp" line="5759"/>
+        <location filename="../oscar/mainwindow.cpp" line="5573"/>
+        <location filename="../oscar/mainwindow.cpp" line="5588"/>
+        <location filename="../oscar/mainwindow.cpp" line="5619"/>
+        <location filename="../oscar/mainwindow.cpp" line="5665"/>
+        <location filename="../oscar/mainwindow.cpp" line="5711"/>
+        <location filename="../oscar/mainwindow.cpp" line="5727"/>
+        <location filename="../oscar/mainwindow.cpp" line="5738"/>
+        <location filename="../oscar/mainwindow.cpp" line="5766"/>
         <source>Compress Database</source>
         <translation>Compression de la base de données</translation>
     </message>
@@ -4026,7 +4026,7 @@ Veuillez patienter...</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.ui" line="1205"/>
-        <location filename="../oscar/mainwindow.cpp" line="3436"/>
+        <location filename="../oscar/mainwindow.cpp" line="3443"/>
         <source>All except Notes</source>
         <translation>Tout sauf les Notes</translation>
     </message>
@@ -4041,12 +4041,12 @@ Veuillez patienter...</translation>
         <translation>Importer des données Viatom/Wellue</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4242"/>
+        <location filename="../oscar/mainwindow.cpp" line="4249"/>
         <source>MSeries Import complete</source>
         <translation>Import du fichier MSeries terminé</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2902"/>
+        <location filename="../oscar/mainwindow.cpp" line="2909"/>
         <source>There was an error saving screenshot to file &quot;%1&quot;</source>
         <translation>Erreur d&apos;enregistrement de la copie d&apos;écran &quot;%1&quot;</translation>
     </message>
@@ -4057,19 +4057,19 @@ Veuillez patienter...</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="951"/>
-        <location filename="../oscar/mainwindow.cpp" line="4460"/>
+        <location filename="../oscar/mainwindow.cpp" line="4467"/>
         <source>%1 (Profile: %2)%3</source>
         <translation>%1 (Profil : %2)%3</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="1263"/>
-        <location filename="../oscar/mainwindow.cpp" line="4555"/>
+        <location filename="../oscar/mainwindow.cpp" line="4562"/>
         <source>Database Locked</source>
         <translation>La base de données est bloquée</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="1264"/>
-        <location filename="../oscar/mainwindow.cpp" line="4556"/>
+        <location filename="../oscar/mainwindow.cpp" line="4563"/>
         <source>Cannot import data: the OSCAR database is locked by another application.
 
 If you have the database open in a SQLite viewer or editor, please close it and try again.
@@ -4083,7 +4083,7 @@ Erreur : %1</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="1352"/>
-        <location filename="../oscar/mainwindow.cpp" line="4599"/>
+        <location filename="../oscar/mainwindow.cpp" line="4606"/>
         <source>The imported data could not be saved to the database. No data was stored.
 
 If you have the OSCAR database open in another application (e.g., a SQLite viewer or editor), please close it and try again.
@@ -4101,12 +4101,12 @@ Erreur : %1</translation>
         <translation>Choisissez un répertoire</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1772"/>
+        <location filename="../oscar/mainwindow.cpp" line="1779"/>
         <source>Different CPAP Machine Detected</source>
         <translation>Détection d&apos;un respirateur CPAP différent</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1773"/>
+        <location filename="../oscar/mainwindow.cpp" line="1780"/>
         <source>This SD card is from a different machine than the last one imported into this profile.
 
 Last imported: %1
@@ -4121,19 +4121,19 @@ Cette carte : %2
 Êtes-vous sûr de vouloir importer les données de cette carte dans ce profil ?</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1778"/>
+        <location filename="../oscar/mainwindow.cpp" line="1785"/>
         <source>Continue</source>
         <translation>Continuer</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1795"/>
+        <location filename="../oscar/mainwindow.cpp" line="1802"/>
         <source>Yes</source>
         <translation>Oui</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1779"/>
-        <location filename="../oscar/mainwindow.cpp" line="1796"/>
-        <location filename="../oscar/mainwindow.cpp" line="3462"/>
+        <location filename="../oscar/mainwindow.cpp" line="1786"/>
+        <location filename="../oscar/mainwindow.cpp" line="1803"/>
+        <location filename="../oscar/mainwindow.cpp" line="3469"/>
         <source>Cancel</source>
         <translation>Annuler</translation>
     </message>
@@ -4143,55 +4143,55 @@ Cette carte : %2
         <translation>Analyses</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3059"/>
+        <location filename="../oscar/mainwindow.cpp" line="3066"/>
         <source>The OSCAR 2 Reference Guide will open in your default browser</source>
         <translation>Le guide de référence OSCAR 2 s’ouvrira dans votre navigateur par défaut</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4310"/>
+        <location filename="../oscar/mainwindow.cpp" line="4317"/>
         <source>Failed to restart OSCAR. Please restart it manually.</source>
         <translation>Impossible de redémarrer OSCAR. Veuillez le redémarrer manuellement.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4334"/>
+        <location filename="../oscar/mainwindow.cpp" line="4341"/>
         <source> (active)</source>
         <translation> (actif)</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4344"/>
+        <location filename="../oscar/mainwindow.cpp" line="4351"/>
         <source>(none)</source>
         <translation>(aucun)</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4366"/>
+        <location filename="../oscar/mainwindow.cpp" line="4373"/>
         <source>Select OSCAR Database Folder</source>
         <translation>Sélectionner le dossier de la base de données OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4374"/>
-        <location filename="../oscar/mainwindow.cpp" line="4380"/>
+        <location filename="../oscar/mainwindow.cpp" line="4381"/>
+        <location filename="../oscar/mainwindow.cpp" line="4387"/>
         <source>Open Database</source>
         <translation>Ouverture Base de Données</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4376"/>
+        <location filename="../oscar/mainwindow.cpp" line="4383"/>
         <source>To bring that data into OSCAR 2, use File ▸ Profiles ▸ Import from OSCAR 1.x...</source>
         <translation>Pour importer ces données dans OSCAR 2, utilisez Fichier ▸ Profils ▸ Importer depuis OSCAR 1.x...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4381"/>
+        <location filename="../oscar/mainwindow.cpp" line="4388"/>
         <source>The selected folder does not contain an OSCAR database.
 Please select a folder that contains an oscar.db file.</source>
         <translation>Le dossier sélectionné ne contient pas de base de données OSCAR.
 Veuillez sélectionner un dossier contenant un fichier oscar.db.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4404"/>
+        <location filename="../oscar/mainwindow.cpp" line="4411"/>
         <source>Delete Database</source>
         <translation>Effacer la base de données</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4405"/>
+        <location filename="../oscar/mainwindow.cpp" line="4412"/>
         <source>There are no inactive databases in the recent list to delete.
 
 Open databases with File ▸ Database ▸ Open first to add them to the recent list.</source>
@@ -4200,46 +4200,46 @@ Open databases with File ▸ Database ▸ Open first to add them to the recent l
 Pour ajouter une base de données à la liste des bases de données récentes, ouvrez-la d&apos;abord via Fichier ▸ Base de données ▸ Ouvrir.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5163"/>
+        <location filename="../oscar/mainwindow.cpp" line="5170"/>
         <source>Purging oximetry data...</source>
         <translation>Purge des données d&apos;oxymétrie...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5244"/>
-        <location filename="../oscar/mainwindow.cpp" line="5264"/>
+        <location filename="../oscar/mainwindow.cpp" line="5251"/>
+        <location filename="../oscar/mainwindow.cpp" line="5271"/>
         <source>No profile is currently open.</source>
         <translation>Aucun profil n&apos;a été ouvert.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5264"/>
+        <location filename="../oscar/mainwindow.cpp" line="5271"/>
         <source>Export Journal</source>
         <translation>Export journal</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5276"/>
+        <location filename="../oscar/mainwindow.cpp" line="5283"/>
         <source>%1&apos;s Journal</source>
         <translation>Journal de %1</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5511"/>
-        <location filename="../oscar/mainwindow.cpp" line="5538"/>
-        <location filename="../oscar/mainwindow.cpp" line="5542"/>
+        <location filename="../oscar/mainwindow.cpp" line="5518"/>
+        <location filename="../oscar/mainwindow.cpp" line="5545"/>
+        <location filename="../oscar/mainwindow.cpp" line="5549"/>
         <source>Check Database Integrity</source>
         <translation>Vérification de l&apos;intégrité de la base de données</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5515"/>
-        <location filename="../oscar/mainwindow.cpp" line="5607"/>
+        <location filename="../oscar/mainwindow.cpp" line="5522"/>
+        <location filename="../oscar/mainwindow.cpp" line="5614"/>
         <source>Checking database integrity, please wait...</source>
         <translation>Vérification de l&apos;intégrité de la base de données en cours. Veillez patientez...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5539"/>
+        <location filename="../oscar/mainwindow.cpp" line="5546"/>
         <source>The database integrity check passed. No problems were found.</source>
         <translation>Le contrôle d&apos;intégrité de la base de données s&apos;est déroulé sans erreur.. Aucun problème n&apos;a été détecté.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5543"/>
+        <location filename="../oscar/mainwindow.cpp" line="5550"/>
         <source>The database integrity check found problems. Some data may be missing or corrupted.
 
 The integrity check covers the entire database, which may contain multiple profiles.
@@ -4265,7 +4265,7 @@ Actions recommandées&#xa0;:
 Pour des options de récupération avancées, consultez la documentation OSCAR.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5567"/>
+        <location filename="../oscar/mainwindow.cpp" line="5574"/>
         <source>This will compact the database to reclaim unused disk space. It is most useful after deleting profiles.
 
 Current database size: %1
@@ -4282,7 +4282,7 @@ Cette opération peut prendre plusieurs minutes pour les bases de données volum
 Continuer&#xa0;?</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5613"/>
+        <location filename="../oscar/mainwindow.cpp" line="5620"/>
         <source>The database integrity check failed. Compression cannot proceed on a damaged database.
 
 Recommended actions:
@@ -4301,7 +4301,7 @@ Actions recommandées&#xa0;:
 Pour des options de récupération avancées, consultez la documentation OSCAR.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5633"/>
+        <location filename="../oscar/mainwindow.cpp" line="5640"/>
         <source>Compressing database, please wait...
 
 This may take several minutes for large databases.</source>
@@ -4310,7 +4310,7 @@ This may take several minutes for large databases.</source>
 Cette opération peut prendre plusieurs minutes pour des bases de données volumineuses.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5705"/>
+        <location filename="../oscar/mainwindow.cpp" line="5712"/>
         <source>Compression succeeded but the database file could not be replaced.
 
 The original database is unchanged.</source>
@@ -4319,22 +4319,22 @@ The original database is unchanged.</source>
 La base de données d&apos;origine est donc restée inchangée.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5721"/>
+        <location filename="../oscar/mainwindow.cpp" line="5728"/>
         <source>The compressed database could not be put in place, and OSCAR could not put the original database back.</source>
         <translation>La base de données compressée n&apos;a pas pu être mise en place, et OSCAR n&apos;a pas pu remettre la base de données d&apos;origine.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5723"/>
+        <location filename="../oscar/mainwindow.cpp" line="5730"/>
         <source>Your data is safe in this file:</source>
         <translation>Vos données sont en sécurité dans ce fichier :</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5724"/>
+        <location filename="../oscar/mainwindow.cpp" line="5731"/>
         <source>OSCAR will now close. Before starting OSCAR again, rename that file to oscar.db.</source>
         <translation>OSCAR va maintenant se fermer. Avant de redémarrer OSCAR, renommez ce fichier en oscar.db.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5732"/>
+        <location filename="../oscar/mainwindow.cpp" line="5739"/>
         <source>Compression succeeded but the new file could not be put in place.
 
 The original database has been restored.</source>
@@ -4343,7 +4343,7 @@ The original database has been restored.</source>
 La base de données d&apos;origine a été restaurée.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5744"/>
+        <location filename="../oscar/mainwindow.cpp" line="5751"/>
         <source>Database compressed successfully.
 
 Before:    %1
@@ -4360,7 +4360,7 @@ Espace récupéré&#xa0;: %3
 OSCAR redémarrera lorsque vous cliquerez sur OK.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5753"/>
+        <location filename="../oscar/mainwindow.cpp" line="5760"/>
         <source>Database compressed successfully.
 
 Size: %1
@@ -4377,24 +4377,24 @@ Aucun espace n&apos;a été récupéré&#xa0;: la base de données était déjà
 OSCAR redémarrera lorsque vous cliquerez sur OK.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5876"/>
+        <location filename="../oscar/mainwindow.cpp" line="5883"/>
         <source>Copy to Clipboard</source>
         <translation>Copier dans le Presse-papiers</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5659"/>
+        <location filename="../oscar/mainwindow.cpp" line="5666"/>
         <source>Database compression failed:
 %1</source>
         <translation>La compression de la base de données a échoué:
 %1</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1726"/>
+        <location filename="../oscar/mainwindow.cpp" line="1733"/>
         <source>A %1 file structure for a %2 was located at:</source>
         <translation>Une structure de fichier %1 pour un %2 a été située à :</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1900"/>
+        <location filename="../oscar/mainwindow.cpp" line="1907"/>
         <source>Importing Data</source>
         <translation>Import en cours</translation>
     </message>
@@ -4434,7 +4434,7 @@ OSCAR redémarrera lorsque vous cliquerez sur OK.</translation>
         <translation>Réinitialiser les graphiques</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3599"/>
+        <location filename="../oscar/mainwindow.cpp" line="3606"/>
         <source>Are you sure you want to rebuild all CPAP data for the following device:
 
 </source>
@@ -4453,7 +4453,7 @@ OSCAR redémarrera lorsque vous cliquerez sur OK.</translation>
         <translation>Afficher les informations de performance</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4238"/>
+        <location filename="../oscar/mainwindow.cpp" line="4245"/>
         <source>There was a problem opening MSeries block File: </source>
         <translation>Problème à l&apos;ouverture du fichier MSeries : </translation>
     </message>
@@ -4464,7 +4464,7 @@ OSCAR redémarrera lorsque vous cliquerez sur OK.</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.ui" line="1195"/>
-        <location filename="../oscar/mainwindow.cpp" line="3434"/>
+        <location filename="../oscar/mainwindow.cpp" line="3441"/>
         <source>Sleep Stage</source>
         <translation>Phase du sommeil</translation>
     </message>
@@ -4483,7 +4483,7 @@ OSCAR redémarrera lorsque vous cliquerez sur OK.</translation>
 %1</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5369"/>
+        <location filename="../oscar/mainwindow.cpp" line="5376"/>
         <source>Would you like to zip this card?</source>
         <translation>Souhaitez-vous compresser cette carte ?</translation>
     </message>
@@ -4503,12 +4503,13 @@ OSCAR redémarrera lorsque vous cliquerez sur OK.</translation>
         <translation>Sauvegarde du profil actuel dans un fichier .oscar</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1843"/>
+        <location filename="../oscar/mainwindow.cpp" line="1850"/>
         <source>Find your CPAP data card</source>
         <translation>Trouver votre carte de données PPC</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1681"/>
+        <location filename="../oscar/mainwindow.cpp" line="1685"/>
+        <location filename="../oscar/mainwindow.cpp" line="1687"/>
         <source>Import Complete</source>
         <translation>Import achevé</translation>
     </message>
@@ -4523,12 +4524,12 @@ OSCAR redémarrera lorsque vous cliquerez sur OK.</translation>
         <translation>Barre latérale onglet Quotidien</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3740"/>
+        <location filename="../oscar/mainwindow.cpp" line="3747"/>
         <source>Note as a precaution, the backup folder will be left in place.</source>
         <translation>Par mesure de précaution, le dossier de sauvegarde sera laissé en place.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1877"/>
+        <location filename="../oscar/mainwindow.cpp" line="1884"/>
         <source>No supported data was found</source>
         <translation>Aucune donnée prise en charge n&apos;a été trouvée</translation>
     </message>
@@ -4538,7 +4539,7 @@ OSCAR redémarrera lorsque vous cliquerez sur OK.</translation>
         <translation>Problème d&apos;import</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5157"/>
+        <location filename="../oscar/mainwindow.cpp" line="5164"/>
         <source>&lt;b&gt;Please be aware you can not undo this operation!&lt;/b&gt;</source>
         <translation>&lt;b&gt;Attention ! Cette opération ne peut être annulée !&lt;/b&gt;</translation>
     </message>
@@ -4554,8 +4555,8 @@ OSCAR redémarrera lorsque vous cliquerez sur OK.</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="1351"/>
-        <location filename="../oscar/mainwindow.cpp" line="1695"/>
-        <location filename="../oscar/mainwindow.cpp" line="4598"/>
+        <location filename="../oscar/mainwindow.cpp" line="1702"/>
+        <location filename="../oscar/mainwindow.cpp" line="4605"/>
         <source>Import Failed</source>
         <translation>Échec de l&apos;import</translation>
     </message>
@@ -4581,7 +4582,7 @@ OSCAR redémarrera lorsque vous cliquerez sur OK.</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.ui" line="1011"/>
-        <location filename="../oscar/mainwindow.cpp" line="5244"/>
+        <location filename="../oscar/mainwindow.cpp" line="5251"/>
         <source>Import Journal</source>
         <translation>Import du journal</translation>
     </message>
@@ -4596,7 +4597,7 @@ OSCAR redémarrera lorsque vous cliquerez sur OK.</translation>
         <translation>Glossaire des termes des troubles du sommeil</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3627"/>
+        <location filename="../oscar/mainwindow.cpp" line="3634"/>
         <source>Because there are no internal backups to rebuild from, you will have to restore from your own.</source>
         <translation>Comme il n&apos;y a pas de sauvegardes internes, vous devrez restaurer à partir de votre propre sauvegarde.</translation>
     </message>
@@ -4637,14 +4638,14 @@ OSCAR redémarrera lorsque vous cliquerez sur OK.</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="1410"/>
-        <location filename="../oscar/mainwindow.cpp" line="3624"/>
+        <location filename="../oscar/mainwindow.cpp" line="3631"/>
         <source>Please wait, importing from backup folder(s)...</source>
         <translation>Patientez, importation de(s) dossier(s) de sauvegarde...</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="1609"/>
-        <location filename="../oscar/mainwindow.cpp" line="4471"/>
-        <location filename="../oscar/mainwindow.cpp" line="4503"/>
+        <location filename="../oscar/mainwindow.cpp" line="4478"/>
+        <location filename="../oscar/mainwindow.cpp" line="4510"/>
         <source>Please open or create a profile before importing data.</source>
         <translation>Veuillez ouvrir ou créer un profil avant d&apos;importer des données.</translation>
     </message>
@@ -4659,54 +4660,59 @@ OSCAR redémarrera lorsque vous cliquerez sur OK.</translation>
         <translation>L&apos;import du profil a été annulé. Toutes les données partielles ont été supprimées.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2082"/>
+        <location filename="../oscar/mainwindow.cpp" line="1688"/>
+        <source>The sessions in these folders were not imported, because the OSCAR 1.x profile has no device that matches them:</source>
+        <translation>Les sessions contenues dans ces dossiers n’ont pas été importées, car le profil OSCAR 1.x ne comporte aucun appareil qui leur corresponde :</translation>
+    </message>
+    <message>
+        <location filename="../oscar/mainwindow.cpp" line="2089"/>
         <source>Switch to the Classic pages</source>
         <translation>Passer aux pages classiques</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2082"/>
+        <location filename="../oscar/mainwindow.cpp" line="2089"/>
         <source>Switch to the Modern pages</source>
         <translation>Passer aux pages modernes</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2104"/>
+        <location filename="../oscar/mainwindow.cpp" line="2111"/>
         <source>Switch to light mode</source>
         <translation>Passer en mode clair</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2104"/>
+        <location filename="../oscar/mainwindow.cpp" line="2111"/>
         <source>Switch to dark mode</source>
         <translation>Passer en mode sombre</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2200"/>
+        <location filename="../oscar/mainwindow.cpp" line="2207"/>
         <source>No bookmarks yet. Add them on the Daily page.</source>
         <translation>Aucun favori pour l&apos;instant. Ajoutez-en sur la page Quotidien.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2201"/>
+        <location filename="../oscar/mainwindow.cpp" line="2208"/>
         <source>No bookmarks match the filter.</source>
         <translation>Aucun favori ne correspond au filtre.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2350"/>
-        <location filename="../oscar/mainwindow.cpp" line="2414"/>
-        <location filename="../oscar/mainwindow.cpp" line="2449"/>
+        <location filename="../oscar/mainwindow.cpp" line="2357"/>
+        <location filename="../oscar/mainwindow.cpp" line="2421"/>
+        <location filename="../oscar/mainwindow.cpp" line="2456"/>
         <source>Please open or create a profile first.</source>
         <translation>Veuillez ouvrir ou créer un profil avant toute chose.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2414"/>
+        <location filename="../oscar/mainwindow.cpp" line="2421"/>
         <source>Time Corrections</source>
         <translation>Corrections de l&apos;heure</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2449"/>
+        <location filename="../oscar/mainwindow.cpp" line="2456"/>
         <source>Drift Analysis</source>
         <translation>Analyse de la dérive</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2474"/>
+        <location filename="../oscar/mainwindow.cpp" line="2481"/>
         <source>This will permanently delete all time corrections for every device in this profile.
 
 Are you sure?</source>
@@ -4715,180 +4721,180 @@ Are you sure?</source>
 Êtes-vous sûr ?</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2861"/>
+        <location filename="../oscar/mainwindow.cpp" line="2868"/>
         <source>The screenshot folder &quot;%1&quot; cannot be used. Choose where to save this screenshot.</source>
         <translation>Le dossier de captures d’écran « %1 » ne peut pas être utilisé. Choisissez l’emplacement où enregistrer cette capture d’écran.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2897"/>
+        <location filename="../oscar/mainwindow.cpp" line="2904"/>
         <source>Screenshot copied to the clipboard</source>
         <translation>La capture d’écran a été copiée dans le presse-papiers</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2905"/>
+        <location filename="../oscar/mainwindow.cpp" line="2912"/>
         <source>Screenshot saved to file &quot;%1&quot; and copied to the clipboard</source>
         <translation>La capture d’écran a été enregistrée dans le fichier « %1 » et a été copiée dans le presse-papiers</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3052"/>
+        <location filename="../oscar/mainwindow.cpp" line="3059"/>
         <source>The How-To Guide will open in your default browser</source>
         <translation>Le guide pratique s&apos;ouvrira dans votre navigateur par défaut</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3309"/>
+        <location filename="../oscar/mainwindow.cpp" line="3316"/>
         <source>Purging Data</source>
         <translation>Purge des données</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3379"/>
+        <location filename="../oscar/mainwindow.cpp" line="3386"/>
         <source>Purging data for %1...</source>
         <translation>Purge des données de %1...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3438"/>
+        <location filename="../oscar/mainwindow.cpp" line="3445"/>
         <source>Unknown</source>
         <translation>Inconnu</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3443"/>
+        <location filename="../oscar/mainwindow.cpp" line="3450"/>
         <source>Confirm Purge</source>
         <translation>Confirmer la purge</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3444"/>
+        <location filename="../oscar/mainwindow.cpp" line="3451"/>
         <source>&lt;p&gt;Purge &lt;b&gt;%1&lt;/b&gt; data from &lt;b&gt;%2&lt;/b&gt; to &lt;b&gt;%3&lt;/b&gt; (%4 day(s)).&lt;/p&gt;&lt;p&gt;Are you &lt;b&gt;absolutely sure&lt;/b&gt; you want to proceed?&lt;/p&gt;</source>
         <translation>&lt;p&gt;Supprimer &lt;b&gt;%1&lt;/b&gt; les données de &lt;b&gt;%2&lt;/b&gt; à &lt;b&gt;%3&lt;/b&gt; (%4 jour(s)).&lt;/p&gt;&lt;p&gt;Êtes-vous &lt;b&gt;absolument sûr&lt;/b&gt; de vouloir continuer&#xa0;?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3462"/>
+        <location filename="../oscar/mainwindow.cpp" line="3469"/>
         <source>Purging data...</source>
         <translation>Purge des données en cours...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3474"/>
+        <location filename="../oscar/mainwindow.cpp" line="3481"/>
         <source>Purging %1...</source>
         <translation>Purge %1...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3488"/>
+        <location filename="../oscar/mainwindow.cpp" line="3495"/>
         <source>Purge Range of Days</source>
         <translation>Purge de la période</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3489"/>
+        <location filename="../oscar/mainwindow.cpp" line="3496"/>
         <source>No data was found in the selected date range.</source>
         <translation>La période sélectionnée ne contient aucune donnée.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3496"/>
-        <location filename="../oscar/mainwindow.cpp" line="3780"/>
+        <location filename="../oscar/mainwindow.cpp" line="3503"/>
+        <location filename="../oscar/mainwindow.cpp" line="3787"/>
         <source>Updating daily summaries...</source>
         <translation>Mise à jour des résumés quotidiens...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3516"/>
-        <location filename="../oscar/mainwindow.cpp" line="3819"/>
+        <location filename="../oscar/mainwindow.cpp" line="3523"/>
+        <location filename="../oscar/mainwindow.cpp" line="3826"/>
         <source>Refreshing the display...</source>
         <translation>Actualisation de l&apos;affichage...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3584"/>
+        <location filename="../oscar/mainwindow.cpp" line="3591"/>
         <source>OSCAR does not recognize the backup data for the following device:</source>
         <translation>OSCAR ne reconnaît pas les données de sauvegarde de l&apos;appareil suivant :</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3586"/>
+        <location filename="../oscar/mainwindow.cpp" line="3593"/>
         <source>Rebuilding will delete all of this device&apos;s data, and OSCAR may not be able to restore it from the backup. You would then have to import it again from the SD card or your own backups.</source>
         <translation>La reconstruction supprimera toutes les données de cet appareil, OSCAR ne pourra peut-être pas les restaurer depuis la sauvegarde. Vous devrez alors les importer à nouveau soit depuis la carte SD, soit depuis vos propres sauvegardes.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3602"/>
+        <location filename="../oscar/mainwindow.cpp" line="3609"/>
         <source>Please note, that this could result in loss of data if OSCAR&apos;s backups have been disabled.</source>
         <translation>SVP, notez que cela pourrait entraîner la perte de données graphiques quand les sauvegardes internes d&apos;OSCAR ont été désactivées.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3687"/>
+        <location filename="../oscar/mainwindow.cpp" line="3694"/>
         <source>ResMed Oximetry Data</source>
         <translation>Données d&apos;oxymétrie ResMed</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3688"/>
+        <location filename="../oscar/mainwindow.cpp" line="3695"/>
         <source>OSCAR now shows the times your ResMed device recorded no SpO2 or pulse reading, such as with the finger out of the sensor, as gaps. Data imported by earlier versions filled those times with the last reading, which can show long SpO2 drops that did not happen.</source>
         <translation>OSCAR affiche désormais, sous forme de trous, les moments où votre appareil ResMed n&apos;a enregistré aucune mesure de SpO2 ou de pouls. C&apos;est le cas, par exemple, lorsque le doigt est sorti du capteur. Les données importées par les versions précédentes remplissaient ces moments avec la dernière mesure, ce qui peut faire apparaître de longues baisses de SpO2 qui n&apos;ont pas eu lieu d&apos;être.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3691"/>
+        <location filename="../oscar/mainwindow.cpp" line="3698"/>
         <source>To correct it, rebuild the data of these devices from OSCAR&apos;s backup, or purge it and import it again from the SD card:</source>
         <translation>Pour corriger ça, reconstruisez les données de ces appareils depuis la sauvegarde d&apos;OSCAR ou purgez-les et importez-les à nouveau depuis la carte SD :</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3694"/>
+        <location filename="../oscar/mainwindow.cpp" line="3701"/>
         <source>Rebuild Now</source>
         <translation>Reconstruire maintenant</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3695"/>
+        <location filename="../oscar/mainwindow.cpp" line="3702"/>
         <source>Remind Me Later</source>
         <translation>Me le rappeler plus tard</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3696"/>
+        <location filename="../oscar/mainwindow.cpp" line="3703"/>
         <source>Don&apos;t Remind Me</source>
         <translation>Ne plus me le rappeler</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3763"/>
+        <location filename="../oscar/mainwindow.cpp" line="3770"/>
         <source>Purging data for %1 %2...</source>
         <translation>Purge des données de %1 %2...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4110"/>
+        <location filename="../oscar/mainwindow.cpp" line="4117"/>
         <source>Apple Health Import</source>
         <translation>Import Apple Health</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4111"/>
+        <location filename="../oscar/mainwindow.cpp" line="4118"/>
         <source>How much of your Apple Health history should be imported?</source>
         <translation>Quelle part de votre historique Apple Health doit être importée ?</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4114"/>
+        <location filename="../oscar/mainwindow.cpp" line="4121"/>
         <source>Overlapping CPAP history (recommended)</source>
         <translation>Historique de chevauchement de la PPC (recommandé)</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4116"/>
+        <location filename="../oscar/mainwindow.cpp" line="4123"/>
         <source>Full history</source>
         <translation>Historique complet</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4138"/>
-        <location filename="../oscar/mainwindow.cpp" line="4207"/>
+        <location filename="../oscar/mainwindow.cpp" line="4145"/>
+        <location filename="../oscar/mainwindow.cpp" line="4214"/>
         <source>%1 (%2 records)</source>
         <translation>%1 (%2 enregistrements)</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4148"/>
+        <location filename="../oscar/mainwindow.cpp" line="4155"/>
         <source>Apple Health Sleep Source</source>
         <translation>Source de données de sommeil Apple Health</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4148"/>
+        <location filename="../oscar/mainwindow.cpp" line="4155"/>
         <source>Choose the source for sleep stages:</source>
         <translation>Choisissez la source pour les cycles de sommeil :</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4158"/>
+        <location filename="../oscar/mainwindow.cpp" line="4165"/>
         <source>Reading Apple Health export...</source>
         <translation>Lecture de l&apos;export d&apos;Apple Health...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4189"/>
+        <location filename="../oscar/mainwindow.cpp" line="4196"/>
         <source>No matching Apple Watch source</source>
         <translation>Aucune source Apple Watch correspondante</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4191"/>
+        <location filename="../oscar/mainwindow.cpp" line="4198"/>
         <source>Imported %1 sleep session(s) and %2 vitals session(s).
 Skipped %3 already-imported night(s).
 Sleep source: %4</source>
@@ -4897,62 +4903,62 @@ Sleep source: %4</source>
 Source de données du sommeil : %4</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4200"/>
+        <location filename="../oscar/mainwindow.cpp" line="4207"/>
         <source>Vitals sources: %1</source>
         <translation>Données vitales : sources : %1</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4201"/>
+        <location filename="../oscar/mainwindow.cpp" line="4208"/>
         <source>none</source>
         <translation>Aucun(e)</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4212"/>
+        <location filename="../oscar/mainwindow.cpp" line="4219"/>
         <source>Ignored vitals from: %1</source>
         <translation>Les données vitales provenant de : %1 seront ignorées</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4216"/>
+        <location filename="../oscar/mainwindow.cpp" line="4223"/>
         <source>Imported weight for %1 day(s).</source>
         <translation>Poids importé pour %1 jour(s).</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4219"/>
+        <location filename="../oscar/mainwindow.cpp" line="4226"/>
         <source>Apple Health Import Summary</source>
         <translation>Résumé de l&apos;import de Apple Health</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4375"/>
+        <location filename="../oscar/mainwindow.cpp" line="4382"/>
         <source>The selected folder contains OSCAR 1.x data, which OSCAR 2 cannot open directly.</source>
         <translation>Le dossier sélectionné contient des données OSCAR 1.x. OSCAR 2 ne peut pas l&apos;ouvrir directement.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4619"/>
+        <location filename="../oscar/mainwindow.cpp" line="4626"/>
         <source>Import aborted: %1 file(s) already imported were kept</source>
         <translation>Import annulé : les %1 fichier(s) déjà importé(s) ont été conservé(s)</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4762"/>
+        <location filename="../oscar/mainwindow.cpp" line="4769"/>
         <source>Importing %1 data</source>
         <translation>Importation des données %1</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4875"/>
+        <location filename="../oscar/mainwindow.cpp" line="4882"/>
         <source>Importing data</source>
         <translation>Importation des données</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4876"/>
+        <location filename="../oscar/mainwindow.cpp" line="4883"/>
         <source>Importing data, as requested on the command line...</source>
         <translation>Importation des données, comme demandé en ligne de commande...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4889"/>
+        <location filename="../oscar/mainwindow.cpp" line="4896"/>
         <source>Importing %1 data, as requested on the command line...</source>
         <translation>Importation des données %1, comme demandé en ligne de commande...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5154"/>
+        <location filename="../oscar/mainwindow.cpp" line="5161"/>
         <source>Are you sure you want to delete oximetry data for %1</source>
         <translation>Voulez-vous effacer les données de l&apos;oxymètre pour %1</translation>
     </message>
@@ -4967,7 +4973,7 @@ Source de données du sommeil : %4</translation>
         <translation>À propos d&apos;OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2872"/>
+        <location filename="../oscar/mainwindow.cpp" line="2879"/>
         <source>Image files (*.png)</source>
         <translation>Fichiers image (*.png)</translation>
     </message>
@@ -4978,7 +4984,7 @@ Source de données du sommeil : %4</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="1232"/>
-        <location filename="../oscar/mainwindow.cpp" line="4695"/>
+        <location filename="../oscar/mainwindow.cpp" line="4702"/>
         <source>Importing CPAP data</source>
         <translation>Import des données PPC</translation>
     </message>
@@ -5003,20 +5009,20 @@ Source de données du sommeil : %4</translation>
         <translation>Utiliser l&apos;anti-aliasing</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5391"/>
-        <location filename="../oscar/mainwindow.cpp" line="5464"/>
-        <location filename="../oscar/mainwindow.cpp" line="5785"/>
+        <location filename="../oscar/mainwindow.cpp" line="5398"/>
+        <location filename="../oscar/mainwindow.cpp" line="5471"/>
+        <location filename="../oscar/mainwindow.cpp" line="5792"/>
         <source>ZIP files (*.zip)</source>
         <translation>Fichiers ZIP (*.zip)</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5251"/>
-        <location filename="../oscar/mainwindow.cpp" line="5278"/>
+        <location filename="../oscar/mainwindow.cpp" line="5258"/>
+        <location filename="../oscar/mainwindow.cpp" line="5285"/>
         <source>XML Files (*.xml)</source>
         <translation>Fichiers XML (*.xml)</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3066"/>
+        <location filename="../oscar/mainwindow.cpp" line="3073"/>
         <source>The FAQ is not yet implemented</source>
         <translation>Désolé, fonction non encore implémentée</translation>
     </message>
@@ -5031,7 +5037,7 @@ Source de données du sommeil : %4</translation>
         <translation>Importer le profil à partir d&apos;une version d&apos;OSCAR basé sur un fichier</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5359"/>
+        <location filename="../oscar/mainwindow.cpp" line="5366"/>
         <source>Export review is not yet implemented</source>
         <translation>Désolé, fonction non encore implémentée</translation>
     </message>
@@ -5046,7 +5052,7 @@ Source de données du sommeil : %4</translation>
         <translation>Période</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4624"/>
+        <location filename="../oscar/mainwindow.cpp" line="4631"/>
         <source>There was a problem parsing %1 
 Data File: %2</source>
         <translation>Il y a un problème de d&apos;analyse de %1 
@@ -5059,7 +5065,7 @@ dans le fichier : %2</translation>
         <translation>Afficher la vue Statistiques</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1792"/>
+        <location filename="../oscar/mainwindow.cpp" line="1799"/>
         <source>CPAP Data Located</source>
         <translation>Données PPC trouvées</translation>
     </message>
@@ -5079,18 +5085,18 @@ dans le fichier : %2</translation>
         <translation>Barre latérale onglet Quotidien</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3587"/>
-        <location filename="../oscar/mainwindow.cpp" line="3613"/>
+        <location filename="../oscar/mainwindow.cpp" line="3594"/>
+        <location filename="../oscar/mainwindow.cpp" line="3620"/>
         <source>Are you really sure you want to do this?</source>
         <translation>Êtes-vous vraiment sûr de vouloir faire cela ?</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5194"/>
+        <location filename="../oscar/mainwindow.cpp" line="5201"/>
         <source>Select the day with valid oximetry data in daily view first.</source>
         <translation>Sélectionnez d&apos;abord un jour avec des données valides dans la vue journalière.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3742"/>
+        <location filename="../oscar/mainwindow.cpp" line="3749"/>
         <source>OSCAR does not have any backups for this device!</source>
         <translation>OSCAR n’a pas de sauvegarde pour cet appareil !</translation>
     </message>
@@ -5135,7 +5141,7 @@ dans le fichier : %2</translation>
         <translation>Réinitialiser la hauteur des graphiques</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1682"/>
+        <location filename="../oscar/mainwindow.cpp" line="1681"/>
         <source>Profile &apos;%1&apos; has been successfully imported.
 
 You can now select it from the profile selector.</source>
@@ -5159,7 +5165,7 @@ Vous pouvez maintenant le sélectionner dans la liste des profils.</translation>
         <translation>Type de rapport</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5423"/>
+        <location filename="../oscar/mainwindow.cpp" line="5430"/>
         <source>Calculating size...</source>
         <translation>Calcul de la taille...</translation>
     </message>
@@ -5169,7 +5175,7 @@ Vous pouvez maintenant le sélectionner dans la liste des profils.</translation>
         <translation>Afficher la vue Quotidien</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5235"/>
+        <location filename="../oscar/mainwindow.cpp" line="5242"/>
         <source>You must select and open the profile you wish to modify</source>
         <translation>Vous devez sélectionner et ouvrir le profil que vous souhaitez modifier</translation>
     </message>
@@ -5185,7 +5191,7 @@ Vous pouvez maintenant le sélectionner dans la liste des profils.</translation>
         <translation>Profils</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2528"/>
+        <location filename="../oscar/mainwindow.cpp" line="2535"/>
         <source>Check for updates not implemented</source>
         <translation>La fonction de vérification de mise à jour n&apos;est pas activée</translation>
     </message>
@@ -5200,7 +5206,7 @@ Vous pouvez maintenant le sélectionner dans la liste des profils.</translation>
         <translation>Assistant d&apos;export en CSV</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4630"/>
+        <location filename="../oscar/mainwindow.cpp" line="4637"/>
         <source>%1 Data Import of %2 file(s) complete</source>
         <translation>%1 Import de données de %2 fichier(s) terminé</translation>
     </message>
@@ -5230,7 +5236,7 @@ Vous pouvez maintenant le sélectionner dans la liste des profils.</translation>
         <translation>Calendrier onglet Quotidien</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1797"/>
+        <location filename="../oscar/mainwindow.cpp" line="1804"/>
         <source>Specify</source>
         <translation>Parcourir</translation>
     </message>
@@ -5274,28 +5280,28 @@ Vous pouvez maintenant le sélectionner dans la liste des profils.</translation>
 %2</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5801"/>
+        <location filename="../oscar/mainwindow.cpp" line="5808"/>
         <source>Unable to create zip: the database is locked by another process.</source>
         <translation>Impossible de créer le fichier zip&#xa0;: la base de données est verrouillée par un autre processus.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5810"/>
+        <location filename="../oscar/mainwindow.cpp" line="5817"/>
         <source>Creating %1.zip...</source>
         <translation>Création de %1.zip...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5846"/>
+        <location filename="../oscar/mainwindow.cpp" line="5853"/>
         <source>Reporting issues is not yet implemented</source>
         <translation>Désolé, fonction non encore implémentée</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.ui" line="1210"/>
-        <location filename="../oscar/mainwindow.cpp" line="3437"/>
+        <location filename="../oscar/mainwindow.cpp" line="3444"/>
         <source>All including Notes</source>
         <translation>Tout y compris les Notes</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3612"/>
+        <location filename="../oscar/mainwindow.cpp" line="3619"/>
         <source>Provided you have made &lt;i&gt;your &lt;b&gt;own&lt;/b&gt; backups for ALL of your CPAP data&lt;/i&gt;, you can still complete this operation, but you will have to restore from your backups manually.</source>
         <translation>Vu que vous avez fait vos &lt;i&gt; &lt;b&gt; propres &lt;/b&gt; sauvegardes pour l&apos;ensemble de vos données PPC &lt;/i&gt;, vous pouvez toujours effectuer cette opération, mais vous aurez à restaurer manuellement à partir de vos sauvegardes.</translation>
     </message>
@@ -5305,17 +5311,17 @@ Vous pouvez maintenant le sélectionner dans la liste des profils.</translation>
         <translation>Importer les données PPC depuis la carte SD</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4634"/>
+        <location filename="../oscar/mainwindow.cpp" line="4641"/>
         <source>%1 Data Import complete</source>
         <translation>%1 Import de données terminé</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3749"/>
+        <location filename="../oscar/mainwindow.cpp" line="3756"/>
         <source>You are about to &lt;font size=+2&gt;obliterate&lt;/font&gt; OSCAR&apos;s device database for the following device:&lt;/p&gt;</source>
         <translation>Vous êtes sur le point de &lt;font size=+2&gt;détruire&lt;/font&gt; les données d&apos;OSCAR pour l&apos;appareil suivant :&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1826"/>
+        <location filename="../oscar/mainwindow.cpp" line="1833"/>
         <source>Please remember to select the root folder or drive letter of your data card, and not a folder inside it.</source>
         <translation>Sélectionner le dossier racine ou la lettre de lecteur de votre carte de données, et non pas un dossier à l’intérieur.</translation>
     </message>
@@ -5335,9 +5341,9 @@ Vous pouvez maintenant le sélectionner dans la liste des profils.</translation>
         <translation>Avancé - BPAP, ASV</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5391"/>
-        <location filename="../oscar/mainwindow.cpp" line="5464"/>
-        <location filename="../oscar/mainwindow.cpp" line="5785"/>
+        <location filename="../oscar/mainwindow.cpp" line="5398"/>
+        <location filename="../oscar/mainwindow.cpp" line="5471"/>
+        <location filename="../oscar/mainwindow.cpp" line="5792"/>
         <source>Choose where to save zip</source>
         <translation>Choisissez où enregistrer le fichier compressé</translation>
     </message>
@@ -5347,13 +5353,13 @@ Vous pouvez maintenant le sélectionner dans la liste des profils.</translation>
         <translation>Gérer les définitions des rapports d&apos;exportation CSV</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3610"/>
+        <location filename="../oscar/mainwindow.cpp" line="3617"/>
         <source>For some reason, OSCAR does not have any backups for the following device:</source>
         <translation>Pour une raison quelconque, OSCAR n&apos;a pas de sauvegardes internes pour l&apos;appareil suivant :</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4628"/>
-        <location filename="../oscar/mainwindow.cpp" line="4631"/>
+        <location filename="../oscar/mainwindow.cpp" line="4635"/>
+        <location filename="../oscar/mainwindow.cpp" line="4638"/>
         <source>There was a problem opening %1 Data File: %2</source>
         <translation>Un problème est survenu lors de l&apos;ouverture %1 du fichier de données :%2</translation>
     </message>
@@ -5374,8 +5380,8 @@ Vous pouvez maintenant le sélectionner dans la liste des profils.</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="1609"/>
-        <location filename="../oscar/mainwindow.cpp" line="4471"/>
-        <location filename="../oscar/mainwindow.cpp" line="4503"/>
+        <location filename="../oscar/mainwindow.cpp" line="4478"/>
+        <location filename="../oscar/mainwindow.cpp" line="4510"/>
         <source>Import</source>
         <translation>Import</translation>
     </message>
@@ -5411,7 +5417,7 @@ Vous pouvez maintenant le sélectionner dans la liste des profils.</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.ui" line="682"/>
-        <location filename="../oscar/mainwindow.cpp" line="2350"/>
+        <location filename="../oscar/mainwindow.cpp" line="2357"/>
         <source>Preferences</source>
         <translation>Préférences</translation>
     </message>
@@ -5467,7 +5473,7 @@ Vous pouvez maintenant le sélectionner dans la liste des profils.</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.ui" line="951"/>
-        <location filename="../oscar/mainwindow.cpp" line="2473"/>
+        <location filename="../oscar/mainwindow.cpp" line="2480"/>
         <source>Purge All Time Corrections</source>
         <translation>Supprimer toutes les corrections temporelles</translation>
     </message>
@@ -5518,13 +5524,13 @@ Vous pouvez maintenant le sélectionner dans la liste des profils.</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.ui" line="1200"/>
-        <location filename="../oscar/mainwindow.cpp" line="3435"/>
+        <location filename="../oscar/mainwindow.cpp" line="3442"/>
         <source>Position</source>
         <translation>Position</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1877"/>
-        <location filename="../oscar/mainwindow.cpp" line="5857"/>
+        <location filename="../oscar/mainwindow.cpp" line="1884"/>
+        <location filename="../oscar/mainwindow.cpp" line="5864"/>
         <source>OSCAR Information</source>
         <translation>Informations sur OSCAR</translation>
     </message>
@@ -5534,17 +5540,17 @@ Vous pouvez maintenant le sélectionner dans la liste des profils.</translation>
         <translation>Changer de profil utilisateur</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4251"/>
+        <location filename="../oscar/mainwindow.cpp" line="4258"/>
         <source>The Glossary will open in your default browser</source>
         <translation>Le glossaire sera ouvert dans le navigateur par défaut</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1827"/>
+        <location filename="../oscar/mainwindow.cpp" line="1834"/>
         <source>Import Reminder</source>
         <translation>Rappel d&apos;import</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3628"/>
+        <location filename="../oscar/mainwindow.cpp" line="3635"/>
         <source>Would you like to import from your own backups now? (you will have no data visible for this device until you do)</source>
         <translation>Voulez-vous importer vos propres sauvegardes maintenant ? (vous n&apos;aurez pas de données visibles pour cet appareil jusqu&apos;à ce que vous le fassiez)</translation>
     </message>
@@ -5559,32 +5565,32 @@ Vous pouvez maintenant le sélectionner dans la liste des profils.</translation>
         <translation>Afficher Statistiques</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5438"/>
-        <location filename="../oscar/mainwindow.cpp" line="5478"/>
+        <location filename="../oscar/mainwindow.cpp" line="5445"/>
+        <location filename="../oscar/mainwindow.cpp" line="5485"/>
         <source>Creating zip...</source>
         <translation>Création du fichier ZIP...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3237"/>
-        <location filename="../oscar/mainwindow.cpp" line="3257"/>
+        <location filename="../oscar/mainwindow.cpp" line="3244"/>
+        <location filename="../oscar/mainwindow.cpp" line="3264"/>
         <source>If you can read this, the restart command didn&apos;t work. You will have to do it yourself manually.</source>
         <translation>Veuillez redémarrer manuellement.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3824"/>
+        <location filename="../oscar/mainwindow.cpp" line="3831"/>
         <source>A file permission error caused the purge process to fail; you will have to delete the following folder manually:</source>
         <translation>Une erreur a provoqué l&apos;échec du processus de purge; vous devrez supprimer manuellement le dossier suivant :</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4620"/>
-        <location filename="../oscar/mainwindow.cpp" line="4632"/>
+        <location filename="../oscar/mainwindow.cpp" line="4627"/>
+        <location filename="../oscar/mainwindow.cpp" line="4639"/>
         <source>%1 Import Partial Success</source>
         <translation>%1 Import partiellement réussi</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="902"/>
-        <location filename="../oscar/mainwindow.cpp" line="2283"/>
-        <location filename="../oscar/mainwindow.cpp" line="4072"/>
+        <location filename="../oscar/mainwindow.cpp" line="2290"/>
+        <location filename="../oscar/mainwindow.cpp" line="4079"/>
         <source>Welcome</source>
         <translation>Bienvenue</translation>
     </message>
@@ -5594,29 +5600,29 @@ Vous pouvez maintenant le sélectionner dans la liste des profils.</translation>
         <translation>Infos du curseur ligne</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1696"/>
+        <location filename="../oscar/mainwindow.cpp" line="1703"/>
         <source>Failed to import profile:
 %1</source>
         <translation>Échec de l&apos;import du profil :
 %1</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2907"/>
+        <location filename="../oscar/mainwindow.cpp" line="2914"/>
         <source>Screenshot saved to file &quot;%1&quot;</source>
         <translation>Copie d&apos;écran &quot;%1&quot; enregistrée</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2872"/>
+        <location filename="../oscar/mainwindow.cpp" line="2879"/>
         <source>Choose where to save screenshot</source>
         <translation>Choisir où enregistrer la capture d’écran</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3743"/>
+        <location filename="../oscar/mainwindow.cpp" line="3750"/>
         <source>Unless you have made &lt;i&gt;your &lt;b&gt;own&lt;/b&gt; backups for ALL of your data for this device&lt;/i&gt;, &lt;font size=+2&gt;you will lose this device&apos;s data &lt;b&gt;permanently&lt;/b&gt;!&lt;/font&gt;</source>
         <translation>Si vous n&apos;avez pas effectué &lt;i&gt;vos &lt;b&gt;propres&lt;/b&gt; sauvegardes de TOUTES les données pour cet appareil&lt;/i&gt;, &lt;font size=+2&gt;vous allez les perdre de façon &lt;b&gt;définitive&lt;/b&gt;!&lt;/font&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3994"/>
+        <location filename="../oscar/mainwindow.cpp" line="4001"/>
         <source>Recalculating summaries</source>
         <translation>Recalcul des résumés</translation>
     </message>
@@ -5631,7 +5637,7 @@ Vous pouvez maintenant le sélectionner dans la liste des profils.</translation>
         <translation>Assistant d&apos;exportation CSV...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3752"/>
+        <location filename="../oscar/mainwindow.cpp" line="3759"/>
         <source>Are you &lt;b&gt;absolutely sure&lt;/b&gt; you want to proceed?</source>
         <translation>Êtes-vous &lt;b&gt; absolument sûr&lt;/b&gt; de vouloir continuer ?</translation>
     </message>
@@ -5641,7 +5647,7 @@ Vous pouvez maintenant le sélectionner dans la liste des profils.</translation>
         <translation>Import réussi</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5278"/>
+        <location filename="../oscar/mainwindow.cpp" line="5285"/>
         <source>Choose where to save the journal</source>
         <translation>Choisissez où sauvegarder le journal</translation>
     </message>
@@ -5651,13 +5657,13 @@ Vous pouvez maintenant le sélectionner dans la liste des profils.</translation>
         <translation>Questions fréquentes</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5249"/>
+        <location filename="../oscar/mainwindow.cpp" line="5256"/>
         <source>Choose where to read journal</source>
         <translation>Choisir l&apos;emplacement de lecture du journal</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.ui" line="1190"/>
-        <location filename="../oscar/mainwindow.cpp" line="3433"/>
+        <location filename="../oscar/mainwindow.cpp" line="3440"/>
         <source>Oximetry</source>
         <translation>Oxymétrie</translation>
     </message>
@@ -5668,7 +5674,7 @@ Vous pouvez maintenant le sélectionner dans la liste des profils.</translation>
         <translation>Purger le jour sélectionné</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1728"/>
+        <location filename="../oscar/mainwindow.cpp" line="1735"/>
         <source>A %1 file structure was located at:</source>
         <translation>Une structure de fichier %1 a été trouvée à :</translation>
     </message>
@@ -9558,67 +9564,67 @@ Si vous utilisez des masques différents, utilisez plutôt la valeur moyenne, ce
 <context>
     <name>ProfileImporter</name>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="1083"/>
+        <location filename="../oscar/profileimporter.cpp" line="996"/>
         <source>Loaded %1 of %2 sessions...</source>
         <translation>Chargement de %1 sur %2 sessions...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="72"/>
+        <location filename="../oscar/profileimporter.cpp" line="86"/>
         <source>Failed to begin database transaction: %1</source>
         <translation>Échec du démarrage de la transaction de la base de données : %1</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="110"/>
+        <location filename="../oscar/profileimporter.cpp" line="124"/>
         <source>Migrating profile metadata...</source>
         <translation>Migration des métadonnées du profil...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="209"/>
+        <location filename="../oscar/profileimporter.cpp" line="223"/>
         <source>Saving profile metadata...</source>
         <translation>Sauvegarde des métadonnées du profil...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="211"/>
+        <location filename="../oscar/profileimporter.cpp" line="225"/>
         <source>Failed to commit profile metadata: %1</source>
         <translation>Validation des métadonnées du profil en erreur : %1</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="256"/>
+        <location filename="../oscar/profileimporter.cpp" line="270"/>
         <source>Failed to begin transaction for summaries: %1</source>
         <translation>début de transaction pour le transfert des résumés impossible : %1</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="274"/>
+        <location filename="../oscar/profileimporter.cpp" line="288"/>
         <source>Saving profile data...</source>
         <translation>Sauvegarde des données de profil...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="294"/>
+        <location filename="../oscar/profileimporter.cpp" line="308"/>
         <source>Committing final data...</source>
         <translation>Validation des données finales en cours...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="297"/>
+        <location filename="../oscar/profileimporter.cpp" line="311"/>
         <source>Failed to commit final data: %1</source>
         <translation>Validation des données finales en erreur : %1</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="316"/>
+        <location filename="../oscar/profileimporter.cpp" line="330"/>
         <source>Import complete!</source>
         <translation>Import achevé !</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="1091"/>
+        <location filename="../oscar/profileimporter.cpp" line="1004"/>
         <source> (first failure: %1</source>
         <translation> (premier échec : %1</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="1093"/>
+        <location filename="../oscar/profileimporter.cpp" line="1006"/>
         <source>; SQL: %1</source>
         <translation>; SQL: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="60"/>
+        <location filename="../oscar/profileimporter.cpp" line="74"/>
         <source>Validating source profile...</source>
         <translation>Validation du profil source...</translation>
     </message>
@@ -9628,115 +9634,107 @@ Si vous utilisez des masques différents, utilisez plutôt la valeur moyenne, ce
         <translation>Aucun répertoire &quot;machine&quot; n&apos;a été trouvé dans le profil source</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="363"/>
+        <location filename="../oscar/profileimporter.cpp" line="377"/>
         <source>Source path does not exist</source>
         <translation>Le chemin source n&apos;existe pas</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="224"/>
+        <location filename="../oscar/profileimporter.cpp" line="238"/>
         <source>Loading session data from files...</source>
         <translation>Chargement des données de session depuis un ensemble de fichiers...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="82"/>
+        <location filename="../oscar/profileimporter.cpp" line="96"/>
         <source>Copying profile structure...</source>
         <translation>Copie de la structure du profil...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="419"/>
+        <location filename="../oscar/profileimporter.cpp" line="433"/>
         <source>Scanning backup files...</source>
         <translation>Analyse des fichiers de sauvegarde...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="479"/>
+        <location filename="../oscar/profileimporter.cpp" line="493"/>
         <source>Copying backup files: %1 / %2</source>
         <translation>Copie des fichiers de sauvegarde&#xa0;: %1 / %2</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="781"/>
-        <location filename="../oscar/profileimporter.cpp" line="845"/>
+        <location filename="../oscar/profileimporter.cpp" line="773"/>
         <source>Failed to start transaction for machine: %1</source>
         <translation>Impossible de démarrer une transaction pour la machine : %1</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="790"/>
+        <location filename="../oscar/profileimporter.cpp" line="782"/>
         <source>Saving sessions for machine %1 of %2...</source>
         <translation>Sauvegarde des sessions pour la machine %1 / %2...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="792"/>
-        <location filename="../oscar/profileimporter.cpp" line="855"/>
+        <location filename="../oscar/profileimporter.cpp" line="784"/>
         <source>Failed to commit sessions for machine: %1</source>
         <translation>Échec de validation des sessions pour la machine : %1</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="853"/>
-        <source>Saving sessions...</source>
-        <translation>Sauvegarde des sessions...</translation>
-    </message>
-    <message>
-        <location filename="../oscar/profileimporter.cpp" line="863"/>
-        <location filename="../oscar/profileimporter.cpp" line="868"/>
+        <location filename="../oscar/profileimporter.cpp" line="757"/>
         <source>Could not match machine folder(s) to imported profile: %1</source>
         <translation>Aucune correspondance entre le(s) dossier(s) de la machine et le profil importé : %1</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="411"/>
+        <location filename="../oscar/profileimporter.cpp" line="425"/>
         <source>Failed to create machine folder: %1</source>
         <translation>Échec lors de la création du répertoire pour la machine : %1</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="1010"/>
+        <location filename="../oscar/profileimporter.cpp" line="923"/>
         <source>Import cancelled by user</source>
         <translation>Import annulé par l&apos;utilisateur</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="1088"/>
+        <location filename="../oscar/profileimporter.cpp" line="1001"/>
         <source>Session persistence failures: %1 session(s) and %2 event set(s) failed to store</source>
         <translation>Échecs permanents de session : %1 session(s) et %2 ensemble(s) d’évènements n’ont pas pu être enregistrés</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="539"/>
+        <location filename="../oscar/profileimporter.cpp" line="553"/>
         <source>Failed to load machines from database</source>
         <translation>Échec de chargement de la machine depuis la base de données</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="102"/>
+        <location filename="../oscar/profileimporter.cpp" line="116"/>
         <source>Creating profile in database...</source>
         <translation>Création du profil dans la base de données...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="125"/>
+        <location filename="../oscar/profileimporter.cpp" line="139"/>
         <source>Copying user information...</source>
         <translation>Copie des informations de l&apos;utilisateur...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="63"/>
+        <location filename="../oscar/profileimporter.cpp" line="77"/>
         <source>Invalid source profile: %1</source>
         <translation>Profil source invalide : %1</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="762"/>
+        <location filename="../oscar/profileimporter.cpp" line="768"/>
         <source>Loading machine %1 of %2...</source>
         <translation>Chargement machine %1 sur %2...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="95"/>
+        <location filename="../oscar/profileimporter.cpp" line="109"/>
         <source>Failed to copy machines.xml</source>
         <translation>Échec de la copie du fichier machines.xml</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="281"/>
+        <location filename="../oscar/profileimporter.cpp" line="295"/>
         <source>Failed to save profile to database</source>
         <translation>Échec de la sauvegarde du profil dans la base de données</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="368"/>
+        <location filename="../oscar/profileimporter.cpp" line="382"/>
         <source>Source is not a valid OSCAR profile (missing machines.xml)</source>
         <translation>La source n&apos;est pas un profil OSCAR valide (pas de fichier machines.xml)</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="267"/>
+        <location filename="../oscar/profileimporter.cpp" line="281"/>
         <source>Calculating daily summaries...</source>
         <translation>Calcul des résumés quotidiens...</translation>
     </message>
@@ -10154,40 +10152,40 @@ Si vous utilisez des masques différents, utilisez plutôt la valeur moyenne, ce
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1068"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1080"/>
         <source>AI</source>
         <translation>IA</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1043"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1055"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="178"/>
         <source>CA</source>
         <translation>AC</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1069"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1081"/>
         <source>HI</source>
         <translation>IH</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1057"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1069"/>
         <source>O2</source>
         <translation>O₂</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1040"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1052"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="180"/>
         <source>OA</source>
         <translation>AO</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="993"/>
-        <location filename="../oscar/SleepLib/common.cpp" line="1147"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1005"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1159"/>
         <source>No</source>
         <translation>Non</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1143"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1155"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="259"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="367"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="373"/>
@@ -10201,145 +10199,145 @@ Si vous utilisez des masques différents, utilisez plutôt la valeur moyenne, ce
         <translation>RR</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1042"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1054"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="191"/>
         <source>UA</source>
         <translation>NC</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="949"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="961"/>
         <source>in</source>
         <translation>en</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1064"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1076"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="305"/>
         <source>AHI</source>
         <translation>IAH</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="998"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1010"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="363"/>
         <source>BMI</source>
         <translation>IMC</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1071"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1083"/>
         <source>CAI</source>
         <translation>IAC</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gXAxis.cpp" line="76"/>
-        <location filename="../oscar/Graphs/gXAxis.cpp" line="419"/>
+        <location filename="../oscar/Graphs/gXAxis.cpp" line="422"/>
         <source>Apr</source>
         <translation>Avr</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1076"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1088"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="174"/>
         <source>CSR</source>
         <translation>RCS</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gXAxis.cpp" line="77"/>
-        <location filename="../oscar/Graphs/gXAxis.cpp" line="420"/>
+        <location filename="../oscar/Graphs/gXAxis.cpp" line="423"/>
         <source>Aug</source>
         <translation>Aoû</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gSummaryChart.cpp" line="494"/>
-        <location filename="../oscar/SleepLib/common.cpp" line="1155"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1167"/>
         <source>Avg</source>
         <translation>Moy</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1125"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1137"/>
         <source>DOB</source>
         <translation>DdN</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gXAxis.cpp" line="77"/>
-        <location filename="../oscar/Graphs/gXAxis.cpp" line="420"/>
+        <location filename="../oscar/Graphs/gXAxis.cpp" line="423"/>
         <source>Dec</source>
         <translation>Déc</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1142"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1154"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="366"/>
         <source>End</source>
         <translation>Fin</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gXAxis.cpp" line="76"/>
-        <location filename="../oscar/Graphs/gXAxis.cpp" line="419"/>
+        <location filename="../oscar/Graphs/gXAxis.cpp" line="422"/>
         <source>Feb</source>
         <translation>Fév</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gXAxis.cpp" line="76"/>
-        <location filename="../oscar/Graphs/gXAxis.cpp" line="419"/>
+        <location filename="../oscar/Graphs/gXAxis.cpp" line="422"/>
         <source>Jan</source>
         <translation>Jan</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gXAxis.cpp" line="76"/>
-        <location filename="../oscar/Graphs/gXAxis.cpp" line="419"/>
+        <location filename="../oscar/Graphs/gXAxis.cpp" line="422"/>
         <source>Mar</source>
         <translation>Mars</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gXAxis.cpp" line="76"/>
-        <location filename="../oscar/Graphs/gXAxis.cpp" line="419"/>
+        <location filename="../oscar/Graphs/gXAxis.cpp" line="422"/>
         <source>Jun</source>
         <translation>Juin</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gXAxis.cpp" line="77"/>
-        <location filename="../oscar/Graphs/gXAxis.cpp" line="420"/>
+        <location filename="../oscar/Graphs/gXAxis.cpp" line="423"/>
         <source>Jul</source>
         <translation>Juil</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gXAxis.cpp" line="77"/>
-        <location filename="../oscar/Graphs/gXAxis.cpp" line="420"/>
+        <location filename="../oscar/Graphs/gXAxis.cpp" line="423"/>
         <source>Sep</source>
         <translation>Sep</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gXAxis.cpp" line="77"/>
-        <location filename="../oscar/Graphs/gXAxis.cpp" line="420"/>
+        <location filename="../oscar/Graphs/gXAxis.cpp" line="423"/>
         <source>Oct</source>
         <translation>Oct</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gXAxis.cpp" line="77"/>
-        <location filename="../oscar/Graphs/gXAxis.cpp" line="420"/>
+        <location filename="../oscar/Graphs/gXAxis.cpp" line="423"/>
         <source>Nov</source>
         <translation>Nov</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1150"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1162"/>
         <source>Max</source>
         <translation>maxi</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gXAxis.cpp" line="76"/>
-        <location filename="../oscar/Graphs/gXAxis.cpp" line="419"/>
+        <location filename="../oscar/Graphs/gXAxis.cpp" line="422"/>
         <source>May</source>
         <translation>Mai</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1151"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1163"/>
         <source>Med</source>
         <translation>moy</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1149"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1161"/>
         <source>Min</source>
         <translation>mini</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1144"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1156"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1094"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1305"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="366"/>
@@ -10349,19 +10347,19 @@ Si vous utilisez des masques différents, utilisez plutôt la valeur moyenne, ce
         <translation>Désactivé</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1067"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1079"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="314"/>
         <source>RDI</source>
         <translation>IDR</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1070"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1082"/>
         <source>UAI</source>
         <translation>INC</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="992"/>
-        <location filename="../oscar/SleepLib/common.cpp" line="1146"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1004"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1158"/>
         <source>Yes</source>
         <translation>Oui</translation>
     </message>
@@ -10468,7 +10466,7 @@ Si vous utilisez des masques différents, utilisez plutôt la valeur moyenne, ce
         <translation>PPC Min</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1018"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1030"/>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="936"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1081"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2844"/>
@@ -10477,12 +10475,12 @@ Si vous utilisez des masques différents, utilisez plutôt la valeur moyenne, ce
         <translation>PPC</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="981"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="993"/>
         <source>Busy</source>
         <translation>Occupé</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1025"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1037"/>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1112"/>
         <source>Min EPAP</source>
         <translation>EPAP mini</translation>
@@ -10508,18 +10506,18 @@ Si vous utilisez des masques différents, utilisez plutôt la valeur moyenne, ce
         <translation></translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1028"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1040"/>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1115"/>
         <source>Min IPAP</source>
         <translation>IPAP mini</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1140"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1152"/>
         <source>Last</source>
         <translation>Dernier</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1095"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1107"/>
         <source>Leak</source>
         <translation>Fuite</translation>
     </message>
@@ -10535,12 +10533,12 @@ Si vous utilisez des masques différents, utilisez plutôt la valeur moyenne, ce
         <translation>Moy.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1124"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1136"/>
         <source>Name</source>
         <translation>Nom</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1136"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1148"/>
         <source>None</source>
         <translation>Aucun</translation>
     </message>
@@ -10767,7 +10765,7 @@ Si vous utilisez des masques différents, utilisez plutôt la valeur moyenne, ce
         <translation>Sauvegarde des fichiers EDF...</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="996"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1008"/>
         <source>Save</source>
         <translation>Sauvegarder</translation>
     </message>
@@ -10793,13 +10791,13 @@ Si vous utilisez des masques différents, utilisez plutôt la valeur moyenne, ce
         <translation>Vue patient</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1084"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1096"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="293"/>
         <source>Resp. Event</source>
         <translation>Évènement respiratoire</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1120"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1132"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="321"/>
         <source>Inclination</source>
         <translation>Inclinaison</translation>
@@ -10934,14 +10932,14 @@ Si vous utilisez des masques différents, utilisez plutôt la valeur moyenne, ce
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1210"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1212"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1969"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1971"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1878"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1880"/>
         <source>rRMV</source>
         <translation>rRMV</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1239"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1935"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1844"/>
         <source>Artefact</source>
         <translation>Artefact</translation>
     </message>
@@ -10976,7 +10974,7 @@ Si vous utilisez des masques différents, utilisez plutôt la valeur moyenne, ce
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1277"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1279"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1945"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1854"/>
         <source>eFL</source>
         <extracomment>Displayname for &quot;epoch with flowlimitation&quot; on the events-graph - keep this short!</extracomment>
         <translation>eFL</translation>
@@ -11087,12 +11085,12 @@ Si vous utilisez des masques différents, utilisez plutôt la valeur moyenne, ce
         <translation>Pression de la thérapie</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1113"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1125"/>
         <source>Brand</source>
         <translation>Marque</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1023"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1035"/>
         <source>Min EEPAP</source>
         <translation>EEPAP Minimum</translation>
     </message>
@@ -11113,23 +11111,23 @@ Si vous utilisez des masques différents, utilisez plutôt la valeur moyenne, ce
         <translation>EPR : </translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1006"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1018"/>
         <source>Daily</source>
         <translation>Quotidien</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1128"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1140"/>
         <source>Email</source>
         <translation>Courriel</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="978"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="990"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2925"/>
         <source>Error</source>
         <translation>Erreur</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1139"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1151"/>
         <source>First</source>
         <translation>Premier</translation>
     </message>
@@ -11146,7 +11144,7 @@ Si vous utilisez des masques différents, utilisez plutôt la valeur moyenne, ce
     <message>
         <location filename="../oscar/Graphs/gSummaryChart.cpp" line="715"/>
         <location filename="../oscar/Graphs/gUsageChart.cpp" line="66"/>
-        <location filename="../oscar/SleepLib/common.cpp" line="955"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="967"/>
         <source>Hours</source>
         <translation>Durée</translation>
     </message>
@@ -11156,7 +11154,7 @@ Si vous utilisez des masques différents, utilisez plutôt la valeur moyenne, ce
         <translation>Clinicien</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1096"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1108"/>
         <source>Leaks</source>
         <translation>Fuites</translation>
     </message>
@@ -11173,28 +11171,28 @@ Si vous utilisez des masques différents, utilisez plutôt la valeur moyenne, ce
         <translation>Mini : </translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1112"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1124"/>
         <source>Model</source>
         <translation>Modèle</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1121"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1133"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="318"/>
         <source>Orientation</source>
         <translation>Orientation</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1126"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1138"/>
         <source>Phone</source>
         <translation>Téléphone</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1130"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1142"/>
         <source>Date</source>
         <translation>Date</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1137"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1149"/>
         <source>Ready</source>
         <translation>Prêt</translation>
     </message>
@@ -11215,19 +11213,19 @@ Si vous utilisez des masques différents, utilisez plutôt la valeur moyenne, ce
     </message>
     <message>
         <location filename="../oscar/Graphs/gSummaryChart.cpp" line="492"/>
-        <location filename="../oscar/SleepLib/common.cpp" line="1156"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1168"/>
         <source>W-Avg</source>
         <translation>moy. pondérée</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1094"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1106"/>
         <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2783"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="268"/>
         <source>Snore</source>
         <translation>Ronflement</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1141"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1153"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="365"/>
         <source>Start</source>
         <translation>Début</translation>
@@ -11249,7 +11247,7 @@ Si vous utilisez des masques différents, utilisez plutôt la valeur moyenne, ce
     </message>
     <message>
         <location filename="../oscar/Graphs/gUsageChart.cpp" line="41"/>
-        <location filename="../oscar/SleepLib/common.cpp" line="1104"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1116"/>
         <source>Usage</source>
         <translation>Utilisation</translation>
     </message>
@@ -11259,7 +11257,7 @@ Si vous utilisez des masques différents, utilisez plutôt la valeur moyenne, ce
         <translation>Choisir le répertoire OSCAR 1.x à migrer</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="252"/>
+        <location filename="../oscar/main.cpp" line="253"/>
         <source>Cancelling: %1
 (%2 of %3)
 
@@ -11270,275 +11268,280 @@ Cleaning up, please wait...</source>
 Nettoyage en cours, veuillez patientez...</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="309"/>
+        <location filename="../oscar/main.cpp" line="315"/>
+        <source>The sessions in these folders were not imported, because their profile has no device that matches them:</source>
+        <translation>Les sessions contenues dans ces dossiers n’ont pas été importées, car leur profil ne comporte aucun appareil qui leur corresponde :</translation>
+    </message>
+    <message>
+        <location filename="../oscar/main.cpp" line="320"/>
         <source>Migration cancelled.</source>
         <translation>La migration a été annulée.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="311"/>
+        <location filename="../oscar/main.cpp" line="322"/>
         <source>The following profile(s) were fully imported before cancellation:</source>
         <translation>Le (ou les) profil suivant a été complétement importé avant l&quot;annulation :</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="314"/>
+        <location filename="../oscar/main.cpp" line="325"/>
         <source>No profiles were imported.</source>
         <translation>Aucun profil n&apos;a été importé.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="317"/>
+        <location filename="../oscar/main.cpp" line="329"/>
         <source>Migration Cancelled</source>
         <translation>La migration a été annulée</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="601"/>
+        <location filename="../oscar/main.cpp" line="619"/>
         <source>OSCAR %1 needs to upgrade its database from version %2 to version %3.</source>
         <translation>Une mise à jour de la base de données d&apos;OSCAR %1 depuis la version %2 vers la version %3 est nécessaire.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="605"/>
+        <location filename="../oscar/main.cpp" line="623"/>
         <source>Once upgraded, this database &lt;font size=+1&gt;cannot&lt;/font&gt; be opened by earlier versions of OSCAR, and the upgrade cannot be undone.</source>
         <translation>Une fois mise à niveau, cette base de données &lt;font size=+1&gt;ne pourra plus&lt;/font&gt; être ouverte par des versions antérieures d&apos;OSCAR. Cette mise à niveau est irréversible.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="607"/>
+        <location filename="../oscar/main.cpp" line="625"/>
         <source>&lt;b&gt;Back up and upgrade&lt;/b&gt; first saves a complete copy of the current database in %1, so you can go back to it if needed.</source>
         <translation>L&apos;option &lt;b&gt;Sauvegarder et mettre à niveau&lt;/b&gt; fait d&apos;abord une copie complète de la base de données actuelle dans %1. Ceci permettra que vous puissiez y revenir si nécessaire.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="609"/>
+        <location filename="../oscar/main.cpp" line="627"/>
         <source>&lt;b&gt;Exit&lt;/b&gt; leaves the database unchanged, so you can back it up yourself before starting OSCAR again.</source>
         <translation>&lt;b&gt;Quitter&lt;/b&gt; laisse la base de données inchangée. Cela vous permettra d&apos;effectuer vous-même une sauvegarde avant de relancer OSCAR.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="611"/>
+        <location filename="../oscar/main.cpp" line="629"/>
         <source>Are you ready to upgrade?</source>
         <translation>Êtes-vous prêt à passer à la version supérieure ?</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="613"/>
+        <location filename="../oscar/main.cpp" line="631"/>
         <source>Database Upgrade Required</source>
         <translation>Une mise à niveau de la base de données est nécessaire</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="614"/>
+        <location filename="../oscar/main.cpp" line="632"/>
         <source>Back up and upgrade</source>
         <translation>Sauvegarder et mettre à niveau</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="615"/>
+        <location filename="../oscar/main.cpp" line="633"/>
         <source>Upgrade</source>
         <translation>Mettre à niveau</translation>
     </message>
     <message>
         <location filename="../oscar/datafolderdialog.cpp" line="259"/>
         <location filename="../oscar/datafolderdialog.cpp" line="282"/>
-        <location filename="../oscar/main.cpp" line="616"/>
-        <location filename="../oscar/main.cpp" line="668"/>
+        <location filename="../oscar/main.cpp" line="634"/>
+        <location filename="../oscar/main.cpp" line="686"/>
         <source>Exit</source>
         <translation>Quitter</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="631"/>
+        <location filename="../oscar/main.cpp" line="649"/>
         <source>Upgrading Database</source>
         <translation>Mise à niveau de la base de données en cours</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="652"/>
+        <location filename="../oscar/main.cpp" line="670"/>
         <source>Backing up the database to %1...</source>
         <translation>Sauvegarde de la base de données vers %1...</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="664"/>
+        <location filename="../oscar/main.cpp" line="682"/>
         <source>Database Backup Failed</source>
         <translation>Une erreur s&apos;est produite lors de la sauvegarde de la base de données</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="665"/>
+        <location filename="../oscar/main.cpp" line="683"/>
         <source>OSCAR could not save a copy of the database:</source>
         <translation>OSCAR n&apos;a pas pu enregistrer une copie de la base de données :</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="666"/>
+        <location filename="../oscar/main.cpp" line="684"/>
         <source>You can upgrade without a backup, or exit and back up the database yourself first.</source>
         <translation>Vous pouvez effectuer la mise à niveau sans sauvegarde, ou bien quitter et, au préalable, sauvegarder vous-même la base de données.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="667"/>
+        <location filename="../oscar/main.cpp" line="685"/>
         <source>Upgrade without backup</source>
         <translation>Mise à niveau sans sauvegarde</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="681"/>
+        <location filename="../oscar/main.cpp" line="699"/>
         <source>Upgrading database from version %1 to version %2...</source>
         <translation>Mise à niveau de la base de données de la version %1 vers la version %2...</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="688"/>
+        <location filename="../oscar/main.cpp" line="706"/>
         <source>Upgrading database from version %1 to version %2 (step %3 of %4)...</source>
         <translation>Mise à niveau de la base de données de la version %1 vers la version %2 (étape %3 sur %4)...</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="699"/>
+        <location filename="../oscar/main.cpp" line="717"/>
         <source>OSCAR could not upgrade your database from version %1 to version %2.</source>
         <translation>OSCAR n&apos;a pas pu mettre à niveau votre base de données de la version %1 vers la version %2.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="702"/>
+        <location filename="../oscar/main.cpp" line="720"/>
         <source>The copy made before the upgrade is unchanged:</source>
         <translation>Il n&apos;y a pas de changement depuis la dernière copie :</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="705"/>
+        <location filename="../oscar/main.cpp" line="723"/>
         <source>Each completed step has been kept, and OSCAR will try the remaining steps the next time it starts. If the problem persists, restore the database from a backup or delete oscar.db and re-import your CPAP data.</source>
         <translation>Chaque étape terminée a été conservée. OSCAR tentera d&apos;exécuter les étapes manquantes lors de son prochain démarrage. Si le problème persiste, restaurez la base de données à partir d&apos;une sauvegarde ou supprimez le fichier oscar.db et réimportez vos données de PPC.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="707"/>
+        <location filename="../oscar/main.cpp" line="725"/>
         <source>OSCAR will now close.</source>
         <translation>OSCAR va maintenant fermer.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="708"/>
+        <location filename="../oscar/main.cpp" line="726"/>
         <source>Database Upgrade Failed</source>
         <translation>Il y a eu une ou plusieurs erreurs lors de la mise à niveau de la base de données</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1171"/>
+        <location filename="../oscar/main.cpp" line="1199"/>
         <source>OSCAR is set up to run as a portable application, but cannot write to its settings folder:</source>
         <translation>OSCAR est configuré pour fonctionner comme application portable, mais ne peut pas écrire dans son dossier de paramètres :</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1173"/>
+        <location filename="../oscar/main.cpp" line="1201"/>
         <source>Copy the OSCAR folder to a location you can write to, such as a USB drive, or remove %1 from it to run OSCAR normally.</source>
         <translation>Copiez le dossier OSCAR vers un emplacement où vous pouvez écrire, comme une clé USB, ou retirez-en %1 pour exécuter OSCAR normalement.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1192"/>
+        <location filename="../oscar/main.cpp" line="1220"/>
         <source>OSCAR Portable</source>
         <translation>OSCAR Portable</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1193"/>
+        <location filename="../oscar/main.cpp" line="1221"/>
         <source>The &quot;%1&quot; folder is inside a folder named after the download:</source>
         <translation>Le dossier « %1 » se trouve dans un dossier portant le nom du téléchargement :</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1195"/>
+        <location filename="../oscar/main.cpp" line="1223"/>
         <source>OSCAR keeps your data and settings in a &quot;%1&quot; folder next to &quot;%2&quot;, so they would be kept in that folder too, and a newer version of OSCAR Portable extracted the same way would not find them.</source>
         <translation>OSCAR conserve vos données et vos paramètres dans un dossier « %1 » à côté de « %2 » ; ils seraient donc eux aussi conservés dans ce dossier, et une version plus récente d&apos;OSCAR Portable extraite de la même manière ne les trouverait pas.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1198"/>
+        <location filename="../oscar/main.cpp" line="1226"/>
         <source>We recommend that you quit, move the &quot;%1&quot; folder to %2, and start OSCAR from there.</source>
         <translation>Nous vous recommandons de quitter, de déplacer le dossier « %1 » vers %2, puis de démarrer OSCAR depuis cet emplacement.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1200"/>
+        <location filename="../oscar/main.cpp" line="1228"/>
         <source>Quit</source>
         <translation>Quitter</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1201"/>
+        <location filename="../oscar/main.cpp" line="1229"/>
         <source>Continue Here</source>
         <translation>Continuer ici</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1308"/>
+        <location filename="../oscar/main.cpp" line="1336"/>
         <source>Your graphics hardware does not support the version of OpenGL that OSCAR needs.</source>
         <translation>Votre matériel graphique ne prend pas en charge la version d&apos;OpenGL requise par OSCAR.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1309"/>
+        <location filename="../oscar/main.cpp" line="1337"/>
         <source>OSCAR will restart using a slower but more compatible method of drawing.</source>
         <translation>OSCAR va redémarrer afin d&apos;utilisant une méthode de rendu certes plus lente mais plus compatible.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1313"/>
+        <location filename="../oscar/main.cpp" line="1341"/>
         <source>OSCAR was unable to restart itself. Please start OSCAR again.</source>
         <translation>OSCAR n&apos;a pas pu redémarrer automatiquement . Veuillez relancer OSCAR manuellement.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1391"/>
+        <location filename="../oscar/main.cpp" line="1419"/>
         <source>OSCAR will exit without changing your data folder.</source>
         <translation>OSCAR va se fermer sans modifier votre dossier de données.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1416"/>
+        <location filename="../oscar/main.cpp" line="1444"/>
         <source>Locate your OSCAR 2 data folder</source>
         <translation>Sélectionnez le répertoire contenant les données OSCAR 2</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1427"/>
+        <location filename="../oscar/main.cpp" line="1455"/>
         <source>This folder contains OSCAR 1.x data, not OSCAR 2 data.</source>
         <translation>Ce dossier contient des données OSCAR 1.x, et non des données OSCAR 2.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1428"/>
+        <location filename="../oscar/main.cpp" line="1456"/>
         <source>This folder does not contain an OSCAR 2 database.</source>
         <translation>Ce dossier ne contient pas de base de données OSCAR 2.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1429"/>
+        <location filename="../oscar/main.cpp" line="1457"/>
         <source>Not an OSCAR 2 data folder</source>
         <translation>Ce n&apos;est pas un répertoire contenant des données OSCAR 2</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1431"/>
+        <location filename="../oscar/main.cpp" line="1459"/>
         <source>Choose another folder, or Cancel to return to the previous screen.</source>
         <translation>Choisissez un autre dossier ou cliquez sur Annuler afin de revenir à l&apos;écran précédent.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1451"/>
+        <location filename="../oscar/main.cpp" line="1479"/>
         <source>Database schema:</source>
         <translation>Schéma de Base de Données :</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1500"/>
+        <location filename="../oscar/main.cpp" line="1528"/>
         <source>This OSCAR database folder is already open in another instance of OSCAR.</source>
         <translation>Ce dossier de base de données est déjà ouvert dans une autre instance d&apos;OSCAR.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1501"/>
+        <location filename="../oscar/main.cpp" line="1529"/>
         <source>Folder:</source>
         <translation>Répertoire :</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1502"/>
+        <location filename="../oscar/main.cpp" line="1530"/>
         <source>Close the other OSCAR instance before opening this database.</source>
         <translation>Fermez l&apos;autre instance OSCAR avant d&apos;ouvrir cette base de données.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1504"/>
+        <location filename="../oscar/main.cpp" line="1532"/>
         <source>(Other instance process ID: %1)</source>
         <translation>(ID du processus de l&apos;autre instance : %1)</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1586"/>
+        <location filename="../oscar/main.cpp" line="1614"/>
         <source>Check Database Integrity</source>
         <translation>Vérifier l&apos;intégrité de la base de données</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1582"/>
+        <location filename="../oscar/main.cpp" line="1610"/>
         <source>Checking database integrity, please wait...</source>
         <translation>Vérification de l&apos;intégrité de la base de données en cours. Veillez patientez...</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1449"/>
+        <location filename="../oscar/main.cpp" line="1477"/>
         <source>Portable mode:</source>
         <translation>Mode portable :</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1450"/>
+        <location filename="../oscar/main.cpp" line="1478"/>
         <source>settings in %1</source>
         <translation>paramètres dans %1</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1613"/>
+        <location filename="../oscar/main.cpp" line="1641"/>
         <source>Database Integrity Warning</source>
         <translation>La vérification de l&apos;intégrité de la base de données a renvoyé un ou plusieurs avertissement</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1614"/>
+        <location filename="../oscar/main.cpp" line="1642"/>
         <source>OSCAR detected that the previous session ended unexpectedly, and the database integrity check found problems.
 
 Some data may be missing or corrupted.
@@ -11570,7 +11573,7 @@ Vous pouvez continuer, mais certaines données peuvent être incomplètes ou inc
         <translation>Récupération d&apos;information de session...</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="954"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="966"/>
         <source>cmH2O</source>
         <translation>cmH₂O</translation>
     </message>
@@ -11580,7 +11583,7 @@ Vous pouvez continuer, mais certaines données peuvent être incomplètes ou inc
         <translation>Pression supportée</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="967"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="979"/>
         <source>l/min</source>
         <translation>l/mn</translation>
     </message>
@@ -11595,7 +11598,7 @@ Vous pouvez continuer, mais certaines données peuvent être incomplètes ou inc
         <translation>Type de tuyau pour l&apos;air</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1092"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1104"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="265"/>
         <source>Tidal Volume</source>
         <translation>Volume courant</translation>
@@ -11711,7 +11714,7 @@ Vous pouvez continuer, mais certaines données peuvent être incomplètes ou inc
         <translation>Initiale P</translation>
     </message>
     <message>
-        <location filename="../oscar/welcome.cpp" line="440"/>
+        <location filename="../oscar/welcome.cpp" line="466"/>
         <source>Most recent Oximetry data: &lt;a onclick=&apos;alert(&quot;daily=%2&quot;);&apos;&gt;%1&lt;/a&gt; </source>
         <translation>Données d&apos;oxymétrie les plus récentes : &lt;a onclick=&apos;alert(&quot;daily=%2&quot;);&apos;&gt;%1&lt;/a&gt; </translation>
     </message>
@@ -11726,7 +11729,7 @@ Vous pouvez continuer, mais certaines données peuvent être incomplètes ou inc
         <translation>Votre machine PPC %1 (Modèle %2) n&apos;a pas encore été testée.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1796"/>
+        <location filename="../oscar/main.cpp" line="1824"/>
         <source>The version of OSCAR you are running (%1) is OLDER than the one used to create this data (%2).</source>
         <translation>La version d&apos;OSCAR que vous utilisez (%1) est PLUS ANCIENNE que celle utilisée pour créer ces données (%2).</translation>
     </message>
@@ -11821,7 +11824,7 @@ Vous pouvez continuer, mais certaines données peuvent être incomplètes ou inc
         <translation>Durée d&apos;utilisation du masque</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1800"/>
+        <location filename="../oscar/main.cpp" line="1828"/>
         <source>It is likely that doing this will cause data corruption, are you sure you want to do this?</source>
         <translation>Il y a un fort risque de perte de données, êtes-vous sûr de vouloir continuer ?</translation>
     </message>
@@ -11877,7 +11880,7 @@ Vous pouvez continuer, mais certaines données peuvent être incomplètes ou inc
         <translation>Localisation des fichiers STR.edf...</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1088"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1100"/>
         <source>Pat. Trig. Breath</source>
         <translation>Resp. activée par le patient</translation>
     </message>
@@ -11898,7 +11901,7 @@ Vous pouvez continuer, mais certaines données peuvent être incomplètes ou inc
         <translation>Durée de la rampe</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1447"/>
+        <location filename="../oscar/main.cpp" line="1475"/>
         <source>Data directory:</source>
         <translation>Répertoire :</translation>
     </message>
@@ -11923,7 +11926,7 @@ Vous pouvez continuer, mais certaines données peuvent être incomplètes ou inc
         <translation>Hypopnées (H)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="988"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1000"/>
         <source>Sessions Switched Off</source>
         <translation>Sessions désactivées</translation>
     </message>
@@ -11968,7 +11971,7 @@ Vous pouvez continuer, mais certaines données peuvent être incomplètes ou inc
         <translation>Déconnecté</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1103"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1115"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="376"/>
         <source>Sleep Stage</source>
         <translation>Phases du sommeil</translation>
@@ -11979,7 +11982,7 @@ Vous pouvez continuer, mais certaines données peuvent être incomplètes ou inc
         <translation>La période d&apos;observation est de %1 jours et se situe entre le %2 et le %3</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1091"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1103"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="271"/>
         <source>Minute Vent.</source>
         <translation>Ventilation minute.</translation>
@@ -12036,17 +12039,17 @@ Vous pouvez continuer, mais certaines données peuvent être incomplètes ou inc
         <translation>Anomalie du débit</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4521"/>
+        <location filename="../oscar/mainwindow.cpp" line="4528"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="852"/>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="527"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="911"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="926"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1778"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1687"/>
         <source>Importing Sessions...</source>
         <translation>Import des sessions...</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1458"/>
+        <location filename="../oscar/main.cpp" line="1486"/>
         <source>Unable to create the OSCAR data folder at</source>
         <translation>Impossible de créer le répertoire pour les données d&apos;OSCAR</translation>
     </message>
@@ -12086,7 +12089,7 @@ Vous pouvez continuer, mais certaines données peuvent être incomplètes ou inc
         <translation>Réglage de l’humidificateur PRS1</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1050"/>
+        <location filename="../oscar/main.cpp" line="1078"/>
         <source>To resolve this, OSCAR has reverted to a slower but more compatible method of drawing.</source>
         <translation>Pour résoudre ce problème, OSCAR est revenu à une méthode de dessin plus lente mais plus compatible.</translation>
     </message>
@@ -12118,7 +12121,7 @@ Vous pouvez continuer, mais certaines données peuvent être incomplètes ou inc
         <translation>Total de sessions désactivées : %1</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1392"/>
+        <location filename="../oscar/main.cpp" line="1420"/>
         <source>As you did not select a data folder, OSCAR will exit.</source>
         <translation>Comme vous n&apos;avez pas sélectionné de répertoire OSCAR va fermer.</translation>
     </message>
@@ -12129,7 +12132,7 @@ Vous pouvez continuer, mais certaines données peuvent être incomplètes ou inc
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="226"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1976"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1885"/>
         <source>Humidifier Enabled Status</source>
         <translation>État de l&apos;humidificateur activé</translation>
     </message>
@@ -12168,25 +12171,25 @@ Vous pouvez continuer, mais certaines données peuvent être incomplètes ou inc
         <translation>Niveau de SmartFlex</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="987"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="999"/>
         <source>Summary Data Only</source>
         <translation>Résumé seulement</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1093"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1105"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="391"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="274"/>
         <source>Resp. Rate</source>
         <translation>Taux de respiration</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1082"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1094"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="290"/>
         <source>Insp. Time</source>
         <translation>Durée d&apos;inspiration</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1083"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1095"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="287"/>
         <source>Exp. Time</source>
         <translation>Durée d&apos;expiration</translation>
@@ -12298,7 +12301,7 @@ Vous pouvez continuer, mais certaines données peuvent être incomplètes ou inc
         <translation>Chute brutale d&apos;oxygénation du sang (définissable par l&apos;utilisateur)</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="328"/>
+        <location filename="../oscar/main.cpp" line="345"/>
         <source>Migrated %1 profile(s) successfully, but %2 profile(s) failed in %3 seconds.</source>
         <translation>Migration de %1 profil(s) mais %2 profils en erreur en %3 secondes.</translation>
     </message>
@@ -12432,17 +12435,17 @@ Vous pouvez continuer, mais certaines données peuvent être incomplètes ou inc
         <translation>Verrouillage Pente</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="348"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="360"/>
         <source>Operating system:</source>
         <translation>Système d&apos;exploitation :</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="342"/>
+        <location filename="../oscar/main.cpp" line="360"/>
         <source>Failed to migrate any profiles. All %1 profile(s) failed.</source>
         <translation>Échec de migration des profils. Tous les profils (%1) sont en erreur.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1090"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1102"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="299"/>
         <source>Target Vent.</source>
         <translation>Vent. cible.</translation>
@@ -12766,7 +12769,7 @@ Vous pouvez continuer, mais certaines données peuvent être incomplètes ou inc
         <translation>Niveau iPR</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1100"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1112"/>
         <source>Unintentional Leaks</source>
         <translation>Fuites involontaires</translation>
     </message>
@@ -12791,7 +12794,7 @@ Vous pouvez continuer, mais certaines données peuvent être incomplètes ou inc
         <translation>IA=%1 </translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1516"/>
+        <location filename="../oscar/main.cpp" line="1544"/>
         <source>Unable to write to debug log. You can still use the debug pane (Help/Troubleshooting/Show Debug Pane) but the debug log will not be written to disk.</source>
         <translation>Impossible d&apos;écrire dans le journal de débogage. Vous pouvez toujours utiliser le volet de débogage (Aide / Dépannage / Afficher le volet de débogage) mais le journal de débogage ne sera pas écrit sur le disque.</translation>
     </message>
@@ -12811,7 +12814,7 @@ Vous pouvez continuer, mais certaines données peuvent être incomplètes ou inc
         <translation>VPAP Auto</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="344"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="356"/>
         <source>Compiler:</source>
         <translation>Compiler :</translation>
     </message>
@@ -12963,7 +12966,7 @@ Vous pouvez continuer, mais certaines données peuvent être incomplètes ou inc
         <location filename="../oscar/datafolderdialog.cpp" line="233"/>
         <location filename="../oscar/datafolderdialog.cpp" line="303"/>
         <location filename="../oscar/main.cpp" line="199"/>
-        <location filename="../oscar/SleepLib/common.cpp" line="994"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1006"/>
         <source>Cancel</source>
         <translation>Annuler</translation>
     </message>
@@ -13039,7 +13042,7 @@ Vous pouvez continuer, mais certaines données peuvent être incomplètes ou inc
         <translation>Ignorer la migration</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1116"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1128"/>
         <source>Device</source>
         <translation>Machine</translation>
     </message>
@@ -13054,7 +13057,7 @@ Vous pouvez continuer, mais certaines données peuvent être incomplètes ou inc
         <translation>Apnée (A)</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="268"/>
+        <location filename="../oscar/main.cpp" line="269"/>
         <source>Migrating profile: %1
 (%2 of %3)
 
@@ -13081,7 +13084,7 @@ Vous pouvez continuer, mais certaines données peuvent être incomplètes ou inc
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="234"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1984"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1893"/>
         <source>Humid. Level</source>
         <translation>Niv. humidité</translation>
     </message>
@@ -13103,7 +13106,7 @@ Vous pouvez continuer, mais certaines données peuvent être incomplètes ou inc
         <translation>Taille</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5401"/>
+        <location filename="../oscar/mainwindow.cpp" line="5408"/>
         <source>Please select a location for your zip other than the data card itself!</source>
         <translation>Pour votre fichier zip, sélectionnez un emplacement différent de la carte de données !</translation>
     </message>
@@ -13154,7 +13157,7 @@ Vous pouvez continuer, mais certaines données peuvent être incomplètes ou inc
         <translation>Page %1</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1787"/>
+        <location filename="../oscar/main.cpp" line="1815"/>
         <source>Version &quot;%1&quot; is invalid, cannot continue!</source>
         <translation>La version &quot;%1&quot; est invalide, impossible de continuer !</translation>
     </message>
@@ -13180,7 +13183,7 @@ Vous pouvez continuer, mais certaines données peuvent être incomplètes ou inc
         <translation>Vérification de disponibilité de mise à jour</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1154"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1166"/>
         <source>Median</source>
         <translation>Médian</translation>
     </message>
@@ -13226,7 +13229,7 @@ Vous pouvez continuer, mais certaines données peuvent être incomplètes ou inc
         <translation>Windows Explorer n&apos;a pas été trouvé dans le chemin indiqué.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1122"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1134"/>
         <source>Motion</source>
         <translation>Mouvement</translation>
     </message>
@@ -13288,7 +13291,7 @@ Merci de reconstruire les données de PPC</translation>
         <translation>Fuites détectées incluant les fuites naturelles du masque</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1003"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1015"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="236"/>
         <source>Plethy</source>
         <translation>Pléthy</translation>
@@ -13309,353 +13312,353 @@ Merci de reconstruire les données de PPC</translation>
         <translation>Pic de débit pendant un intervalle de 2 minutes</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="320"/>
+        <location filename="../oscar/main.cpp" line="332"/>
         <source>Successfully migrated %1 profile(s) in %2 seconds.</source>
         <translation>Migration de %1 profil(s)  en %2 secondes.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1106"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1118"/>
         <source>Pr. Relief</source>
         <translation>Dépression</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="986"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="998"/>
         <source>Graphs Switched Off</source>
         <translation>Graphiques désactivés</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="945"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="957"/>
         <source>Desktop OpenGL</source>
         <translation>Bureau OpenGL</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="947"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="959"/>
         <source> m</source>
         <translation> m</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="948"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="960"/>
         <source> cm</source>
         <translation> cm</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="950"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="962"/>
         <source>ft</source>
         <translation>ft</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="951"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="963"/>
         <source>lb</source>
         <translation>lb</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="952"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="964"/>
         <source>oz</source>
         <translation>oz</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="953"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="965"/>
         <source>kg</source>
         <translation>kg</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="956"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="968"/>
         <source>Minutes</source>
         <translation>minutes</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="959"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="971"/>
         <source>h</source>
         <translation>h</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="960"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="972"/>
         <source>m</source>
         <translation>m</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="961"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="973"/>
         <source>s</source>
         <translation>s</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="962"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="974"/>
         <source>ms</source>
         <translation>ms</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="965"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="977"/>
         <source>Hz</source>
         <translation>Hz</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="966"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="978"/>
         <source>bpm</source>
         <translation>bpm</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="968"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="980"/>
         <source>Liters</source>
         <translation>litres</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="969"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="981"/>
         <source>ml</source>
         <translation>ml</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="972"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="984"/>
         <source>ratio</source>
         <translation>ratio</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="974"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="986"/>
         <source>Severity</source>
         <translation>Gravité</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="977"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="989"/>
         <source>Question</source>
         <translation>Question</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="980"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="992"/>
         <source>Information</source>
         <translation>Information</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1019"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1031"/>
         <source>BiPAP</source>
         <translation>BiPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1020"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1032"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2847"/>
         <source>Bi-Level</source>
         <translation>Bi-Level</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1021"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1033"/>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1066"/>
         <source>EPAP</source>
         <translation>EPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1022"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1034"/>
         <source>EEPAP</source>
         <translation>EEPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1027"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1039"/>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1069"/>
         <source>IPAP</source>
         <translation>IPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1030"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1042"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="191"/>
         <source>APAP</source>
         <translation>APAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1031"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1043"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2849"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="197"/>
         <source>ASV</source>
         <translation>ASV</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1032"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1044"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="343"/>
         <source>AVAPS</source>
         <translation>AVAPS</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1033"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1045"/>
         <source>ST/ASV</source>
         <translation>ST/ASV</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1037"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1049"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="182"/>
         <source>H</source>
         <translation>H</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1038"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1050"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="187"/>
         <source>OH</source>
         <translatorcomment>Hypopnée obstructive</translatorcomment>
         <translation>HO</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1039"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1051"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="189"/>
         <source>CH</source>
         <translatorcomment>Hypopnée centrale</translatorcomment>
         <translation>HC</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1041"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1053"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="193"/>
         <source>A</source>
         <translatorcomment>Apnée</translatorcomment>
         <translation>A</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1044"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1056"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="195"/>
         <source>FL</source>
         <translation>FL</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1045"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1057"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="217"/>
         <source>SA</source>
         <translation>SA</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1046"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1058"/>
         <source>LE</source>
         <translation>LE</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1047"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1059"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="214"/>
         <source>EP</source>
         <translation>EP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1048"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1060"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="199"/>
         <source>VS</source>
         <translation>VS</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1050"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1062"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="201"/>
         <source>VS2</source>
         <translation>VS2</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1051"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1063"/>
         <source>RERA</source>
         <translation>RERA</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1052"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1064"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2835"/>
         <source>PP</source>
         <translation>PP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1053"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1065"/>
         <source>P</source>
         <translation>P</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1054"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1066"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="197"/>
         <source>RE</source>
         <translation>RE</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1055"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1067"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="211"/>
         <source>NR</source>
         <translation>NR</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1056"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1068"/>
         <source>NRI</source>
         <translation>NRI</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1058"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1070"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="246"/>
         <source>PC</source>
         <translation>PC</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1059"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1071"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="220"/>
         <source>UF1</source>
         <translation>UF1</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1060"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1072"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="223"/>
         <source>UF2</source>
         <translation>UF2</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1061"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1073"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="226"/>
         <source>UF3</source>
         <translation>UF3</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1063"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1075"/>
         <source>PS</source>
         <translation>PS</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1065"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1077"/>
         <source>OAHI</source>
         <translatorcomment>Indice d&apos;apnées-hypopnées obstructives</translatorcomment>
         <translation>IAHO</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1066"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1078"/>
         <source>CAHI</source>
         <translatorcomment>Indice d&apos;apnées-hypopnées centrales</translatorcomment>
         <translation>IAHC</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1072"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1084"/>
         <source>FLI</source>
         <translation>FLI</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1074"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1086"/>
         <source>REI</source>
         <translation>REI</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1075"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1087"/>
         <source>EPI</source>
         <translation>EPI</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1077"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1089"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="176"/>
         <source>PB</source>
         <translation>PBPo</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1081"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1093"/>
         <source>IE</source>
         <translation>IE</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1087"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1099"/>
         <location filename="../oscar/SleepLib/loader_plugins/sleepstyle_loader.cpp" line="986"/>
         <source>SensAwake</source>
         <translation>SensAwake</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1098"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1110"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="208"/>
         <source>LL</source>
         <translation>GF</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1105"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1117"/>
         <source>Sessions</source>
         <translation>Sessions</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1111"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1123"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1076"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1078"/>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="881"/>
@@ -13669,12 +13672,12 @@ Merci de reconstruire les données de PPC</translation>
         <translation>Mode</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1114"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1126"/>
         <source>Serial</source>
         <translation>Numéro de série</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1115"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1127"/>
         <source>Series</source>
         <translation>Séries</translation>
     </message>
@@ -13689,7 +13692,7 @@ Merci de reconstruire les données de PPC</translation>
         <translation>modèle %1</translation>
     </message>
     <message>
-        <location filename="../oscar/welcome.cpp" line="441"/>
+        <location filename="../oscar/welcome.cpp" line="467"/>
         <source>(last night)</source>
         <translation>(la nuit dernière)</translation>
     </message>
@@ -13721,7 +13724,7 @@ Merci de reconstruire les données de PPC</translation>
         <translation>Utilisation </translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="999"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1011"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="359"/>
         <source>Weight</source>
         <translation>Poids</translation>
@@ -13752,12 +13755,12 @@ Merci de reconstruire les données de PPC</translation>
         <translation>SmartStart</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1012"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1024"/>
         <source>Event Flags</source>
         <translation>Évènements</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1049"/>
+        <location filename="../oscar/main.cpp" line="1077"/>
         <source>OSCAR crashed due to an incompatibility with your graphics hardware.</source>
         <translation>Plantage d&apos;OSCAR en raison d&apos;incompatibilité avec votre matériel graphique.</translation>
     </message>
@@ -13777,7 +13780,7 @@ Merci de reconstruire les données de PPC</translation>
         <translation>Inspiration. chrono.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1108"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1120"/>
         <source>Bookmarks</source>
         <translation>Favoris</translation>
     </message>
@@ -13821,7 +13824,7 @@ Merci de reconstruire les données de PPC</translation>
         <translation>Apnées avec passage de l&apos;air ouvert</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1085"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1097"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="296"/>
         <source>Flow Limitation</source>
         <translation>Limitation du débit</translation>
@@ -13842,7 +13845,7 @@ Merci de reconstruire les données de PPC</translation>
         <translation>Préparation de la base de données pour suppression...</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1472"/>
+        <location filename="../oscar/main.cpp" line="1500"/>
         <source>Error code</source>
         <translation>Code d&apos;erreur</translation>
     </message>
@@ -13919,7 +13922,7 @@ Début : %2</translation>
         <translation>Les données importées semblent incorrectes. Les développeurs ont besoin d&apos;une copie de vos fichiers Viatom pour qu&apos;OSCAR gère correctement ces données.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1102"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1114"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="256"/>
         <source>Flow Rate</source>
         <translation>Débit</translation>
@@ -13950,7 +13953,7 @@ Début : %2</translation>
         <translation>vREM</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="604"/>
+        <location filename="../oscar/main.cpp" line="622"/>
         <location filename="../oscar/SleepLib/profiles.cpp" line="926"/>
         <source>Important:</source>
         <translation>Important :</translation>
@@ -13986,7 +13989,7 @@ Début : %2</translation>
         <translation>Chargement des données %1 pour %2...</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1471"/>
+        <location filename="../oscar/main.cpp" line="1499"/>
         <source>Unable to write to OSCAR data directory</source>
         <translation>Impossible d’écrire dans le répertoire de données OSCAR</translation>
     </message>
@@ -13996,7 +13999,7 @@ Début : %2</translation>
         <translation>Coussinets</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="357"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="369"/>
         <source>App key:</source>
         <translation>Clef de l&apos;application :</translation>
     </message>
@@ -14078,7 +14081,7 @@ Début : %2
         <translation>Temp. tuyau.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1473"/>
+        <location filename="../oscar/main.cpp" line="1501"/>
         <source>OSCAR cannot continue and is exiting.</source>
         <translation>OSCAR ne peut pas continuer et va fermer.</translation>
     </message>
@@ -14098,7 +14101,7 @@ Début : %2
         <translation>% en %1</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="336"/>
+        <location filename="../oscar/main.cpp" line="353"/>
         <source>Failed profiles:</source>
         <translation>Profils en erreur :</translation>
     </message>
@@ -14110,19 +14113,19 @@ Début : %2
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="234"/>
         <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="188"/>
         <location filename="../oscar/SleepLib/loader_plugins/sleepstyle_loader.cpp" line="1012"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1985"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1986"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1894"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1895"/>
         <location filename="../oscar/SleepLib/loader_plugins/yuwell_loader.cpp" line="2769"/>
         <source>Humidity Level</source>
         <translation>Niveau humidité</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1007"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1019"/>
         <source>Profile</source>
         <translation>Profil</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1127"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1139"/>
         <source>Address</source>
         <translation>Adresse</translation>
     </message>
@@ -14318,7 +14321,7 @@ contextuelle actuelle, supprimez-la, puis affichez à nouveau ce graphique.</tra
         <translation>Niveau du ronflement</translation>
     </message>
     <message>
-        <location filename="../oscar/welcome.cpp" line="442"/>
+        <location filename="../oscar/welcome.cpp" line="468"/>
         <source>(1 day ago)</source>
         <translation>(il y a 1 jour)</translation>
     </message>
@@ -14338,12 +14341,12 @@ contextuelle actuelle, supprimez-la, puis affichez à nouveau ce graphique.</tra
         <translation>PPC Max</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1026"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1038"/>
         <source>Max EPAP</source>
         <translation>EPAP maxi</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1029"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1041"/>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1118"/>
         <source>Max IPAP</source>
         <translation>IPAP maxi</translation>
@@ -14354,7 +14357,7 @@ contextuelle actuelle, supprimez-la, puis affichez à nouveau ce graphique.</tra
         <translation>Réglage de la fréquence respiratoire (RPM)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1132"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1144"/>
         <source>Bedtime</source>
         <translation>Heure du coucher</translation>
     </message>
@@ -14364,7 +14367,7 @@ contextuelle actuelle, supprimez-la, puis affichez à nouveau ce graphique.</tra
         <translation>version</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1393"/>
+        <location filename="../oscar/main.cpp" line="1421"/>
         <source>Next time you run OSCAR, you will be asked again.</source>
         <translation>Au prochain lancement d&apos;OSCAR, cette question vous sera à nouveau posée.</translation>
     </message>
@@ -14374,12 +14377,12 @@ contextuelle actuelle, supprimez-la, puis affichez à nouveau ce graphique.</tra
         <translation>Taux I/E %</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1004"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1016"/>
         <source>Pressure</source>
         <translation>Pression</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1145"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1157"/>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="934"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2951"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="3042"/>
@@ -14389,7 +14392,7 @@ contextuelle actuelle, supprimez-la, puis affichez à nouveau ce graphique.</tra
     <message>
         <location filename="../oscar/Graphs/gSummaryChart.cpp" line="124"/>
         <location filename="../oscar/Graphs/gUsageChart.cpp" line="128"/>
-        <location filename="../oscar/SleepLib/common.cpp" line="1153"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1165"/>
         <source>Average</source>
         <translation>Moyenne</translation>
     </message>
@@ -14449,7 +14452,7 @@ TTIA : %1</translation>
         <translation>Évènement définissable par l&apos;utilisateur détecté par le moteur d&apos;analyse de flux d&apos;OSCAR.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="944"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="956"/>
         <source>Software Engine</source>
         <translation>Moteur logiciel</translation>
     </message>
@@ -14464,7 +14467,7 @@ TTIA : %1</translation>
         <translation>Information sur le canal de chargement</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="982"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="994"/>
         <source>Please Note</source>
         <translation>Note</translation>
     </message>
@@ -14511,7 +14514,7 @@ TTIA : %1</translation>
         <translation>Appareil non testé</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1086"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1098"/>
         <source>Flow Limit</source>
         <translation>Limitation de flux</translation>
     </message>
@@ -14531,7 +14534,7 @@ TTIA : %1</translation>
         <translation>%1 faible utilisation, %2 pas d&apos;utilisation, sur %3 jours (%4% compatible) Durée : %5 / %6 / %7</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1001"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1013"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="230"/>
         <source>Pulse Rate</source>
         <translation>Pouls</translation>
@@ -14546,7 +14549,7 @@ TTIA : %1</translation>
         <translation>Montée temporisée</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3963"/>
+        <location filename="../oscar/mainwindow.cpp" line="3970"/>
         <source>Recompressing Session Files</source>
         <translation>Recompression des fichiers de session</translation>
     </message>
@@ -14596,7 +14599,7 @@ TTIA : %1</translation>
         <translation>Respiration de Cheyne-Stokes (RCS)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="957"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="969"/>
         <source>Seconds</source>
         <translation>secondes</translation>
     </message>
@@ -14621,7 +14624,7 @@ TTIA : %1</translation>
         <translation>Respiration Périodique (RP)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1134"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1146"/>
         <source>Mask Time</source>
         <translation>Utilisation du masque</translation>
     </message>
@@ -14636,7 +14639,7 @@ TTIA : %1</translation>
         <translation>Durée en endormissement</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1117"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1129"/>
         <source>Channel</source>
         <translation>Canal</translation>
     </message>
@@ -14706,7 +14709,7 @@ TTIA : %1</translation>
         <translation>Profil déjà existant</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1024"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1036"/>
         <source>Max EEPAP</source>
         <translation>EEPAP Maximum</translation>
     </message>
@@ -14740,7 +14743,7 @@ TTIA : %1</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="226"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1975"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1884"/>
         <source>Humid. Status</source>
         <translation>État humidificateur</translation>
     </message>
@@ -14755,7 +14758,7 @@ TTIA : %1</translation>
         <translation>(Sess : %1)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="341"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="353"/>
         <source>Built with Qt %1 on %2</source>
         <translation>Construit avec Qt %1 le %2</translation>
     </message>
@@ -14775,8 +14778,8 @@ TTIA : %1</translation>
         <translation>Nombre de jours de la période d&apos;essai Auto-CPAP, après lequel la machine reviendra au CPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="323"/>
-        <location filename="../oscar/main.cpp" line="333"/>
+        <location filename="../oscar/main.cpp" line="335"/>
+        <location filename="../oscar/main.cpp" line="350"/>
         <source>Imported profiles:</source>
         <translation>Profils importés :</translation>
     </message>
@@ -14792,17 +14795,17 @@ TTIA : %1</translation>
         <translation>EPAP mini %1 IPAP maxi %2 PS %3-%4 (%5)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1015"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1027"/>
         <source>Default</source>
         <translation>Par défaut</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="970"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="982"/>
         <source>Breaths/min</source>
         <translation>Resp./min</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="975"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="987"/>
         <source>Degrees</source>
         <translation>Degrés</translation>
     </message>
@@ -14817,12 +14820,12 @@ TTIA : %1</translation>
         <translation>Test n ° 2</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="995"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1007"/>
         <source>Destroy</source>
         <translation>Détruire</translation>
     </message>
     <message>
-        <location filename="../oscar/welcome.cpp" line="443"/>
+        <location filename="../oscar/welcome.cpp" line="469"/>
         <source>(%2 days ago)</source>
         <translation>(il y a %2 jours)</translation>
     </message>
@@ -14899,7 +14902,7 @@ TTIA : %1</translation>
         <translation>version de test</translation>
     </message>
     <message>
-        <location filename="../oscar/welcome.cpp" line="448"/>
+        <location filename="../oscar/welcome.cpp" line="474"/>
         <source>No oximetry data has been imported yet.</source>
         <translation>Pas de données d&apos;oxymétrie importées pour le moment.</translation>
     </message>
@@ -14936,7 +14939,7 @@ TTIA : %1</translation>
         <translation>Déclenchement</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="350"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="362"/>
         <source>Graphics Engine type:</source>
         <translation>Type de moteur graphique :</translation>
     </message>
@@ -14946,7 +14949,8 @@ TTIA : %1</translation>
         <translation>Évènement respiratoire</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="325"/>
+        <location filename="../oscar/main.cpp" line="339"/>
+        <location filename="../oscar/main.cpp" line="341"/>
         <source>Migration Complete</source>
         <translation>Migration achevée</translation>
     </message>
@@ -15128,12 +15132,12 @@ TTIA : %1</translation>
         <translation>Canal de débogage n° 2</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="345"/>
+        <location filename="../oscar/main.cpp" line="363"/>
         <source>Migration Failed</source>
         <translation>Échec de la migration</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1135"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1147"/>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="943"/>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1017"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="202"/>
@@ -15147,7 +15151,7 @@ TTIA : %1</translation>
         <translation>Finalisation...</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="963"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="975"/>
         <source>Events/hr</source>
         <translation>Évènements/Heure</translation>
     </message>
@@ -15188,8 +15192,8 @@ TTIA : %1</translation>
     </message>
     <message>
         <location filename="../oscar/mainwindow.cpp" line="1276"/>
-        <location filename="../oscar/mainwindow.cpp" line="4567"/>
-        <location filename="../oscar/mainwindow.cpp" line="4901"/>
+        <location filename="../oscar/mainwindow.cpp" line="4574"/>
+        <location filename="../oscar/mainwindow.cpp" line="4908"/>
         <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2724"/>
         <location filename="../oscar/SleepLib/loader_plugins/sleepstyle_loader.cpp" line="340"/>
         <location filename="../oscar/SleepLib/loader_plugins/yuwell_loader.cpp" line="243"/>
@@ -15223,9 +15227,9 @@ TTIA : %1</translation>
         <translation>Veuillez choisir un autre nom.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5450"/>
-        <location filename="../oscar/mainwindow.cpp" line="5502"/>
-        <location filename="../oscar/mainwindow.cpp" line="5836"/>
+        <location filename="../oscar/mainwindow.cpp" line="5457"/>
+        <location filename="../oscar/mainwindow.cpp" line="5509"/>
+        <location filename="../oscar/mainwindow.cpp" line="5843"/>
         <source>Unable to create zip!</source>
         <translation>Impossible de créer un fichier zip !</translation>
     </message>
@@ -15260,7 +15264,7 @@ TTIA : %1</translation>
         <translation>Durée de l&apos;Auto-Trial</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1118"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1130"/>
         <source>Settings</source>
         <translation>Réglages</translation>
     </message>
@@ -15271,7 +15275,7 @@ TTIA : %1</translation>
         <translation>Durée de la rampe</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1000"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1012"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="364"/>
         <source>Feeling</source>
         <translation>Ressenti</translation>
@@ -15287,7 +15291,7 @@ TTIA : %1</translation>
         <translation>Durée Auto-Test.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1008"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1020"/>
         <source>Overview</source>
         <translation>Aperçus</translation>
     </message>
@@ -15323,9 +15327,9 @@ TTIA : %1</translation>
         <translation>Marqueur de fuite (MF)</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1390"/>
-        <location filename="../oscar/main.cpp" line="1457"/>
-        <location filename="../oscar/main.cpp" line="1476"/>
+        <location filename="../oscar/main.cpp" line="1418"/>
+        <location filename="../oscar/main.cpp" line="1485"/>
+        <location filename="../oscar/main.cpp" line="1504"/>
         <source>Exiting</source>
         <translation>Arrêt en cours</translation>
     </message>
@@ -15507,7 +15511,7 @@ TTIA : %1</translation>
         <translation>Réglages EPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1097"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1109"/>
         <source>Large Leak</source>
         <translation>Grosses fuites (GF)</translation>
     </message>
@@ -15522,7 +15526,7 @@ TTIA : %1</translation>
         <translation>Heure de départ selon str.edf</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="233"/>
+        <location filename="../oscar/main.cpp" line="234"/>
         <source>Migrating profile: %1
 (%2 of %3)
 
@@ -15533,12 +15537,12 @@ Starting import...</source>
 Démarrage de l&apos;import...</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1133"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1145"/>
         <source>Wake-up</source>
         <translation>Réveil</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="979"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="991"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1181"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1182"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1183"/>
@@ -15582,7 +15586,7 @@ Démarrage de l&apos;import...</translation>
         <translation>Pression maxi</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1101"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1113"/>
         <source>MaskPressure</source>
         <translation>Pression du masque</translation>
     </message>
@@ -15617,7 +15621,7 @@ Démarrage de l&apos;import...</translation>
         <translation>Le répertoire choisi ne contient pas de données valide OSCAR 1.x.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1099"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1111"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="308"/>
         <source>Total Leaks</source>
         <translation>Total fuites</translation>
@@ -15863,7 +15867,7 @@ Longueur : %1</translation>
         <translation>Sélection courante</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="349"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="361"/>
         <source>Graphics Engine:</source>
         <translation>Moteur graphique :</translation>
     </message>
@@ -15938,7 +15942,7 @@ Longueur : %1</translation>
         <translation>Variation brutale du pouls (définissable par l&apos;utilisateur)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="958"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="970"/>
         <source>milliSeconds</source>
         <translation>millisecondes</translation>
     </message>
@@ -15948,17 +15952,17 @@ Longueur : %1</translation>
         <translation>Indice de masse corporelle</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="985"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="997"/>
         <source>Only Settings and Compliance Data Available</source>
         <translation>Les seules données disponibles sont les paramètres et l&apos;observance</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1009"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1021"/>
         <source>Oximetry</source>
         <translation>Oxymétrie</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1011"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1023"/>
         <source>Oximeter</source>
         <translation>Oxymètre</translation>
     </message>
@@ -15971,12 +15975,12 @@ Longueur : %1</translation>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="744"/>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="462"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="894"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1759"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1668"/>
         <source>Backing Up Files...</source>
         <translation>Sauvegarde des fichiers...</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="984"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="996"/>
         <source>No Data Available</source>
         <translation>Aucune donnée disponible</translation>
     </message>
@@ -15993,7 +15997,7 @@ Longueur : %1</translation>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2908"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="226"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1977"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1886"/>
         <source>Humidifier Status</source>
         <translation>État de l&apos;humidificateur</translation>
     </message>
@@ -16056,7 +16060,7 @@ Longueur : %1</translation>
         <translation>Profil effacé</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1089"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1101"/>
         <source>Tgt. Min. Vent</source>
         <translation>Vent. act. min</translation>
     </message>
@@ -16081,7 +16085,7 @@ Longueur : %1</translation>
         <translation>Êtes-vous sûr de vouloir réinitialiser tous vos réglages ?</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="339"/>
+        <location filename="../oscar/main.cpp" line="357"/>
         <source>Migration Partially Complete</source>
         <translation>Migration partiellement achevée</translation>
     </message>
@@ -16096,7 +16100,7 @@ Longueur : %1</translation>
         <translation>Sessions : %1/ %2 / %3 Longueur :%4 / %5 / %6 Plus long : %7 / %8 / %9</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1035"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1047"/>
         <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="961"/>
         <location filename="../oscar/SleepLib/loader_plugins/icon_loader.cpp" line="1017"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2910"/>
@@ -16112,7 +16116,7 @@ Longueur : %1</translation>
         <translation>Réduction : %1</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1129"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1141"/>
         <source>Patient ID</source>
         <translation>Identifiant du patient</translation>
     </message>
@@ -16152,7 +16156,7 @@ Longueur : %1</translation>
         <translation>Pression du masque (haute fréquence)</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1546"/>
+        <location filename="../oscar/main.cpp" line="1574"/>
         <source>Database Error</source>
         <translation>Erreur de la base de données</translation>
     </message>
@@ -16737,22 +16741,22 @@ Les données Dreem doivent être formatées en tant que fichier CSV délimité p
         <translation>prisma VENT</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="169"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="175"/>
         <source>SoftPAP: </source>
         <translation>SoftPAP: </translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="846"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="757"/>
         <source>unknown device</source>
         <translation>appareil inconnu</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1879"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1788"/>
         <source>OSCAR&apos;s backup of this device holds the nights from %1 on. Older nights cannot be restored from it.</source>
         <translation>La sauvegarde de cet appareil effectuée par OSCAR contient les nuits à partir du %1. Les nuits antérieures ne peuvent pas être restaurées à partir de celle-ci.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1916"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1825"/>
         <source>%n night(s) are not in OSCAR&apos;s backup of this device (%1) and will be missing after rebuilding.</source>
         <translation>
             <numerusform>%n nuit ne figure pas dans la sauvegarde OSCAR de cet appareil (%1) et sera absente après la reconstruction.</numerusform>
@@ -16760,7 +16764,7 @@ Les données Dreem doivent être formatées en tant que fichier CSV délimité p
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1920"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1829"/>
         <source>%n night(s) with detailed data are only in the summary data of the backup (%1). After rebuilding they will have no flow waveform, and pressure, leak and events only at low resolution.</source>
         <translation>
             <numerusform>Les données détaillées pour %n nuits ne figurent que dans les données récapitulatives de la sauvegarde (%1). Après la reconstruction, cette nuit ne comportera pas de courbe de débit ; les données relatives à la pression, aux fuites et aux événements ne seront disponibles qu’en basse résolution.</numerusform>
@@ -16768,282 +16772,282 @@ Les données Dreem doivent être formatées en tant que fichier CSV délimité p
         </translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1924"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1833"/>
         <source>Before rebuilding, import saved copies of the cards that hold these nights, so they are added to the backup.</source>
         <translation>Avant de procéder à la reconstruction, importez les copies sauvegardées des cartes contenant ces nuits, afin qu’elles soient intégrées à la sauvegarde.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1936"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1845"/>
         <source>Falsification of a signal which stops event detection. e.g. change in position, coughing, speaking, swallowing etc.</source>
         <translation>Altération d&apos;un signal qui interrompt la détection des événements, p. ex. changement de position, toux, parole, déglutition, etc.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1938"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1847"/>
         <source>Art</source>
         <extracomment>Displayname on the events-graph - keep this short!</extracomment>
         <translation>Art</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1942"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1851"/>
         <source>Epoch flow limitation</source>
         <translation>Époque avec limitation du débit</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1943"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1852"/>
         <source>An epoch with flowlimitation.</source>
         <translation>Une époque avec limitation du débit.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1949"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1858"/>
         <source>Epoch Snore</source>
         <translation>Époque avec ronflement</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1950"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1859"/>
         <source>An epoch with snoring.</source>
         <translation>Une époque avec ronflement.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1952"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1861"/>
         <source>eSN</source>
         <extracomment>Displayname for &quot;epoch with snoring&quot; on the events-graph - keep this short!</extracomment>
         <translation>Ronfle</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1955"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1864"/>
         <source>Epoch mild Obstruction</source>
         <translation>Époque avec obstruction légère</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1956"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1865"/>
         <source>An epoch with mild obstruction.</source>
         <translation>Une époque avec obstruction légère.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1958"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1867"/>
         <source>emO</source>
         <extracomment>Displayname for &quot;epoch with mild obstruction&quot; on the graph-legend - keep this short!</extracomment>
         <translation>eOl</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1961"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1870"/>
         <source>Epoch severe Obstruction</source>
         <translation>Époque avec obstruction sévère</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1962"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1871"/>
         <source>An epoch with severe obstruction.</source>
         <translation>Une époque avec obstruction sévère.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1964"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1873"/>
         <source>esO</source>
         <extracomment>Displayname for &quot;epoch with severe Obstruction&quot; on the events-graph - keep this short!</extracomment>
         <translation>eOs</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1970"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1879"/>
         <source>Relative respiratory minute volume (100 = reference value of the device)</source>
         <translation>Volume respiratoire minute relatif (100 = valeur de référence de l&apos;appareil)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2000"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1909"/>
         <source>Humid. Usage</source>
         <translation>Util. humid</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2001"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1910"/>
         <source>Percentage of time the humidifier was used (for the entire day)</source>
         <translation>Pourcentage du temps d&apos;utilisation de l&apos;humidificateur (pour toute la journée)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2002"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1911"/>
         <source>Humidifier Usage</source>
         <translation>Utilisation de l&apos;humidificateur</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2006"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2008"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1915"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1917"/>
         <source>SoftPAP Lock</source>
         <translation>Verrouillage SoftPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2007"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1916"/>
         <source>Shows if the SoftPAP setting can be changed</source>
         <translation>Indique si le réglage SoftPAP peut être modifié</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2011"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2064"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1920"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1973"/>
         <source>Available</source>
         <translation>Disponible</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2012"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2065"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1921"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1974"/>
         <source>Locked</source>
         <translation>Verrouillé</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2015"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2017"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1924"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1926"/>
         <source>SoftPAP Level</source>
         <translation>Niveau SoftPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2016"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1925"/>
         <source>Breathing Relief Level</source>
         <translation>Niveau d&apos;aide respiratoire</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2021"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1930"/>
         <source>Gentle</source>
         <translation>Doux</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2022"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1931"/>
         <source>Normal</source>
         <translation>Normal</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2023"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1932"/>
         <source>Breathing relief with inhalation assistance</source>
         <translation>Aide respiratoire avec assistance inspiratoire</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2026"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2028"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1935"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1937"/>
         <source>Soft Start</source>
         <translation>Démarrage progressif</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2027"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1936"/>
         <source>Soft Start (Ramp) Status</source>
         <translation>État du démarrage progressif (rampe)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2038"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2040"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1947"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1949"/>
         <source>Pressure Rise</source>
         <translation>Montée en pression</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2039"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1948"/>
         <source>Speed of pressure increase</source>
         <translation>Vitesse de montée en pression</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2041"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1950"/>
         <source>cmH2O/s</source>
         <translation>cmH2O/s</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2044"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2046"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1953"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1955"/>
         <source>Masktest Pressure</source>
         <translation>Pression du test de masque</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2045"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1954"/>
         <source>Pressure for the Masktest at startup</source>
         <translation>Pression du test de masque au démarrage</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2050"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2051"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2052"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1959"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1960"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1961"/>
         <source>Automatic Start</source>
         <translation>Démarrage automatique</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2059"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2061"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1968"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1970"/>
         <source>Patient Information Menu</source>
         <translation>Menu d&apos;informations patient</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2060"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1969"/>
         <source>Shows if the patient menu is available</source>
         <translation>Indique si le menu patient est disponible</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2068"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2070"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1977"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1979"/>
         <source>Therapy Diary</source>
         <translation>Journal de thérapie</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2069"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1978"/>
         <source>Shows if the therapy diary is saved on the SD card</source>
         <translation>Indique si le journal de thérapie est enregistré sur la carte SD</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2077"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2079"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1986"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1988"/>
         <source>Automatic Storage</source>
         <translation>Enregistrement automatique</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2078"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1987"/>
         <source>Shows which information is automatically saved to the SD card after each session</source>
         <translation>Indique quelles informations sont enregistrées automatiquement sur la carte SD après chaque session</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gUsageChart.cpp" line="134"/>
         <location filename="../oscar/overviewstats.cpp" line="97"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2082"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2092"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1991"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2001"/>
         <source>Compliance</source>
         <translation>Observance</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2083"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2093"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1992"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2002"/>
         <source>Compliance + efficacy</source>
         <translation>Observance + efficacité</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2084"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2094"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1993"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2003"/>
         <source>Detailed signal data</source>
         <translation>Données de signal détaillées</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2087"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2089"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1996"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1998"/>
         <source>Manual Storage</source>
         <translation>Enregistrement manuel</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2088"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1997"/>
         <source>Shows which information is saved to the SD card by holding down the Info key</source>
         <translation>Indique quelles informations sont enregistrées sur la carte SD en maintenant la touche Info enfoncée</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2097"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2099"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2006"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2008"/>
         <source>Total usage time</source>
         <translation>Durée totale d&apos;utilisation</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2098"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2007"/>
         <source>Total usage time of this device by you (at import)</source>
         <translation>Durée totale d&apos;utilisation de cet appareil par vous (à l&apos;import)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2103"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2105"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2012"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2014"/>
         <source>Total therapy time</source>
         <translation>Durée totale de thérapie</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2104"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2013"/>
         <source>Total therapy time of this device by you (at import)</source>
         <translation>Durée totale de thérapie avec cet appareil (à l&apos;import)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2111"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2115"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2020"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2024"/>
         <source>Total humidifier time</source>
         <extracomment>Name
 ----------
@@ -17051,15 +17055,15 @@ Displayname</extracomment>
         <translation>Durée totale de l&apos;humidificateur</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2113"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2022"/>
         <source>Total usage time of the humidifier by you (at import)</source>
         <extracomment>Explanation</extracomment>
         <translation>Durée totale d&apos;utilisation de l&apos;humidificateur par vous (à l&apos;import)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2121"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2122"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2123"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2030"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2031"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2032"/>
         <source>Firmware Version</source>
         <translation>Version du micrologiciel</translation>
     </message>
@@ -21631,33 +21635,33 @@ Tables usuelles : daily_summaries, session_summaries, sessions, machines, sessio
 <context>
     <name>Welcome</name>
     <message>
-        <location filename="../oscar/welcome.cpp" line="234"/>
+        <location filename="../oscar/welcome.cpp" line="260"/>
         <source>over</source>
         <translation>supérieur à</translation>
     </message>
     <message>
-        <location filename="../oscar/welcome.cpp" line="206"/>
+        <location filename="../oscar/welcome.cpp" line="232"/>
         <location filename="../oscar/welcomepage.cpp" line="79"/>
         <source>today</source>
         <translation>aujourd&apos;hui</translation>
     </message>
     <message>
-        <location filename="../oscar/welcome.cpp" line="233"/>
+        <location filename="../oscar/welcome.cpp" line="259"/>
         <source>under</source>
         <translation>inférieur à</translation>
     </message>
     <message>
-        <location filename="../oscar/welcome.cpp" line="301"/>
+        <location filename="../oscar/welcome.cpp" line="327"/>
         <source>Your device was under %1-%2 %3 for %4% of the time.</source>
         <translation>L&apos;appareil était en dessous de %1-%2 %3 pendant %4% du temps.</translation>
     </message>
     <message>
-        <location filename="../oscar/welcome.cpp" line="284"/>
+        <location filename="../oscar/welcome.cpp" line="310"/>
         <source>Your CPAP device used a constant %1 %2 of air</source>
         <translation>L&apos;appareil PPC a utilisé une pression d&apos;air constante de %1 %2</translation>
     </message>
     <message>
-        <location filename="../oscar/welcome.cpp" line="365"/>
+        <location filename="../oscar/welcome.cpp" line="391"/>
         <source>Your average leaks were %1 %2, which is %3 your %4 day average of %5.</source>
         <translation>Fuites moyennes de %1 %2 (%3 %5, moyenne des %4 jours précédents).</translation>
     </message>
@@ -21667,23 +21671,23 @@ Tables usuelles : daily_summaries, session_summaries, sessions, machines, sessio
         <translation>Bienvenue dans O.S.C.A.R. (Open Source CPAP Analysis Reporter)</translation>
     </message>
     <message>
-        <location filename="../oscar/welcome.cpp" line="294"/>
+        <location filename="../oscar/welcome.cpp" line="320"/>
         <source>Your device used a constant %1-%2 %3 of air.</source>
         <translation>L&apos;appareil a utilisé une pression d&apos;air constante de %1 %2 %3.</translation>
     </message>
     <message>
-        <location filename="../oscar/welcome.cpp" line="309"/>
-        <location filename="../oscar/welcome.cpp" line="328"/>
+        <location filename="../oscar/welcome.cpp" line="335"/>
+        <location filename="../oscar/welcome.cpp" line="354"/>
         <source>Your EPAP pressure fixed at %1 %2.</source>
         <translation>La pression EPAP s&apos;est fixée %1 %2.</translation>
     </message>
     <message>
-        <location filename="../oscar/welcome.cpp" line="322"/>
+        <location filename="../oscar/welcome.cpp" line="348"/>
         <source>Your EPAP pressure ranged from %1 to %2 %3.</source>
         <translation>Votre pression EPAP variait de%1 to %2 %3.</translation>
     </message>
     <message>
-        <location filename="../oscar/welcome.cpp" line="371"/>
+        <location filename="../oscar/welcome.cpp" line="397"/>
         <location filename="../oscar/welcomepage.cpp" line="490"/>
         <source>No CPAP data has been imported yet.</source>
         <translation>Pas de données de PPC importées pour le moment.</translation>
@@ -21699,12 +21703,12 @@ Tables usuelles : daily_summaries, session_summaries, sessions, machines, sessio
         <translation>Assistant d&apos;oxymétrie</translation>
     </message>
     <message>
-        <location filename="../oscar/welcome.cpp" line="187"/>
+        <location filename="../oscar/welcome.cpp" line="213"/>
         <source>Note that some preferences are forced when a ResMed device is detected</source>
         <translation>Certaines préférences sont forcées avec les appareils ResMed</translation>
     </message>
     <message>
-        <location filename="../oscar/welcome.cpp" line="204"/>
+        <location filename="../oscar/welcome.cpp" line="230"/>
         <location filename="../oscar/welcomepage.cpp" line="80"/>
         <source>last night</source>
         <translation>la nuit dernière</translation>
@@ -21715,53 +21719,53 @@ Tables usuelles : daily_summaries, session_summaries, sessions, machines, sessio
         <translation>Que souhaitez-vous faire ?</translation>
     </message>
     <message>
-        <location filename="../oscar/welcome.cpp" line="209"/>
+        <location filename="../oscar/welcome.cpp" line="235"/>
         <source>was %1 (on %2)</source>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="../oscar/welcome.cpp" line="186"/>
+        <location filename="../oscar/welcome.cpp" line="212"/>
         <source>as there are some options that affect import.</source>
         <translation>car il y a des options qui affectent l&apos;import.</translation>
     </message>
     <message>
-        <location filename="../oscar/welcome.cpp" line="250"/>
+        <location filename="../oscar/welcome.cpp" line="276"/>
         <source>You had an AHI of %1, which is %2 your %3 day average of %4.</source>
         <translation>IAH de %1 (%2 %4, moyenne des %3 jours précédents).</translation>
     </message>
     <message>
-        <location filename="../oscar/welcome.cpp" line="221"/>
+        <location filename="../oscar/welcome.cpp" line="247"/>
         <source>&lt;font color = red&gt;You only had the mask on for %1.&lt;/font&gt;</source>
         <translation>&lt;font color = red&gt;Vous n&apos;avez porté le masque que %1.&lt;/font&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/welcome.cpp" line="346"/>
+        <location filename="../oscar/welcome.cpp" line="372"/>
         <source>Your EEPAP pressure was under %1 %2 for %3% of the time.</source>
         <translation>La pression est en dessous de %1 %2 pour %3 du temps.</translation>
     </message>
     <message>
-        <location filename="../oscar/welcome.cpp" line="188"/>
+        <location filename="../oscar/welcome.cpp" line="214"/>
         <source>First import can take a few minutes.</source>
         <translation>Le premier import peut prendre quelques minutes.</translation>
     </message>
     <message>
-        <location filename="../oscar/welcome.cpp" line="236"/>
+        <location filename="../oscar/welcome.cpp" line="262"/>
         <source>equal to</source>
         <translation>égal à</translation>
     </message>
     <message>
-        <location filename="../oscar/welcome.cpp" line="185"/>
+        <location filename="../oscar/welcome.cpp" line="211"/>
         <source>It would be a good idea to check File-&gt;Preferences first,</source>
         <translation>Il est préférable de vérifier Fichier → Préférences avant toute chose,</translation>
     </message>
     <message>
-        <location filename="../oscar/welcome.cpp" line="207"/>
+        <location filename="../oscar/welcome.cpp" line="233"/>
         <location filename="../oscar/welcomepage.cpp" line="82"/>
         <source>%2 days ago</source>
         <translation>il y a %2 jours</translation>
     </message>
     <message>
-        <location filename="../oscar/welcome.cpp" line="205"/>
+        <location filename="../oscar/welcome.cpp" line="231"/>
         <location filename="../oscar/welcomepage.cpp" line="81"/>
         <source>1 day ago</source>
         <translation>Il y a 1 jour</translation>
@@ -21777,7 +21781,7 @@ Tables usuelles : daily_summaries, session_summaries, sessions, machines, sessio
         <translation>Import de PPC</translation>
     </message>
     <message>
-        <location filename="../oscar/welcome.cpp" line="289"/>
+        <location filename="../oscar/welcome.cpp" line="315"/>
         <source>Your pressure was under %1 %2 for %3% of the time.</source>
         <translation>La pression a été inférieure à %1 %2 pendant %3% du temps.</translation>
     </message>
@@ -21792,35 +21796,35 @@ Tables usuelles : daily_summaries, session_summaries, sessions, machines, sessio
         <translation>&lt;span style=&quot; font-weight:600;&quot;&gt;Avertissement : &lt;/span&gt;&lt;span style=&quot; color:#ff0000;&quot;&gt;Les cartes SD des ResMed S9 doivent être verrouillées &lt;/span&gt;&lt;span style=&quot; font-weight:600; color:#ff0000;&quot;&gt;avant d&apos;être insérées dans un ordinateur.&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;/span&gt;&lt;span style=&quot; color:#000000;&quot;&gt;&lt;br&gt;Certains systèmes d&apos;exploitation écrivent des fichiers d&apos;indexation sur la carte sans demander d&apos;autorisation, ce qui peut la rendre illisible par votre appareil.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/welcome.cpp" line="235"/>
+        <location filename="../oscar/welcome.cpp" line="261"/>
         <source>reasonably close to</source>
         <translation>assez proche de</translation>
     </message>
     <message>
-        <location filename="../oscar/welcome.cpp" line="340"/>
+        <location filename="../oscar/welcome.cpp" line="366"/>
         <source>Your EPAP pressure was under %1 %2 for %3% of the time.</source>
         <translation>Pression EPAP en dessous de %1 %2 pendant %3% du temps.</translation>
     </message>
     <message>
-        <location filename="../oscar/welcome.cpp" line="312"/>
-        <location filename="../oscar/welcome.cpp" line="332"/>
-        <location filename="../oscar/welcome.cpp" line="341"/>
-        <location filename="../oscar/welcome.cpp" line="347"/>
+        <location filename="../oscar/welcome.cpp" line="338"/>
+        <location filename="../oscar/welcome.cpp" line="358"/>
+        <location filename="../oscar/welcome.cpp" line="367"/>
+        <location filename="../oscar/welcome.cpp" line="373"/>
         <source>Your IPAP pressure was under %1 %2 for %3% of the time.</source>
         <translation>Pression IPAP en dessous de %1 %2 pendant %3% du temps.</translation>
     </message>
     <message>
-        <location filename="../oscar/welcome.cpp" line="220"/>
+        <location filename="../oscar/welcome.cpp" line="246"/>
         <source>Your device was on for %1.</source>
         <translation>L&apos;appareil a fonctionné pendant %1.</translation>
     </message>
     <message>
-        <location filename="../oscar/welcome.cpp" line="217"/>
+        <location filename="../oscar/welcome.cpp" line="243"/>
         <source>%1 hours, %2 minutes and %3 seconds</source>
         <translation>%1 heure(s), %2 minute(s) et %3 seconde(s)</translation>
     </message>
     <message>
-        <location filename="../oscar/welcome.cpp" line="200"/>
+        <location filename="../oscar/welcome.cpp" line="226"/>
         <source>The last time you used your %1...</source>
         <translation>Dernière utilisation de l&apos;appareil %1...</translation>
     </message>
