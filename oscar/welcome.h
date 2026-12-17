@@ -38,12 +38,19 @@ private slots:
 
 protected:
     void resizeEvent(QResizeEvent* event) override;
+    void changeEvent(QEvent* event) override;
 
 private:
+    /*! \brief Shows the ResMed S9 card warning in colours that can be read on the current palette
+
+        The warning's black and red are part of its translated text, so in dark mode they are
+        replaced after translation; the text in welcome.ui must stay as the translations have it. */
+    void applyWarningColors();
     void adjustInfoBrowserHeights();
     QString GenerateCPAPHTML();
     QString GenerateOxiHTML();
     QPixmap pixmap;
+    QString m_warningHtml;      //!< The S9 card warning as translated, in its own colours
     Ui::Welcome *ui;
 };
 

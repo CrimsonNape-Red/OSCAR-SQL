@@ -11,11 +11,18 @@
 #include <QApplication>
 #include <QDebug>
 #include <QEvent>
+#include <QOperatingSystemVersion>
 #include <QPalette>
 #include <QString>
 #include <QStyle>
 #include <QStyleFactory>
 #include <QStyleHints>
+#include <QWidget>
+
+#ifdef Q_OS_WIN
+#include <windows.h>
+#include <dwmapi.h>
+#endif
 
 #include "SleepLib/appsettings.h"
 #include "uikit/theme.h"
@@ -121,6 +128,36 @@ void sendThemeChange()
     QApplication::setStyle(style);      // also takes the palette again, from the new style
     qDebug() << "Colour scheme: widget style is now" << (dark ? "Fusion" : "windowsvista");
 }
+
+#ifdef Q_OS_WIN
+/*! \brief Makes Windows 10 draw the title bars of open windows in the new scheme
+
+    Windows 10 doesn't redraw a title bar in its new colour until the window is activated or
+    deactivated. So each window is told that it changed to the other state and back, which only
+    redraws its frame. The colour is set here too: Qt sets it from the window's palette, which can
+    be later than this while the style is being changed. Windows 11 redraws title bars itself. */
+void redrawTitleBars()
+{
+    if (QOperatingSystemVersion::current() >= QOperatingSystemVersion::Windows11) return;
+    const BOOL dark = QGuiApplication::styleHints()->colorScheme() == Qt::ColorScheme::Dark;
+    const HWND active = GetForegroundWindow();
+    const QWidgetList windows = QApplication::topLevelWidgets();
+    for (const QWidget *window : windows) {
+        if (!window->isVisible() || !window->internalWinId()) continue;
+        const HWND hwnd = reinterpret_cast<HWND>(window->internalWinId());
+        // Popups and tooltips have no title bar
+        if ((GetWindowLongPtrW(hwnd, GWL_STYLE) & WS_CAPTION) != WS_CAPTION) continue;
+        // DWMWA_USE_IMMERSIVE_DARK_MODE, by number as older SDKs lack it; 19 before Windows 10 20H1
+        if (FAILED(DwmSetWindowAttribute(hwnd, 20, &dark, sizeof(dark)))) {
+            DwmSetWindowAttribute(hwnd, 19, &dark, sizeof(dark));
+        }
+        const BOOL isActive = hwnd == active;
+        // DefWindowProc, not SendMessage: Qt needn't hear of a change that isn't one
+        DefWindowProcW(hwnd, WM_NCACTIVATE, !isActive, 0);
+        DefWindowProcW(hwnd, WM_NCACTIVATE, isActive, 0);
+    }
+}
+#endif
 #endif
 
 //! \brief Applies the saved choice; apply() without the progress bar palette
@@ -179,6 +216,9 @@ void applyScheme()
         watchingStyle = true;
         QObject::connect(QGuiApplication::styleHints(), &QStyleHints::colorSchemeChanged,
                          qApp, [](Qt::ColorScheme) { matchWindowsStyleToScheme(); });
+        // Queued, so that the style and palette have changed by then
+        QObject::connect(QGuiApplication::styleHints(), &QStyleHints::colorSchemeChanged,
+                         qApp, [](Qt::ColorScheme) { redrawTitleBars(); }, Qt::QueuedConnection);
     }
     matchWindowsStyleToScheme();        // at startup the scheme may be dark already, with no signal
 #endif

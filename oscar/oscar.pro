@@ -184,6 +184,7 @@ macx  {
     DEFINES         += _TTY_POSIX_
 } else:win32 {
     LIBS             += -lsetupapi
+    LIBS             += -luser32 -ldwmapi   # title bars in dark mode (colorscheme.cpp)
     LIBS             += -lhid      # Viatom USB cable (HID)
 
     INCLUDEPATH += $$PWD

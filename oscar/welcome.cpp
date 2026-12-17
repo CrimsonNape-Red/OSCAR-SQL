@@ -11,6 +11,8 @@
 #define TEST_MACROS_ENABLEDoff
 #include <test_macros.h>
 
+#include <QEvent>
+#include <QRegularExpression>
 #include <QTimer>
 #include <QResizeEvent>
 #include <QTextBrowser>
@@ -19,6 +21,7 @@
 #include "ui_welcome.h"
 
 #include "mainwindow.h"
+#include "uikit/theme.h"
 extern MainWindow * mainwin;
 
 
@@ -28,6 +31,8 @@ Welcome::Welcome(QWidget *parent) :
 {
     ui->setupUi(this);
     pixmap.load(":/icons/mask.png");
+    m_warningHtml = ui->label_6->text();
+    applyWarningColors();
 
 
     refreshPage();
@@ -123,6 +128,27 @@ void Welcome::resizeEvent(QResizeEvent* event)
 {
     QWidget::resizeEvent(event);
     QTimer::singleShot(0, this, &Welcome::adjustInfoBrowserHeights);
+}
+
+void Welcome::changeEvent(QEvent* event)
+{
+    QWidget::changeEvent(event);
+    if (event->type() == QEvent::PaletteChange) applyWarningColors();
+}
+
+void Welcome::applyWarningColors()
+{
+    if (m_warningHtml.isEmpty()) return;    // a palette change while the page is being built
+    QString html = m_warningHtml;
+    const QPalette pal = QGuiApplication::palette();
+    if (Theme::isDark(pal)) {
+        // Some translations have spaces inside the colour ("color: # ff0000")
+        static const QRegularExpression black("color:\\s*#\\s*000000");
+        static const QRegularExpression red("color:\\s*#\\s*ff0000", QRegularExpression::CaseInsensitiveOption);
+        html.replace(black, "color:" + pal.color(QPalette::WindowText).name());
+        html.replace(red, "color:" + Theme::color(Theme::Role::Bad, pal).name());
+    }
+    ui->label_6->setText(html);
 }
 
 void Welcome::adjustInfoBrowserHeights()

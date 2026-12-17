@@ -4,6 +4,29 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-12-17 - Dark mode leftovers: Windows 10 title bar, Classic Welcome warning
+
+**Files:** `oscar/colorscheme.cpp` (`redrawTitleBars()`), `oscar/oscar.pro` (links `user32` and
+`dwmapi`), `oscar/welcome.cpp`, `.h` (`applyWarningColors()`).
+
+**Symptom:** With #503 fixed, the moon button on Windows 10 left the title bar in the old colour until
+another window was clicked. On the Classic Welcome page in dark mode, on any system, the second line
+of the ResMed S9 card warning was black on dark grey.
+
+**Root cause:** Windows 10 doesn't redraw a title bar when its dark setting changes. The warning has
+black and red written into its text in `welcome.ui`.
+
+**Fix:** After a change of scheme each window's title bar colour is set and its frame redrawn (not on
+Windows 11, which does this itself). In dark mode the warning's two colours are replaced when shown.
+
+**Non-obvious:**
+- Redrawing alone worked on the Welcome page but not on Daily. Qt picks the title bar colour from the
+  window's palette, which can still be light while the style changes to Fusion, and corrects it later.
+- The warning's colours are part of the translated text, so changing `welcome.ui` would drop every
+  translation of it. Some translations write them with spaces (`color: # 000000`).
+
+---
+
 ## 2026-12-17 - Dark mode does nothing on Windows 10 (#503)
 
 **Files:** `oscar/colorscheme.cpp`, `.h`; `oscar/main.cpp` (one call); `oscar/tooltipcolors.cpp`
