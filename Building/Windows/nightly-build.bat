@@ -190,6 +190,32 @@ if not defined NEW_INSTALLER (
 )
 
 echo Found installer: !NEW_INSTALLER!
+
+:: A final release (VERSION without -alpha/-beta/-rc) has no commit hash in its file names.
+:: Step 2 and nightly-publish.ps1 both read the hash from the name, so add it to the
+:: installer and the portable ZIP: OSCAR-2.2.0-Win64.exe -> OSCAR-2.2.0-Win64-<hash>.exe
+if /i "!NEW_BASE_NAME:~-6!" == "-Win64" (
+    set SHORT_HASH=
+    for /f %%h in ('git rev-parse --short %REMOTE_FULL_HASH%') do set SHORT_HASH=%%h
+    if not defined SHORT_HASH (
+        echo ERROR: Could not get the short commit hash of %REMOTE_FULL_HASH%.
+        exit /b 1
+    )
+    set HASHED_NAME=!NEW_BASE_NAME!-!SHORT_HASH!
+    echo Release build: adding the commit hash to the file names: !HASHED_NAME!
+    move /y "!NEW_INSTALLER!" "%INSTALLER_DIR%\!HASHED_NAME!.exe"
+    if !errorlevel! neq 0 (
+        echo ERROR: Could not rename !NEW_INSTALLER!.
+        exit /b 1
+    )
+    move /y "%INSTALLER_DIR%\!NEW_BASE_NAME!-Portable.zip" "%INSTALLER_DIR%\!HASHED_NAME!-Portable.zip"
+    if !errorlevel! neq 0 (
+        echo ERROR: Could not rename !NEW_BASE_NAME!-Portable.zip.
+        exit /b 1
+    )
+    set NEW_INSTALLER=%INSTALLER_DIR%\!HASHED_NAME!.exe
+    set NEW_BASE_NAME=!HASHED_NAME!
+)
 :::pause
 
 :: -----------------------------------------------------------------------

@@ -4,6 +4,29 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-12-16 - Nightly build failed on a final-release commit
+
+**File:** `Building/Windows/nightly-build.bat` (step 7).
+
+**Symptom:** The nightly for the 2.2.0 release commit built correctly, then publishing stopped
+with "No installer found".
+
+**Root cause:** Installer and portable ZIP names hold the commit hash only for pre-release
+versions. For a final release (`OSCAR-2.2.0-Win64.exe`):
+1. `nightly-publish.ps1` searches for `OSCAR-*-Win64-*.exe` and takes the hash from the name, so
+   it found nothing.
+2. `nightly-build.bat` takes the last built hash from the nightly's name. It would have read
+   "Win64", so it would have rebuilt and failed every night until `oscar/VERSION` changed.
+
+**Fix:** When the installer name ends in `-Win64`, step 7 adds the short commit hash to the
+installer and ZIP names before copying and publishing. Release builds made with
+`buildall-msvc.bat` keep their names.
+
+**Non-obvious:** Checked by running steps 2, 3, 7 and 8 on dummy files (release, pre-release,
+missing ZIP); not yet by a full nightly run.
+
+---
+
 ## 2026-12-08 - Startup hung after a database error; next launch blamed the graphics engine (#496)
 
 **Files:** `oscar/database/database_manager.cpp/.h` (`initialize()`, new `closeLocked()`),
