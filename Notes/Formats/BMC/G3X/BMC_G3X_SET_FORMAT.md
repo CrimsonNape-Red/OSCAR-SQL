@@ -279,6 +279,10 @@ level (4) carry 3 and 4 here, and PAP-Link's "Heated Tubing" reads 3 and 4. Card
 an unheated tube carry a value here as well (5 on those seen), so the level only means
 something when the air tube type at `0x8F` is heated.
 
+**Mask type 3 = Other** — confirmed against PAP-Link 4.04.05 on an E6 B20A Plus (GitLab
+#505): a night that stores 3 reads "Mask Type: Other", and a night that stores 0 reads
+"Full Face Mask".
+
 **Heated Tube = Auto is bit 3 of the flags byte (`0x08`)** — confirmed against PAP-Link
 on a G3 A20 (GitLab #419). Two nights with flags `0x0C` read "Humidifier: Auto" and
 "Heated Tubing: Auto"; one stores 3 at `0x88` and the other 5, so the stored level is
@@ -404,7 +408,8 @@ as the standard one.
 Value `0` is not directly confirmed but is the only remaining unheated option, and a G3 A20
 reference card carries it on 12 of its 172 nights (`2` on the other 160).
 
-Value `3` has not been observed on any card yet; it is inherited from the legacy encoding.
+Value `3` is confirmed on an E6 B20A Plus (GitLab #505): two nights that carry it read
+"Tubing Type: 15 mm heated" in PAP-Link 4.04.05.
 
 > **Watch the device's own labels.** The BMC UI calls the 22 mm tube "19 mm" — inner
 > diameter rather than outer — for what is the same physical tube. A contributor note

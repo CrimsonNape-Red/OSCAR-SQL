@@ -2655,7 +2655,8 @@ bool BmcG3xData::DecodeTsBlock(const QByteArray& ts, BmcMachineSettings& setting
     // PAP-Link reports "15mm normal" for all of them, and the heated label for 2 was checked
     // against a heated G3.  Value 1 also accounts for the original defect — this field was
     // not being read at all, so AirTubeType kept its zero default and a slim-hose card was
-    // reported as the standard one.  Value 3 has not been seen on any card yet.
+    // reported as the standard one.  Value 3 is confirmed on an E6 B20A Plus, where PAP-Link
+    // reports "15 mm heated" (GitLab #505).
     //
     // Sizes are BMC's own: it calls the standard hose 19mm (inner diameter) where other
     // vendors call the same physical tube 22mm (its end connectors).  OSCAR reports what

@@ -1014,7 +1014,7 @@ void BmcLoader::initChannels()
     chan->addOption(0, QObject::tr("Full Face"));
     chan->addOption(1, QObject::tr("Nasal"));
     chan->addOption(2, QObject::tr("Nasal Pillows"));
-    chan->addOption(3, QObject::tr("Unknown"));
+    chan->addOption(3, QObject::tr("Other"));     // a choice on the device; PAP-Link shows "Other"
 
 
     channel.add(GRP_CPAP, chan = new Channel(BMC_HEATEDTUBE_LEVEL = BMC_CHANNEL_IDX + 12, SETTING, MT_CPAP,   SESSION,

@@ -4,6 +4,24 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-12-18 - BMC: mask type "Other" was shown as "Unknown" (#505)
+
+**Files:** `oscar/SleepLib/loader_plugins/bmc_loader.cpp` (`initChannels()`).
+
+**Symptom:** In the device settings, a night with the mask type set to Other showed "Unknown".
+
+**Root cause:** Option 3 of the mask type channel had the wrong label. The device offers Other as
+a choice, and PAP-Link shows "Other" for a night that stores 3.
+
+**Fix:** The label is now "Other".
+
+**Non-obvious:**
+- The legacy BMC and G3X loaders share this channel, so the label changes for both.
+- Only the number is stored, so nights already imported show the new label without a re-import.
+- The G3X loader also stores 3 for a value above 3, which no card seen so far holds.
+
+---
+
 ## 2026-12-17 - Dark mode leftovers: Windows 10 title bar, Classic Welcome warning
 
 **Files:** `oscar/colorscheme.cpp` (`redrawTitleBars()`), `oscar/oscar.pro` (links `user32` and

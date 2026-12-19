@@ -130,14 +130,17 @@ int BmcG3xLoader::Open(const QString& dirpath)
     // Tested models (from IDX product name field 0x0100): "G3 A20", "G3 B20A",
     // "E5 B25A Plus" (bilevel; AutoS settings verified against PAP-Link),
     // "P5 B20A Plus" (events, pressure and leak verified against the IDX nightly statistics)
-    // and "E6 B25A Plus" (AutoS settings, events, pressure and leak verified against the IDX
-    // nightly statistics and against PAP-Link 4.04.01 reading the card as an E5 B25A Plus;
-    // its EVT span records 0x11-0x14 are not decoded).
+    // "E6 B25A Plus" (AutoS settings, events, pressure and leak verified against the IDX
+    // nightly statistics and against PAP-Link 4.04.01 reading the card as an E5 B25A Plus)
+    // and "E6 B20A Plus" (bilevel despite the name; AutoS settings, events and every signal
+    // verified against PAP-Link 4.04.05, GitLab #505).  The EVT span records 0x11-0x14 of
+    // both E6 models are not decoded.
     const QString model = machine_info.model;
     if (!model.isEmpty()) {
         const bool knownModel = model == QLatin1String("G3 A20") ||
                                 model == QLatin1String("G3 B20A") ||
                                 model == QLatin1String("E5 B25A Plus") ||
+                                model == QLatin1String("E6 B20A Plus") ||
                                 model == QLatin1String("E6 B25A Plus") ||
                                 model == QLatin1String("P5 B20A Plus");
         if (!knownModel) {
