@@ -11933,3 +11933,29 @@ same card just created, or a stored week-only session from a newer card. This is
   is logged.
 - Checked by the contributor on 36 cards (Linux): the leak of all 49 detailed sessions equals
   the week data; other channels and week-only nights are unchanged. Not built on Windows.
+
+## 2026-12-19 - S.Box: history older than the card's oldest data folder was not imported (GitLab #507)
+
+**Files:** `oscar/SleepLib/loader_plugins/sefam_loader.cpp`, `sefam_loader.h`, `sefamDataParsing.cpp`,
+`sefamDataParsing.h`, `oscar/tests/sefamtests.cpp`, `sefamtests.h`,
+`Notes/Formats/Sefam/SEFAM_SBOX_CARD_ANALYSIS.md`
+
+**Symptom:** OSCAR showed far fewer days than Sefam Analyze: 162 instead of 633 on one card.
+
+**Root cause:** `findArchiveOnlySessions()` left out every archive session older than the card's oldest
+`DATA_n` folder (a limit set in #373). A card keeps only its newest folders, while the `.RAM` archive
+goes back years.
+
+**Fix:** The limit is gone; all archive sessions with no existing session are imported, with settings,
+events and one-minute pressure and leak, but no flow.
+
+**Non-obvious:**
+- Without more, importing a newer card first would have blocked the flow data of an older card for good,
+  because the session ID already existed. A recorded session now replaces an archive-only one and keeps
+  its enabled state. The old one is destroyed only once the new one is sure to be accepted.
+- Archive sessions in which the blower never ran are skipped (77 of 467 on one card). They have no
+  mask-on slice, so `Session::hours()` would have counted their whole span as usage.
+- The archive loop now updates the progress bar and handles Cancel; it used to have only a few sessions.
+- A used device may hold a previous owner's sessions. "Do not import sessions older than" in Preferences
+  leaves them out.
+- `sefam_data_version` is unchanged: the next ordinary import adds the history.

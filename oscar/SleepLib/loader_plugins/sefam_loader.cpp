@@ -931,6 +931,28 @@ void SefamLoader::populateArchiveSession(Session *session,
                      summary.start.toString(Qt::ISODate));
 }
 
+bool SefamLoader::isArchiveOnly(const Session *session)
+{
+    return !session->m_availableChannels.contains(CPAP_FlowRate)
+        && !session->m_availableChannels.contains(CPAP_MaskPressure);
+}
+
+/*! \brief Find the stored archive-only session that a session directory records in full.
+    \param mach      The device.
+    \param startSecs The directory's start time, which is its session ID on an S.Box.
+    \return The session, or nullptr if there is none.
+
+    The two clocks can differ by a few seconds, so the IDs need not be equal. */
+static Session *findStoredArchiveSession(Machine *mach, qint64 startSecs)
+{
+    for (int delta = -SefamParsing::kArchiveStartToleranceSeconds;
+         delta <= SefamParsing::kArchiveStartToleranceSeconds; ++delta) {
+        Session *stored = mach->SessionExists(static_cast<SessionID>(startSecs + delta));
+        if (stored && SefamLoader::isArchiveOnly(stored)) { return stored; }
+    }
+    return nullptr;
+}
+
 int SefamLoader::Open(const QString &path)
 {
     Q_ASSERT(m_ctx);
@@ -1045,8 +1067,26 @@ int SefamLoader::Open(const QString &path)
     // than the profile's ignore-older-sessions cutoff, and takes no ownership
     // when it does; it has already logged why. Counting it as imported would
     // misreport the run, and dropping the pointer would leak the session.
-    const auto commitSession = [&](Session *session, qint64 spanMs) {
+    //
+    // replaces is the archive-only session that this one records in full, if any. It
+    // is destroyed only once the new one is known to be better and to be accepted.
+    const auto commitSession = [&](Session *session, qint64 spanMs, Session *replaces) {
         session->UpdateSummaries();
+        if (replaces) {
+            const auto *prefs = p_profile->session;
+            const bool tooOld = prefs->ignoreOlderSessions()
+                && session->last() < prefs->ignoreOlderSessionsDate().toMSecsSinceEpoch();
+            if (tooOld || isArchiveOnly(session)) {
+                delete session;
+                ++skipped;
+                return;
+            }
+            qDebug() << "Sefam: full recording replaces archive-only session"
+                     << replaces->session();
+            session->setEnabled(replaces->enabled(true));   // keep the user's choice
+            replaces->Destroy();
+            delete replaces;
+        }
         const qint64 usageMs = static_cast<qint64>(session->hours() * 3600000.0);
         if (!mach->AddSession(session)) {
             delete session;
@@ -1058,7 +1098,6 @@ int SefamLoader::Open(const QString &path)
         ++imported;
     };
 
-    QDateTime oldestDirStart;     // Sets the range findArchiveOnlySessions() works in
     bool sawLog = false;
 
     for (const QString &d : dirs) {
@@ -1073,15 +1112,19 @@ int SefamLoader::Open(const QString &path)
             ++skipped;
             continue;
         }
-        if (!oldestDirStart.isValid() || data.header.localStart < oldestDirStart) {
-            oldestDirStart = data.header.localStart;
-        }
         if (!data.log.isEmpty()) { sawLog = true; }
 
         const SessionID sid = data.header.utcEpoch != 0
                             ? static_cast<SessionID>(data.header.utcEpoch)
                             : static_cast<SessionID>(data.header.localStart.toSecsSinceEpoch());
-        if (mach->SessionExists(sid)) { continue; }
+
+        // A session first imported from the archive alone gives way to its recording,
+        // which adds the flow. This happens when the newer of two cards is imported
+        // first. Only a header without a UTC epoch, an S.Box, can have such a session.
+        Session *replaces = data.header.utcEpoch == 0
+                          ? findStoredArchiveSession(mach, static_cast<qint64>(sid))
+                          : nullptr;
+        if (!replaces && mach->SessionExists(sid)) { continue; }
 
         const qint64 startMs = data.header.localStart.toMSecsSinceEpoch();
         const qint64 endMs   = startMs
@@ -1255,11 +1298,12 @@ int SefamLoader::Open(const QString &path)
             continue;
         }
 
-        commitSession(session, endMs - startMs);
+        commitSession(session, endMs - startMs, replaces);
     }
 
-    // Sessions the device archived whose data never reached a readable directory.
-    // Without this they are simply missing, though the vendor software shows them.
+    // Sessions the device archived that have no readable directory: ones older than the
+    // directories the card still holds, and ones whose data never reached it. Without
+    // this they are simply missing, though the vendor software shows them.
     // Gated on the card having no logs, because this archive belongs to the log-less
     // S.Box, and on the archive having matched at least one directory, which shows
     // that it describes these sessions.
@@ -1270,8 +1314,12 @@ int SefamLoader::Open(const QString &path)
         }
 
         const QVector<int> archiveOnly =
-            SefamParsing::findArchiveOnlySessions(archive, oldestDirStart, knownStartSecs);
+            SefamParsing::findArchiveOnlySessions(archive, knownStartSecs);
+        emit setProgressMax(dirs.size() + archiveOnly.size());
         for (int index : archiveOnly) {
+            // There can be over a thousand, so keep the window and Cancel responsive.
+            emit setProgressValue(++progress);
+            QCoreApplication::processEvents();
             if (isAborted()) { break; }
             const SefamParsing::SessionSummary &summary = archive.at(index);
 
@@ -1282,9 +1330,17 @@ int SefamLoader::Open(const QString &path)
             session->SetChanged(true);
             populateArchiveSession(session, summary);
 
+            // The blower never ran, so there is no therapy to show. With no mask-on
+            // slice either, OSCAR would count its whole span as usage.
+            if (!session->eventlist.contains(CPAP_Pressure)) {
+                delete session;
+                ++skipped;
+                continue;
+            }
+
             qDebug() << "Sefam: importing session" << summary.start.toString(Qt::ISODate)
                      << "from the archive alone —" << summary.minutes << "minutes, no flow";
-            commitSession(session, static_cast<qint64>(summary.minutes) * 60000LL);
+            commitSession(session, static_cast<qint64>(summary.minutes) * 60000LL, nullptr);
         }
     }
 

@@ -153,7 +153,8 @@ void SefamTests::testArchiveBlockBadStartIsInvalid()
     QVERIFY(!archive.at(1).start.isValid());
 }
 
-// Picks only blocks inside the card's range that no existing session accounts for.
+// Picks every block that no existing session accounts for, including those older than
+// the card's oldest directory (GitLab #507).
 void SefamTests::testArchiveOnlySelection()
 {
     const QDateTime oldest(QDate(2026, 5, 29), QTime(0, 53, 25));
@@ -162,7 +163,7 @@ void SefamTests::testArchiveOnlySelection()
     const QDateTime after(QDate(2026, 11, 6), QTime(4, 13, 5));
 
     const QVector<SessionSummary> archive = {
-        summaryAt(oldest.addSecs(-60)),     // 0: older than anything on the card
+        summaryAt(oldest.addSecs(-60)),     // 0: older than anything on the card: import
         summaryAt(oldest),                  // 1: has a session at this very second
         summaryAt(recorded.addSecs(4)),     // 2: same session, its clocks 4 s apart
         summaryAt(QDateTime()),             // 3: start time would not decode
@@ -171,17 +172,8 @@ void SefamTests::testArchiveOnlySelection()
     };
     const QSet<qint64> known = { oldest.toSecsSinceEpoch(), recorded.toSecsSinceEpoch() };
 
-    const QVector<int> chosen = findArchiveOnlySessions(archive, oldest, known);
-    QCOMPARE(chosen, QVector<int>({ 4, 5 }));
-}
-
-// Without a readable directory there is no range to work within, so nothing is chosen.
-void SefamTests::testArchiveOnlyNeedsCardRange()
-{
-    const QVector<SessionSummary> archive = {
-        summaryAt(QDateTime(QDate(2026, 11, 6), QTime(1, 18, 32)))
-    };
-    QVERIFY(findArchiveOnlySessions(archive, QDateTime(), QSet<qint64>()).isEmpty());
+    const QVector<int> chosen = findArchiveOnlySessions(archive, known);
+    QCOMPARE(chosen, QVector<int>({ 0, 4, 5 }));
 }
 
 // The session is an ordinary one, not summary-only: it has the same event records as a
@@ -255,6 +247,39 @@ void SefamTests::testArchiveSessionStoppedMinutes()
     QCOMPARE(session.eventlist[CPAP_Pressure].at(1)->first(),
              start.toMSecsSinceEpoch() + 3 * 60000);
     QVERIFY(qAbs(session.hours() - 4.0 / 60.0) < 0.0001);
+}
+
+// A block whose blower never ran gives no pressure trace, which is how the loader knows
+// to leave it out: 77 of 467 blocks on one card are like this.
+void SefamTests::testArchiveSessionNeverRunning()
+{
+    const QDateTime start(QDate(2026, 11, 6), QTime(1, 18, 32));
+    const QByteArray block = makeBlock(startWords(start), {
+        { 0, 0, 0, 0, 0 }, { 17, 55, 0, 0, 0 }, { 255, 255, 0, 0, 0 }
+    });
+    QVector<SessionSummary> archive;
+    QVERIFY(readBlocks(block, archive));
+
+    Machine mach(nullptr, 4);
+    Session session(&mach, 1);
+    SefamLoader::populateArchiveSession(&session, archive.at(0));
+    QVERIFY(!session.eventlist.contains(CPAP_Pressure));
+}
+
+// Flow or mask pressure marks a session that came from a directory. Only one without
+// either may be replaced by a later import.
+void SefamTests::testArchiveOnlyRecognised()
+{
+    Machine mach(nullptr, 5);
+    Session session(&mach, 1);
+    session.m_availableChannels = { CPAP_Pressure, CPAP_LeakTotal, CPAP_Obstructive };
+    QVERIFY(SefamLoader::isArchiveOnly(&session));
+
+    session.m_availableChannels.append(CPAP_MaskPressure);
+    QVERIFY(!SefamLoader::isArchiveOnly(&session));
+
+    session.m_availableChannels = { CPAP_Pressure, CPAP_FlowRate };
+    QVERIFY(!SefamLoader::isArchiveOnly(&session));
 }
 
 // A log record is stamped at the end of its event. OSCAR flags an event at its end, with

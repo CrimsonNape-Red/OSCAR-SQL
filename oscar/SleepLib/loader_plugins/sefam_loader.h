@@ -113,6 +113,15 @@ class SefamLoader : public CPAPLoader
     static void populateArchiveSession(Session *session,
                                        const SefamParsing::SessionSummary &summary);
 
+    /*! \brief Was this session built from an archive block alone?
+        \param session A session of this loader, stored or with its summaries updated.
+        \return true if it has neither flow nor mask pressure.
+
+        Only a session directory holds those two traces. Such a session is replaced when
+        a card that still has the directory is imported. Works on a disabled session,
+        for which Session::channelExists() always says no. */
+    static bool isArchiveOnly(const Session *session);
+
     /*! \brief Add a session's events from the card's .LOG records.
         \param session  Session to add to.
         \param log      The decoded records of the whole card.

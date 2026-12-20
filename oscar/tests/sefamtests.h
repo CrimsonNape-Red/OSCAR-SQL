@@ -23,11 +23,12 @@ private slots:
 
     // Choosing which archive sessions to import
     void testArchiveOnlySelection();
-    void testArchiveOnlyNeedsCardRange();
 
     // Building the session
     void testArchiveSessionContents();
     void testArchiveSessionStoppedMinutes();
+    void testArchiveSessionNeverRunning();
+    void testArchiveOnlyRecognised();
 
     // Events from the card's log
     void testLogEventsFlaggedAtTheirEnd();

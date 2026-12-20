@@ -793,13 +793,15 @@ one-minute pressure and total leak, and has no flow or anything derived from it.
 Its events are as good as a recorded session's, because on this model those come
 from the same archive records.
 
-- **Which blocks:** those starting at or after the card's oldest directory, with no
-  existing session within 10 s. The card in #373 has four. Selection goes by start
-  time, because the minute-count match stops at the first session it cannot place.
-- **Older blocks are not imported:** that card has 957 of them, running back about
-  17 months before its oldest directory. Some may already exist under another card's
-  import, and matching them against those has not been designed. Bringing them in
-  remains possible.
+- **Which blocks:** every one with a readable start time and no existing session within
+  10 s, however old (GitLab #507). Selection goes by start time, because the minute-count
+  match stops at the first session it cannot place. The card in #373 has 961 of them:
+  four among its directories, and 957 running back about 17 months before the oldest.
+- **Blower never ran:** a block with no minute at 2.0 cmH₂O or more is left out, as for a
+  recorded session. That is 77 of 467 blocks on card A and 1 of 1260 on the card in #373.
+- **Replaced by a recording:** if a card that still holds the directory is imported later,
+  the recorded session takes the archive-only one's place and keeps its enabled state. An
+  archive-only session is recognised by having neither flow nor mask pressure.
 - **Session ID:** the local start time, exactly what a directory on this model gets.
 - **Usage:** minutes with a mean pressure under 2.0 cmH₂O, the recorded-session
   threshold, count as blower-off. On 317 recorded sessions from two machines the

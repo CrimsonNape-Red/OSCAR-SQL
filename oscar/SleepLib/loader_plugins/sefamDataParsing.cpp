@@ -633,15 +633,12 @@ bool readMemoryImage(const QString &path, QVector<SessionSummary> &out)
 }
 
 QVector<int> findArchiveOnlySessions(const QVector<SessionSummary> &archive,
-                                     const QDateTime &oldestDirStart,
                                      const QSet<qint64> &knownStartSecs)
 {
     QVector<int> chosen;
-    if (!oldestDirStart.isValid()) { return chosen; }
-
     for (int i = 0; i < archive.size(); ++i) {
         const QDateTime &start = archive.at(i).start;
-        if (!start.isValid() || start < oldestDirStart) { continue; }
+        if (!start.isValid()) { continue; }
 
         const qint64 secs = start.toSecsSinceEpoch();
         bool known = false;

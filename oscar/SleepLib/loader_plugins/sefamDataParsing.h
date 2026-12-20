@@ -328,7 +328,6 @@ constexpr int kArchiveStartToleranceSeconds = 10;
 
 /*! \brief Choose the archive sessions that need importing from the archive alone.
     \param archive        The archive, from readMemoryImage().
-    \param oldestDirStart Start of the oldest session directory on the card.
     \param knownStartSecs Start times, in seconds since the epoch, of sessions that
                           already exist. S.Box session IDs are exactly this.
     \return Indices into \a archive, oldest first.
@@ -338,10 +337,11 @@ constexpr int kArchiveStartToleranceSeconds = 10;
     minute-count match used for events, because that match stops at the first
     session it cannot place and would then report every older block as unmatched.
 
-    Blocks older than the card's oldest directory are left out: on a used card they
-    run back years, to sessions that may already exist under another card's import. */
+    Blocks older than the card's oldest directory are included (GitLab #507). A card
+    keeps only its newest directories, 300 on the one that filled up, while the archive
+    can run back years, and the vendor software lists all of it. A session already imported from another card
+    has the same start time, so \a knownStartSecs excludes it. */
 QVector<int> findArchiveOnlySessions(const QVector<SessionSummary> &archive,
-                                     const QDateTime &oldestDirStart,
                                      const QSet<qint64> &knownStartSecs);
 
 /*! \struct SessionData
