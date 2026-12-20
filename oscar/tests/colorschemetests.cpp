@@ -2,7 +2,8 @@
  *
  * Checks that progress bars keep their active fill colour while OSCAR's window is inactive
  * (GitLab #490), that other widgets keep the platform's greyed inactive selection, and that dark
- * mode works with the widget style Windows 10 uses (GitLab #503).
+ * mode works with the widget style Windows 10 uses (GitLab #503) and on Linux, where Qt's desktop
+ * theme plugin may ignore the scheme it is given.
  *
  * Copyright (c) 2026-2027 The OSCAR Team
  *
@@ -179,5 +180,43 @@ void ColorSchemeTests::testDarkModeWithWindows10Style()
     QVERIFY(darkAfterSystem);
 #else
     QSKIP("Only Windows with Qt 6.8 or later switches between the native style and Fusion");
+#endif
+}
+
+void ColorSchemeTests::testChoiceWorksOnLinux()
+{
+#ifdef Q_OS_LINUX
+    // The result must be the same whether Qt changes the scheme or ignores the request, as it does
+    // with Qt 6.8's GTK theme plugin (QT_QPA_PLATFORMTHEME=gtk3) and on the offscreen platform
+    Preferences *oldPref = p_pref;
+    AppWideSetting *oldSetting = AppSetting;
+    p_pref = new Preferences("ColorSchemeTests");      // never opened or saved
+    AppSetting = new AppWideSetting(p_pref);
+
+    QApplication::setPalette(QPalette());               // drop the palette set by the tests above
+    ColorScheme::captureStartupStyle();
+    const bool systemDark = Theme::isDark(QApplication::palette());
+
+    const QList<ColorSchemeChoice> choices = { CSC_Dark, CSC_Light, CSC_Dark, CSC_System, CSC_Light, CSC_System };
+    QList<bool> dark;
+    QList<bool> readable;
+    for (ColorSchemeChoice choice : choices) {
+        AppSetting->setColorScheme(choice);
+        ColorScheme::apply();
+        const QPalette p = QApplication::palette();
+        dark << Theme::isDark(p);
+        readable << (qAbs(p.color(QPalette::Text).lightness() - p.color(QPalette::Base).lightness()) > 128
+                     && qAbs(p.color(QPalette::WindowText).lightness() - p.color(QPalette::Window).lightness()) > 128);
+    }
+
+    delete AppSetting;
+    delete p_pref;
+    AppSetting = oldSetting;
+    p_pref = oldPref;
+
+    QCOMPARE(dark, QList<bool>({ true, false, true, systemDark, false, systemDark }));
+    QVERIFY(!readable.contains(false));
+#else
+    QSKIP("Linux only");
 #endif
 }

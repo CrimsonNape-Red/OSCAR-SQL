@@ -16,7 +16,8 @@ class QApplication;
 /*! \class ColorSchemeTests
     \brief ColorScheme's progress bar palette (GitLab #490): progress bars keep their active fill
     colour while the window is inactive, and other widgets keep the platform's greyed selection.
-    Also dark mode with Windows 10's native style, which can't draw dark (GitLab #503). */
+    Also dark mode with Windows 10's native style, which can't draw dark (GitLab #503), and on
+    Linux where Qt ignores the scheme it is given. */
 class ColorSchemeTests : public QObject
 {
     Q_OBJECT
@@ -27,6 +28,7 @@ private slots:
     void testProgressBarPaletteKeepsActiveColours();
     void testProgressBarsKeepColourWhenInactive();
     void testDarkModeWithWindows10Style();
+    void testChoiceWorksOnLinux();
 
 private:
     //! Progress bars are widgets, which need a QApplication; each suite owns its own

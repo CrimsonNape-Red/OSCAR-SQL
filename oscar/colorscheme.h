@@ -22,6 +22,10 @@
     palette: on Linux this is done again at once when the choice changes, elsewhere only at
     startup, and changing it means restarting OSCAR.
 
+    On Linux, Qt 6.8 and later can still give the wrong colours: the GTK theme plugin of Qt 6.8,
+    used under GNOME and Cinnamon on Debian 13, ignores the request, and gives light colours when
+    GNOME is dark. OSCAR checks for that and then uses the Fusion style and its own palette too.
+
     Windows 10's native style (windowsvista) can't draw dark: Qt gives it light colours whatever the
     scheme. So while the scheme is dark, OSCAR uses the Fusion style instead of it (GitLab #503). */
 namespace ColorScheme {

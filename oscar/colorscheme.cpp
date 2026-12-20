@@ -40,9 +40,8 @@ bool s_fusionForDarkMode = false;
 //! \brief Name of the widget style OSCAR started with; set by captureStartupStyle()
 QString s_startupStyle;
 
-#if QT_VERSION < QT_VERSION_CHECK(6, 8, 0)
 //! \brief A dark palette for the Fusion style, used where Qt can't switch the scheme itself
-QPalette darkPalette()
+[[maybe_unused]] QPalette darkPalette()
 {
     const QColor window(0x32, 0x32, 0x32);
     const QColor base(0x1e, 0x1e, 0x1e);
@@ -75,6 +74,10 @@ QPalette darkPalette()
     p.setColor(QPalette::Disabled, QPalette::Text, disabledText);
     p.setColor(QPalette::Disabled, QPalette::ButtonText, disabledText);
     p.setColor(QPalette::Disabled, QPalette::Highlight, QColor(0x50, 0x50, 0x50));
+#if QT_VERSION >= QT_VERSION_CHECK(6, 6, 0)
+    p.setColor(QPalette::Accent, p.color(QPalette::Highlight));
+    p.setColor(QPalette::Disabled, QPalette::Accent, QColor(0x50, 0x50, 0x50));
+#endif
     return p;
 }
 
@@ -82,7 +85,7 @@ QPalette darkPalette()
 
     The pages rebuild in the new colours on QEvent::ThemeChange (see MainWindow::changeEvent()),
     which a style and palette change alone doesn't send. */
-void sendThemeChange()
+[[maybe_unused]] void sendThemeChange()
 {
     const QWidgetList widgets = QApplication::allWidgets();
     for (QWidget *widget : widgets) {
@@ -90,24 +93,108 @@ void sendThemeChange()
         QApplication::sendEvent(widget, &event);
     }
 }
-#else
-/*! \brief Gives light mode Fusion's standard light colours; dark mode keeps the desktop's own.
 
-    For Linux, where Qt takes its colours from the desktop's GTK theme. Some light themes
-    (e.g. Mint-L) give lists and panels the window's own colour and grey text, so OSCAR's cards
-    and tables lose their edges. Called again whenever the scheme in effect changes. */
-[[maybe_unused]] void applyLinuxLightPalette()
+#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
+/*! \brief A light palette for the Fusion style, used where Qt stays dark when asked for light
+
+    Fusion's own standardPalette() can't be used there: it is dark while Qt reports a dark scheme. */
+[[maybe_unused]] QPalette lightPalette()
 {
+    const QColor window(0xef, 0xef, 0xef);
+    const QColor disabledText(0xbe, 0xbe, 0xbe);
+
+    QPalette p;
+    p.setColor(QPalette::Window, window);
+    p.setColor(QPalette::WindowText, Qt::black);
+    p.setColor(QPalette::Base, Qt::white);
+    p.setColor(QPalette::AlternateBase, QColor(0xf7, 0xf7, 0xf7));
+    p.setColor(QPalette::ToolTipBase, QColor(0xff, 0xff, 0xdc));
+    p.setColor(QPalette::ToolTipText, Qt::black);
+    p.setColor(QPalette::PlaceholderText, QColor(0x80, 0x80, 0x80));
+    p.setColor(QPalette::Text, Qt::black);
+    p.setColor(QPalette::Button, window);
+    p.setColor(QPalette::ButtonText, Qt::black);
+    p.setColor(QPalette::BrightText, Qt::white);
+    p.setColor(QPalette::Light, Qt::white);
+    p.setColor(QPalette::Midlight, QColor(0xca, 0xca, 0xca));
+    p.setColor(QPalette::Mid, QColor(0xb8, 0xb8, 0xb8));
+    p.setColor(QPalette::Dark, QColor(0x9f, 0x9f, 0x9f));
+    p.setColor(QPalette::Shadow, QColor(0x76, 0x76, 0x76));
+    p.setColor(QPalette::Highlight, QColor(0x30, 0x8c, 0xc6));
+    p.setColor(QPalette::HighlightedText, Qt::white);
+    p.setColor(QPalette::Link, QColor(0x00, 0x00, 0xff));
+    p.setColor(QPalette::LinkVisited, QColor(0xff, 0x00, 0xff));
+    p.setColor(QPalette::Accent, p.color(QPalette::Highlight));
+    p.setColor(QPalette::Disabled, QPalette::WindowText, disabledText);
+    p.setColor(QPalette::Disabled, QPalette::Text, disabledText);
+    p.setColor(QPalette::Disabled, QPalette::ButtonText, disabledText);
+    p.setColor(QPalette::Disabled, QPalette::Highlight, QColor(0x91, 0x91, 0x91));
+    p.setColor(QPalette::Disabled, QPalette::Accent, QColor(0x91, 0x91, 0x91));
+    return p;
+}
+
+/*! \brief Makes the colours match the saved choice on Linux; called whenever the choice or the
+           scheme in effect changes
+
+    Qt takes its colours from the desktop's theme here, which needs two corrections:
+
+    Not every desktop theme plugin gives the scheme that is wanted. Qt 6.8's GTK one, which GNOME
+    and Cinnamon use on Debian 13, ignores a scheme set by OSCAR and stays with the desktop's. And
+    when GNOME itself is dark, it reports a dark scheme but still gives the light colours of the
+    GTK theme. So the colours are checked as well as the scheme, and where either is wrong OSCAR
+    uses the Fusion style with a palette of its own, as it does with older Qt.
+
+    Some light themes (e.g. Mint-L) give lists and panels the window's own colour and grey text,
+    so OSCAR's cards and tables lose their edges. So light mode gets Fusion's standard light
+    colours; dark mode keeps the desktop's own. */
+[[maybe_unused]] void matchLinuxToScheme()
+{
+    static bool ownPalette = false;         // OSCAR's palette stands in for the desktop's
+    static bool ownPaletteDark = false;
+    static bool fusionStandsIn = false;     // ... and so does Fusion, for another widget style
+
     QApplication::setPalette(QPalette());       // back to the desktop's colours, to judge and to keep when dark
     const Qt::ColorScheme scheme = QGuiApplication::styleHints()->colorScheme();
     const bool dark = scheme == Qt::ColorScheme::Dark
                       || (scheme == Qt::ColorScheme::Unknown && Theme::isDark(QApplication::palette()));
-    if (dark) return;
+
+    const ColorSchemeChoice choice = AppSetting->colorScheme();
+    const bool wantDark = choice == CSC_System ? dark : choice == CSC_Dark;
+    if (wantDark != dark || (wantDark && !Theme::isDark(QApplication::palette()))) {
+        const bool changed = !ownPalette || ownPaletteDark != wantDark;
+        ownPalette = true;
+        ownPaletteDark = wantDark;
+        // Native styles ignore much of the palette; Fusion draws with it throughout
+        if (QApplication::style()->name().compare(QLatin1String("fusion"), Qt::CaseInsensitive) != 0) {
+            fusionStandsIn = true;
+            QApplication::setStyle(QStyleFactory::create(QStringLiteral("Fusion")));
+        }
+        QApplication::setPalette(wantDark ? darkPalette() : lightPalette());
+        if (changed) {
+            qDebug() << "Colour scheme: the desktop's colours don't match it, so using OSCAR's own"
+                     << (wantDark ? "dark" : "light") << "palette";
+            sendThemeChange();
+        }
+        return;
+    }
+
+    const bool wasOwnPalette = ownPalette;
+    ownPalette = false;
+    if (fusionStandsIn) {
+        fusionStandsIn = false;
+        QStyle *style = QStyleFactory::create(s_startupStyle);
+        if (style) QApplication::setStyle(style);
+    }
+    if (dark) {
+        if (wasOwnPalette) sendThemeChange();
+        return;
+    }
     QStyle *fusion = QStyleFactory::create(QStringLiteral("Fusion"));
     if (fusion) {
         QApplication::setPalette(fusion->standardPalette());
         delete fusion;
     }
+    if (wasOwnPalette) sendThemeChange();
 }
 
 /*! \brief Swaps Windows 10's native style for Fusion while the scheme is dark, and back when light
@@ -228,9 +315,9 @@ void applyScheme()
         // Also follows the desktop when it changes between light and dark while OSCAR is open
         watching = true;
         QObject::connect(QGuiApplication::styleHints(), &QStyleHints::colorSchemeChanged,
-                         qApp, [](Qt::ColorScheme) { applyLinuxLightPalette(); });
+                         qApp, [](Qt::ColorScheme) { matchLinuxToScheme(); });
     }
-    applyLinuxLightPalette();
+    matchLinuxToScheme();
 #endif
     qDebug() << "Colour scheme: choice" << int(choice) << "in effect" << int(QGuiApplication::styleHints()->colorScheme());
 #else
