@@ -1,15 +1,16 @@
-You will need either qtcreator or qttools5-dev-tools and a C++ compiler and linker
+OSCAR 2 needs Qt 6. It does not build with Qt 5.
 
-Also, you need the packages qt5-default, libqt5serialport5, libqt5serialport5-dev and libqt5opengl5-dev (see ./Prebuild_env.sh)
+On Debian, Ubuntu and Linux Mint, install everything needed with `sudo ./Prebuild_env.sh`, or by hand:
 
-Oscar can be built without its Help module with Qt 5.8 SDK.
+    $ sudo apt install build-essential git qt6-base-dev libqt6opengl6-dev qt6-serialport-dev qt6-connectivity-dev qt6-l10n-tools libqt6sql6-sqlite libgl1-mesa-dev libglu1-mesa-dev zlib1g-dev
 
-The Help module (The Help texts are incomplete, and language support is incomplete) requires Qt 5.9 SDK,
-additionally, the QT modules libqt5help5, qttools5-dev, and qttools5-dev-tools are required.
+On Ubuntu 22.04, use `libqt6serialport6-dev` in place of `qt6-serialport-dev`. The script also installs
+Qt Creator (package qtcreator), which is optional.
 
-Linux also needs libudev-dev and zlib1g-dev
+If qmake stops with `lrelease: not found`, qt6-l10n-tools is missing. If it stops with
+`Unknown module(s) in QT: opengl`, libqt6opengl6-dev is missing.
 
-For Qt 6 builds, the Oximetry Wizard's Bluetooth downloads need the Qt Bluetooth module
+The Oximetry Wizard's Bluetooth downloads need the Qt Bluetooth module
 (package qt6-connectivity-dev) and Qt D-Bus (part of qt6-base-dev). qmake stops if either
 is missing; add `CONFIG+=no_bluetooth` to build without Bluetooth on purpose (the
 Viatom/Wellue USB cables and data files still work). At run time Bluetooth needs
@@ -26,7 +27,7 @@ After installing the required packages:
     $ git clone https://gitlab.com/CrimsonNape/OSCAR-SQL.git OSCAR-code
     $ mkdir build
     $ cd build
-    $ qmake ../OSCAR-code/OSCAR_QT.pro
+    $ qmake6 ../OSCAR-code/OSCAR_QT.pro
     $ make
 
 After successful compilation, you can execute in place with ./oscar/OSCAR,
