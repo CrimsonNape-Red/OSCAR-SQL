@@ -64,6 +64,37 @@ Time,SpO2(%),Pulse Rate(bpm),Motion,SpO2 Reminder,PR Reminder,
 A row whose date and time can't be read is skipped and reported by line number in the
 summary (the first ten; then a count). A file is refused if more than half its rows
 can't be read, if a header doesn't name the three columns, or if it has no readings.
+A refusal for unread rows names the first unread date and time, its line and the form
+OSCAR reads.
+
+### Date and time format
+
+The wizard's **Date and time format** box takes a preset or a typed format, for any other
+form (`CsvOximetry::DateFormat`). It is remembered in the profile (`CsvOximetryDateFormat`).
+
+- `d` day, `m` month, `y` year (`yy` or `yyyy`), `h` hour, `m` minutes, `s` seconds, `z`
+  fraction, `AP` (or `AM/PM`, `tt`) the half of the day, `mmm`/`mmmm` a month's name (English
+  or the computer's language), `ddd`/`dddd` a weekday's name (ignored). Text goes in single
+  quotes; `T` and punctuation stand for themselves.
+- Capitals make no difference: `m` right after the hour or right before the seconds is
+  minutes, otherwise the month, as in a spreadsheet.
+- Day, month, year, hour and minutes are required. Rows may lack leading zeros or seconds,
+  and may have AM/PM the format doesn't mention. For separate date and time columns, the
+  format covers both, with a space between.
+- It overrides a form named in the header. `yyyy-MM-dd` dates are still read.
+
+### Without a format
+
+Dates such as `12/11/2026` are not read by themselves: which of the two numbers is the
+month can't be told from the file, and a wrong guess would put the night on another
+date. They are read when the header names the form in place of the date column's name:
+`mm/dd/yyyy hh:mm:ss` or `dd/mm/yyyy hh:mm:ss` (any order of d, m and y; `/`, `.` or `-`
+between; letters in either case; seconds optional in the rows; AM/PM and two-digit
+years read; or two columns, `dd/mm/yyyy` and `hh:mm:ss`). Under such a header the usual
+`yyyy-MM-dd` form is still read. Such dates, and times without seconds, are what a
+spreadsheet writes when it saves a CSV file again.
+When more than half the rows repeat another row's time (one reading a second, seconds
+lost), the summary says so, since only the last row for each time is kept.
 
 ## In OSCAR
 

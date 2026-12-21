@@ -20,6 +20,7 @@
 
 class QButtonGroup;
 class QCheckBox;
+class QComboBox;
 class QLineEdit;
 class QLabel;
 class QPlainTextEdit;
@@ -99,6 +100,10 @@ private:
     void importOximeterFile();
     //! Other oximeters: imports CSV files with the date and time, SpO2 and pulse on each row.
     void importCsvFiles();
+    //! The date and time format chosen or typed for CSV files; empty for automatic.
+    QString csvDateFormat() const;
+    //! Shows an example of that format, or what is wrong with it.
+    void updateCsvDateExample();
 
     // Older CMS50 oximeters: download over their USB-to-serial cable.
     void startSerialImport();
@@ -154,6 +159,8 @@ private:
     QLabel *m_filesDetail = nullptr;
     QWidget *m_csvBox = nullptr;
     QLineEdit *m_csvName = nullptr;
+    QComboBox *m_csvDateFormat = nullptr;
+    QLabel *m_csvDateExample = nullptr;
     QPushButton *m_serialOption = nullptr;
     QLabel *m_serialDetail = nullptr;
     QCheckBox *m_serialSyncClock = nullptr;

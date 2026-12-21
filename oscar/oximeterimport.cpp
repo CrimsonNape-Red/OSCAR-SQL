@@ -14,6 +14,7 @@
 
 #include <QButtonGroup>
 #include <QCheckBox>
+#include <QComboBox>
 #include <QElapsedTimer>
 #include <QDir>
 #include <QFileDialog>
@@ -28,7 +29,6 @@
 #include <QPushButton>
 #include <QStandardPaths>
 #include <QStackedWidget>
-#include <QStyle>
 #include <QGuiApplication>
 #include <QScreen>
 #include <QScrollArea>
@@ -64,6 +64,8 @@ static const int DEVICE_ORDER[] = { OXI_VIATOM, OXI_EMAY, OXI_CMS50F37, OXI_CMS5
 
 //! The name given to the last CSV oximeter, offered again next time.
 static const QString PREF_CsvDeviceName = QStringLiteral("CsvOximetryDeviceName");
+//! The date and time format last used for CSV files; empty for automatic.
+static const QString PREF_CsvDateFormat = QStringLiteral("CsvOximetryDateFormat");
 
 //! The profile setting that remembers the connection method last chosen for an oximeter type.
 static QString methodPref(int type)
@@ -511,7 +513,7 @@ QWidget *OximeterImport::buildDevicePage()
         { OXI_RS01, ":/icons/rs01.png", tr("Sleep apnea screen meter: SpO2, pulse and nasal airflow"),
           tr("USB cable · Data files") },
         { OXI_MD300W1, ":/icons/cm300.png", tr("Data files (.dat) saved by its own software"), tr("Data files") },
-        { OXI_CSV, QString(), tr("A CSV file with the date and time, SpO2 and pulse on each row"), tr("Data files") },
+        { OXI_CSV, ":/icons/import-csv.png", tr("A CSV file with the date and time, SpO2 and pulse on each row"), tr("Data files") },
     };
 
     m_devices = new QButtonGroup(this);
@@ -550,9 +552,8 @@ QWidget *OximeterImport::buildDevicePage()
         QLabel *picture = passiveLabel(QString(), card);
         picture->setAlignment(Qt::AlignCenter);
         picture->setMinimumHeight(118);
-        picture->setPixmap(c.picture.isEmpty()
-            ? style()->standardIcon(QStyle::SP_FileIcon).pixmap(64, 64)
-            : devicePicture(c.picture, QSize(140, 112), this));
+        // The CSV icon is shown at its own size; the photos are larger and are scaled down.
+        picture->setPixmap(devicePicture(c.picture, c.type == OXI_CSV ? QSize(100, 100) : QSize(140, 112), this));
         v->addWidget(picture);
 
         // The two Contec cards share a first line and differ on the second.
@@ -697,6 +698,34 @@ QWidget *OximeterImport::buildMethodPage()
     nameRow->addWidget(m_csvName);
     nameRow->addStretch();
     csv->addLayout(nameRow);
+    auto *dateRow = new QHBoxLayout;
+    auto *dateLabel = new QLabel(tr("Date and time format:"), m_csvBox);
+    dateRow->addWidget(dateLabel);
+    m_csvDateFormat = new QComboBox(m_csvBox);
+    m_csvDateFormat->setEditable(true);
+    m_csvDateFormat->setInsertPolicy(QComboBox::NoInsert);
+    m_csvDateFormat->setCompleter(nullptr);   // it would change the capitals of what is typed
+    m_csvDateFormat->addItem(tr("Automatic"));
+    m_csvDateFormat->addItems({ QStringLiteral("mm/dd/yyyy hh:mm:ss"), QStringLiteral("dd/mm/yyyy hh:mm:ss"),
+                                QStringLiteral("mm/dd/yyyy hh:mm:ss AP"), QStringLiteral("dd.mm.yyyy hh:mm:ss"),
+                                QStringLiteral("yyyy/mm/dd hh:mm:ss"), QStringLiteral("dd-mmm-yyyy hh:mm:ss"),
+                                QStringLiteral("yyyymmddhhmmss") });
+    m_csvDateFormat->setMinimumWidth(230);
+    m_csvDateFormat->setToolTip(tr("How the file writes its dates and times. Choose a format or type your own: "
+                                   "d day, m month, y year, h hour, m minutes (after the hour), s seconds, "
+                                   "AP for AM/PM, mmm for a month's name."));
+    dateLabel->setBuddy(m_csvDateFormat);
+    dateRow->addWidget(m_csvDateFormat);
+    m_csvDateExample = new QLabel(m_csvBox);
+    m_csvDateExample->setTextFormat(Qt::PlainText);
+    m_csvDateExample->setWordWrap(true);
+    dateRow->addWidget(m_csvDateExample, 1);
+    csv->addLayout(dateRow);
+    if (p_profile->contains(PREF_CsvDateFormat) && !(*p_profile)[PREF_CsvDateFormat].toString().isEmpty()) {
+        m_csvDateFormat->setEditText((*p_profile)[PREF_CsvDateFormat].toString());
+    }
+    connect(m_csvDateFormat, &QComboBox::editTextChanged, this, &OximeterImport::updateCsvDateExample);
+    updateCsvDateExample();
     auto *format = new QLabel(m_csvBox);
     format->setWordWrap(true);
     format->setTextFormat(Qt::RichText);
@@ -713,6 +742,8 @@ QWidget *OximeterImport::buildMethodPage()
                      "because each row has its own time.") + "</li>"
         "<li>" + tr("Date and time as <tt>yyyy-MM-dd HH:mm:ss</tt> (seconds optional; a \"T\" between date "
                      "and time is fine). Local time, unless an offset such as <tt>+01:00</tt> is given.") + "</li>"
+        "<li>" + tr("For dates in another form, such as <tt>12/11/2026</tt>, choose or type the date and time format above. "
+                     "The header can also name it in place of the column's name, for example <tt>mm/dd/yyyy hh:mm:ss</tt>.") + "</li>"
         "<li>" + tr("The header is optional. With one, the columns can be in any order, and date and time "
                      "can be two columns (\"Date\", \"Time\").") + "</li>"
         "<li>" + tr("Comma, semicolon or tab between fields.") + "</li>"
@@ -1335,8 +1366,36 @@ void OximeterImport::onSerialImportComplete(SerialOximeter *)
 // ----------------------------------------------------------------------------------------
 // Other oximeters: a CSV file with the date and time, SpO2 and pulse on each row
 
+QString OximeterImport::csvDateFormat() const
+{
+    const QString text = m_csvDateFormat->currentText().trimmed();
+    return text == m_csvDateFormat->itemText(0) ? QString() : text;
+}
+
+void OximeterImport::updateCsvDateExample()
+{
+    const CsvOximetry::DateFormat format(csvDateFormat());
+    if (format.isEmpty()) {
+        m_csvDateExample->setText(tr("Year-month-day, or the form the header names"));
+    } else if (!format.error().isEmpty()) {
+        m_csvDateExample->setText(format.error());
+    } else {
+        // A day above 12 and an hour after noon, so day, month and AM/PM can be told apart.
+        const QDateTime when(QDate(2026, 11, 23), QTime(14, 5, 16));
+        m_csvDateExample->setText(tr("Example: %1 is %2").arg(format.write(when),
+                                                              QLocale().toString(when, QLocale::LongFormat)));
+    }
+}
+
 void OximeterImport::importCsvFiles()
 {
+    const QString dateFormat = csvDateFormat();
+    if (!CsvOximetry::DateFormat(dateFormat).error().isEmpty()) {
+        // What is wrong with it is shown beside it.
+        m_csvDateFormat->setFocus();
+        m_csvDateFormat->lineEdit()->selectAll();
+        return;
+    }
     QString folder = (*p_profile)[STR_PREF_LastOximetryPath].toString();
     if (folder.isEmpty()) {
         folder = QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation);
@@ -1350,26 +1409,28 @@ void OximeterImport::importCsvFiles()
     (*p_profile)[STR_PREF_LastOximetryPath] = QFileInfo(files.first()).absolutePath();
     const QString name = m_csvName->text().trimmed();
     (*p_profile)[PREF_CsvDeviceName] = name;
+    (*p_profile)[PREF_CsvDateFormat] = dateFormat;
 
     // Read everything first, so a machine is only created when there is something for it.
     QList<CsvOximetry::Recording> recordings;
     QStringList problems;
     for (const QString &path : files) {
         const QString file = QFileInfo(path).fileName();
-        const CsvOximetry::Result r = CsvOximetry::read(path);
+        const CsvOximetry::Result r = CsvOximetry::read(path, 300, dateFormat);
         if (!r.ok()) {
             problems << file + QStringLiteral(": ") + r.error;
+            qDebug().noquote() << "oximod - CSV" << path << "not imported:" << r.rows << "rows," << r.badRows << "unreadable;" << r.error;
             continue;
         }
         recordings << r.recordings;
         for (const QString &p : r.problems) {
             problems << file + QStringLiteral(", ") + p;
         }
-        if (r.badRows > r.problems.size()) {
-            problems << tr("%1: %2 more line(s) could not be read").arg(file).arg(r.badRows - r.problems.size());
+        if (r.badRows > r.listedBadRows) {
+            problems << tr("%1: %2 more line(s) could not be read").arg(file).arg(r.badRows - r.listedBadRows);
         }
         qDebug().noquote() << "oximod - CSV" << path << r.rows << "rows," << r.badRows << "unreadable,"
-                           << r.recordings.size() << "recording(s)";
+                           << r.repeatedRows << "with a repeated time," << r.recordings.size() << "recording(s)";
     }
 
     int imported = 0;

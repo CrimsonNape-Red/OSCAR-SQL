@@ -179,15 +179,175 @@ void CsvOximetryTests::testBadLinesReported()
     QCOMPARE(r.recordings.first().samples.size(), 3);
 }
 
+// A spreadsheet's date (month/day/year, no seconds) is not read, and which way round its day and
+// month are can't be told: the message names the first such date, its line and the form wanted.
+void CsvOximetryTests::testUnreadDateIsNamed()
+{
+    const Result r = parse(QStringLiteral(
+        "DateTime,SpO2,Pulse\r\n"
+        "12/11/2026 0:34,96,71\r\n"
+        "12/11/2026 0:34,96,72\r\n"));
+    QVERIFY(!r.ok());
+    QCOMPARE(r.badRows, 2);
+    QVERIFY2(r.error.contains(QStringLiteral("line 2")), qPrintable(r.error));
+    QVERIFY2(r.error.contains(QStringLiteral("\"12/11/2026 0:34\"")), qPrintable(r.error));
+    QVERIFY2(r.error.contains(QStringLiteral("2026-11-02 02:24:16")), qPrintable(r.error));
+}
+
+// The header can name the form of the dates in place of the column's name, which says which
+// number is the month: the same rows are 11 December or 12 November.
+void CsvOximetryTests::testHeaderNamesDateOrder()
+{
+    const QString rows = QStringLiteral(
+        "12/11/2026 0:34:16,96,71\r\n"
+        "12/11/2026 0:34:17,96,72\r\n"
+        "12/11/2026 12:00:00 PM,95,70\r\n");
+    const Result us = parse(QStringLiteral("mm/dd/yyyy hh:mm:ss,SpO2,Pulse\r\n") + rows);
+    QVERIFY2(us.ok(), qPrintable(us.error));
+    QCOMPARE(us.badRows, 0);
+    QCOMPARE(us.recordings.first().start(), local(2026, 12, 11, 0, 34, 16));
+    QCOMPARE(us.recordings.last().end(), local(2026, 12, 11, 12, 0, 0));
+    QCOMPARE(us.recordings.first().samples.first().pulse, 71);
+
+    const Result eu = parse(QStringLiteral("SpO2;Pulse;DD/MM/YYYY HH:MM:SS\n96;71;12/11/2026 0:34:16\n96;72;12/11/2026 0:34:17\n"));
+    QVERIFY2(eu.ok(), qPrintable(eu.error));
+    QCOMPARE(eu.recordings.first().start(), local(2026, 11, 12, 0, 34, 16));
+    QCOMPARE(eu.recordings.first().samples.first().spo2, 96);
+
+    // two columns; dots; a two-digit year; 12 AM is midnight
+    const Result two = parse(QStringLiteral(
+        "dd.mm.yy,hh:mm:ss,SpO2,Pulse\n"
+        "11.12.26,12:34:16 AM,96,71\n"
+        "11.12.26,12:34:17 AM,96,72\n"));
+    QVERIFY2(two.ok(), qPrintable(two.error));
+    QCOMPARE(two.recordings.first().start(), local(2026, 12, 11, 0, 34, 16));
+
+    // the usual form is still read under such a header, and a date that can't be is reported
+    const Result mixed = parse(QStringLiteral(
+        "dd/mm/yyyy hh:mm:ss,SpO2,Pulse\n"
+        "2026-11-12 00:34:16,96,71\n"
+        "12/11/2026 0:34:17,96,72\n"
+        "12/13/2026 0:34:18,96,72\n"));
+    QVERIFY(mixed.ok());
+    QCOMPARE(mixed.badRows, 1);      // no month 13
+    QCOMPARE(mixed.recordings.first().samples.size(), 2);
+    QCOMPARE(mixed.recordings.first().end(), local(2026, 11, 12, 0, 34, 17));
+
+    // without the form in the header, such dates are refused, and the message says how to name it
+    const Result plain = parse(QStringLiteral("DateTime,SpO2,Pulse\r\n") + rows);
+    QVERIFY(!plain.ok());
+    QVERIFY2(plain.error.contains(QStringLiteral("mm/dd/yyyy hh:mm:ss")), qPrintable(plain.error));
+}
+
+// Formats typed in the wizard: what they read, and that they write an example they read back.
+void CsvOximetryTests::testUserDateFormat()
+{
+    const QDateTime when = local(2026, 11, 23, 14, 5, 16);
+    const struct { const char *format; const char *text; } cases[] = {
+        { "mm/dd/yyyy hh:mm:ss",       "11/23/2026 14:05:16" },
+        { "MM/dd/yyyy HH:mm:ss",       "11/23/2026 14:05:16" },
+        { "dd/mm/yyyy hh:mm:ss",       "23/11/2026 14:05:16" },
+        { "d.m.yy h:mm:ss",            "23.11.26 14:05:16" },
+        { "mm/dd/yyyy hh:mm:ss AP",    "11/23/2026 02:05:16 PM" },
+        { "m/d/yyyy h:mm:ss AM/PM",    "11/23/2026 2:05:16 PM" },
+        { "hh:mm:ss dd/mm/yyyy",       "14:05:16 23/11/2026" },
+        { "yyyymmddhhmmss",            "20261123140516" },
+        { "yyyy-mm-ddThh:mm:ss",       "2026-11-23T14:05:16" },
+        { "ddd, mmm d, yyyy hh:mm:ss", "Mon, Nov 23, 2026 14:05:16" },
+        { "d mmmm yyyy 'at' hh:mm:ss", "23 November 2026 at 14:05:16" },
+    };
+    for (const auto &c : cases) {
+        const DateFormat f(QString::fromLatin1(c.format));
+        QVERIFY2(f.error().isEmpty(), qPrintable(f.pattern() + ": " + f.error()));
+        QCOMPARE(f.write(when), QString::fromLatin1(c.text));
+        QVERIFY2(f.read(QString::fromLatin1(c.text)) == when, c.format);
+    }
+
+    const DateFormat us(QStringLiteral("mm/dd/yyyy hh:mm:ss"));
+    QCOMPARE(us.read(QStringLiteral("2/3/2026  4:05:06")), local(2026, 2, 3, 4, 5, 6));    // no leading zeros
+    QCOMPARE(us.read(QStringLiteral("2/3/2026 4:05")), local(2026, 2, 3, 4, 5, 0));        // no seconds
+    QCOMPARE(us.read(QStringLiteral("2/3/2026 12:05:06 AM")), local(2026, 2, 3, 0, 5, 6)); // AM/PM not in the format
+    QVERIFY(!us.read(QStringLiteral("23/11/2026 14:05:16")).isValid());                    // no month 23
+    QVERIFY(!us.read(QStringLiteral("11-23-2026 14:05:16")).isValid());
+    QVERIFY(!us.read(QStringLiteral("11/23/2026 14:05:16 PM")).isValid());
+    const DateFormat ms(QStringLiteral("dd/mm/yyyy hh:mm:ss.zzz"));
+    QCOMPARE(ms.read(QStringLiteral("23/11/2026 14:05:16.25")), when.addMSecs(250));
+    QCOMPARE(ms.read(QStringLiteral("23/11/2026 14:05:16")), when);
+}
+
+void CsvOximetryTests::testUserDateFormatErrors()
+{
+    QVERIFY(DateFormat(QString()).isEmpty());
+    QVERIFY(DateFormat(QString()).error().isEmpty());
+    for (const char *bad : { "dd/mm/yyyy", "hh:mm:ss", "dd/mm hh:mm", "dd/mm/yyyy hh", "dd/dd/yyyy hh:mm",
+                             "dd/mm/yyy hh:mm", "dd/mm/yyyy hh:mm:sss", "foo", "dd/mm/yyyy 'at hh:mm" }) {
+        QVERIFY2(!DateFormat(QString::fromLatin1(bad)).error().isEmpty(), bad);
+    }
+    QVERIFY(!parse(QStringLiteral("2026-11-02 02:24:12,97,58\n"), 300, QStringLiteral("dd/mm/yyyy")).ok());
+}
+
+void CsvOximetryTests::testUserDateFormatInFile()
+{
+    const QString eu = QStringLiteral("dd/mm/yyyy hh:mm:ss");
+    const QString rows = QStringLiteral("12/11/2026 0:34:16,96,71\n12/11/2026 0:34:17,96,72\n");
+    // with a header, without one, and with one that names another order: the user's format decides
+    for (const QString &head : { QStringLiteral("DateTime,SpO2,Pulse\n"), QString(),
+                                 QStringLiteral("mm/dd/yyyy hh:mm:ss,SpO2,Pulse\n") }) {
+        const Result r = parse(head + rows, 300, eu);
+        QVERIFY2(r.ok(), qPrintable(r.error));
+        QCOMPARE(r.rows, 2);
+        QCOMPARE(r.badRows, 0);
+        QCOMPARE(r.recordings.first().start(), local(2026, 11, 12, 0, 34, 16));
+    }
+    const Result two = parse(QStringLiteral("Date,Time,SpO2,Pulse\n12/11/2026,0:34:16,96,71\n"), 300, eu);
+    QVERIFY2(two.ok(), qPrintable(two.error));
+    QCOMPARE(two.recordings.first().start(), local(2026, 11, 12, 0, 34, 16));
+    // a remembered format doesn't get in the way of a file in the usual form
+    QVERIFY(parse(QStringLiteral("DateTime,SpO2,Pulse\n2026-11-02 02:24:12,97,58\n"), 300, eu).ok());
+    // dates that don't fit are refused, naming the format
+    const Result wrong = parse(QStringLiteral("DateTime,SpO2,Pulse\n11/23/2026 0:34:16,96,71\n"), 300, eu);
+    QVERIFY(!wrong.ok());
+    QVERIFY2(wrong.error.contains(eu), qPrintable(wrong.error));
+}
+
+// One reading a second whose times lost their seconds: every row of a minute has the same time, so
+// all but one is left out. That is said, where it is most of the file; a stray repeat is not.
+void CsvOximetryTests::testTimesWithoutSecondsReported()
+{
+    QString text = QStringLiteral("DateTime,SpO2,Pulse\n");
+    for (int minute = 34; minute < 37; minute++) {
+        for (int i = 0; i < 60; i++) text += QStringLiteral("2026-12-11 00:%1,96,%2\n").arg(minute).arg(60 + i % 10);
+    }
+    const Result r = parse(text);
+    QVERIFY(r.ok());
+    QCOMPARE(r.recordings.first().samples.size(), 3);
+    QCOMPARE(r.repeatedRows, 177);
+    QCOMPARE(r.badRows, 0);
+    QCOMPARE(r.listedBadRows, 0);
+    QCOMPARE(r.problems.size(), 1);
+    QVERIFY2(r.problems.first().startsWith(QStringLiteral("177 of 180 rows")), qPrintable(r.problems.first()));
+
+    const Result stray = parse(QStringLiteral(
+        "2026-11-02 02:24:12,97,58\n"
+        "2026-11-02 02:24:16,90,50\n"
+        "2026-11-02 02:24:16,96,59\n"
+        "2026-11-02 02:24:20,95,60\n"));
+    QCOMPARE(stray.repeatedRows, 1);
+    QVERIFY(stray.problems.isEmpty());
+}
+
 void CsvOximetryTests::testUnusableFiles()
 {
     QVERIFY(!parse(QString()).ok());
     QVERIFY(!parse(QStringLiteral("DateTime,SpO2,Pulse\n")).ok());
     QVERIFY(!parse(QStringLiteral("Time,Value\n2026-11-02 02:24:12,97\n")).ok());   // no SpO2/pulse columns
     // Mostly the wrong date format: refused rather than half imported.
-    QVERIFY(!parse(QStringLiteral(
+    const Result mostly = parse(QStringLiteral(
         "11/02/2026 02:24:12,97,58\n"
         "11/02/2026 02:24:13,97,58\n"
-        "2026-11-02 02:24:14,96,59\n")).ok());
+        "2026-11-02 02:24:14,96,59\n"));
+    QVERIFY(!mostly.ok());
+    // which one; and without a header its first row is not taken for one
+    QVERIFY2(mostly.error.contains(QStringLiteral("line 1 has \"11/02/2026 02:24:12\"")), qPrintable(mostly.error));
     QVERIFY(!parse(QStringLiteral("2026-11-02 02:24:12,,\n2026-11-02 02:24:13,0,0\n")).ok());   // no readings
 }

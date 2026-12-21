@@ -136,6 +136,319 @@ static QDateTime parseDateTime(QString text)
     return QDateTime(date, time, QTimeZone(offset)).toLocalTime();
 }
 
+//! The order of day, month and year that a header names ("mm/dd/yyyy hh:mm:ss"): three of 'd',
+//! 'm' and 'y', or empty when the header field names no such form.
+static QString dateOrderIn(const QString &header)
+{
+    static const QRegularExpression re(QStringLiteral(
+        "(d{1,2}|m{1,2}|y{2,4})\\s*[/.\\-]\\s*(d{1,2}|m{1,2}|y{2,4})\\s*[/.\\-]\\s*(d{1,2}|m{1,2}|y{2,4})"),
+        QRegularExpression::CaseInsensitiveOption);
+    const QRegularExpressionMatch m = re.match(header);
+    if (!m.hasMatch()) {
+        return QString();
+    }
+    const QString order = QString(m.captured(1).at(0)) + m.captured(2).at(0) + m.captured(3).at(0);
+    const QString o = order.toLower();
+    if (o.count(QLatin1Char('d')) != 1 || o.count(QLatin1Char('m')) != 1 || o.count(QLatin1Char('y')) != 1) {
+        return QString();
+    }
+    return o;
+}
+
+//! A date in the order the header named, then the time: "12/11/2026 0:34:16", "11.12.2026 00:34",
+//! "12/11/26 12:34:16 AM". Local time.
+static QDateTime parseOrderedDateTime(const QString &text, const QString &order)
+{
+    static const QRegularExpression re(QStringLiteral(
+        "^(\\d{1,4})\\s*[/.\\-]\\s*(\\d{1,4})\\s*[/.\\-]\\s*(\\d{1,4})[T ,]+(\\d{1,2}):(\\d{2})"
+        "(?::(\\d{2})(?:[.,](\\d{1,3})\\d*)?)?\\s*(a\\.?m\\.?|p\\.?m\\.?)?$"),
+        QRegularExpression::CaseInsensitiveOption);
+    const QRegularExpressionMatch m = re.match(text.simplified());
+    if (!m.hasMatch() || order.size() != 3) {
+        return QDateTime();
+    }
+    int day = 0, month = 0, year = 0;
+    for (int i = 0; i < 3; i++) {
+        const QString part = m.captured(i + 1);
+        const int v = part.toInt();
+        if (order[i] == QLatin1Char('d')) {
+            day = v;
+        } else if (order[i] == QLatin1Char('m')) {
+            month = v;
+        } else {
+            year = part.size() <= 2 ? 2000 + v : v;
+        }
+    }
+    int hour = m.captured(4).toInt();
+    const QString half = m.captured(8).toLower();
+    if (!half.isEmpty()) {
+        if (hour < 1 || hour > 12) {
+            return QDateTime();
+        }
+        hour = hour % 12 + (half.startsWith(QLatin1Char('p')) ? 12 : 0);
+    }
+    QString ms = m.captured(7);
+    while (!ms.isEmpty() && ms.size() < 3) {
+        ms += QLatin1Char('0');
+    }
+    const QDate date(year, month, day);
+    const QTime time(hour, m.captured(5).toInt(), m.captured(6).toInt(), ms.toInt());
+    if (!date.isValid() || !time.isValid()) {
+        return QDateTime();
+    }
+    return QDateTime(date, time);
+}
+
+DateFormat::DateFormat(const QString &pattern) : m_pattern(pattern.trimmed())
+{
+    if (m_pattern.isEmpty()) {
+        return;
+    }
+    // Split the pattern into fields and the text between them.
+    auto literal = [this](const QString &text) {
+        if (!m_tokens.isEmpty() && m_tokens.last().kind == Literal) {
+            m_tokens.last().text += text;
+        } else {
+            m_tokens.append({ Literal, 0, text });
+        }
+    };
+    static const QRegularExpression halfRe(QStringLiteral("^(am/pm|a/p|ap|tt)"), QRegularExpression::CaseInsensitiveOption);
+    const QString &p = m_pattern;
+    for (int i = 0; i < p.size(); ) {
+        if (p[i] == QLatin1Char('\'')) {
+            const int end = int(p.indexOf(QLatin1Char('\''), i + 1));
+            if (end < 0) {
+                m_error = tr("A quote (') is not closed.");
+                return;
+            }
+            literal(end == i + 1 ? QStringLiteral("'") : p.mid(i + 1, end - i - 1));
+            i = end + 1;
+            continue;
+        }
+        const QRegularExpressionMatch half = halfRe.match(p.mid(i));
+        if (half.hasMatch()) {
+            m_tokens.append({ Half, int(half.capturedLength()), QString() });
+            i += int(half.capturedLength());
+            continue;
+        }
+        const QChar c = p[i].toLower();
+        int width = 1;
+        while (i + width < p.size() && p[i + width].toLower() == c) {
+            width++;
+        }
+        int most = 2;
+        if (c == QLatin1Char('d')) {
+            m_tokens.append({ width >= 3 ? Weekday : Day, width, QString() });
+            most = 4;
+        } else if (c == QLatin1Char('m')) {
+            m_tokens.append({ width >= 3 ? MonthName : Month, width, QString() });
+            most = 4;
+        } else if (c == QLatin1Char('y')) {
+            m_tokens.append({ Year, width, QString() });
+            most = 4;
+        } else if (c == QLatin1Char('h')) {
+            m_tokens.append({ Hour, width, QString() });
+        } else if (c == QLatin1Char('s')) {
+            m_tokens.append({ Second, width, QString() });
+        } else if (c == QLatin1Char('z')) {
+            m_tokens.append({ Fraction, width, QString() });
+            most = 3;
+        } else {
+            // "T" between date and time stands for itself; other letters are most likely a mistake.
+            if (c.isLetter() && c != QLatin1Char('t')) {
+                m_error = tr("\"%1\" is not a letter of a date and time format. Put text in single quotes.").arg(p[i]);
+                return;
+            }
+            literal(p.mid(i, width));
+            most = width;
+        }
+        if (width > most || (c == QLatin1Char('y') && width != 2 && width != 4)) {
+            m_error = tr("\"%1\" is not a part of a date and time format.").arg(p.mid(i, width));
+            return;
+        }
+        i += width;
+    }
+
+    // "m" right after the hour or right before the second is the minute.
+    auto neighbour = [this](int i, int step) {
+        for (i += step; i >= 0 && i < m_tokens.size(); i += step) {
+            if (m_tokens[i].kind != Literal) {
+                return m_tokens[i].kind;
+            }
+        }
+        return Literal;
+    };
+    for (int i = 0; i < m_tokens.size(); i++) {
+        if (m_tokens[i].kind == Month && (neighbour(i, -1) == Hour || neighbour(i, 1) == Second)) {
+            m_tokens[i].kind = Minute;
+        }
+    }
+
+    auto count = [this](Kind kind) {
+        return std::count_if(m_tokens.cbegin(), m_tokens.cend(), [kind](const Token &t) { return t.kind == kind; });
+    };
+    if (count(Day) != 1 || count(Month) + count(MonthName) != 1 || count(Year) != 1) {
+        m_error = tr("The format needs the day (dd), the month (mm) and the year (yyyy), once each.");
+        return;
+    }
+    if (count(Hour) != 1 || count(Minute) != 1 || count(Second) > 1 || count(Fraction) > 1 || count(Half) > 1) {
+        m_error = tr("The format needs the hour (hh) and the minutes (mm), and can have the seconds (ss), once each.");
+        return;
+    }
+
+    // The expression that reads it. Numbers can lack their leading zero, except where nothing
+    // separates them from the next number (yyyymmddhhmmss).
+    auto isNumber = [this](int i) {
+        if (i < 0 || i >= m_tokens.size()) {
+            return false;
+        }
+        const Kind k = m_tokens[i].kind;
+        return k != Literal && k != Weekday && k != MonthName && k != Half;
+    };
+    auto literalRe = [](const QString &text) {
+        QString re;
+        for (const QChar c : text) {
+            re += c.isSpace() ? QStringLiteral("\\s*") : QRegularExpression::escape(QString(c));
+        }
+        return re;
+    };
+    QString re = QStringLiteral("^\\s*");
+    for (int i = 0; i < m_tokens.size(); i++) {
+        const Token &t = m_tokens[i];
+        const bool tight = isNumber(i - 1) || isNumber(i + 1);
+        const bool secondNext = i + 1 < m_tokens.size() && m_tokens[i + 1].kind == Second;
+        const bool fractionNext = i + 1 < m_tokens.size() && m_tokens[i + 1].kind == Fraction;
+        switch (t.kind) {
+        case Literal:
+            if (secondNext || fractionNext) {
+                break;   // read with the number after it, as both can be missing
+            }
+            re += literalRe(t.text);
+            break;
+        case Weekday:
+            re += QStringLiteral("[^\\W\\d_]+\\.?");
+            break;
+        case MonthName:
+            re += QStringLiteral("([^\\W\\d_]+)\\.?");
+            m_groups << MonthName;
+            break;
+        case Year:
+            re += tight ? QStringLiteral("(\\d{%1})").arg(t.width) : QStringLiteral("(\\d{4}|\\d{2})");
+            m_groups << Year;
+            break;
+        case Half:
+            re += QStringLiteral("\\s*([ap])\\.?(?:m\\.?)?");
+            m_groups << Half;
+            break;
+        case Second:
+        case Fraction: {
+            const QString digits = t.kind == Fraction ? QStringLiteral("(\\d{1,9})")
+                                 : tight ? QStringLiteral("(\\d{2})") : QStringLiteral("(\\d{1,2})");
+            if (i > 0 && m_tokens[i - 1].kind == Literal) {
+                re += QStringLiteral("(?:") + literalRe(m_tokens[i - 1].text) + digits + QStringLiteral(")?");
+            } else {
+                re += digits;
+            }
+            m_groups << t.kind;
+            if (t.kind == Second && count(Fraction) == 0) {
+                re += QStringLiteral("(?:[.,]\\d+)?");
+            }
+            break;
+        }
+        default:
+            re += tight ? QStringLiteral("(\\d{2})") : QStringLiteral("(\\d{1,2})");
+            m_groups << t.kind;
+        }
+    }
+    if (count(Half) == 0) {
+        re += QStringLiteral("(?:\\s*([ap])\\.?m\\.?)?");   // said by the file, though not by the format
+        m_groups << Half;
+    }
+    m_re = QRegularExpression(re + QStringLiteral("\\s*$"), QRegularExpression::CaseInsensitiveOption
+                                                                | QRegularExpression::UseUnicodePropertiesOption);
+}
+
+//! A month's number from its name or short name, in English or the computer's language; 0 if none.
+static int monthNamed(QString name)
+{
+    name.remove(QLatin1Char('.'));
+    for (const QLocale &locale : { QLocale::c(), QLocale::system(), QLocale() }) {
+        for (int month = 1; month <= 12; month++) {
+            for (QLocale::FormatType form : { QLocale::ShortFormat, QLocale::LongFormat }) {
+                for (QString known : { locale.monthName(month, form), locale.standaloneMonthName(month, form) }) {
+                    if (known.remove(QLatin1Char('.')).compare(name, Qt::CaseInsensitive) == 0) {
+                        return month;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+QDateTime DateFormat::read(const QString &text) const
+{
+    if (isEmpty() || !m_error.isEmpty()) {
+        return QDateTime();
+    }
+    const QRegularExpressionMatch m = m_re.match(text);
+    if (!m.hasMatch()) {
+        return QDateTime();
+    }
+    int day = 0, month = 0, year = 0, hour = 0, minute = 0, second = 0, ms = 0;
+    QString half;
+    for (int i = 0; i < m_groups.size(); i++) {
+        const QString part = m.captured(i + 1);
+        switch (m_groups[i]) {
+        case Day:       day = part.toInt(); break;
+        case Month:     month = part.toInt(); break;
+        case MonthName: month = monthNamed(part); break;
+        case Year:      year = part.size() == 2 ? 2000 + part.toInt() : part.toInt(); break;
+        case Hour:      hour = part.toInt(); break;
+        case Minute:    minute = part.toInt(); break;
+        case Second:    second = part.toInt(); break;
+        case Fraction:  ms = part.leftJustified(3, QLatin1Char('0'), true).toInt(); break;
+        case Half:      half = part.toLower(); break;
+        default:        break;
+        }
+    }
+    if (!half.isEmpty()) {
+        if (hour < 1 || hour > 12) {
+            return QDateTime();
+        }
+        hour = hour % 12 + (half == QLatin1String("p") ? 12 : 0);
+    }
+    const QDate date(year, month, day);
+    const QTime time(hour, minute, second, ms);
+    return date.isValid() && time.isValid() ? QDateTime(date, time) : QDateTime();
+}
+
+QString DateFormat::write(const QDateTime &when) const
+{
+    const QDate date = when.date();
+    const QTime time = when.time();
+    const bool twelve = std::any_of(m_tokens.cbegin(), m_tokens.cend(), [](const Token &t) { return t.kind == Half; });
+    auto number = [](int value, int width) { return QString::number(value).rightJustified(width, QLatin1Char('0')); };
+    QString out;
+    for (const Token &t : m_tokens) {
+        const auto form = t.width == 3 ? QLocale::ShortFormat : QLocale::LongFormat;
+        switch (t.kind) {
+        case Literal:   out += t.text; break;
+        case Day:       out += number(date.day(), t.width); break;
+        case Weekday:   out += QLocale::c().dayName(date.dayOfWeek(), form); break;
+        case Month:     out += number(date.month(), t.width); break;
+        case MonthName: out += QLocale::c().monthName(date.month(), form); break;
+        case Year:      out += number(t.width == 2 ? date.year() % 100 : date.year(), t.width); break;
+        case Hour:      out += number(twelve ? (time.hour() + 11) % 12 + 1 : time.hour(), t.width); break;
+        case Minute:    out += number(time.minute(), t.width); break;
+        case Second:    out += number(time.second(), t.width); break;
+        case Fraction:  out += number(time.msec(), 3).left(t.width); break;
+        case Half:      out += time.hour() < 12 ? QStringLiteral("AM") : QStringLiteral("PM"); break;
+        }
+    }
+    return out;
+}
+
 //! A reading, or 0 for none (empty, not a number, or out of range).
 static int reading(const QString &field, int low, int high)
 {
@@ -147,9 +460,14 @@ static int reading(const QString &field, int low, int high)
     return int(v + 0.5);
 }
 
-Result parse(const QString &text, int gapSeconds)
+Result parse(const QString &text, int gapSeconds, const QString &dateFormat)
 {
     Result result;
+    const DateFormat format(dateFormat);
+    if (!format.error().isEmpty()) {
+        result.error = tr("The date and time format \"%1\" can't be used: %2").arg(format.pattern(), format.error());
+        return result;
+    }
     QStringList lines = text.split(QRegularExpression(QStringLiteral("\\r\\n|\\n|\\r")));
 
     // The first line with content decides the separator and whether there is a header.
@@ -166,12 +484,39 @@ Result parse(const QString &text, int gapSeconds)
     }
     const QChar sep = separatorOf(lines[first]);
     int colDate = -1, colTime = -1, colDateTime = 0, colSpo2 = 1, colPulse = 2;
+    QString dateOrder;   // "mdy", "dmy" ...: set when the header names the form of its dates
     const QStringList head = splitFields(lines[first], sep);
-    if (!head.isEmpty() && !parseDateTime(head.first()).isValid()) {
+    // A first line whose other fields are numbers is a row of readings even when its date and
+    // time is not understood: it is then reported as such, not as a header without column names.
+    auto isNumber = [](const QString &f) {
+        bool ok = false;
+        QString(f).replace(QLatin1Char(','), QLatin1Char('.')).toDouble(&ok);
+        return ok;
+    };
+    const bool firstIsReadings = head.size() >= 3 && isNumber(head[1]) && isNumber(head[2]);
+    if (!head.isEmpty() && !format.read(head.first()).isValid() && !parseDateTime(head.first()).isValid()
+        && !firstIsReadings) {
         // A header: find the columns by name.
         colDateTime = colSpo2 = colPulse = -1;
         for (int i = 0; i < head.size(); i++) {
             const QString h = head[i].toLower().remove(QLatin1Char(' ')).remove(QLatin1Char('_'));
+            // The date column can be named by the form of its dates ("mm/dd/yyyy hh:mm:ss"), which
+            // says which number is the month; a time column by "hh:mm:ss".
+            static const QRegularExpression timeForm(QStringLiteral("^h{1,2}:m{1,2}(:s{1,2})?(ap|am/pm|a)?$"));
+            const QString order = dateOrderIn(head[i]);
+            if (!order.isEmpty() && dateOrder.isEmpty()) {
+                dateOrder = order;
+                if (h.contains(QLatin1Char(':'))) {
+                    colDateTime = i;
+                } else {
+                    colDate = i;
+                }
+                continue;
+            }
+            if (colTime < 0 && timeForm.match(h).hasMatch()) {
+                colTime = i;
+                continue;
+            }
             if (colSpo2 < 0 && (h.contains(QLatin1String("spo2")) || h.contains(QLatin1String("sat"))
                                 || h.contains(QLatin1String("oxygen")) || h == QLatin1String("o2"))) {
                 colSpo2 = i;
@@ -205,6 +550,8 @@ Result parse(const QString &text, int gapSeconds)
     }
 
     QVector<Sample> samples;
+    QString firstBadWhen;     // the first date and time that was not understood, and its line
+    int firstBadLine = 0;
     for (int n = first; n < lines.size(); n++) {
         if (lines[n].trimmed().isEmpty()) {
             continue;
@@ -215,10 +562,24 @@ Result parse(const QString &text, int gapSeconds)
         const QString when = colDateTime >= 0 ? field(colDateTime)
                                               : field(colDate) + QLatin1Char(' ') + field(colTime);
         Sample s;
-        s.time = parseDateTime(when);
+        if (!format.isEmpty()) {
+            // The user's format decides; the header's is not tried on dates that don't fit it,
+            // as that would read some rows day first and others month first.
+            s.time = format.read(when);
+        } else if (!dateOrder.isEmpty()) {
+            s.time = parseOrderedDateTime(when, dateOrder);
+        }
+        if (!s.time.isValid()) {
+            s.time = parseDateTime(when);
+        }
         if (!s.time.isValid()) {
             result.badRows++;
-            if (result.problems.size() < MAX_PROBLEMS) {
+            if (firstBadLine == 0) {
+                firstBadLine = n + 1;
+                firstBadWhen = when;
+            }
+            if (result.listedBadRows < MAX_PROBLEMS) {
+                result.listedBadRows++;
                 result.problems << tr("line %1: date and time not understood (\"%2\")").arg(n + 1).arg(when);
             }
             continue;
@@ -228,13 +589,20 @@ Result parse(const QString &text, int gapSeconds)
         samples.append(s);
     }
 
+    // A row is only refused for its date and time, so say which one and what is read.
+    const QString wanted = format.isEmpty()
+        ? tr("line %1 has \"%2\". OSCAR reads 2026-11-02 02:24:16 (year-month-day). For another form, set the "
+             "date and time format in the Oximetry Wizard, for example mm/dd/yyyy hh:mm:ss or "
+             "dd/mm/yyyy hh:mm:ss").arg(firstBadLine).arg(firstBadWhen)
+        : tr("line %1 has \"%2\", which does not fit the date and time format \"%3\"")
+              .arg(QString::number(firstBadLine), firstBadWhen, format.pattern());
     if (samples.isEmpty()) {
         result.error = result.rows == 0 ? tr("The file has no readings.")
-                                        : tr("None of the rows could be read.");
+                                        : tr("None of the rows could be read: %1.").arg(wanted);
         return result;
     }
     if (result.badRows * 2 > result.rows) {
-        result.error = tr("Most rows could not be read; is this the right kind of file?");
+        result.error = tr("Most rows could not be read: %1. Is this the right kind of file?").arg(wanted);
         return result;
     }
 
@@ -248,6 +616,14 @@ Result parse(const QString &text, int gapSeconds)
         } else {
             unique.append(s);
         }
+    }
+    // Many rows on one time: most often a file of one reading a second whose times lost their
+    // seconds (a spreadsheet does that when it saves the file again).
+    result.repeatedRows = int(samples.size() - unique.size());
+    if (result.repeatedRows * 2 > samples.size()) {
+        result.problems << tr("%1 of %2 rows have the same time as another row, and only the last row for each time "
+                              "is kept. If the file has a reading every second, its times need their seconds "
+                              "(02:24:16, not 02:24).").arg(result.repeatedRows).arg(samples.size());
     }
 
     // Split where the readings pause for longer than the gap limit.
@@ -275,7 +651,7 @@ Result parse(const QString &text, int gapSeconds)
     return result;
 }
 
-Result read(const QString &path, int gapSeconds)
+Result read(const QString &path, int gapSeconds, const QString &dateFormat)
 {
     QFile file(path);
     if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
@@ -285,7 +661,7 @@ Result read(const QString &path, int gapSeconds)
     }
     QTextStream in(&file);
     in.setEncoding(QStringConverter::Utf8);
-    return parse(in.readAll(), gapSeconds);
+    return parse(in.readAll(), gapSeconds, dateFormat);
 }
 
 Machine *machine(const QString &rawName)

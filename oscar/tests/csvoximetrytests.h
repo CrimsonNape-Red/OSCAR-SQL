@@ -25,6 +25,12 @@ class CsvOximetryTests : public QObject
     void testOffsetAndVariants();
     void testO2InsightProExport();
     void testBadLinesReported();
+    void testUnreadDateIsNamed();
+    void testHeaderNamesDateOrder();
+    void testUserDateFormat();
+    void testUserDateFormatErrors();
+    void testUserDateFormatInFile();
+    void testTimesWithoutSecondsReported();
     void testUnusableFiles();
 };
 
