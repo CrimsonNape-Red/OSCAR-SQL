@@ -137,9 +137,12 @@ QColor pixel(QWidget *w, const QPoint &at)
     return image.pixelColor(qRound(p.x() * ratio), qRound(p.y() * ratio));
 }
 
+// The same colour, allowing for the faint shade (3 steps) Fusion draws over the inside of a group box.
 bool near(const QColor &a, const QColor &b)
 {
-    return qAbs(a.red() - b.red()) <= 2 && qAbs(a.green() - b.green()) <= 2 && qAbs(a.blue() - b.blue()) <= 2;
+    const int most = 4;
+    return qAbs(a.red() - b.red()) <= most && qAbs(a.green() - b.green()) <= most
+           && qAbs(a.blue() - b.blue()) <= most;
 }
 
 // The empty lower right corner of the group, inside its frame.
