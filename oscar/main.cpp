@@ -1829,7 +1829,9 @@ int main(int argc, char *argv[]) {
                                  +"\n\n"+
                                  QObject::tr("It is likely that doing this will cause data corruption, are you sure you want to do this?"),
                                  QMessageBox::Yes | QMessageBox::No, QMessageBox::No) == QMessageBox::No) {
-
+            // Nothing went wrong, so close in order: the next launch needs no integrity check.
+            DatabaseManager::instance().close();
+            DatabaseManager::markCleanShutdown(dbPath);
             return 0;
         }
     }
