@@ -933,20 +933,34 @@ void calcRespRate(Session *session, FlowParser *flowparser)
     // Although the output could use filtering.
 
 
-    auto & EVL = session->eventlist[CPAP_FlowRate];
-    for (auto & flow : EVL) {
+#if defined(STEADY_BREATHING)
+    // Worked out afresh from every flow block each time, so that a stored result that covers
+    // only the first block is replaced when events are recalculated.
+    const bool steadyBreathing = p_profile->cpap->steadyBreathing() == SB_ACTIVE;
+    if (steadyBreathing) {
+        session->destroyEvent(CPAP_SteadyBreathing);
+        session->destroyEvent(CPAP_SteadyBreathingFlag);
+    }
+#endif
+
+    // A copy of the list: the calculations add channels to session->eventlist, which can move
+    // the one stored there.
+    const QVector<EventList *> flowBlocks = session->eventlist.value(CPAP_FlowRate);
+    for (EventList * flow : flowBlocks) {
         if (flow->count() > 20) {
             flowparser->openFlow(session, flow);
             flowparser->calc(calcResp, calcTv, calcTi , calcTe, calcMv);
             #if defined(STEADY_BREATHING)
-                if (p_profile->cpap->steadyBreathing()==SB_ACTIVE) flowparser->calcSteadyBreathingWaveform();
+                if (steadyBreathing) flowparser->calcSteadyBreathingWaveform();
             #endif
             flowparser->flagEvents();
-            #if defined(STEADY_BREATHING)
-                if (p_profile->cpap->steadyBreathing()==SB_ACTIVE) flowparser->flagSteadyBreathing(session);
-            #endif
         }
     }
+
+#if defined(STEADY_BREATHING)
+    // Needs the waveform of every block
+    if (steadyBreathing) flowparser->flagSteadyBreathing(session);
+#endif
 
     if (trashfp) {
         delete flowparser;
@@ -1741,6 +1755,72 @@ EventDataType FlowParser::RMSOfVectorFluctuation(QVector<EventDataType> vector){
 
     return rms;
 }
+
+//! \brief Length in seconds of the pieces of flow that each give one Steady Breathing value
+static EventDataType steadyBreathingPeriodSeconds()
+{
+    #if defined(STEADY_BREATHING_ENHANCED_TESTING)
+        return p_profile->cpap->steadyBreathingDuration();
+    #else
+        return 20.0;
+    #endif
+}
+
+bool completeSteadyBreathing(Session *session)
+{
+    if ((session->type() != MT_CPAP) || (p_profile->cpap->steadyBreathing() != SB_ACTIVE)) {
+        return false;
+    }
+
+    // The same limits as calcRespRate() and calcSteadyBreathingWaveform() have
+    QVector<EventList *> flowBlocks;
+    const QVector<EventList *> allFlow = session->eventlist.value(CPAP_FlowRate);
+    for (EventList * flow : allFlow) {
+        if (flow->rate() <= 0) {
+            continue;
+        }
+        const EventDataType samplesPerSecond = 1000.0 / flow->rate();
+        const quint32 samplesNeeded = steadyBreathingPeriodSeconds() * samplesPerSecond;
+        if ((flow->count() > 20) && (flow->count() >= samplesNeeded)) {
+            flowBlocks.append(flow);
+        }
+    }
+
+    int covered = 0;
+    const QVector<EventList *> waves = session->eventlist.value(CPAP_SteadyBreathing);
+    for (EventList * wave : waves) {
+        if (wave->count() > 0) {
+            covered++;
+        }
+    }
+    if (covered >= flowBlocks.size()) {
+        return false;
+    }
+
+    const QList<ChannelID> channels = { CPAP_SteadyBreathing, CPAP_SteadyBreathingFlag };
+    for (ChannelID code : channels) {
+        session->destroyEvent(code);
+    }
+
+    FlowParser parser;
+    for (EventList * flow : std::as_const(flowBlocks)) {
+        parser.openFlow(session, flow);
+        parser.calcSteadyBreathingWaveform();
+    }
+    parser.flagSteadyBreathing(session);
+
+    // destroyEvent() dropped the totals and the entry in the channel list too. The totals are
+    // kept in the session when its events are unloaded, so work them out while they are here.
+    for (ChannelID code : channels) {
+        if (session->eventlist.contains(code)) {
+            session->updateChannelSummary(code);
+            session->m_availableChannels.push_back(code);
+        }
+    }
+    session->machine()->updateChannels(session);
+    return true;
+}
+
 void FlowParser::calcSteadyBreathingWaveform(){
     /////////////////////////////////////////////////////////////////////////////////
     // Steady Breathing wavefrom
@@ -1754,10 +1834,6 @@ void FlowParser::calcSteadyBreathingWaveform(){
         return;
     }
 
-    if (m_session->eventlist.contains(CPAP_SteadyBreathing)){
-        return;
-    }
-
     //Calculate a "steady breathing waveform" from the full flow waveform delivered by the machine.
     //Take the RMS of 20 second chunks of the flow waveform.
     //Calculate the difference of consecutive chunks
@@ -1768,21 +1844,11 @@ void FlowParser::calcSteadyBreathingWaveform(){
 
     EventDataType samplingRate = m_flow->rate(); // milliseconds per sample
     EventDataType spsFlow =  1000.0/samplingRate; // Samples Per Second
-    #if defined(STEADY_BREATHING_ENHANCED_TESTING)
-        EventDataType flowPeriod_Seconds = p_profile->cpap->steadyBreathingDuration();
-    #else
-        EventDataType flowPeriod_Seconds = 20.0;
-    #endif
+    EventDataType flowPeriod_Seconds = steadyBreathingPeriodSeconds();
 
     EventDataType spsSB = 1.0/flowPeriod_Seconds;
     EventDataType samplingRateSB =  1000.0/spsSB;
     EventDataType samplePerPeriodFlow =  flowPeriod_Seconds*spsFlow;
-
-    SB = m_session->AddEventList(CPAP_SteadyBreathing, EVL_Waveform);
-    SB->setGain(0.125);
-    SB->setFirst(m_flow->first());
-    SB->setLast(m_flow->last());
-    SB->setRate(samplingRateSB);
 
     EventDataType defaultFilterValue = 30;   // is this the correct name for 30?
     EventDataType samplesPerFilter = 120;   // is this the correct name for 120?
@@ -1812,6 +1878,12 @@ void FlowParser::calcSteadyBreathingWaveform(){
         return;
     }
 
+    // One list for each flow block, as the flow waveform has
+    SB = m_session->AddEventList(CPAP_SteadyBreathing, EVL_Waveform);
+    SB->setGain(0.125);
+    SB->setFirst(m_flow->first());
+    SB->setLast(m_flow->last());
+    SB->setRate(samplingRateSB);
 
     quint32 countSB = countFlow/rmsLengthFlow;
     QVector<qint16> sqv((QVector<qint16>(countSB)));
@@ -1881,11 +1953,12 @@ void FlowParser::flagSteadyBreathing(Session *session)
     int minimumFlagTime_Seconds = 60;
     bool seekingEnd = false;
 
-    steadytime = 0;
-
     for (auto & el : EVL) {
         count = el->count();
         if (!count) continue;
+
+        // A period never runs on across the gap between two blocks
+        seekingEnd = false;
 
         for (int i=0; i < count; ++i) {
             time = el->time(i);
@@ -1907,12 +1980,12 @@ void FlowParser::flagSteadyBreathing(Session *session)
             }
 
         }
-    }
 
-    if (seekingEnd) {
-        int duration = (time - steadytime) / 1000L;
-        if (duration>=minimumFlagTime_Seconds){
-            BF->AddEvent(time, duration);
+        if (seekingEnd) {
+            int duration = (time - steadytime) / 1000L;
+            if (duration>=minimumFlagTime_Seconds){
+                BF->AddEvent(time, duration);
+            }
         }
     }
 }

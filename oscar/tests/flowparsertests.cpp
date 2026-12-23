@@ -291,6 +291,113 @@ void FlowParserTests::testLongInspiration()
 
 }
 
+#if defined(STEADY_BREATHING)
+// A session with a gap in it (mask off and on again) has two flow blocks. Steady Breathing used
+// to be worked out for the first one only. A second calculation gives the same result.
+void FlowParserTests::testSteadyBreathingInEveryBlock()
+{
+    const int hz = 25;
+    const bool clinical = p_profile->cpap->clinicalMode();
+    p_profile->cpap->setClinicalMode(false);
+    p_profile->cpap->setSteadyBreathing(SB_ACTIVE);
+
+    const QVector<QPair<double, double>> breaths(300, qMakePair(kInspiration, kExpiration)); // 20 minutes
+    QScopedPointer<Session> session(makeSession(hz, breaths));
+    Session *sess = session.data();
+    EventList *first = firstList(sess, CPAP_FlowRate);
+    const qint64 secondStart = first->last() + kMinuteMs;
+    QVector<qint16> raw = first->getData();
+    EventList *second = sess->AddEventList(CPAP_FlowRate, EVL_Waveform, kGain, 0.0, 0.0, 0.0, 1000.0 / hz);
+    second->AddWaveform(secondStart, raw.data(), raw.size(), first->duration());
+    // Too short for a single value
+    const qint64 thirdStart = second->last() + kMinuteMs;
+    EventList *third = sess->AddEventList(CPAP_FlowRate, EVL_Waveform, kGain, 0.0, 0.0, 0.0, 1000.0 / hz);
+    third->AddWaveform(thirdStart, raw.data(), 10 * hz, 10 * kSecondMs);
+    sess->really_set_last(third->last());
+
+    for (int pass = 0; pass < 2; pass++) {
+        calcRespRate(sess);
+
+        const QVector<EventList *> waves = sess->eventlist.value(CPAP_SteadyBreathing);
+        QCOMPARE(waves.size(), 2);
+        QCOMPARE(waves[0]->first(), first->first());
+        QCOMPARE(waves[1]->first(), secondStart);
+        QCOMPARE(waves[1]->count(), waves[0]->count());
+
+        // One period in each block, inside it: none runs on across the gap
+        const QVector<EventList *> flags = sess->eventlist.value(CPAP_SteadyBreathingFlag);
+        QCOMPARE(flags.size(), 1);
+        QCOMPARE(flags[0]->count(), quint32(2));
+        QVERIFY(flags[0]->time(0) <= first->last());
+        QVERIFY(flags[0]->time(1) - qint64(flags[0]->data(1)) * kSecondMs >= secondStart);
+    }
+
+    p_profile->cpap->setSteadyBreathing(SB_OFF);
+    p_profile->cpap->setClinicalMode(clinical);
+}
+#endif
+
+#if defined(STEADY_BREATHING)
+// A night imported before the fix has Steady Breathing for its first block only. Opening it gives
+// the same result as a calculation from scratch, and does not mark the session as changed.
+void FlowParserTests::testIncompleteSteadyBreathingIsCompleted()
+{
+    const int hz = 25;
+    const bool clinical = p_profile->cpap->clinicalMode();
+    p_profile->cpap->setClinicalMode(false);
+    p_profile->cpap->setSteadyBreathing(SB_ACTIVE);
+
+    const QVector<QPair<double, double>> breaths(300, qMakePair(kInspiration, kExpiration)); // 20 minutes
+    QScopedPointer<Session> session(makeSession(hz, breaths));
+    Session *sess = session.data();
+    EventList *first = firstList(sess, CPAP_FlowRate);
+    QVector<qint16> raw = first->getData();
+    EventList *second = sess->AddEventList(CPAP_FlowRate, EVL_Waveform, kGain, 0.0, 0.0, 0.0, 1000.0 / hz);
+    second->AddWaveform(first->last() + kMinuteMs, raw.data(), raw.size(), first->duration());
+    // Too short for a value, so it must not count as missing
+    EventList *third = sess->AddEventList(CPAP_FlowRate, EVL_Waveform, kGain, 0.0, 0.0, 0.0, 1000.0 / hz);
+    third->AddWaveform(second->last() + kMinuteMs, raw.data(), 10 * hz, 10 * kSecondMs);
+    sess->really_set_last(third->last());
+
+    sess->SetChanged(true);     // as loaders do, so that UpdateSummaries() keeps the events
+    sess->UpdateSummaries();
+    const double flagCount = sess->count(CPAP_SteadyBreathingFlag);
+    const double flagSum = sess->sum(CPAP_SteadyBreathingFlag);
+    const QVector<qint16> secondWave = sess->eventlist.value(CPAP_SteadyBreathing).value(1)->getData();
+    QCOMPARE(flagCount, 2.0);
+    sess->SetChanged(false);
+
+    // Complete already
+    QVERIFY(!completeSteadyBreathing(sess));
+
+    // What the old calculation left behind
+    delete sess->eventlist[CPAP_SteadyBreathing].takeLast();
+    sess->destroyEvent(CPAP_SteadyBreathingFlag);
+    QVERIFY(!sess->m_availableChannels.contains(CPAP_SteadyBreathingFlag));
+
+    // Left alone while the feature is off
+    p_profile->cpap->setSteadyBreathing(SB_OFF);
+    QVERIFY(!completeSteadyBreathing(sess));
+    QCOMPARE(sess->eventlist.value(CPAP_SteadyBreathing).size(), 1);
+    p_profile->cpap->setSteadyBreathing(SB_ACTIVE);
+
+    QVERIFY(completeSteadyBreathing(sess));
+    QCOMPARE(sess->eventlist.value(CPAP_SteadyBreathing).size(), 2);
+    QCOMPARE(sess->eventlist.value(CPAP_SteadyBreathing).value(1)->getData(), secondWave);
+    QCOMPARE(double(sess->count(CPAP_SteadyBreathingFlag)), flagCount);
+    QCOMPARE(double(sess->sum(CPAP_SteadyBreathingFlag)), flagSum);
+    for (ChannelID code : { CPAP_SteadyBreathing, CPAP_SteadyBreathingFlag }) {
+        QCOMPARE(sess->m_availableChannels.count(code), 1);
+        QVERIFY(sess->m_valuesummary.contains(code));
+    }
+    QVERIFY(!sess->IsChanged());
+    QVERIFY(!completeSteadyBreathing(sess));
+
+    p_profile->cpap->setSteadyBreathing(SB_OFF);
+    p_profile->cpap->setClinicalMode(clinical);
+}
+#endif
+
 void FlowParserTests::cleanupTestCase()
 {
     Profiles::profiles.clear();

@@ -4,6 +4,30 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-12-23 - Steady Breathing missing after the first gap in a session
+
+**Files:** `oscar/SleepLib/calcs.cpp`, `.h` (`calcRespRate()`, `calcSteadyBreathingWaveform()`,
+`flagSteadyBreathing()`, `completeSteadyBreathing()`); `oscar/SleepLib/day.cpp` (`OpenEvents()`);
+`oscar/SleepLib/session.cpp`, `.h` (`updateChannelSummary()`); `oscar/tests/flowparsertests.cpp`, `.h`.
+
+**Symptom:** A session with a short gap in it (mask off and on again) showed the Steady Breathing
+graph and flags only up to the gap. With a gap 3 minutes into the night there was nearly nothing.
+
+**Root cause:** A session has one flow list for each stretch between gaps. The calculation ran for
+each, but gave up if the session already had the channel, which it had after the first list.
+
+**Fix:** Every flow list gets its own Steady Breathing list, and the flags are set once, after the
+last. A flagged period ends at a gap.
+
+**Non-obvious:**
+- Nights already imported have the incomplete result stored. `Day::OpenEvents()` completes it in
+  memory each time such a night is opened. Nothing is written, so the stored totals (Overview,
+  Statistics) stay as they were until events are recalculated.
+- The loop over the flow lists held a reference into `session->eventlist` while adding channels to
+  it, which can move the entry. It now uses a copy of the list of pointers.
+
+---
+
 ## 2026-12-18 - BMC: mask type "Other" was shown as "Unknown" (#505)
 
 **Files:** `oscar/SleepLib/loader_plugins/bmc_loader.cpp` (`initChannels()`).

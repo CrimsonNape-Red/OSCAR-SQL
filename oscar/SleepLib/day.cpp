@@ -19,6 +19,7 @@
 #include <QDebug>
 
 #include "day.h"
+#include "calcs.h"
 #include "machine.h"
 #include "profiles.h"
 #include "SleepLib/performance_timer.h"
@@ -1297,8 +1298,12 @@ void Day::OpenEvents()
 {
     PERF_TIMER_SCOPE("Day::OpenEvents()");
     for (auto & sess : sessions) {
-        if (sess->type() != MT_JOURNAL)
+        if (sess->type() != MT_JOURNAL) {
             sess->OpenEvents();
+            #if defined(STEADY_BREATHING)
+                completeSteadyBreathing(sess);
+            #endif
+        }
     }
     d_events_open = true;
 }

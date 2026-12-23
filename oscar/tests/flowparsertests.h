@@ -32,6 +32,10 @@ private slots:
     void testStartOfBlock();
     void testLongInspiration_data();
     void testLongInspiration();
+#if defined(STEADY_BREATHING)
+    void testSteadyBreathingInEveryBlock();
+    void testIncompleteSteadyBreathingIsCompleted();
+#endif
     void cleanupTestCase();
 
 private:

@@ -161,6 +161,15 @@ bool SearchApnea(Session *session, qint64 time, double dur);
 //! \brief Calculate Respiratory Rate, Tidal Volume & Minute Ventilation for PRS1 data
 void calcRespRate(Session *session, FlowParser *flowparser = nullptr);
 
+#if defined(STEADY_BREATHING)
+/*! \brief Works out Steady Breathing again if it covers fewer blocks than the flow waveform does
+    \return true if it did
+
+    Before 2.2.1 only the first block of a session was covered, and imported nights have that
+    result stored. This changes the loaded events only: nothing is written to the database. */
+bool completeSteadyBreathing(Session *session);
+#endif
+
 //! \brief Calculates the sliding window AHI graph
 int calcAHIGraph(Session *session);
 

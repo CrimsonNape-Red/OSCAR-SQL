@@ -522,6 +522,9 @@ class Session
     //! \brief Regenerates the Session Index Caches, and calls the fun calculation functions
     void UpdateSummaries();
 
+    //! \brief Works out the totals of one channel (count, sum, minimum, maximum ...) from its loaded events
+    void updateChannelSummary(ChannelID id);
+
     //! \brief Creates and returns a new EventList for the supplied Channel code
     EventList *AddEventList(ChannelID code, EventListType et, EventDataType gain = 1.0,
                             EventDataType offset = 0.0, EventDataType min = 0.0, EventDataType max = 0.0,

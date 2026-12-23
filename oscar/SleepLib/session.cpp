@@ -1209,43 +1209,44 @@ void Session::UpdateSummaries()
         id = c.key();
         m_availableChannels.push_back(id);
 
-        schema::ChanType ctype = schema::channel[id].type();
-        if (ctype != schema::SETTING) {
-            //sum(id); // avg calculates this and cnt.
-            if (c.value().size() > 0) {
-                EventList *el = c.value()[0];
-                EventDataType gain = el->gain();
-                m_gain[id] = gain;
-            }
-
-            if (!((id == CPAP_FlowRate) || (id == CPAP_MaskPressureHi) || (id == CPAP_RespEvent)
-                    || (id == CPAP_MaskPressure))) {
-                updateCountSummary(id);
-            }
-
-            Min(id);
-            Max(id);
-            count(id);
-            last(id);
-            first(id);
-
-            if (((id == CPAP_FlowRate)
-                 || (id == CPAP_MaskPressureHi)
-                 || (id == CPAP_RespEvent)
-                 || (id == CPAP_MaskPressure))) {
-                continue;
-            }
-
-            cph(id);
-            sph(id);
-            avg(id);
-            wavg(id);
-        }
+        updateChannelSummary(id);
     }
 
     timeAboveThreshold(CPAP_Leak, p_profile->cpap->leakRedline());
 
     s_machine->updateChannels(this);
+}
+
+void Session::updateChannelSummary(ChannelID id)
+{
+    if (schema::channel[id].type() == schema::SETTING) {
+        return;
+    }
+
+    const QVector<EventList *> lists = eventlist.value(id);
+    if (lists.size() > 0) {
+        m_gain[id] = lists[0]->gain();
+    }
+
+    // These get no value counts or averages
+    const bool rawWaveform = (id == CPAP_FlowRate) || (id == CPAP_MaskPressureHi)
+                             || (id == CPAP_RespEvent) || (id == CPAP_MaskPressure);
+    if (!rawWaveform) {
+        updateCountSummary(id);
+    }
+
+    Min(id);
+    Max(id);
+    count(id);
+    last(id);
+    first(id);
+
+    if (!rawWaveform) {
+        cph(id);
+        sph(id);
+        avg(id);    // calculates sum and cnt as well
+        wavg(id);
+    }
 }
 
 EventDataType Session::SearchValue(ChannelID code, qint64 time, bool square)
