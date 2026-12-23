@@ -88,19 +88,32 @@ sed -e "s|^Icon=.*|Icon=$icon_name|" -e '/^TryExec=/d' -e "s|^Exec=.*|Exec=$appl
 
 export QMAKE=${QMAKE:-$(command -v qmake6 || command -v qmake)}
 export ARCH=x86_64
-# Wayland as well as X11, where the Qt build has it.
-platforms=$("$QMAKE" -query QT_INSTALL_PLUGINS)/platforms
+# Wayland as well as X11, where the Qt build has it. Newer Qt has one plugin, libqwayland.so.
+plugins=$("$QMAKE" -query QT_INSTALL_PLUGINS)
+platforms=$plugins/platforms
 extra=""
-for p in libqwayland-generic.so libqwayland-egl.so; do
+for p in libqwayland.so libqwayland-generic.so libqwayland-egl.so; do
     [ -f "$platforms/$p" ] && extra="${extra:+$extra;}$p"
 done
 export EXTRA_PLATFORM_PLUGINS="$extra"
+# The Wayland plugin loads others for windows, title bars and OpenGL. linuxdeploy leaves them
+# out, and without them OSCAR falls back to X11 or, where there is none, doesn't start.
+wayland_deps=()
+if [ -n "$extra" ]; then
+    for d in wayland-shell-integration wayland-decoration-client wayland-graphics-integration-client; do
+        [ -d "$plugins/$d" ] || { echo "No $plugins/$d: install the Qt Wayland plugins (Debian/Ubuntu: qt6-wayland)" >&2; exit 1; }
+        mkdir -p "$appdir/usr/plugins"
+        cp -rL "$plugins/$d" "$appdir/usr/plugins/"
+        wayland_deps+=(--deploy-deps-only "$appdir/usr/plugins/$d")
+    done
+fi
 export PATH="$tools:$PATH"   # linuxdeploy finds its Qt plugin on PATH
 
 linuxdeploy-x86_64.AppImage --appdir "$appdir" \
     --executable "$appdir/usr/bin/$appli_name" \
     --desktop-file "$appdir/usr/share/applications/$appli_name.desktop" \
     --icon-file "$appdir/usr/share/icons/hicolor/48x48/apps/$icon_name.png" \
+    ${wayland_deps[@]+"${wayland_deps[@]}"} \
     --plugin qt
 
 out="$here/$appli_name-$VERSION-x86_64.AppImage"
