@@ -32,6 +32,8 @@ private slots:
     void testSourceFolderOscar1();
     void testSourceFolderOscar2();
     void testSourceFolderOther();
+    void testSpaceNeeded();
+    void testFatFileSizeLimit();
 };
 DECLARE_TEST(ProfileImportTests)
 

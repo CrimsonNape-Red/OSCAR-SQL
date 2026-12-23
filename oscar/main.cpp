@@ -291,7 +291,8 @@ bool migrateFromOSCAR(QString destDir) {
         } else {
             if (!importCancelled) {
                 profilesFailed++;
-                failedProfiles.append(profileDir);
+                const QString reason = importer.lastError();
+                failedProfiles.append(reason.isEmpty() ? profileDir : profileDir + ": " + reason);
                 qWarning() << "Failed to migrate profile:" << profileDir;
                 qWarning() << "Error:" << importer.lastError();
             }
@@ -359,6 +360,7 @@ bool migrateFromOSCAR(QString destDir) {
     } else if (profilesFailed > 0) {
         resultMessage = QObject::tr("Failed to migrate any profiles. All %1 profile(s) failed.")
                        .arg(profilesFailed);
+        resultMessage += "\n\n" + QObject::tr("Failed profiles:") + "\n" + failedProfiles.join("\n");
         qCritical() << resultMessage;
         QMessageBox::critical(nullptr, QObject::tr("Migration Failed"), resultMessage);
         success = false;

@@ -24,8 +24,10 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QDirIterator>
 #include <QHash>
 #include <QSet>
+#include <QStorageInfo>
 #include <QDomDocument>
 #include <QDebug>
 #include <QApplication>
@@ -40,6 +42,29 @@ bool isMachineFolderName(const QString& name)
 {
     return !name.startsWith("Journal_") && (name != "Summaries") && (name != "Events");
 }
+
+/*! \brief Total size in bytes of the files in \a path and the folders below it */
+qint64 folderSize(const QString& path)
+{
+    qint64 total = 0;
+    QDirIterator it(path, QDir::Files | QDir::Hidden, QDirIterator::Subdirectories);
+    while (it.hasNext()) {
+        it.next();
+        total += it.fileInfo().size();
+    }
+    return total;
+}
+
+/*! \brief True if QFile::copy() from \a source to \a dest shares the data instead of
+    writing it again, as it can within one volume of these file systems */
+bool copiesShareSpace(const QStorageInfo& source, const QStorageInfo& dest)
+{
+    static const QList<QByteArray> cloning = { "apfs", "btrfs", "xfs" };
+    return source.isValid() && (source == dest) && cloning.contains(dest.fileSystemType().toLower());
+}
+
+/*! \brief Less free space than this after a failed import means the disk filled up */
+constexpr qint64 kDiskFullBytes = 64 * 1024 * 1024;
 
 } // namespace
 
@@ -75,6 +100,12 @@ bool ProfileImporter::importProfile(const QString& sourcePath,
     
     if (!validateSourceProfile(sourcePath)) {
         m_lastError = tr("Invalid source profile: %1").arg(m_lastError);
+        return false;
+    }
+
+    reportProgress(0, 100, tr("Checking free disk space..."));
+    if (!checkFreeSpace(sourcePath)) {
+        qWarning() << "ProfileImporter:" << m_lastError;
         return false;
     }
     
@@ -384,6 +415,72 @@ bool ProfileImporter::validateSourceProfile(const QString& path)
     }
     
     return true;
+}
+
+qint64 ProfileImporter::estimateSpaceNeeded(const QString& profilePath, bool countBackups, qint64* sessionBytes)
+{
+    qint64 sessions = 0;
+    qint64 largest = 0;
+    qint64 backups = 0;
+    const QStringList entries = QDir(profilePath).entryList(QDir::Dirs | QDir::NoDotAndDotDot);
+    for (const QString& entry : entries) {
+        if (!isMachineFolderName(entry)) {
+            continue;
+        }
+        const QString folder = profilePath + "/" + entry;
+        // SQLite needs a little more than the files do: 4% in a profile of 7 GB. Allow for 10%.
+        const qint64 files = folderSize(folder + "/Summaries") + folderSize(folder + "/Events");
+        const qint64 size = files + files / 10;
+        sessions += size;
+        largest = qMax(largest, size);
+        if (countBackups) {
+            backups += folderSize(folder + "/Backup");
+        }
+    }
+    if (sessionBytes) {
+        *sessionBytes = sessions;
+    }
+    return sessions + largest + backups;
+}
+
+bool ProfileImporter::fileTooLargeForFat(const QByteArray& fileSystemType, qint64 fileSize)
+{
+    // Linux says vfat, macOS msdos, Windows FAT or FAT32. exFAT has no such limit.
+    static const QList<QByteArray> fat = { "vfat", "msdos", "fat", "fat32" };
+    constexpr qint64 kFatMaxFileBytes = 0xFFFFFFFFLL;   // 4 GB less one byte
+    return (fileSize > kFatMaxFileBytes) && fat.contains(fileSystemType.toLower());
+}
+
+bool ProfileImporter::checkFreeSpace(const QString& sourcePath)
+{
+    const QStorageInfo volume(GetAppData());
+    if (!volume.isValid()) {
+        return true;    // Can't tell, so try
+    }
+    qint64 sessionBytes = 0;
+    const qint64 needed = estimateSpaceNeeded(sourcePath, !copiesShareSpace(QStorageInfo(sourcePath), volume),
+                                              &sessionBytes);
+
+    // The sessions are added to the one database file, whatever it holds already
+    const qint64 databaseSize = QFileInfo(DatabaseManager::instance().databasePath()).size() + sessionBytes;
+    if (fileTooLargeForFat(volume.fileSystemType(), databaseSize)) {
+        m_lastError = tr("The disk that holds %1 is formatted as FAT32, which cannot hold a file larger than 4 GB. The OSCAR database would need about %2 MB. Please use a data folder on another disk.")
+                          .arg(QDir::toNativeSeparators(GetAppData()))
+                          .arg(databaseSize / (1024 * 1024));
+        return false;
+    }
+
+    const qint64 available = volume.bytesAvailable();
+    qDebug() << "ProfileImporter: import needs about" << needed / (1024 * 1024) << "MB,"
+             << available / (1024 * 1024) << "MB available on" << volume.rootPath();
+    if (available >= needed) {
+        return true;
+    }
+    m_lastError = tr("Not enough free disk space: the import needs about %1 MB but only %2 MB is available on the disk that holds %3.")
+                      .arg(needed / (1024 * 1024))
+                      .arg(available / (1024 * 1024))
+                      .arg(QDir::toNativeSeparators(GetAppData()));
+    return false;
 }
 
 bool ProfileImporter::copyProfileStructure(const QString& oldPath, 
@@ -986,6 +1083,10 @@ bool ProfileImporter::loadMachineSessions(Machine* machine,
         
         // Add to machine
         machine->AddSession(session);
+
+        // The events are in the database now. Keeping those of every session in memory would take
+        // about as much as the whole profile does on disk; the summaries stay.
+        session->TrashEvents();
         
         m_loadedSessions++;
         
@@ -1026,6 +1127,13 @@ bool ProfileImporter::calculateSummaries(Profile* profile)
 
 bool ProfileImporter::rollbackImport(const QString& profilePath)
 {
+    // Before the files are removed: SQLite and the file copies don't say that the disk is full
+    const QStorageInfo volume(GetAppData());
+    if (!m_cancelled && volume.isValid() && (volume.bytesAvailable() < kDiskFullBytes)) {
+        m_lastError = tr("The disk that holds %1 is full.").arg(QDir::toNativeSeparators(GetAppData()))
+                      + " " + m_lastError;
+    }
+
     // Delete the partially created profile
     QDir dir(profilePath);
     if (dir.exists()) {

@@ -136,6 +136,23 @@ public:
      */
     static SourceFolderKind classifySourceFolder(const QString& path);
 
+    /*!
+     * \brief Estimate the free disk space an import needs at its peak
+     * \param profilePath  the file-based profile's folder
+     * \param countBackups false if copying the Backup folders takes no space
+     * \param sessionBytes if given, receives the part that stays in the database
+     * \return bytes
+     *
+     * The sessions take a little more room in the database than their files do. Each device is
+     * written in one transaction, which SQLite holds in its write-ahead log before it goes into
+     * the database, so the largest device is counted twice. The Backup folders are copied.
+     */
+    static qint64 estimateSpaceNeeded(const QString& profilePath, bool countBackups = true,
+                                      qint64* sessionBytes = nullptr);
+
+    /*! \brief True if \a fileSystemType is FAT, which cannot hold a file of \a fileSize bytes */
+    static bool fileTooLargeForFat(const QByteArray& fileSystemType, qint64 fileSize);
+
 public slots:
     /*! \brief Request cancellation of an in-progress import. Safe to call from a signal. */
     void cancel() { m_cancelled = true; }
@@ -181,6 +198,7 @@ private:
     
     // Validation
     bool validateSourceProfile(const QString& path);
+    bool checkFreeSpace(const QString& sourcePath);
     
     // Rollback on failure
     bool rollbackImport(const QString& profilePath);

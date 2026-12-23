@@ -28,6 +28,35 @@ last. A flagged period ends at a gap.
 
 ---
 
+## 2026-12-23 - Import from OSCAR 1.x failed without saying why
+
+**Files:** `oscar/main.cpp` (`migrateFromOSCAR()` results); `oscar/profileimporter.cpp`, `.h`
+(`estimateSpaceNeeded()`, `fileTooLargeForFat()`, `checkFreeSpace()`, `rollbackImport()`);
+`oscar/database/migration_manager.cpp`; `oscar/tests/profileimporttests.cpp`, `.h`.
+
+**Symptom:** The migration offered when a new data folder is created ended with "Failed to migrate any
+profiles" and no reason.
+
+**Root cause:** The reason went only to the debug log of the new data folder. Free space was never
+checked either, though a large profile needs a lot of it.
+
+**Fix:** The message gives the reason for each profile. The space needed is estimated before anything
+is written, and a disk that is full after a failed import is named as the cause.
+
+**Non-obvious:**
+- The peak is the Backup folders, plus the session files, plus the session files of the largest
+  device again: each device is one transaction, held in SQLite's write-ahead log first. The database
+  needed 4% more than the session files in a real 7 GB profile, so 10% is added.
+- Backups are not counted when source and destination are one APFS, Btrfs or XFS volume, where
+  `QFile::copy()` can share the data.
+- FAT32 cannot hold a file over 4 GB, however much space is free, and many USB sticks have it. The
+  import is refused if the database would grow past that.
+- The importer also kept the events of every session in memory until the end, about as much as the
+  session files take on disk. With a 7 GB profile Linux killed it on a computer with 8 GB of memory.
+  `loadMachineSessions()` now unloads a session's events once they are stored.
+
+---
+
 ## 2026-12-18 - BMC: mask type "Other" was shown as "Unknown" (#505)
 
 **Files:** `oscar/SleepLib/loader_plugins/bmc_loader.cpp` (`initChannels()`).

@@ -337,3 +337,39 @@ void ProfileImportTests::testSourceFolderOther()
     QCOMPARE(ProfileImporter::classifySourceFolder(root + "/Documents/Letters"), Kind::Other);
     QCOMPARE(ProfileImporter::classifySourceFolder(root + "/Nowhere"), Kind::Other);
 }
+
+// Sessions count for 10% more than their files. The largest device counts twice, for SQLite's
+// write-ahead log; the journal and other folders of the profile don't count.
+void ProfileImportTests::testSpaceNeeded()
+{
+    QTemporaryDir dir;
+    const auto fill = [&dir](const QString & name, int size) {
+        const QString path = dir.path() + "/" + name;
+        if (!QDir().mkpath(QFileInfo(path).absolutePath()))
+            return false;
+        QFile file(path);
+        return file.open(QIODevice::WriteOnly) && (file.write(QByteArray(size, 'x')) == size);
+    };
+    QVERIFY(fill("ResMed_1/Summaries/5f000000.000", 10));
+    QVERIFY(fill("ResMed_1/Events/5f000000.001", 1000));
+    QVERIFY(fill("ResMed_1/Backup/DATALOG/2026/a.edf", 5000));
+    QVERIFY(fill("Viatom_2/Events/5f000000.001", 200));
+    QVERIFY(fill("Journal_3/Summaries/5f000000.000", 70000));
+
+    QCOMPARE(ProfileImporter::estimateSpaceNeeded(dir.path()), qint64(1111 + 220 + 1111 + 5000));
+    qint64 sessionBytes = 0;
+    QCOMPARE(ProfileImporter::estimateSpaceNeeded(dir.path(), false, &sessionBytes), qint64(1111 + 220 + 1111));
+    QCOMPARE(sessionBytes, qint64(1111 + 220));
+}
+
+void ProfileImportTests::testFatFileSizeLimit()
+{
+    const qint64 limit = 0xFFFFFFFFLL;
+    for (const char * type : { "vfat", "msdos", "FAT32", "FAT" }) {
+        QVERIFY(!ProfileImporter::fileTooLargeForFat(type, limit));
+        QVERIFY(ProfileImporter::fileTooLargeForFat(type, limit + 1));
+    }
+    for (const char * type : { "exfat", "ext4", "NTFS", "apfs", "fuseblk", "" }) {
+        QVERIFY(!ProfileImporter::fileTooLargeForFat(type, limit * 4));
+    }
+}

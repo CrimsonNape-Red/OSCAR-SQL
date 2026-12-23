@@ -124,7 +124,7 @@ bool MigrationManager::migrateProfile(const QString& profilePath)
     qDebug() << "MigrationManager: username=" << username;
     
     if (username.isEmpty()) {
-        m_lastError = "Could not determine username from path: " + profilePath;
+        m_lastError = QObject::tr("Could not determine username from path: ") + profilePath;
         qWarning() << "MigrationManager:" << m_lastError;
         emit migrationComplete(false);
         return false;
@@ -135,7 +135,7 @@ bool MigrationManager::migrateProfile(const QString& profilePath)
     // Get or create profile record
     qint64 profileId = getOrCreateProfile(profilePath, username);
     if (profileId < 0) {
-        m_lastError = "Failed to create profile record";
+        m_lastError = QObject::tr("Failed to create profile record");
         qWarning() << "MigrationManager:" << m_lastError;
         emit migrationComplete(false);
         return false;
@@ -189,7 +189,7 @@ bool MigrationManager::migrateProfile(const QString& profilePath)
 bool MigrationManager::migrateProfile(Profile* profile)
 {
     if (!profile) {
-        m_lastError = "Invalid profile pointer";
+        m_lastError = QObject::tr("Invalid profile pointer");
         qWarning() << "MigrationManager:" << m_lastError;
         return false;
     }
@@ -215,7 +215,7 @@ bool MigrationManager::migrateProfile(Profile* profile)
     ProfileData profileData = m_profileRepo->findByUsername(username);
     
     if (profileData.id == 0) {
-        m_lastError = "Profile not found in database after migration";
+        m_lastError = QObject::tr("Profile not found in database after migration");
         qWarning() << "MigrationManager:" << m_lastError;
         return false;
     }
@@ -251,7 +251,7 @@ int MigrationManager::migrateAllProfiles(const QString& profilesPath)
 
     QDir profilesDir(profilesPath);
     if (!profilesDir.exists()) {
-        m_lastError = QString("Profiles directory does not exist: %1").arg(profilesPath);
+        m_lastError = QObject::tr("Profiles directory does not exist: %1").arg(profilesPath);
         qWarning() << "MigrationManager:" << m_lastError;
         return 0;
     }
@@ -339,7 +339,7 @@ qint64 MigrationManager::getOrCreateProfile(const QString& profilePath, const QS
 
     qint64 profileId = m_profileRepo->create(newProfile);
     if (profileId < 0) {
-        m_lastError = "Failed to create profile in database";
+        m_lastError = QObject::tr("Failed to create profile in database");
         return -1;
     }
 
@@ -372,14 +372,14 @@ bool MigrationManager::parseMachinesXml(const QString& machinesXmlPath, qint64 p
 {
     QFile file(machinesXmlPath);
     if (!file.open(QFile::ReadOnly)) {
-        m_lastError = QString("Could not open %1: %2").arg(machinesXmlPath).arg(file.errorString());
+        m_lastError = QObject::tr("Could not open %1: %2").arg(machinesXmlPath).arg(file.errorString());
         qWarning() << "MigrationManager:" << m_lastError;
         return false;
     }
 
     QDomDocument doc("machines.xml");
     if (!doc.setContent(&file)) {
-        m_lastError = "Invalid XML content in machines.xml";
+        m_lastError = QObject::tr("Invalid XML content in machines.xml");
         qWarning() << "MigrationManager:" << m_lastError;
         file.close();
         return false;
@@ -388,7 +388,7 @@ bool MigrationManager::parseMachinesXml(const QString& machinesXmlPath, qint64 p
 
     QDomElement root = doc.firstChild().toElement();
     if (root.tagName().toLower() != "machines") {
-        m_lastError = "No machines tag in machines.xml";
+        m_lastError = QObject::tr("No machines tag in machines.xml");
         qWarning() << "MigrationManager:" << m_lastError;
         return false;
     }
@@ -499,7 +499,7 @@ bool MigrationManager::parseMachinesXml(const QString& machinesXmlPath, qint64 p
     }
 
     if (errorCount > 0) {
-        m_lastError = QString("Migrated %1 machines with %2 errors").arg(machineCount).arg(errorCount);
+        m_lastError = QObject::tr("Migrated %1 machines with %2 errors").arg(machineCount).arg(errorCount);
         qWarning() << "MigrationManager:" << m_lastError;
     }
 
@@ -522,7 +522,7 @@ bool MigrationManager::parseMachinesXml(const QString& machinesXmlPath, qint64 p
 bool MigrationManager::migrateExtendedData(Profile* profile, qint64 profileId)
 {
     if (!profile) {
-        m_lastError = "Invalid profile pointer for extended data migration";
+        m_lastError = QObject::tr("Invalid profile pointer for extended data migration");
         return false;
     }
     
@@ -533,7 +533,7 @@ bool MigrationManager::migrateExtendedData(Profile* profile, qint64 profileId)
         UserInfoRepository userRepo;
         if (!userRepo.saveFromUserInfo(profileId, profile->user)) {
             qWarning() << "MigrationManager: Failed to migrate user info";
-            m_lastError = "Failed to migrate user info";
+            m_lastError = QObject::tr("Failed to migrate user info");
             success = false;
         } else {
             qDebug() << "MigrationManager: Migrated user info";
@@ -545,7 +545,7 @@ bool MigrationManager::migrateExtendedData(Profile* profile, qint64 profileId)
         DoctorInfoRepository doctorRepo;
         if (!doctorRepo.saveFromDoctorInfo(profileId, profile->doctor)) {
             qWarning() << "MigrationManager: Failed to migrate doctor info";
-            m_lastError = "Failed to migrate doctor info";
+            m_lastError = QObject::tr("Failed to migrate doctor info");
             success = false;
         } else {
             qDebug() << "MigrationManager: Migrated doctor info";
@@ -561,7 +561,7 @@ bool MigrationManager::migrateExtendedData(Profile* profile, qint64 profileId)
                                      profile->appearance,
                                      profile->general)) {
         qWarning() << "MigrationManager: Failed to migrate preferences";
-        m_lastError = "Failed to migrate preferences";
+        m_lastError = QObject::tr("Failed to migrate preferences");
         success = false;
     } else {
         qDebug() << "MigrationManager: Migrated all preferences";
