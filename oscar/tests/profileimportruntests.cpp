@@ -22,6 +22,7 @@
 #include "SleepLib/preferences.h"
 #include "SleepLib/profiles.h"
 #include "SleepLib/schema.h"
+#include "database/app_preferences_repository.h"
 #include "database/database_manager.h"
 #include "database/profile_repository.h"
 #include "profileimporter.h"
@@ -128,6 +129,70 @@ void ProfileImportRunTests::testNothingMatchedFails()
     QVERIFY(!importer.importProfile(source, "Foreign"));
     QVERIFY2(importer.lastError().contains("Zeo_0000beef"), qPrintable(importer.lastError()));
     QCOMPARE(ProfileRepository().findByUsername("Foreign").id, 0);
+}
+
+// While the sessions are read the profile is in the database without all its data, and is
+// recorded as unfinished. Nothing is left of that record once the import returns.
+void ProfileImportRunTests::testCutOffImportIsRecorded()
+{
+    const QString source = makeSource("CutOff");
+    QVERIFY(!source.isEmpty());
+
+    ProfileImporter importer;
+    int committed = 0;
+    int recorded = 0;
+    connect(&importer, &ProfileImporter::progressChanged, this, [&](int current, int, const QString &) {
+        if (current < 40 || current >= 100) return;     // 40: the profile has been committed
+        committed++;
+        if (ProfileImporter::unfinishedImports().incomplete == QStringList("CutOff")) recorded++;
+    });
+    QVERIFY2(importer.importProfile(source, "CutOff"), qPrintable(importer.lastError()));
+    QVERIFY(committed > 0);
+    QCOMPARE(recorded, committed);
+    QVERIFY(ProfileImporter::unfinishedImports().isEmpty());
+
+    // A failed or cancelled import cleans up after itself, record included
+    const QString foreign = makeSource("CutOffForeign");
+    QVERIFY(QDir(foreign + "/ResMed_11111111111").removeRecursively());
+    QVERIFY(QDir(foreign + "/PRS1_22222222222").removeRecursively());
+    QVERIFY(sessionFolder(foreign, "Zeo_0000beef"));
+    ProfileImporter failing;
+    QVERIFY(!failing.importProfile(foreign, "CutOffForeign"));
+    QVERIFY(ProfileImporter::unfinishedImports().isEmpty());
+}
+
+// Destroying the incomplete profile ends the warning, also when it is then imported again.
+void ProfileImportRunTests::testDeletedProfileIsNotUnfinished()
+{
+    const QString source = makeSource("Again");
+    QVERIFY(!source.isEmpty());
+    QVERIFY2(ProfileImporter().importProfile(source, "Again"), "first import");
+    const qint64 id = ProfileRepository().findByUsername("Again").id;
+    QVERIFY(id > 0);
+    QVERIFY(AppPreferencesRepository().saveBlob("unfinished_import", "Again", QByteArray::number(id)));     // as if cut off
+    QCOMPARE(ProfileImporter::unfinishedImports().incomplete, QStringList("Again"));
+
+    QVERIFY(ProfileRepository().remove(id));
+    QVERIFY(ProfileImporter::unfinishedImports().isEmpty());
+    QVERIFY(AppPreferencesRepository().loadByCategory("unfinished_import").isEmpty());
+}
+
+// Profiles the migration had not reached are named, and forgotten when it ends.
+void ProfileImportRunTests::testWaitingProfiles()
+{
+    const QString source = makeSource("First");
+    QVERIFY(!source.isEmpty());
+    ProfileImporter::recordWaiting({ "First", "Second" });
+    QCOMPARE(ProfileImporter::unfinishedImports().notStarted.size(), 2);
+    Preferences settings(QStringLiteral("Preferences"));
+    settings.Open();
+    QVERIFY2(!settings.contains("Second"), "a record was taken for an app setting");
+    QVERIFY2(ProfileImporter().importProfile(source, "First"), "import");
+    QCOMPARE(ProfileImporter::unfinishedImports().notStarted, QStringList("Second"));
+    QVERIFY(ProfileImporter::unfinishedImports().incomplete.isEmpty());
+
+    ProfileImporter::forgetWaiting();
+    QVERIFY(ProfileImporter::unfinishedImports().isEmpty());
 }
 
 void ProfileImportRunTests::cleanupTestCase()

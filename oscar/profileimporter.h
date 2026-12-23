@@ -153,6 +153,32 @@ public:
     /*! \brief True if \a fileSystemType is FAT, which cannot hold a file of \a fileSize bytes */
     static bool fileTooLargeForFat(const QByteArray& fileSystemType, qint64 fileSize);
 
+    /*! \brief Profiles left behind by an import that was cut off (crash, power failure, out of memory) */
+    struct UnfinishedImports {
+        QStringList incomplete; //!< Profiles in the database that lack part of their data.
+        QStringList notStarted; //!< Profiles the migration had not reached; not in the database.
+        bool isEmpty() const { return incomplete.isEmpty() && notStarted.isEmpty(); }
+    };
+
+    /*!
+     * \brief Find the profiles whose import never finished
+     *
+     * importProfile() records in the database that a profile is being imported, together with
+     * the profile itself, and removes that record when it returns. Each device is committed on
+     * its own, so a profile whose import was cut off looks complete apart from this record.
+     * Records of profiles that have been deleted since are dropped here.
+     */
+    static UnfinishedImports unfinishedImports();
+
+    /*! \brief Record the profiles a migration is about to import, before the first one */
+    static void recordWaiting(const QStringList& profileNames);
+
+    /*! \brief Remove the records of profiles not started: the user has been told, or the migration ended */
+    static void forgetWaiting();
+
+    /*! \brief Remove all records of unfinished imports: the user wants no more warnings */
+    static void forgetUnfinished();
+
 public slots:
     /*! \brief Request cancellation of an in-progress import. Safe to call from a signal. */
     void cancel() { m_cancelled = true; }
@@ -167,6 +193,9 @@ signals:
     void progressChanged(int current, int total, const QString& message);
     
 private:
+    // Does the work of importProfile(), which looks after the record of unfinished imports
+    bool runImport(const QString& sourcePath, const QString& newProfileName, ProgressDialog* progress);
+
     QString m_lastError;
     QStringList m_unmatchedFolders; // see unmatchedFolders()
     ProgressDialog* m_progress;

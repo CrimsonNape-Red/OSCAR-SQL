@@ -25,6 +25,9 @@ private slots:
     void testFolderOfPurgedDevice();
     void testFolderOfNoDeviceIsReported();
     void testNothingMatchedFails();
+    void testCutOffImportIsRecorded();
+    void testDeletedProfileIsNotUnfinished();
+    void testWaitingProfiles();
     void cleanupTestCase();
 
 private:

@@ -15,6 +15,7 @@
 #include "SleepLib/journal.h"
 #include "SleepLib/progressdialog.h"
 #include "database/migration_manager.h"
+#include "database/app_preferences_repository.h"
 #include "database/database_manager.h"
 #include "database/preferences_repository.h"
 #include "database/profile_repository.h"
@@ -66,6 +67,17 @@ bool copiesShareSpace(const QStorageInfo& source, const QStorageInfo& dest)
 /*! \brief Less free space than this after a failed import means the disk filled up */
 constexpr qint64 kDiskFullBytes = 64 * 1024 * 1024;
 
+/*! \brief app_preferences category that records unfinished imports: the key is the profile's
+    name, the value its id in the database, or kNotStarted. Stored as a blob, because
+    Preferences::Open() takes every other row, of any category, for an app setting. */
+const QString kUnfinishedCategory = QStringLiteral("unfinished_import");
+constexpr qint64 kNotStarted = 0;
+
+bool recordUnfinished(const QString& profileName, qint64 id)
+{
+    return AppPreferencesRepository().saveBlob(kUnfinishedCategory, profileName, QByteArray::number(id));
+}
+
 } // namespace
 
 ProfileImporter::ProfileImporter(QObject *parent)
@@ -83,9 +95,69 @@ ProfileImporter::~ProfileImporter()
 {
 }
 
+ProfileImporter::UnfinishedImports ProfileImporter::unfinishedImports()
+{
+    UnfinishedImports result;
+    AppPreferencesRepository records;
+    ProfileRepository profiles;
+    const QList<AppPrefData> rows = records.loadByCategory(kUnfinishedCategory);
+    for (const AppPrefData& row : rows) {
+        const qint64 id = row.blobValue.toLongLong();
+        if (id == kNotStarted) {
+            if (!profiles.exists(row.key)) {
+                result.notStarted.append(row.key);
+                continue;
+            }
+        } else {
+            const ProfileData profile = profiles.findById(id);
+            if (profile.id == id) {
+                result.incomplete.append(profile.username);
+                continue;
+            }
+        }
+        records.remove(kUnfinishedCategory, row.key);   // deleted, or imported, since
+    }
+    return result;
+}
+
+void ProfileImporter::recordWaiting(const QStringList& profileNames)
+{
+    for (const QString& name : profileNames) {
+        recordUnfinished(name, kNotStarted);
+    }
+}
+
+void ProfileImporter::forgetWaiting()
+{
+    AppPreferencesRepository records;
+    const QList<AppPrefData> rows = records.loadByCategory(kUnfinishedCategory);
+    for (const AppPrefData& row : rows) {
+        if (row.blobValue.toLongLong() == kNotStarted) {
+            records.remove(kUnfinishedCategory, row.key);
+        }
+    }
+}
+
+void ProfileImporter::forgetUnfinished()
+{
+    AppPreferencesRepository().removeCategory(kUnfinishedCategory);
+}
+
 bool ProfileImporter::importProfile(const QString& sourcePath,
                                     const QString& newProfileName,
                                     ProgressDialog* progress)
+{
+    const bool imported = runImport(sourcePath, newProfileName, progress);
+    // A failed import removes what it had stored. If that failed too, the record has to stay.
+    if (imported || !ProfileRepository().exists(newProfileName)) {
+        AppPreferencesRepository().remove(kUnfinishedCategory, newProfileName);
+    }
+    return imported;
+}
+
+bool ProfileImporter::runImport(const QString& sourcePath,
+                                const QString& newProfileName,
+                                ProgressDialog* progress)
 {
     m_progress = progress;
     m_lastError.clear();
@@ -250,6 +322,12 @@ bool ProfileImporter::importProfile(const QString& sourcePath,
     // connection inside the uncommitted transaction.)
     ProfileRepository profileRepo2;
     qint64 profileId = profileRepo2.findByUsername(newProfileName).id;
+
+    // Committed with the profile: from here until the end the profile is there without all its
+    // data, and only this record tells if OSCAR is cut off (see unfinishedImports()).
+    if (profileId > 0 && !recordUnfinished(newProfileName, profileId)) {
+        qWarning() << "ProfileImporter: Could not record that the import is unfinished";
+    }
 
     reportProgress(35, 100, tr("Saving profile metadata..."));
     if (!dbMgr.commit()) {

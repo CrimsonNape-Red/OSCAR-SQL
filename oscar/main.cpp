@@ -17,6 +17,7 @@
 
 #include <QApplication>
 #include <QGuiApplication>
+#include <QCheckBox>
 #include <QMessageBox>
 #include <QDebug>
 #include <QTranslator>
@@ -217,6 +218,9 @@ bool migrateFromOSCAR(QString destDir) {
     QStringList unmatchedFolders;   // "profile: folder" for sessions of no known device
     auto startTime = std::chrono::steady_clock::now();
 
+    // If OSCAR is cut off, the next launch can name the profiles that were not reached
+    ProfileImporter::recordWaiting(profileList);
+
     for (int i = 0; i < profileList.size(); i++) {
         const QString& profileDir = profileList[i];
 
@@ -308,6 +312,7 @@ bool migrateFromOSCAR(QString destDir) {
     auto elapsed = std::chrono::duration_cast<std::chrono::seconds>(endTime - startTime);
     
     progress.close();
+    ProfileImporter::forgetWaiting();
 
     // Report results
     QString resultMessage;
@@ -367,6 +372,41 @@ bool migrateFromOSCAR(QString destDir) {
     }
 
     return success;
+}
+
+/*! \brief Tell the user if an earlier import from OSCAR 1.x was cut off and left data out
+    \param batchMode only log it, there is nobody to tell */
+static void warnOfUnfinishedImports(bool batchMode)
+{
+    const ProfileImporter::UnfinishedImports unfinished = ProfileImporter::unfinishedImports();
+    if (unfinished.isEmpty()) return;
+
+    qWarning() << "Import from OSCAR 1.x was cut off. Incomplete profiles:" << unfinished.incomplete
+               << "not started:" << unfinished.notStarted;
+    if (batchMode) return;
+
+    QString text = QObject::tr("An earlier import from OSCAR 1.x stopped before it was finished.");
+    if (!unfinished.incomplete.isEmpty()) {
+        text += "\n\n" + QObject::tr("These profiles are incomplete, and some of their data is missing:")
+              + "\n" + unfinished.incomplete.join("\n");
+    }
+    if (!unfinished.notStarted.isEmpty()) {
+        text += "\n\n" + QObject::tr("These profiles were not imported:")
+              + "\n" + unfinished.notStarted.join("\n");
+    }
+    text += "\n\n" + QObject::tr("Your OSCAR 1.x data has not been changed, so you can import it again.");
+    if (!unfinished.incomplete.isEmpty()) {
+        text += " " + QObject::tr("Destroy the incomplete profiles first.");
+    }
+    text += "\n\n" + QObject::tr("To import a profile, use File → Profiles → Import from OSCAR 1.x.");
+
+    QMessageBox box(QMessageBox::Warning, QObject::tr("Unfinished Import"), text, QMessageBox::Ok);
+    QCheckBox *forget = new QCheckBox(QObject::tr("Don't show this again"), &box);
+    box.setCheckBox(forget);
+    box.exec();
+    if (forget->isChecked()) {
+        ProfileImporter::forgetUnfinished();
+    }
 }
 
 // Returns the format version stored in bytes 4-5 of an .shg file, or 0 if too short.
@@ -1734,6 +1774,8 @@ int main(int argc, char *argv[]) {
     ///////////////////////////////////////////////////////////////////////////////////////////
     // Migrate from OSCAR 1.x if needed
     ///////////////////////////////////////////////////////////////////////////////////////////
+    warnOfUnfinishedImports(batchMode);
+
     if (haveNewFolder && !batchMode)
     {
         const MigrationChoice choice = showMigrationChoice();
