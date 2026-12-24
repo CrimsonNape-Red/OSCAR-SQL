@@ -65,7 +65,7 @@ void gAHIChart::customCalc(Day *day, QVector<SummaryChartSlice> &list)
             calc->divisor += hours;
             break;
         case 2:
-            calc->avg_sum += value;
+            calc->avg_sum += valh;      // each night's events per hour, like min and max
             calc->cnt++;
             break;
         }
@@ -81,7 +81,7 @@ void gAHIChart::customCalc(Day *day, QVector<SummaryChartSlice> &list)
     ahi_data.append(ahi_cnt / hours);
 
     ahi_wavg += ahi_cnt;
-    ahi_avg += ahi_cnt;
+    ahi_avg += ahi_cnt / hours;
     total_hours += hours;
     total_days++;
 }
