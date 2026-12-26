@@ -230,9 +230,16 @@ OximeterImport::OximeterImport(QWidget *parent) :
     }
     ui->tableOxiSessions->setSelectionBehavior(QAbstractItemView::SelectRows);
 
-    // A Viatom/Wellue cable can be plugged in while the first page is showing.
+    // A cable can be plugged in, or Bluetooth switched on, while the first two pages are showing.
     m_cableTimer.setInterval(2000);
-    connect(&m_cableTimer, &QTimer::timeout, this, &OximeterImport::updateCableBadge);
+    connect(&m_cableTimer, &QTimer::timeout, this, [this]() {
+        if (m_step == MethodStep) {
+            refreshConnections();
+            updateFooter();
+        } else {
+            updateCableBadge();
+        }
+    });
 
     // The last oximeter chosen; Viatom/Wellue for a new profile.
     int type = p_profile->oxi->oximeterType();
@@ -383,7 +390,7 @@ void OximeterImport::showPage(QWidget *page, Step step)
 {
     ui->stackedWidget->setCurrentWidget(page);
     m_step = step;
-    if (step == DeviceStep) {
+    if (step == DeviceStep || step == MethodStep) {
         m_cableTimer.start();
     } else {
         m_cableTimer.stop();
@@ -453,7 +460,9 @@ void OximeterImport::updateFooter()
         m_nextButton->setText(tr("Choose files..."));
     } else if (page == m_methodPage) {
         m_nextButton->setText(tr("Connect"));
-        m_nextButton->setEnabled(method() != NoMethod);
+        // Not without a usable connection, nor before the oximeter's own cable is plugged in.
+        const QAbstractButton *chosen = m_methods->checkedButton();
+        m_nextButton->setEnabled(chosen && chosen->isEnabled() && (method() != UsbMethod || m_usbCableFound));
     } else if (page == m_serialPage) {
         m_nextButton->setText(tr("Next"));
         m_nextButton->setEnabled(false);   // the wizard moves on when the upload is complete
@@ -676,7 +685,7 @@ QWidget *OximeterImport::buildMethodPage()
 
     m_usbOption = option(UsbMethod, tr("Through the USB cable"), &m_usbDetail, &m_usbNote);
     m_bluetoothOption = option(BluetoothMethod, tr("Over Bluetooth"), &m_bluetoothDetail, &m_bluetoothNote);
-    m_serialOption = option(SerialMethod, tr("Through its serial cable"), &m_serialDetail, nullptr);
+    m_serialOption = option(SerialMethod, tr("Through its serial cable"), &m_serialDetail, &m_serialNote);
     m_serialSyncClock = new QCheckBox(tr("Set the oximeter's clock to this computer's time when connecting"), page);
     m_serialSyncClock->setChecked(p_profile->oxi->syncOximeterClock());
     connect(m_serialSyncClock, &QCheckBox::toggled, this, [](bool on) { p_profile->oxi->setSyncOximeterClock(on); });
@@ -800,36 +809,10 @@ void OximeterImport::refreshMethods()
              "use \"Through the USB cable\" instead.")
         : tr("Plug in the oximeter's USB cable, then choose upload in the oximeter's menu when OSCAR asks."));
 
-    const QString good = QString("color: %1; font-weight: bold;").arg(goodColor(this));
-    const QString warn = QString("color: %1; font-weight: bold;").arg(warnColor(this));
-
-    // USB cable
-    bool usbOk = viatomUsbBuilt();
-    QList<ViatomBle::Usb::Port> ports;
-    if (usbOk) {
-        for (const ViatomBle::Usb::Port &port : ViatomBle::Usb::findPorts()) {
-            if (ViatomBle::Usb::isViatom(port.cable) == viatom) {   // this card's cables only
-                ports.append(port);
-            }
-        }
-    }
-    const bool cable = !ports.isEmpty();
-    const bool blocked = cable && std::none_of(ports.begin(), ports.end(),
-                                               [](const ViatomBle::Usb::Port &p) { return p.accessible; });
-    m_usbOption->setEnabled(usbOk);
-    m_usbNote->setText(!usbOk ? tr("This version of OSCAR can't read the oximeter's USB cable.")
-                       : blocked ? tr("Cable found, but OSCAR needs your permission to use it; the next page "
-                                      "can set that up.")
-                       : cable ? tr("Cable found on USB.")
-                               : tr("No cable found yet. Plug it in; OSCAR waits for it on the next page."));
-    m_usbNote->setStyleSheet(!usbOk || blocked ? warn : cable ? good : QString());
-
-    // Bluetooth
-    const ViatomBle::Availability ble = ViatomBle::availability();
-    const bool bleOk = (ble == ViatomBle::Availability::Available);
-    m_bluetoothOption->setEnabled(bleOk);
-    m_bluetoothNote->setText(bleOk ? tr("Bluetooth is ready.") : ViatomBle::availabilityReason(ble) + QLatin1Char('.'));
-    m_bluetoothNote->setStyleSheet(bleOk ? good : warn);
+    refreshConnections();
+    const bool usbOk = m_usbOption->isEnabled();
+    const bool cable = m_usbCableFound;
+    const bool bleOk = m_bluetoothOption->isEnabled();
 
     // Data files and help for the device
     switch (type) {
@@ -889,6 +872,59 @@ void OximeterImport::refreshMethods()
         pick->setChecked(true);
     }
     m_serialSyncClock->setVisible(type == OXI_CMS50F37 && method() == SerialMethod);
+}
+
+void OximeterImport::refreshConnections()
+{
+    const bool viatom = (oximeterType() == OXI_VIATOM);
+    const QString good = QString("color: %1; font-weight: bold;").arg(goodColor(this));
+    const QString warn = QString("color: %1; font-weight: bold;").arg(warnColor(this));
+
+    // USB cable
+    bool usbOk = viatomUsbBuilt();
+    QList<ViatomBle::Usb::Port> ports;
+    if (usbOk) {
+        for (const ViatomBle::Usb::Port &port : ViatomBle::Usb::findPorts()) {
+            if (ViatomBle::Usb::isViatom(port.cable) == viatom) {   // this card's cables only
+                ports.append(port);
+            }
+        }
+    }
+    const bool cable = !ports.isEmpty();
+    m_usbCableFound = cable;
+    const bool blocked = cable && std::none_of(ports.begin(), ports.end(),
+                                               [](const ViatomBle::Usb::Port &p) { return p.accessible; });
+    m_usbOption->setEnabled(usbOk);
+    m_usbNote->setText(!usbOk ? tr("This version of OSCAR can't read the oximeter's USB cable.")
+                       : blocked ? tr("Cable found, but OSCAR needs your permission to use it; the next page "
+                                      "can set that up.")
+                       : cable ? tr("Cable found on USB.")
+                               : tr("Not plugged in. Plug in your oximeter to continue."));
+    m_usbNote->setStyleSheet(cable && !blocked ? good : warn);
+
+    // Bluetooth
+    const ViatomBle::Availability ble = ViatomBle::availability();
+    const bool bleOk = (ble == ViatomBle::Availability::Available);
+    m_bluetoothOption->setEnabled(bleOk);
+    m_bluetoothNote->setText(bleOk ? tr("Bluetooth is ready.") : ViatomBle::availabilityReason(ble) + QLatin1Char('.'));
+    m_bluetoothNote->setStyleSheet(bleOk ? good : warn);
+
+    // Serial cable. Only a warning: a cable without its driver is plugged in but not seen.
+    if (const SerialOximeter *oxi = serialLoader()) {
+        const bool serial = oxi->cableFound();
+        m_serialNote->setText(serial ? tr("Cable found.")
+                                     : tr("No cable found. Plug in your oximeter; if it is plugged in, its "
+                                          "cable's driver may be missing."));
+        m_serialNote->setStyleSheet(serial ? good : warn);
+    }
+}
+
+SerialOximeter *OximeterImport::serialLoader() const
+{
+    const int type = oximeterType();
+    return type == OXI_CMS50F37 ? qobject_cast<SerialOximeter *>(lookupLoader(cms50f37_class_name))
+         : type == OXI_CMS50 ? qobject_cast<SerialOximeter *>(lookupLoader(cms50_class_name))
+                             : nullptr;
 }
 
 // ----------------------------------------------------------------------------------------
@@ -1188,12 +1224,7 @@ SerialOximeter *OximeterImport::detectSerialOximeter()
     const int PORTSCAN_TIMEOUT = 30000;
     const int delay = 100;
 
-    SerialOximeter *oxi = nullptr;
-    if (oximeterType() == OXI_CMS50F37) {
-        oxi = qobject_cast<SerialOximeter *>(lookupLoader(cms50f37_class_name));
-    } else if (oximeterType() == OXI_CMS50) {
-        oxi = qobject_cast<SerialOximeter *>(lookupLoader(cms50_class_name));
-    }
+    SerialOximeter *oxi = serialLoader();
     if (!oxi) {
         return nullptr;
     }

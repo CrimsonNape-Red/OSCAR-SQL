@@ -19,6 +19,7 @@
 
 #include "viatombletests.h"
 #include "SleepLib/crypto.h"
+#include "SleepLib/viatomble/viatomble_availability.h"
 #include "SleepLib/viatomble/viatomble_dialect.h"
 #include "SleepLib/viatomble/viatomble_downloader.h"
 #include "SleepLib/viatomble/viatomble_o2rings.h"
@@ -1272,3 +1273,11 @@ void ViatomBleTests::testDeviceFamilyFromName()
     QCOMPARE(deviceFamilyFromName(""), DeviceFamily::NotViatom);
 }
 #endif
+
+void ViatomBleTests::testHasLowEnergy()
+{
+    // Features as adapters report them, lowest byte first: bit 6 of the fifth byte is Bluetooth LE.
+    QVERIFY(hasLowEnergy(Q_UINT64_C(0x875bffdbfe8fffff)));    // Bluetooth 4.0
+    QVERIFY(!hasLowEnergy(Q_UINT64_C(0x8359ff9bfe8fffff)));   // Bluetooth 2.1
+    QVERIFY(hasLowEnergy(0));                                 // not reported: not refused
+}

@@ -93,6 +93,10 @@ private:
     void updateFooter();
     void updateCableBadge();
     void refreshMethods();
+    //! Shows which connections can be used now. Repeated while the method page is open.
+    void refreshConnections();
+    //! The loader that reads the chosen oximeter over its serial cable, or null.
+    SerialOximeter *serialLoader() const;
     void showAbout();
 
     void startImport();
@@ -163,6 +167,8 @@ private:
     QLabel *m_csvDateExample = nullptr;
     QPushButton *m_serialOption = nullptr;
     QLabel *m_serialDetail = nullptr;
+    QLabel *m_serialNote = nullptr;
+    bool m_usbCableFound = false;        //!< the chosen oximeter's cable, for "Through the USB cable"
     QCheckBox *m_serialSyncClock = nullptr;
     QWidget *m_serialPage = nullptr;
     QLabel *m_serialTitle = nullptr;

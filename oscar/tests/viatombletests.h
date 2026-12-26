@@ -60,6 +60,8 @@ class ViatomBleTests : public QObject
     void testO2RingSWrongKey();
     void testO2RingSSilent();
 
+    void testHasLowEnergy();
+
 #ifdef OSCAR_HAVE_BLUETOOTH
     void testDeviceFamilyFromName();
 #endif

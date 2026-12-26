@@ -17,6 +17,7 @@
 
 #include "viatomble_protocol.h"
 #include "viatomble_scanner.h"
+#include "viatomble_availability.h"
 
 namespace ViatomBle {
 
@@ -143,7 +144,7 @@ QString brandName(const QString &rawName, DeviceFamily family)
 }
 
 Scanner::Scanner(QObject *parent)
-    : QObject(parent)
+    : QObject(parent), m_agent(QBluetoothAddress(chosenAdapter()))   // null: the system's default
 {
     connect(&m_agent, &QBluetoothDeviceDiscoveryAgent::deviceDiscovered, this, &Scanner::consider);
     connect(&m_agent, &QBluetoothDeviceDiscoveryAgent::deviceUpdated, this,
@@ -188,6 +189,7 @@ void Scanner::start(int timeoutMs)
     m_agent.stop();
     m_seen.clear();
     m_notLeLogged.clear();
+    m_heard.clear();
     m_viatomSeen = 0;
     qDebug().noquote() << "ViatomBle::Scanner: scanning for" << timeoutMs << "ms";
     m_agent.setLowEnergyDiscoveryTimeout(timeoutMs);
@@ -201,6 +203,9 @@ void Scanner::stop()
 
 void Scanner::consider(const QBluetoothDeviceInfo &info)
 {
+    if (info.rssi() != 0) {   // 0: remembered by the system, not heard now
+        m_heard.insert(info.address().isNull() ? info.deviceUuid().toString() : info.address().toString());
+    }
     if (!(info.coreConfigurations() & QBluetoothDeviceInfo::LowEnergyCoreConfiguration)) {
         // Not offered, but logged once a scan: a system that reports an oximeter without
         // the Bluetooth LE flag would otherwise leave no trace of it in a tester's log.

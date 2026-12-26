@@ -127,7 +127,7 @@ ViatomImportPanel::ViatomImportPanel(std::function<bool(const QString &)> import
     connect(m_scanner, &Scanner::deviceFound, this, &ViatomImportPanel::onDeviceFound);
     connect(m_scanner, &Scanner::finished, this, &ViatomImportPanel::onScanFinished);
     connect(m_scanner, &Scanner::error, this, [this](const QString &reason) {
-        m_status->setText(tr("Bluetooth search failed: %1").arg(reason));
+        m_scanError = reason;
         onScanFinished();
     });
 #endif
@@ -367,6 +367,7 @@ void ViatomImportPanel::startScan()
 {
     m_usbWatch->stop();
     m_autoRescanned = false;
+    m_scanError.clear();
     closeConnection();
     showPage(DevicesPage);
     // USB cables are found at once and listed before any Bluetooth device.
@@ -576,6 +577,7 @@ void ViatomImportPanel::onScanFinished()
             && !m_autoRescanned && availability() == Availability::Available) {
         m_autoRescanned = true;
         qDebug().noquote() << "ViatomBleImport: nothing found, searching once more";
+        m_scanError.clear();
         m_status->setText(tr("Still searching for oximeters..."));
         m_scanner->start(10000);
         return;
@@ -586,8 +588,23 @@ void ViatomImportPanel::onScanFinished()
         return;
     }
     if (bluetoothCount() == 0 && m_usbPorts.isEmpty()) {
-        m_status->setText(tr("No oximeter found. Check that it is switched on or in standby, close to the "
-                             "computer, and not connected to a phone app, then search again."));
+        int others = 0;
+#ifdef OSCAR_HAVE_BLUETOOTH
+        others = m_scanner ? m_scanner->devicesHeard() : 0;
+#endif
+        const QString check = tr("Check that the oximeter is switched on or in standby, close to the computer, and not "
+                                 "connected to a phone app, then search again.");
+        if (!m_scanError.isEmpty()) {
+            m_status->setText(tr("Bluetooth search failed: %1").arg(m_scanError));
+        } else if (others > 0) {
+            // Bluetooth works, so it is the oximeter.
+            m_status->setText(tr("No oximeter found. Bluetooth is working (%n other device(s) nearby), so the "
+                                 "oximeter is probably off or in use by a phone.", "", others)
+                              + QLatin1Char(' ') + check);
+        } else {
+            m_status->setText(tr("No oximeter found, nor any other Bluetooth device. If there are others nearby, "
+                                 "this computer's Bluetooth may not be working.") + QLatin1Char(' ') + check);
+        }
     } else if (m_usbPorts.isEmpty()
                && std::none_of(m_families.begin(), m_families.end(), [](DeviceFamily f) { return isSupported(f); })) {
         m_status->setText(tr("No oximeter OSCAR can download from was found. To help the developers add one "

@@ -41,6 +41,8 @@ class Scanner : public QObject
     void start(int timeoutMs = 10000);
     void stop();
     bool isActive() const { return m_agent.isActive(); }
+    //! Bluetooth devices of any kind heard in the last search (not those only remembered).
+    int devicesHeard() const { return int(m_heard.size()); }
 
   signals:
     //! Emitted once per device, and again if its signal strength changes.
@@ -56,6 +58,7 @@ class Scanner : public QObject
     //! device once, and again if its name arrives later.
     QHash<QString, QString> m_seen;
     QSet<QString> m_notLeLogged;   // devices passed over for not being Bluetooth LE, logged once a scan
+    QSet<QString> m_heard;
     int m_viatomSeen = 0;
 };
 

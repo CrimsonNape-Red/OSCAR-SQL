@@ -154,6 +154,7 @@ class ViatomImportPanel : public QWidget
     QCheckBox *m_setClock = nullptr;
     QList<ViatomBle::Usb::Port> m_usbPorts;      // listed first, then m_devices
     bool m_autoRescanned = false;                // a search that found nothing was repeated once
+    QString m_scanError;   // why the last Bluetooth search failed
     bool m_lastUsedSelected = false;             // this search found the oximeter used last time
     QString m_connectingId;                      // the Bluetooth device being connected to
     QTimer *m_usbWatch = nullptr;                // waits for a cable after startWithUsb() found none

@@ -87,6 +87,8 @@ public:
     virtual bool scanDevice(QString keyword="",quint16 vendor_id=0, quint16 product_id=0);
     //! Looks for this loader's USB serial ID, then for its alternative one if it has one.
     bool scanOwnDevice();
+    //! Whether a cable with one of those IDs is plugged in. Quiet, to be asked repeatedly.
+    bool cableFound() const;
     virtual bool openDevice();
     virtual void closeDevice();
 

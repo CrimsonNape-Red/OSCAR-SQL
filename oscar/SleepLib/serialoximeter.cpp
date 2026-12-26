@@ -7,6 +7,8 @@
  * License. See the file COPYING in the main directory of the source code
  * for more details. */
 
+#include <QtSerialPort/QSerialPortInfo>
+
 #include "serialoximeter.h"
 
 // Possibly need to replan this to include oximetry
@@ -32,6 +34,23 @@ bool SerialOximeter::scanOwnDevice()
     if (m_altVendorID && scanDevice("", m_altVendorID, m_altProductID)) {
         qDebug() << "seroxi - using the alternative USB serial ID" << Qt::hex << m_altVendorID << m_altProductID;
         return true;
+    }
+    return false;
+}
+
+bool SerialOximeter::cableFound() const
+{
+    // Asks Qt directly: SerialPortInfo records each look for the connection log.
+    const QList<QSerialPortInfo> ports = QSerialPortInfo::availablePorts();
+    for (const QSerialPortInfo &info : ports) {
+        if (!info.hasVendorIdentifier() || !info.hasProductIdentifier()) {
+            continue;
+        }
+        const quint16 vendor = info.vendorIdentifier(), product = info.productIdentifier();
+        if ((m_vendorID && vendor == m_vendorID && product == m_productID)
+                || (m_altVendorID && vendor == m_altVendorID && product == m_altProductID)) {
+            return true;
+        }
     }
     return false;
 }

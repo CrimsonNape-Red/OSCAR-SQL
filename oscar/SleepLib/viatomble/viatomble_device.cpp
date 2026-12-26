@@ -27,6 +27,7 @@
 #endif
 
 #include "viatomble_device.h"
+#include "viatomble_availability.h"
 #include "emay.h"
 #include "viatomble_o2rings.h"
 #include "viatomble_protocol.h"
@@ -88,7 +89,7 @@ void Device::connectToDevice(const QBluetoothDeviceInfo &info, DeviceFamily fami
                  : (family == DeviceFamily::Emay || family == DeviceFamily::Contec) ? QList<ServiceSpec>{emay}
                                                      : QList<ServiceSpec>{classic};
 
-    m_controller = QLowEnergyController::createCentral(info, this);
+    m_controller = QLowEnergyController::createCentral(info, QBluetoothAddress(chosenAdapter()), this);
     connect(m_controller, &QLowEnergyController::connected, this, &Device::onConnected);
     connect(m_controller, &QLowEnergyController::disconnected, this, &Device::onDisconnected);
     connect(m_controller, &QLowEnergyController::errorOccurred, this, &Device::onControllerError);

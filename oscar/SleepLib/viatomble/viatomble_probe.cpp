@@ -11,6 +11,7 @@
 #include <QLowEnergyDescriptor>
 
 #include "viatomble_probe.h"
+#include "viatomble_availability.h"
 
 namespace ViatomBle {
 
@@ -39,7 +40,7 @@ void Probe::start(const QBluetoothDeviceInfo &info)
     qDebug().noquote() << "ViatomBle::Probe: reading the details of" << info.name()
                        << (info.address().isNull() ? info.deviceUuid().toString() : info.address().toString());
 
-    m_controller = QLowEnergyController::createCentral(info, this);
+    m_controller = QLowEnergyController::createCentral(info, QBluetoothAddress(chosenAdapter()), this);
     connect(m_controller, &QLowEnergyController::connected, this, [this]() {
         qDebug() << "ViatomBle::Probe: connected, MTU" << m_controller->mtu();
         m_controller->discoverServices();
