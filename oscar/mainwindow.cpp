@@ -5166,36 +5166,7 @@ void MainWindow::on_actionPurgeCurrentDaysOximetry_triggered()
             return;
         }
 
-        ProgressDialog progress(this);
-        openPurgeProgress(progress, tr("Purging oximetry data..."));
-
-        QList<Session *> sessionlist=day->getSessions(MT_OXIMETER);
-
-        for (auto & sess : sessionlist) {
-            sess->Destroy();
-            delete sess;
-        }
-
-        {
-            ProfileRepository profileRepo;
-            ProfileData profileData = profileRepo.findByUsername(p_profile->user->userName());
-            if (profileData.id > 0) {
-                DailySummaryRepository summaryRepo;
-                Day* updatedDay = p_profile->GetDay(date, MT_UNKNOWN);
-                bool recalculated = updatedDay && summaryRepo.calculateAndStoreFromDay(updatedDay, profileData.id);
-                if (!recalculated) {
-                    summaryRepo.invalidateDate(profileData.id, date);
-                }
-            }
-        }
-
-        if (daily) {
-            daily->Unload(date);
-            daily->clearLastDay(); // otherwise Daily will crash
-            daily->ReloadGraphs();
-        }
-        if (overview) overview->ReloadGraphs();
-        if (welcome) welcome->refreshPage();
+        purgeDay(MT_OXIMETER);  // disabled sessions too, or their recordings could not be imported again
     } else {
         staticQMessageBox::information(this, STR_MessageBox_Information,
             tr("Select the day with valid oximetry data in daily view first."),QMessageBox::Ok);
