@@ -908,8 +908,18 @@ void OximeterImport::refreshConnections()
     const ViatomBle::Availability ble = ViatomBle::availability();
     const bool bleOk = (ble == ViatomBle::Availability::Available);
     m_bluetoothOption->setEnabled(bleOk);
-    m_bluetoothNote->setText(bleOk ? tr("Bluetooth is ready.") : ViatomBle::availabilityReason(ble) + QLatin1Char('.'));
-    m_bluetoothNote->setStyleSheet(bleOk ? good : warn);
+#ifdef Q_OS_MACOS
+    // availability() doesn't look at a Mac's Bluetooth, so don't say that it is ready.
+    if (bleOk) {
+        m_bluetoothNote->setText(tr("OSCAR checks Bluetooth when you connect."));
+        m_bluetoothNote->setStyleSheet(QString());
+    } else
+#endif
+    {
+        m_bluetoothNote->setText(bleOk ? tr("Bluetooth is ready.")
+                                       : ViatomBle::availabilityReason(ble) + QLatin1Char('.'));
+        m_bluetoothNote->setStyleSheet(bleOk ? good : warn);
+    }
 
     // Serial cable. Only a warning: a cable without its driver is plugged in but not seen.
     if (const SerialOximeter *oxi = serialLoader()) {

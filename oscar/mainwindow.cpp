@@ -312,6 +312,26 @@ void MainWindow::SetupGUI(bool batchMode)
 #ifdef Q_OS_MAC
     ui->action_About->setMenuRole(QAction::AboutRole);
     ui->action_Preferences->setMenuRole(QAction::PreferencesRole);
+
+    // macOS sends Cmd+A, C, V and X in its own file windows through the application's Edit
+    // menu; without one they do nothing there. Qt redirects these items to the file window.
+    QMenu *editMenu = new QMenu(tr("Edit"), this);
+    ui->menubar->insertMenu(ui->menu_View->menuAction(), editMenu);
+    const auto addEditAction = [this, editMenu](const QString &text, QKeySequence::StandardKey key, const char *slot) {
+        QAction *action = editMenu->addAction(text);
+        action->setShortcut(key);
+        connect(action, &QAction::triggered, this, [slot]() {
+            QWidget *w = QApplication::focusWidget();
+            if (w && w->metaObject()->indexOfMethod(QByteArray(slot) + "()") >= 0) {
+                QMetaObject::invokeMethod(w, slot);
+            }
+        });
+    };
+    addEditAction(tr("Cut"), QKeySequence::Cut, "cut");
+    addEditAction(tr("Copy"), QKeySequence::Copy, "copy");
+    addEditAction(tr("Paste"), QKeySequence::Paste, "paste");
+    editMenu->addSeparator();
+    addEditAction(tr("Select All"), QKeySequence::SelectAll, "selectAll");
 #endif
     ui->actionPrint_Report->setShortcuts(QKeySequence::Print);
     ui->action_Fullscreen->setShortcuts(QKeySequence::FullScreen);
