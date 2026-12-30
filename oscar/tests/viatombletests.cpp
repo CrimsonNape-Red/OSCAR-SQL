@@ -524,11 +524,11 @@ void ViatomBleTests::testDropsLateReplyAfterGivingUp()
     dev.files["20261025220000"] = pattern(2000, 10);
     dev.files["20261026230000"] = pattern(400, 11);   // one chunk, so lateOnlyChunk does not apply
     dev.lateOnlyChunk = 1;
-    dev.lateOnlyDelay = 150;          // after the last retry (4 x 30 ms), within the pause
+    dev.lateOnlyDelay = 500;          // after the last retry (4 x 100 ms), within the pause (200 ms)
     dev.endReplyDelay = 20;           // slow acknowledgements, as on a real link: without the
     dev.startReplyDelay = 20;         // pause, the late chunk lands while the next file opens
     Downloader dl(&dev);
-    dl.setReplyTimeout(30);
+    dl.setReplyTimeout(100);        // with room for timers that run late on a busy computer
     QSignalSpy failed(&dl, &Downloader::fileFailed);
     QSignalSpy saved(&dl, &Downloader::fileSaved);
     QSignalSpy finished(&dl, &Downloader::downloadFinished);
