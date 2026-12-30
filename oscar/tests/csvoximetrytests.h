@@ -32,6 +32,7 @@ class CsvOximetryTests : public QObject
     void testUserDateFormatInFile();
     void testTimesWithoutSecondsReported();
     void testUnusableFiles();
+    void testContecDetails();
 };
 
 DECLARE_TEST(CsvOximetryTests)

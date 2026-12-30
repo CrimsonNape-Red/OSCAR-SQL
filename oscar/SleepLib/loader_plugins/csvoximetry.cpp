@@ -460,6 +460,21 @@ static int reading(const QString &field, int low, int high)
     return int(v + 0.5);
 }
 
+//! Whether lines, from the first with content, are the details Contec's software saves beside a
+//! recording: "name=", "sex=" ... "startTime=2018-12-03 23:26:10", "length=31354".
+static bool isContecDetails(const QStringList &lines, int first)
+{
+    if (!lines[first].startsWith(QLatin1String("name="))) {
+        return false;
+    }
+    bool start = false, length = false;
+    for (const QString &line : lines.mid(first, 30)) {
+        start = start || line.startsWith(QLatin1String("startTime="));
+        length = length || line.startsWith(QLatin1String("length="));
+    }
+    return start && length;
+}
+
 Result parse(const QString &text, int gapSeconds, const QString &dateFormat)
 {
     Result result;
@@ -481,6 +496,11 @@ Result parse(const QString &text, int gapSeconds, const QString &dateFormat)
     }
     if (lines[first].startsWith(QChar(0xFEFF))) {
         lines[first].remove(0, 1);
+    }
+    if (isContecDetails(lines, first)) {
+        result.contecDetails = true;
+        result.error = tr("The file holds details of a recording, but no readings.");
+        return result;
     }
     const QChar sep = separatorOf(lines[first]);
     int colDate = -1, colTime = -1, colDateTime = 0, colSpo2 = 1, colPulse = 2;

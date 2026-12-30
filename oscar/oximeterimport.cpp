@@ -1496,7 +1496,7 @@ void OximeterImport::importCsvFiles()
         folder = QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation);
     }
     const QStringList files = QFileDialog::getOpenFileNames(this, tr("Choose CSV oximetry files"), folder,
-                                                            tr("CSV files (*.csv *.txt);;All files (*)"),
+                                                            tr("CSV files (*.csv);;CSV or text files (*.csv *.txt);;All files (*)"),
                                                             nullptr, nativeDialogOption());
     if (files.isEmpty()) {
         return;
@@ -1509,9 +1509,16 @@ void OximeterImport::importCsvFiles()
     // Read everything first, so a machine is only created when there is something for it.
     QList<CsvOximetry::Recording> recordings;
     QStringList problems;
+    int details = 0;
     for (const QString &path : files) {
         const QString file = QFileInfo(path).fileName();
         const CsvOximetry::Result r = CsvOximetry::read(path, 300, dateFormat);
+        if (r.contecDetails) {
+            // Nothing is lost by leaving it out: the readings and their times are in the .csv.
+            qDebug().noquote() << "oximod - CSV" << path << "left out: Contec's details of a recording";
+            details++;
+            continue;
+        }
         if (!r.ok()) {
             problems << file + QStringLiteral(": ") + r.error;
             qDebug().noquote() << "oximod - CSV" << path << "not imported:" << r.rows << "rows," << r.badRows << "unreadable;" << r.error;
@@ -1549,6 +1556,11 @@ void OximeterImport::importCsvFiles()
             p_profile->calculateDailySummaries();
             m_importedFiles = true;
         }
+    }
+
+    if (details == files.size()) {
+        problems << tr("The chosen .txt files hold details of recordings, but no readings. "
+                       "Choose the .csv files saved with them.");
     }
 
     const QString device = name.isEmpty() ? tr("Oximeter (CSV)") : name;

@@ -351,3 +351,28 @@ void CsvOximetryTests::testUnusableFiles()
     QVERIFY2(mostly.error.contains(QStringLiteral("line 1 has \"11/02/2026 02:24:12\"")), qPrintable(mostly.error));
     QVERIFY(!parse(QStringLiteral("2026-11-02 02:24:12,,\n2026-11-02 02:24:13,0,0\n")).ok());   // no readings
 }
+
+void CsvOximetryTests::testContecDetails()
+{
+    // The .txt Contec's software saves beside each .csv: recognized, so it can be left out quietly.
+    const Result details = parse(QStringLiteral(
+        "name=\r\nsex=0\r\nage=0\r\nNationality=\r\nweight=0.00 kg\r\nheight=0.00 cm\r\ncomment=\r\n"
+        "PIType=0\r\nstartTime=2018-12-04 23:10:55\r\nlength=815\r\n"));
+    QVERIFY(details.contecDetails);
+    QVERIFY(!details.ok());
+    QVERIFY(details.recordings.isEmpty());
+
+    // Its .csv is read, and other unusable text is still reported.
+    const Result csv = parse(QStringLiteral(
+        "DATE,TIME,SPO2,PULSE,PI\r\n"
+        "2018-12-04, 23:10:55, 95, 62, 530\r\n"
+        "2018-12-04, 23:10:56, 95, 63, 510\r\n"));
+    QVERIFY(!csv.contecDetails);
+    QVERIFY2(csv.ok(), qPrintable(csv.error));
+    QCOMPARE(csv.recordings.size(), 1);
+    QCOMPARE(csv.recordings.first().start(), QDateTime(QDate(2018, 12, 4), QTime(23, 10, 55)));
+    QCOMPARE(csv.recordings.first().samples[1].pulse, 63);
+    const Result other = parse(QStringLiteral("name=somebody\nlength=3\n"));
+    QVERIFY(!other.contecDetails);
+    QVERIFY(!other.ok());
+}

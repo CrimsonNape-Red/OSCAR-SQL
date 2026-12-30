@@ -70,6 +70,8 @@ struct Result
     int listedBadRows = 0;    //!< how many of them are named in problems
     int repeatedRows = 0;     //!< rows left out because a later row has the same time
     QString error;            //!< set if the file can't be used at all
+    //! The file is the .txt Contec's software saves with each recording: the user's details, no readings.
+    bool contecDetails = false;
     bool ok() const { return error.isEmpty(); }
 };
 
