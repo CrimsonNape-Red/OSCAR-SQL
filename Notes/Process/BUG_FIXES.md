@@ -4,6 +4,33 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-12-30 - Preferences: OK and Cancel hidden behind the task bar on laptops (#512)
+
+**Files:** `oscar/preferencesdialog.ui`, `.cpp`, `.h` (`geometryOnScreen()`),
+`oscar/tests/preferencesdialogtests.*` (new).
+
+**Symptom:** On a laptop the bottom of the Preferences dialog, with OK and Cancel, was behind the
+task bar.
+
+**Root causes:**
+1. The form is 994 pixels high and was shown at that size on any screen. A 1920x1080 laptop at 125%
+   has 816. Qt moves a new dialog onto the screen but doesn't make it smaller.
+2. The buttons were inside the scroll area with the tabs, which need about 860 to 900 pixels at the
+   usual font sizes. In a smaller dialog the buttons scrolled out of sight.
+3. On a second monitor with a higher scale factor than the main one, Windows enlarged the dialog past
+   the edges of the screen.
+
+**Fix:** The dialog is made to fit the free part of the main window's screen and placed there before
+it is shown. OK and Cancel are in their own row below the scroll area.
+
+**Non-obvious:**
+- Making the dialog smaller is not enough without moving the buttons (cause 2).
+- For cause 3 the position must be set as well as the size. With only the size set, Qt creates the
+  window on the main screen and it is scaled again when it moves to the other one. `setScreen()`
+  before showing it doesn't help.
+
+---
+
 ## 2026-12-23 - Steady Breathing missing after the first gap in a session
 
 **Files:** `oscar/SleepLib/calcs.cpp`, `.h` (`calcRespRate()`, `calcSteadyBreathingWaveform()`,

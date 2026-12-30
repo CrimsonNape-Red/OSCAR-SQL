@@ -1108,6 +1108,7 @@ test {
         tests/combostayopentests.cpp \
         tests/stayopenmenutests.cpp \
         tests/preferencessearchtests.cpp \
+        tests/preferencesdialogtests.cpp \
         tests/overviewbarstests.cpp \
         tests/settingschangelinestests.cpp \
         tests/graphcardtests.cpp \
@@ -1205,6 +1206,7 @@ test {
         tests/combostayopentests.h \
         tests/stayopenmenutests.h \
         tests/preferencessearchtests.h \
+        tests/preferencesdialogtests.h \
         tests/overviewbarstests.h \
         tests/settingschangelinestests.h \
         tests/graphcardtests.h \

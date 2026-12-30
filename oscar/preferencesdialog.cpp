@@ -21,6 +21,7 @@
 #include <QStandardPaths>
 #include <QDir>
 #include <QGuiApplication>
+#include <QScreen>
 #include <QTextStream>
 #include <QCalendarWidget>
 #include <QMenu>
@@ -127,12 +128,47 @@ QString PreferencesDialog::clinicalHelp() {
     return str.join("\n");
 }
 
+QRect PreferencesDialog::geometryOnScreen(const QSize &wanted, const QMargins &frame, const QRect &owner,
+                                          const QRect &available)
+{
+    const QRect room = available.marginsRemoved(frame);
+    QRect rect(QPoint(0, 0), wanted.boundedTo(room.size()));
+    rect.moveCenter(owner.center());
+    if (rect.right() > room.right()) rect.moveRight(room.right());
+    if (rect.bottom() > room.bottom()) rect.moveBottom(room.bottom());
+    if (rect.left() < room.left()) rect.moveLeft(room.left());
+    if (rect.top() < room.top()) rect.moveTop(room.top());
+    return rect;
+}
+
 PreferencesDialog::PreferencesDialog(QWidget *parent, Profile *_profile) :
     QDialog(parent, Qt::WindowTitleHint | Qt::WindowCloseButtonHint),
     ui(new Ui::PreferencesDialog),
     profile(_profile)
 {
     ui->setupUi(this);
+
+    // The form is taller than many laptop screens. Qt moves a new dialog onto the screen but
+    // doesn't make it smaller, so the bottom of it, with OK and Cancel, would be behind the
+    // task bar. The tabs scroll when there is less room than they need.
+    // Setting the position too, not only the size, creates the window on the right screen. Left
+    // to Qt it is created on the main screen, and on another one with a higher scale factor
+    // Windows then enlarges it past the edges.
+    const QWidget *window = parent ? parent->window() : nullptr;
+    if (const QScreen *onScreen = window ? window->screen() : QGuiApplication::primaryScreen()) {
+        // This dialog has no frame until it is shown: go by the main window's, but allow for a
+        // title bar even if that one has none (full screen)
+        QMargins frame(8, 40, 8, 8);
+        const QRect available = onScreen->availableGeometry();
+        QRect owner = available;
+        if (window) {
+            owner = window->geometry();
+            const QRect outer = window->frameGeometry();
+            frame = frame | QMargins(owner.left() - outer.left(), owner.top() - outer.top(),
+                                     outer.right() - owner.right(), outer.bottom() - owner.bottom());
+        }
+        setGeometry(geometryOnScreen(size(), frame, owner, available));
+    }
 
     channeltype.clear();
     channeltype[schema::FLAG] = tr("Flag");

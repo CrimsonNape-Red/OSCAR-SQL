@@ -84,6 +84,16 @@ class PreferencesDialog : public QDialog
     bool Save();
 
     QString clinicalHelp();
+
+    /*! \brief Where to put a dialog so that all of it is on the screen: centred on \p owner as
+        far as the screen's edges allow, and made smaller if it doesn't fit.
+        \param wanted    the size it would like to be, without the window frame
+        \param frame     what the title bar and borders add on each side
+        \param owner     the window it belongs to
+        \param available the part of the screen not taken by the task bar
+        \return the dialog's geometry, without the window frame */
+    static QRect geometryOnScreen(const QSize &wanted, const QMargins &frame, const QRect &owner,
+                                  const QRect &available);
 #ifndef NO_CHECKUPDATES
     //! \brief Updates the date text of the last time updates where checked
     void RefreshLastChecked();
