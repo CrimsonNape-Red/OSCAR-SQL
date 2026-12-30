@@ -14,7 +14,7 @@
 class QApplication;
 
 /*! \class PreferencesDialogTests
-    \brief The Preferences dialog on small screens: its size and position, and OK and Cancel in view. */
+    \brief The Preferences dialog on small screens: OK and Cancel stay in view. */
 class PreferencesDialogTests : public QObject
 {
     Q_OBJECT
@@ -22,8 +22,6 @@ private slots:
     void initTestCase();
     void cleanupTestCase();
 
-    void testGeometryOnScreen_data();
-    void testGeometryOnScreen();
     void testButtonsInViewAtAnyHeight();
 
 private:

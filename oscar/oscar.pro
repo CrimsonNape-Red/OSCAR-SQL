@@ -328,6 +328,7 @@ SOURCES += \
     driftplotwidget.cpp \
     backupdialog.cpp \
     restoredialog.cpp \
+    screenfit.cpp \
     sharedialog.cpp \
     purgerangedaysdialog.cpp \
     sqleditor.cpp \
@@ -596,6 +597,7 @@ HEADERS  += \
     driftplotwidget.h \
     backupdialog.h \
     restoredialog.h \
+    screenfit.h \
     sharedialog.h \
     purgerangedaysdialog.h \
     sqleditor.h \
@@ -1109,6 +1111,7 @@ test {
         tests/stayopenmenutests.cpp \
         tests/preferencessearchtests.cpp \
         tests/preferencesdialogtests.cpp \
+        tests/screenfittests.cpp \
         tests/overviewbarstests.cpp \
         tests/settingschangelinestests.cpp \
         tests/graphcardtests.cpp \
@@ -1207,6 +1210,7 @@ test {
         tests/stayopenmenutests.h \
         tests/preferencessearchtests.h \
         tests/preferencesdialogtests.h \
+        tests/screenfittests.h \
         tests/overviewbarstests.h \
         tests/settingschangelinestests.h \
         tests/graphcardtests.h \

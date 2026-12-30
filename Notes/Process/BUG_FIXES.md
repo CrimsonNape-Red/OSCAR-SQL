@@ -4,6 +4,32 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-12-30 - CSV Export Wizard and Restore Profile: buttons off the screen on laptops (#513)
+
+**Files:** `oscar/screenfit.cpp`, `.h` (new); `oscar/exports/report_exporter.cpp`;
+`oscar/restoredialog.ui`, `.cpp` (`ensureOnScreen()`); `oscar/preferencesdialog.cpp`, `.h`;
+`oscar/tests/screenfittests.*` (new).
+
+**Symptom:** On a 1366x768 laptop the buttons of the CSV Export Wizard were behind the task bar. In
+Restore Profile the same happened once the backup's profile name already existed.
+
+**Root causes:**
+1. The CSV Export Wizard always opened 780 pixels high, and was enlarged on a second monitor with a
+   higher scale factor, as Preferences was (#512).
+2. Restore Profile grows as groups appear, to 720 to 855 pixels with a name conflict, and could not be
+   made smaller. The fix for #190 moved it onto the screen but it could still be taller than that.
+
+**Fix:** The sizing from #512 is now `ScreenFit::placeOver()`, used by all three dialogs. In Restore
+Profile everything above the progress bar scrolls, and `ScreenFit::growToShow()` makes the dialog as
+tall as its contents need or the screen allows.
+
+**Non-obvious:**
+- A dialog with a scroll area no longer grows by itself when more is shown in it, so
+  `growToShow()` has to be called.
+- `placeOver()` only helps a dialog that can shrink. Its buttons must be outside the scroll area.
+
+---
+
 ## 2026-12-30 - Preferences: OK and Cancel hidden behind the task bar on laptops (#512)
 
 **Files:** `oscar/preferencesdialog.ui`, `.cpp`, `.h` (`geometryOnScreen()`),

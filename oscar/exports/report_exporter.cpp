@@ -11,6 +11,7 @@
 
 #include "report_exporter.h"
 #include "../translation.h"
+#include "../screenfit.h"
 #include "../database/report_tree_model.h"
 #include "../database/database_manager.h"
 #include "../database/orf_file_io.h"
@@ -83,6 +84,9 @@ ReportExporter::ReportExporter(QWidget* parent, const QString& currentProfileNam
     if (!restoreTreeState()) {
         m_treeView->expandToDepth(0);
     }
+
+    // Taller than some laptop screens; the report tree gets less room there
+    ScreenFit::placeOver(this, parent);
 
     qDebug() << "ReportExporter: Dialog created";
 }

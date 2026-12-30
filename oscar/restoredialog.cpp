@@ -9,17 +9,16 @@
 #include "restoredialog.h"
 #include "ui_restoredialog.h"
 #include "translation.h"
+#include "screenfit.h"
 
 #include <QtConcurrent>
 
 #include <QDir>
 #include <QFileDialog>
 #include <QFileInfo>
-#include <QGuiApplication>
 #include <QMessageBox>
 #include <QRadioButton>
 #include <QRegularExpression>
-#include <QScreen>
 #include <QStandardPaths>
 #include <QTimer>
 
@@ -95,6 +94,8 @@ RestoreDialog::RestoreDialog(QWidget* parent)
 
     // Start in local-file mode (sourceLocalRadio is checked in .ui).
     on_sourceLocalRadio_toggled(true);
+
+    ScreenFit::placeOver(this, parent);
 }
 
 RestoreDialog::~RestoreDialog()
@@ -171,6 +172,8 @@ void RestoreDialog::showNameGroup(bool visible)
 
 void RestoreDialog::showConflictGroup(bool visible)
 {
+    // It can also appear while the user edits the name, when nothing else checks the size
+    if (visible && !ui->conflictGroup->isVisible()) ensureOnScreen();
     ui->conflictGroup->setVisible(visible);
     if (!visible) {
         // Reset to default state so it's clean next time it appears.
@@ -229,20 +232,9 @@ QString RestoreDialog::computeRenameSuggestion(const QString& baseName) const
 void RestoreDialog::ensureOnScreen()
 {
     QTimer::singleShot(0, this, [this]() {
-        QScreen* screen = QGuiApplication::screenAt(frameGeometry().topLeft());
-        if (!screen)
-            screen = QGuiApplication::primaryScreen();
-        if (!screen) return;
-
-        const QRect avail = screen->availableGeometry();
-        QRect frame = frameGeometry();
-        if (frame.bottom() > avail.bottom()) frame.moveBottom(avail.bottom());
-        if (frame.top()    < avail.top())    frame.moveTop(avail.top());
-        if (frame.right()  > avail.right())  frame.moveRight(avail.right());
-        if (frame.left()   < avail.left())   frame.moveLeft(avail.left());
-        // move() positions the client area; subtract the frame inset.
-        const QPoint frameInset = frameGeometry().topLeft() - geometry().topLeft();
-        move(frame.topLeft() - frameInset);
+        ScreenFit::growToShow(this, ui->scrollArea);
+        // On a small screen the choice the user has to make could be below the visible part
+        if (ui->conflictGroup->isVisible()) ui->scrollArea->ensureWidgetVisible(ui->conflictGroup);
     });
 }
 
@@ -677,8 +669,7 @@ void RestoreDialog::onValidationFinished()
     // Run initial conflict check against the default name.
     updateConflictForName(defaultName);
 
-    // The dialog may have grown to show infoGroup / nameGroup / conflictGroup.
-    // Reposition if any part is now hidden behind the taskbar.
+    // Make room for infoGroup / nameGroup / conflictGroup, as far as the screen allows.
     ensureOnScreen();
 }
 

@@ -159,11 +159,11 @@ private:
     QString computeRenameSuggestion(const QString& baseName) const;
 
     /*!
-     * \brief Move the dialog so it is fully within the screen's available
-     *        geometry (i.e. not hidden behind the taskbar).
+     * \brief Make the dialog tall enough for the groups now shown, as far as the
+     *        screen allows (the rest scrolls), and keep all of it on the screen.
      *
-     * Scheduled via QTimer::singleShot(0) so it runs after the layout
-     * engine has computed the dialog's new size.
+     * Scheduled via QTimer::singleShot(0) so it runs once the caller has shown and
+     * filled in all of the groups.
      */
     void ensureOnScreen();
 

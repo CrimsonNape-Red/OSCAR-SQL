@@ -14,375 +14,402 @@
    <string>Restore Profile</string>
   </property>
   <layout class="QVBoxLayout" name="mainLayout">
-   <!-- Introductory text -->
+   <!-- Everything above the progress bar scrolls when the screen is too small for it -->
    <item>
-    <widget class="QLabel" name="introLabel">
-     <property name="styleSheet">
-      <string notr="true">border: 1px solid; border-radius: 6px; padding: 6px;</string>
+    <widget class="QScrollArea" name="scrollArea">
+     <property name="frameShape">
+      <enum>QFrame::Shape::NoFrame</enum>
      </property>
-     <property name="text">
-      <string>Select a backup package to restore. You can browse for a local file or paste a cloud share link.</string>
-     </property>
-     <property name="wordWrap">
+     <property name="widgetResizable">
       <bool>true</bool>
      </property>
-    </widget>
-   </item>
-   <!-- Source selection group -->
-   <item>
-    <widget class="QGroupBox" name="sourceGroup">
-     <property name="title">
-      <string>Source</string>
-     </property>
-     <layout class="QVBoxLayout" name="sourceLayout">
-      <!-- Local file row -->
-      <item>
-       <widget class="QRadioButton" name="sourceLocalRadio">
-        <property name="text">
-         <string>Local file:</string>
-        </property>
-        <property name="checked">
-         <bool>true</bool>
-        </property>
-       </widget>
-      </item>
-      <item>
-       <layout class="QHBoxLayout" name="localFileLayout">
+     <widget class="QWidget" name="scrollContents">
+      <layout class="QVBoxLayout" name="contentsLayout">
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+        <!-- Introductory text -->
         <item>
-         <spacer name="localIndentSpacer">
-          <property name="orientation">
-           <enum>Qt::Orientation::Horizontal</enum>
+         <widget class="QLabel" name="introLabel">
+          <property name="styleSheet">
+           <string notr="true">border: 1px solid; border-radius: 6px; padding: 6px;</string>
           </property>
-          <property name="sizeType">
-           <enum>QSizePolicy::Fixed</enum>
+          <property name="text">
+           <string>Select a backup package to restore. You can browse for a local file or paste a cloud share link.</string>
           </property>
-          <property name="sizeHint" stdset="0">
-           <size>
-            <width>20</width>
-            <height>0</height>
-           </size>
-          </property>
-         </spacer>
-        </item>
-        <item>
-         <widget class="QLineEdit" name="packagePathEdit">
-          <property name="placeholderText">
-           <string>Select a .oscar backup file...</string>
-          </property>
-          <property name="readOnly">
+          <property name="wordWrap">
            <bool>true</bool>
           </property>
          </widget>
         </item>
+        <!-- Source selection group -->
         <item>
-         <widget class="QPushButton" name="browseButton">
-          <property name="text">
-           <string>Browse...</string>
+         <widget class="QGroupBox" name="sourceGroup">
+          <property name="title">
+           <string>Source</string>
           </property>
+          <layout class="QVBoxLayout" name="sourceLayout">
+           <!-- Local file row -->
+           <item>
+            <widget class="QRadioButton" name="sourceLocalRadio">
+             <property name="text">
+              <string>Local file:</string>
+             </property>
+             <property name="checked">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="localFileLayout">
+             <item>
+              <spacer name="localIndentSpacer">
+               <property name="orientation">
+                <enum>Qt::Orientation::Horizontal</enum>
+               </property>
+               <property name="sizeType">
+                <enum>QSizePolicy::Fixed</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>20</width>
+                 <height>0</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+             <item>
+              <widget class="QLineEdit" name="packagePathEdit">
+               <property name="placeholderText">
+                <string>Select a .oscar backup file...</string>
+               </property>
+               <property name="readOnly">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="browseButton">
+               <property name="text">
+                <string>Browse...</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <!-- URL row -->
+           <item>
+            <widget class="QRadioButton" name="sourceUrlRadio">
+             <property name="text">
+              <string>Cloud share link:</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="urlLayout">
+             <item>
+              <spacer name="urlIndentSpacer">
+               <property name="orientation">
+                <enum>Qt::Orientation::Horizontal</enum>
+               </property>
+               <property name="sizeType">
+                <enum>QSizePolicy::Fixed</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>20</width>
+                 <height>0</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+             <item>
+              <widget class="QLineEdit" name="urlEdit">
+               <property name="placeholderText">
+                <string>Paste a share link (Dropbox, Google Drive, OneDrive, Box, ...)</string>
+               </property>
+               <property name="enabled">
+                <bool>false</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="downloadButton">
+               <property name="text">
+                <string>Download</string>
+               </property>
+               <property name="enabled">
+                <bool>false</bool>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="providerHintLayout">
+             <item>
+              <spacer name="hintIndentSpacer">
+               <property name="orientation">
+                <enum>Qt::Orientation::Horizontal</enum>
+               </property>
+               <property name="sizeType">
+                <enum>QSizePolicy::Fixed</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>20</width>
+                 <height>0</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+             <item>
+              <widget class="QLabel" name="providerHintLabel">
+               <property name="text">
+                <string/>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">color: gray; font-size: small;</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
          </widget>
         </item>
-       </layout>
-      </item>
-      <!-- URL row -->
-      <item>
-       <widget class="QRadioButton" name="sourceUrlRadio">
-        <property name="text">
-         <string>Cloud share link:</string>
-        </property>
-       </widget>
-      </item>
-      <item>
-       <layout class="QHBoxLayout" name="urlLayout">
+        <!-- Validate button (separate from source group for clarity) -->
         <item>
-         <spacer name="urlIndentSpacer">
-          <property name="orientation">
-           <enum>Qt::Orientation::Horizontal</enum>
+         <layout class="QHBoxLayout" name="validateLayout">
+          <item>
+           <spacer name="validateSpacer">
+            <property name="orientation">
+             <enum>Qt::Orientation::Horizontal</enum>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="validateButton">
+            <property name="text">
+             <string>Validate</string>
+            </property>
+            <property name="enabled">
+             <bool>false</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <!-- Package info group (hidden until validated) -->
+        <item>
+         <widget class="QGroupBox" name="infoGroup">
+          <property name="title">
+           <string>Package Information</string>
           </property>
-          <property name="sizeType">
-           <enum>QSizePolicy::Fixed</enum>
+          <property name="visible">
+           <bool>false</bool>
+          </property>
+          <layout class="QFormLayout" name="infoLayout">
+           <item row="0" column="0">
+            <widget class="QLabel" name="infoUsernameCaption">
+             <property name="text">
+              <string>Username:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QLabel" name="infoUsernameLabel">
+             <property name="text">
+              <string/>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="infoTypeCaption">
+             <property name="text">
+              <string>Export type:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QLabel" name="infoTypeLabel">
+             <property name="text">
+              <string/>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="0">
+            <widget class="QLabel" name="infoDateRangeCaption">
+             <property name="text">
+              <string>Date range:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="QLabel" name="infoDateRangeLabel">
+             <property name="text">
+              <string/>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="0">
+            <widget class="QLabel" name="infoPrivacyCaption">
+             <property name="text">
+              <string>Privacy applied:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="1">
+            <widget class="QLabel" name="infoPrivacyLabel">
+             <property name="text">
+              <string/>
+             </property>
+            </widget>
+           </item>
+           <item row="4" column="0">
+            <widget class="QLabel" name="infoSessionsCaption">
+             <property name="text">
+              <string>Sessions:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="4" column="1">
+            <widget class="QLabel" name="infoSessionsLabel">
+             <property name="text">
+              <string/>
+             </property>
+            </widget>
+           </item>
+           <item row="5" column="0">
+            <widget class="QLabel" name="infoSizeCaption">
+             <property name="text">
+              <string>Package size:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="5" column="1">
+            <widget class="QLabel" name="infoSizeLabel">
+             <property name="text">
+              <string/>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <!-- Restore options group (hidden until validated) -->
+        <item>
+         <widget class="QGroupBox" name="nameGroup">
+          <property name="title">
+           <string>Restore Options</string>
+          </property>
+          <property name="visible">
+           <bool>false</bool>
+          </property>
+          <layout class="QFormLayout" name="nameLayout">
+           <item row="0" column="0">
+            <widget class="QLabel" name="profileNameCaption">
+             <property name="text">
+              <string>Restore profile as:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QLineEdit" name="profileNameEdit">
+             <property name="placeholderText">
+              <string>Enter profile name...</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <!-- Conflict resolution group (hidden unless conflict detected) -->
+        <item>
+         <widget class="QGroupBox" name="conflictGroup">
+          <property name="title">
+           <string>Profile Name Conflict</string>
+          </property>
+          <property name="visible">
+           <bool>false</bool>
+          </property>
+          <layout class="QVBoxLayout" name="conflictLayout">
+           <item>
+            <widget class="QLabel" name="conflictLabel">
+             <property name="text">
+              <string>A profile with this name already exists. Choose how to resolve:</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QRadioButton" name="abortRadio">
+             <property name="text">
+              <string>Abort — do not import</string>
+             </property>
+             <property name="checked">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QRadioButton" name="renameRadio">
+             <property name="text">
+              <string>Rename — import as a copy</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QRadioButton" name="replaceRadio">
+             <property name="text">
+              <string>Replace — overwrite the existing profile (DANGEROUS)</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="noReplaceLabel">
+             <property name="text">
+              <string>Replace is not available: this backup does not include SD card data, so replacing would delete the existing SD card data permanently. Use Rename to import under a different name.</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+             <property name="visible">
+              <bool>false</bool>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <!-- Vertical spacer -->
+        <item>
+         <spacer name="verticalSpacer">
+          <property name="orientation">
+           <enum>Qt::Orientation::Vertical</enum>
           </property>
           <property name="sizeHint" stdset="0">
            <size>
             <width>20</width>
-            <height>0</height>
+            <height>10</height>
            </size>
           </property>
          </spacer>
         </item>
-        <item>
-         <widget class="QLineEdit" name="urlEdit">
-          <property name="placeholderText">
-           <string>Paste a share link (Dropbox, Google Drive, OneDrive, Box, ...)</string>
-          </property>
-          <property name="enabled">
-           <bool>false</bool>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QPushButton" name="downloadButton">
-          <property name="text">
-           <string>Download</string>
-          </property>
-          <property name="enabled">
-           <bool>false</bool>
-          </property>
-         </widget>
-        </item>
-       </layout>
-      </item>
-      <item>
-       <layout class="QHBoxLayout" name="providerHintLayout">
-        <item>
-         <spacer name="hintIndentSpacer">
-          <property name="orientation">
-           <enum>Qt::Orientation::Horizontal</enum>
-          </property>
-          <property name="sizeType">
-           <enum>QSizePolicy::Fixed</enum>
-          </property>
-          <property name="sizeHint" stdset="0">
-           <size>
-            <width>20</width>
-            <height>0</height>
-           </size>
-          </property>
-         </spacer>
-        </item>
-        <item>
-         <widget class="QLabel" name="providerHintLabel">
-          <property name="text">
-           <string/>
-          </property>
-          <property name="styleSheet">
-           <string notr="true">color: gray; font-size: small;</string>
-          </property>
-         </widget>
-        </item>
-       </layout>
-      </item>
-     </layout>
+      </layout>
+     </widget>
     </widget>
-   </item>
-   <!-- Validate button (separate from source group for clarity) -->
-   <item>
-    <layout class="QHBoxLayout" name="validateLayout">
-     <item>
-      <spacer name="validateSpacer">
-       <property name="orientation">
-        <enum>Qt::Orientation::Horizontal</enum>
-       </property>
-      </spacer>
-     </item>
-     <item>
-      <widget class="QPushButton" name="validateButton">
-       <property name="text">
-        <string>Validate</string>
-       </property>
-       <property name="enabled">
-        <bool>false</bool>
-       </property>
-      </widget>
-     </item>
-    </layout>
-   </item>
-   <!-- Package info group (hidden until validated) -->
-   <item>
-    <widget class="QGroupBox" name="infoGroup">
-     <property name="title">
-      <string>Package Information</string>
-     </property>
-     <property name="visible">
-      <bool>false</bool>
-     </property>
-     <layout class="QFormLayout" name="infoLayout">
-      <item row="0" column="0">
-       <widget class="QLabel" name="infoUsernameCaption">
-        <property name="text">
-         <string>Username:</string>
-        </property>
-       </widget>
-      </item>
-      <item row="0" column="1">
-       <widget class="QLabel" name="infoUsernameLabel">
-        <property name="text">
-         <string/>
-        </property>
-       </widget>
-      </item>
-      <item row="1" column="0">
-       <widget class="QLabel" name="infoTypeCaption">
-        <property name="text">
-         <string>Export type:</string>
-        </property>
-       </widget>
-      </item>
-      <item row="1" column="1">
-       <widget class="QLabel" name="infoTypeLabel">
-        <property name="text">
-         <string/>
-        </property>
-       </widget>
-      </item>
-      <item row="2" column="0">
-       <widget class="QLabel" name="infoDateRangeCaption">
-        <property name="text">
-         <string>Date range:</string>
-        </property>
-       </widget>
-      </item>
-      <item row="2" column="1">
-       <widget class="QLabel" name="infoDateRangeLabel">
-        <property name="text">
-         <string/>
-        </property>
-       </widget>
-      </item>
-      <item row="3" column="0">
-       <widget class="QLabel" name="infoPrivacyCaption">
-        <property name="text">
-         <string>Privacy applied:</string>
-        </property>
-       </widget>
-      </item>
-      <item row="3" column="1">
-       <widget class="QLabel" name="infoPrivacyLabel">
-        <property name="text">
-         <string/>
-        </property>
-       </widget>
-      </item>
-      <item row="4" column="0">
-       <widget class="QLabel" name="infoSessionsCaption">
-        <property name="text">
-         <string>Sessions:</string>
-        </property>
-       </widget>
-      </item>
-      <item row="4" column="1">
-       <widget class="QLabel" name="infoSessionsLabel">
-        <property name="text">
-         <string/>
-        </property>
-       </widget>
-      </item>
-      <item row="5" column="0">
-       <widget class="QLabel" name="infoSizeCaption">
-        <property name="text">
-         <string>Package size:</string>
-        </property>
-       </widget>
-      </item>
-      <item row="5" column="1">
-       <widget class="QLabel" name="infoSizeLabel">
-        <property name="text">
-         <string/>
-        </property>
-       </widget>
-      </item>
-     </layout>
-    </widget>
-   </item>
-   <!-- Restore options group (hidden until validated) -->
-   <item>
-    <widget class="QGroupBox" name="nameGroup">
-     <property name="title">
-      <string>Restore Options</string>
-     </property>
-     <property name="visible">
-      <bool>false</bool>
-     </property>
-     <layout class="QFormLayout" name="nameLayout">
-      <item row="0" column="0">
-       <widget class="QLabel" name="profileNameCaption">
-        <property name="text">
-         <string>Restore profile as:</string>
-        </property>
-       </widget>
-      </item>
-      <item row="0" column="1">
-       <widget class="QLineEdit" name="profileNameEdit">
-        <property name="placeholderText">
-         <string>Enter profile name...</string>
-        </property>
-       </widget>
-      </item>
-     </layout>
-    </widget>
-   </item>
-   <!-- Conflict resolution group (hidden unless conflict detected) -->
-   <item>
-    <widget class="QGroupBox" name="conflictGroup">
-     <property name="title">
-      <string>Profile Name Conflict</string>
-     </property>
-     <property name="visible">
-      <bool>false</bool>
-     </property>
-     <layout class="QVBoxLayout" name="conflictLayout">
-      <item>
-       <widget class="QLabel" name="conflictLabel">
-        <property name="text">
-         <string>A profile with this name already exists. Choose how to resolve:</string>
-        </property>
-        <property name="wordWrap">
-         <bool>true</bool>
-        </property>
-       </widget>
-      </item>
-      <item>
-       <widget class="QRadioButton" name="abortRadio">
-        <property name="text">
-         <string>Abort — do not import</string>
-        </property>
-        <property name="checked">
-         <bool>true</bool>
-        </property>
-       </widget>
-      </item>
-      <item>
-       <widget class="QRadioButton" name="renameRadio">
-        <property name="text">
-         <string>Rename — import as a copy</string>
-        </property>
-       </widget>
-      </item>
-      <item>
-       <widget class="QRadioButton" name="replaceRadio">
-        <property name="text">
-         <string>Replace — overwrite the existing profile (DANGEROUS)</string>
-        </property>
-       </widget>
-      </item>
-      <item>
-       <widget class="QLabel" name="noReplaceLabel">
-        <property name="text">
-         <string>Replace is not available: this backup does not include SD card data, so replacing would delete the existing SD card data permanently. Use Rename to import under a different name.</string>
-        </property>
-        <property name="wordWrap">
-         <bool>true</bool>
-        </property>
-        <property name="visible">
-         <bool>false</bool>
-        </property>
-       </widget>
-      </item>
-     </layout>
-    </widget>
-   </item>
-   <!-- Vertical spacer -->
-   <item>
-    <spacer name="verticalSpacer">
-     <property name="orientation">
-      <enum>Qt::Orientation::Vertical</enum>
-     </property>
-     <property name="sizeHint" stdset="0">
-      <size>
-       <width>20</width>
-       <height>10</height>
-      </size>
-     </property>
-    </spacer>
    </item>
    <!-- Progress bar -->
    <item>
@@ -397,6 +424,9 @@
     <widget class="QLabel" name="statusLabel">
      <property name="text">
       <string/>
+     </property>
+     <property name="wordWrap">
+      <bool>true</bool>
      </property>
     </widget>
    </item>
