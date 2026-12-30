@@ -100,8 +100,12 @@ private:
     void showAbout();
 
     void startImport();
-    //! CMS50 and ChoiceMMed: asks for a data file and reads it.
+    //! CMS50, EMAY and ChoiceMMed: asks for data files. One is read and matched to CPAP.
     void importOximeterFile();
+    //! Several of those files: stores each recording at its own time.
+    void importOximeterFiles(const QStringList &files);
+    //! The reader that could read the file, now holding its recordings; nullptr if none could.
+    SerialOximeter *openOximeterFile(const QString &path);
     //! Other oximeters: imports CSV files with the date and time, SpO2 and pulse on each row.
     void importCsvFiles();
     //! The date and time format chosen or typed for CSV files; empty for automatic.
@@ -123,13 +127,17 @@ private:
     void suggestCpapSession();
     void saveSession();
     /*! Stores oxirec as a session of mod's device starting at startTime. askDevice: the
-     *  recording came over the serial cable, so the reader can ask the device for its model. */
-    void storeSession(SerialOximeter *mod, QVector<OxiRecord> *oxirec, const QDateTime &startTime,
-                      bool askDevice = false);
+     *  recording came over the serial cable, so the reader can ask the device for its model.
+     *  Returns the device, for saveMachine(). */
+    Machine *storeSession(SerialOximeter *mod, QVector<OxiRecord> *oxirec, const QDateTime &startTime,
+                          bool askDevice = false);
+    void saveMachine(Machine *mach);
     /*! Imports a downloaded recording file that carries its own start time (an EMAY
      *  .spo2); true if it was imported or is already in OSCAR. */
     bool importRecordingFile(const QString &path);
     void showSummary(const QString &text, const QString &heading = QString());
+    //! The summary of a files import: importedText if any were, those already in OSCAR, and problems.
+    void showImportSummary(const QString &importedText, int imported, int already, const QStringList &problems);
 
     int oximeterType() const;
     Method method() const;

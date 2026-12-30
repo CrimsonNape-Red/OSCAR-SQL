@@ -27,6 +27,7 @@
 #include <QPlainTextEdit>
 #include <QProgressBar>
 #include <QPushButton>
+#include <QSet>
 #include <QStandardPaths>
 #include <QStackedWidget>
 #include <QGuiApplication>
@@ -815,6 +816,7 @@ void OximeterImport::refreshMethods()
     const bool bleOk = m_bluetoothOption->isEnabled();
 
     // Data files and help for the device
+    const QString several = QLatin1Char(' ') + tr("If you choose several, each is stored at its own time.");
     switch (type) {
     case OXI_VIATOM:
         m_bluetoothDetail->setText(tr("Put the oximeter in standby and close the Wellue/Viatom app on your phone. The oximeter "
@@ -826,7 +828,7 @@ void OximeterImport::refreshMethods()
         break;
     case OXI_EMAY:
         m_bluetoothDetail->setText(tr("Switch the oximeter on and close EMAY's app on your phone."));
-        m_filesDetail->setText(tr("Recordings OSCAR downloaded earlier (.spo2), in your profile's Oximetry_Data folder."));
+        m_filesDetail->setText(tr("Recordings OSCAR downloaded earlier (.spo2), in your profile's Oximetry_Data folder.") + several);
         m_deviceHelp->setText(tr("OSCAR can set the oximeter's clock when it connects, and never deletes "
                                  "recordings from it. EMAY support was written from EMAY's and Contec's apps "
                                  "and hasn't been tried on a device yet: please report how it goes, with "
@@ -838,14 +840,14 @@ void OximeterImport::refreshMethods()
                                  "data. Recordings already in OSCAR are skipped."));
         break;
     case OXI_MD300W1:
-        m_filesDetail->setText(tr("MedView .dat files saved by the ChoiceMMed software."));
+        m_filesDetail->setText(tr("MedView .dat files saved by the ChoiceMMed software.") + several);
         m_deviceHelp->setText(tr("If you want to match the recording to CPAP data, import your CPAP data first."));
         break;
     default:
         m_bluetoothDetail->setText(tr("For models with Bluetooth LE. Switch the oximeter on, turn on its wireless "
                                       "setting if it has one, and close Contec's app on your phone. This is new and "
                                       "hasn't been tried on a device yet: please report how it goes."));
-        m_filesDetail->setText(tr("Files saved by SpO2Review or a similar program (.spo, .spor, .spo2)."));
+        m_filesDetail->setText(tr("Files saved by SpO2Review or a similar program (.spo, .spor, .spo2).") + several);
         m_deviceHelp->setText(tr("Contec CMS50D+ devices do not have an internal clock, and do not record a starting time. If you do not have a CPAP session to link a recording to, you will have to enter the start time manually after the import process is completed.")
                               + QStringLiteral("<br><br>")
                               + tr("Version 2 models, whose cable is a plain USB cable and not a USB-to-serial one, are read through the USB cable on the Current Models card. Over the USB cable and over Bluetooth, OSCAR never deletes recordings from the oximeter."));
@@ -1128,22 +1130,20 @@ void OximeterImport::importOximeterFile()
     const QString filter = oximeterType() == OXI_MD300W1 ? tr("Oximetry Files (*.dat)")
                          : oximeterType() == OXI_EMAY    ? tr("Recordings OSCAR downloaded (*.spo2)")
                                                          : tr("Oximetry Files (*.spo *.spor *.spo2 *.SpO2 *.dat)");
-    QString filename = QFileDialog::getOpenFileName(this, tr("Select a valid oximetry data file"), documentsFolder,
-                                                    filter, nullptr, nativeDialogOption());
-    if (filename.isEmpty())
+    const QStringList files = QFileDialog::getOpenFileNames(this, tr("Choose oximetry data files"), documentsFolder,
+                                                            filter, nullptr, nativeDialogOption());
+    if (files.isEmpty())
         return;
+    if (files.size() > 1) {
+        importOximeterFiles(files);
+        return;
+    }
+    const QString filename = files.first();
 
     qDebug() << "oximod - Chosen filename is " << filename;
 
-    oximodule = nullptr;
-    for (SerialOximeter * loader : GetOxiLoaders()) {
-        if (loader && loader->Open(filename)) { // there is a null entry in loaders. so ths check is necessary
-            oximodule = loader;
-            break;
-        }
-    }
+    oximodule = openOximeterFile(filename);
     if (!oximodule) {
-        qWarning().noquote() << "oximod - no loader could read" << filename << "size" << QFileInfo(filename).size();
         QMessageBox::warning(this, STR_MessageBox_Warning, tr("No Oximetry module could parse the given file:")+QString("\n\n%1").arg(filename), QMessageBox::Ok);
         return;
     }
@@ -1156,6 +1156,70 @@ void OximeterImport::importOximeterFile()
     } else {
         showSyncPage();
     }
+}
+
+void OximeterImport::importOximeterFiles(const QStringList &files)
+{
+    // Several files: each recording is stored at its own time, without the CPAP-sync step,
+    // which is for one recording.
+    (*p_profile)[STR_PREF_LastOximetryPath] = QFileInfo(files.first()).absolutePath();
+    oximodule = nullptr;
+
+    int imported = 0;
+    int already = 0;
+    QStringList problems;
+    QSet<Machine *> machines;
+    for (const QString &path : files) {
+        const QString file = QFileInfo(path).fileName();
+        SerialOximeter *mod = openOximeterFile(path);
+        if (!mod) {
+            problems << tr("%1: not an oximetry file OSCAR can read").arg(file);
+            continue;
+        }
+        if (!mod->isStartTimeValid()) {
+            problems << tr("%1: has no start time. Import it on its own to set one.").arg(file);
+            mod->trashRecords();
+            continue;
+        }
+        for (auto it = mod->oxisessions.constBegin(); it != mod->oxisessions.constEnd(); ++it) {
+            if (!it.key().isValid() || it.value()->size() < 10) {
+                problems << tr("%1: has no usable recording").arg(file);
+                continue;
+            }
+            Machine *mach = p_profile->CreateMachine(mod->newInfo());
+            if (mach->SessionExists(SessionID(it.key().toUTC().toSecsSinceEpoch()))) {
+                already++;
+                continue;
+            }
+            machines.insert(storeSession(mod, it.value(), it.key()));
+            imported++;
+        }
+        mod->trashRecords();
+    }
+    if (imported > 0) {
+        for (Machine *mach : std::as_const(machines)) {
+            mach->Save();
+        }
+        p_profile->StoreMachines();
+        p_profile->calculateDailySummaries();
+        m_importedFiles = true;
+    }
+    showImportSummary(tr("%n recording(s) imported into OSCAR.", "", imported), imported, already, problems);
+}
+
+SerialOximeter *OximeterImport::openOximeterFile(const QString &path)
+{
+    for (SerialOximeter *loader : GetOxiLoaders()) {
+        if (!loader) { // there is a null entry in loaders, so this check is necessary
+            continue;
+        }
+        loader->trashRecords();     // of a file opened before
+        if (loader->Open(path)) {
+            return loader;
+        }
+    }
+    qWarning().noquote() << "oximod - no loader could read" << path << "size" << QFileInfo(path).size();
+    return nullptr;
 }
 
 // ----------------------------------------------------------------------------------------
@@ -1487,13 +1551,14 @@ void OximeterImport::importCsvFiles()
         }
     }
 
-    QString text;
     const QString device = name.isEmpty() ? tr("Oximeter (CSV)") : name;
-    if (imported > 0) {
-        text = tr("%n recording(s) imported into OSCAR as \"%1\".", "", imported).arg(device.toHtmlEscaped());
-    } else {
-        text = tr("No recordings were imported.");
-    }
+    showImportSummary(tr("%n recording(s) imported into OSCAR as \"%1\".", "", imported).arg(device.toHtmlEscaped()),
+                      imported, already, problems);
+}
+
+void OximeterImport::showImportSummary(const QString &importedText, int imported, int already, const QStringList &problems)
+{
+    QString text = imported > 0 ? importedText : tr("No recordings were imported.");
     if (already > 0) {
         text += QLatin1Char(' ') + tr("%n recording(s) were already in OSCAR.", "", already);
     }
@@ -1827,7 +1892,7 @@ void OximeterImport::saveSession()
         return;
     }
 
-    storeSession(oximodule, oxirec, ui->dateTimeEdit->dateTime(), m_serialImport);
+    saveMachine(storeSession(oximodule, oxirec, ui->dateTimeEdit->dateTime(), m_serialImport));
 
     mainwin->EnableTabs(true);  // somebody has to do it...
 
@@ -1844,8 +1909,8 @@ void OximeterImport::saveSession()
     accept();
 }
 
-void OximeterImport::storeSession(SerialOximeter *mod, QVector<OxiRecord> *oxirec, const QDateTime &startTime,
-                                  bool askDevice)
+Machine *OximeterImport::storeSession(SerialOximeter *mod, QVector<OxiRecord> *oxirec, const QDateTime &startTime,
+                                      bool askDevice)
 {
     MachineInfo info = mod->newInfo();
     Machine * mach = p_profile->CreateMachine(info);
@@ -2028,6 +2093,11 @@ void OximeterImport::storeSession(SerialOximeter *mod, QVector<OxiRecord> *oxire
 
     qDebug() << "oximod - Adding session to device";
     mach->AddSession(session);
+    return mach;
+}
+
+void OximeterImport::saveMachine(Machine *mach)
+{
     qDebug() << "oximod - Saving device";
     mach->Save();
     p_profile->StoreMachines();
@@ -2063,7 +2133,7 @@ bool OximeterImport::importRecordingFile(const QString &path)
         mod->trashRecords();
         return true;
     }
-    storeSession(mod, oxirec, start);
+    saveMachine(storeSession(mod, oxirec, start));
     mod->trashRecords();
     return true;
 }

@@ -180,6 +180,10 @@ bool MD300W1Loader::readDATFile(const QString & path)
     data = file.readAll();
     long size = data.size();
 
+    if (size < 3) {
+        qDebug() << "Short MD300W1 .dat file" << path;
+        return false;
+    }
     // Number of records
     int n = ((unsigned char)data.at(2) << 8) | (unsigned char)data.at(1);
 

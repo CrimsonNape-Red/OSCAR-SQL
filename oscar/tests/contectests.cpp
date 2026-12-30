@@ -6,6 +6,7 @@
  * License. See the file COPYING in the main directory of the source code
  * for more details. */
 
+#include <QDataStream>
 #include <QDir>
 #include <QFile>
 #include <QSet>
@@ -14,6 +15,7 @@
 #include <QTimer>
 
 #include "contectests.h"
+#include "SleepLib/loader_plugins/cms50_loader.h"
 #include "SleepLib/loader_plugins/cms50f37_loader.h"
 #include "SleepLib/viatomble/contec.h"
 #include "SleepLib/viatomble/viatomble_link.h"
@@ -1363,4 +1365,57 @@ void ContecTests::testSilentDevice()
     QVERIFY(!dl->isBusy());
     // Asked three times in all.
     QCOMPARE(dev.commands.size(), 3);
+}
+
+// Several files are read by the same reader, so nothing of one may show in the next, and a
+// damaged one must be refused.
+void ContecTests::testFilesOneAfterAnother()
+{
+    QTemporaryDir dir;
+    auto write = [&dir](const QString &name, const QDateTime &start, quint32 samples, int cutTo = -1) {
+        QByteArray data;
+        QDataStream out(&data, QIODevice::WriteOnly);
+        out.setByteOrder(QDataStream::LittleEndian);
+        out << quint16(60);
+        data.append(QByteArray(58, '\0'));
+        data.append('\1');
+        data.append(QByteArray(199, '\0'));
+        out.device()->seek(data.size());
+        const QDate d = start.date();
+        const QTime t = start.time();
+        out << quint32(d.isValid() ? d.year() : 0) << quint32(d.isValid() ? d.month() : 0)
+            << quint32(d.isValid() ? d.day() : 0) << quint32(t.isValid() ? t.hour() : 0)
+            << quint32(t.isValid() ? t.minute() : 0) << quint32(t.isValid() ? t.second() : 0) << samples;
+        for (quint32 i = 0; i < samples; i++) {
+            out << quint8(96) << quint8(60);
+        }
+        QFile f(dir.filePath(name));
+        if (f.open(QFile::WriteOnly)) {
+            f.write(cutTo >= 0 ? data.left(cutTo) : data);
+        }
+        return f.fileName();
+    };
+    const QDateTime start(QDate(2026, 11, 15), QTime(23, 10, 5));
+    const QString noClock = write(QStringLiteral("noclock.spo2"), QDateTime(), 20);
+    const QString good = write(QStringLiteral("good.spo2"), start, 30);
+    const QStringList damaged = { write(QStringLiteral("nosamples.spo2"), start, 0),
+                                  write(QStringLiteral("cut.spo2"), start, 20, 100),
+                                  write(QStringLiteral("empty.spo2"), start, 20, 0),
+                                  write(QStringLiteral("cut.spo"), start, 20, 30) };
+
+    CMS50Loader cms50;
+    CMS50F37Loader cms50f37;
+    for (SerialOximeter *reader : { static_cast<SerialOximeter *>(&cms50), static_cast<SerialOximeter *>(&cms50f37) }) {
+        QVERIFY(reader->Open(noClock));
+        QVERIFY(!reader->isStartTimeValid());
+        QVERIFY(reader->Open(good));
+        QVERIFY(reader->isStartTimeValid());
+        QCOMPARE(reader->startTime(), start);
+        QCOMPARE(reader->oxisessions.size(), 1);
+        QCOMPARE(reader->oxisessions.first()->size(), 30);
+        for (const QString &path : damaged) {
+            QVERIFY2(!reader->Open(path), qPrintable(path));
+        }
+        reader->trashRecords();
+    }
 }

@@ -570,6 +570,11 @@ bool CMS50Loader::readSpoRFile(QString path)
 
     qint64 filesize = file.size();
     data = file.readAll();
+    cms50dplus = false;     // whatever the file before was
+    if (filesize < 8 + 18 * 2) {
+        qWarning() << "oximeter file" << path << "is too short:" << filesize << "bytes";
+        return false;
+    }
     QDataStream in(data);
     in.setByteOrder(QDataStream::LittleEndian);
     quint16 pos;
@@ -612,6 +617,10 @@ bool CMS50Loader::readSpoRFile(QString path)
         quint32 year, month, day;
         quint32 hour, minute, second;
 
+        if (filesize < qint64(pos) + 0x1c + 200) {
+            qWarning() << "oximeter file" << path << "is too short:" << filesize << "bytes";
+            return false;
+        }
         if (data.at(pos) != 1) {
             qWarning() << "oximeter file" << path << "might be odd format";
         }
@@ -633,6 +642,10 @@ bool CMS50Loader::readSpoRFile(QString path)
         pos += 0x1c + 200;
 
         in >> samples;
+        if (samples == 0) {
+            qWarning() << "oximeter file" << path << "has no samples";
+            return false;
+        }
 
         int remainder = filesize - pos;
 

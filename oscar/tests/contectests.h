@@ -44,6 +44,7 @@ class ContecTests : public QObject
     void testClockOnlyIfAsked();
     void testKeepAlive();
     void testSilentDevice();
+    void testFilesOneAfterAnother();
 
   private:
     QCoreApplication *m_app = nullptr;
