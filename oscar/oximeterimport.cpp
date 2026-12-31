@@ -717,6 +717,7 @@ QWidget *OximeterImport::buildMethodPage()
     m_csvDateFormat->setCompleter(nullptr);   // it would change the capitals of what is typed
     m_csvDateFormat->addItem(tr("Automatic"));
     m_csvDateFormat->addItems({ QStringLiteral("mm/dd/yyyy hh:mm:ss"), QStringLiteral("dd/mm/yyyy hh:mm:ss"),
+                                QStringLiteral("hh:mm:ss dd/mm/yyyy"),
                                 QStringLiteral("mm/dd/yyyy hh:mm:ss AP"), QStringLiteral("dd.mm.yyyy hh:mm:ss"),
                                 QStringLiteral("yyyy/mm/dd hh:mm:ss"), QStringLiteral("dd-mmm-yyyy hh:mm:ss"),
                                 QStringLiteral("yyyymmddhhmmss") });
@@ -756,8 +757,10 @@ QWidget *OximeterImport::buildMethodPage()
                      "The header can also name it in place of the column's name, for example <tt>mm/dd/yyyy hh:mm:ss</tt>.") + "</li>"
         "<li>" + tr("The header is optional. With one, the columns can be in any order, and date and time "
                      "can be two columns (\"Date\", \"Time\").") + "</li>"
+        "<li>" + tr("A column named \"Motion\" or \"Movement\" is optional; 0 means no movement.") + "</li>"
+        "<li>" + tr("A line that begins with # is a comment and is left out.") + "</li>"
         "<li>" + tr("Comma, semicolon or tab between fields.") + "</li>"
-        "<li>" + tr("An empty field or 0 means no reading at that moment.") + "</li>"
+        "<li>" + tr("An empty field, or 0 for SpO2 or pulse, means no reading at that moment.") + "</li>"
         "<li>" + tr("A pause of more than 5 minutes starts a new recording, so one file can hold several nights.") + "</li>"
         "<li>" + tr("Files saved with <i>Export as CSV</i> in Wellue's O2 Insight Pro import as they are.") + "</li>"
         "</ul>");

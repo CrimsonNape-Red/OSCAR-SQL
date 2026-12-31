@@ -32,14 +32,18 @@ class Session;
  *  - Comma, semicolon or tab between fields.
  *  - Date and time as yyyy-MM-dd HH:mm[:ss[.zzz]], a "T" allowed between them, with an
  *    optional offset (+01:00, Z); without one it is local time. O2 Insight Pro's
- *    "10:59:17PM Jul 15, 2026" is read too, so its CSV export imports as it is.
+ *    "10:59:17PM Jul 15, 2026" and ViHealth's "22:01:25 Nov 15 2026" are read too.
  *  - Dates in another order (12/11/2026) are read when the header names the form in place of
  *    the column's name: "mm/dd/yyyy hh:mm:ss" or "dd/mm/yyyy hh:mm:ss" (or two columns,
  *    "dd/mm/yyyy" and "hh:mm:ss"). Without that they are refused: which number is the month
  *    can't be told from the file.
+ *    The time may also come first ("hh:mm:ss dd/mm/yyyy").
  *  - Any other form is read when it is given as a pattern (see DateFormat), which the wizard
  *    asks for; the header's form is then not used.
  *  - Fields in double quotes may hold the separator.
+ *  - A column the header names "Motion" or "Movement" is read too; 0 is no movement, and an
+ *    empty field is no reading.
+ *  - A line that begins with # is a comment.
  *  - An empty field, 0, or a value out of range is no reading at that moment.
  *  - Rows may be out of order. A pause longer than the gap limit starts a new recording.
  */
@@ -52,6 +56,7 @@ struct Sample
     QDateTime time;   //!< local time
     int spo2 = 0;     //!< 0: no reading
     int pulse = 0;    //!< 0: no reading
+    double motion = -1;   //!< 0: no movement; below 0: no reading, or no such column
 };
 
 struct Recording

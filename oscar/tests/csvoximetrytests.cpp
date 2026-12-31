@@ -6,16 +6,36 @@
  * License. See the file COPYING in the main directory of the source code
  * for more details. */
 
+#include <memory>
+
 #include <QTimeZone>
 
 #include "csvoximetrytests.h"
 #include "SleepLib/loader_plugins/csvoximetry.h"
+#include "SleepLib/machine.h"
+#include "SleepLib/profiles.h"
+#include "SleepLib/schema.h"
+#include "SleepLib/session.h"
+
+#define TESTDATA_PATH "./testdata/"
 
 using namespace CsvOximetry;
 
 static QDateTime local(int y, int mo, int d, int h, int mi, int s)
 {
     return QDateTime(QDate(y, mo, d), QTime(h, mi, s));
+}
+
+void CsvOximetryTests::initTestCase()
+{
+    p_profile = new Profile(TESTDATA_PATH "profile/", false);
+    schema::init();
+}
+
+void CsvOximetryTests::cleanupTestCase()
+{
+    delete p_profile;
+    p_profile = nullptr;
 }
 
 void CsvOximetryTests::testPlainRows()
@@ -375,4 +395,150 @@ void CsvOximetryTests::testContecDetails()
     const Result other = parse(QStringLiteral("name=somebody\nlength=3\n"));
     QVERIFY(!other.contecDetails);
     QVERIFY(!other.ok());
+}
+
+// "hh:mm:ss dd/mm/yyyy", chosen in the wizard or named by the header; a day (or month, or hour)
+// below 10 can have one digit or two.
+void CsvOximetryTests::testTimeBeforeDate()
+{
+    const QString form = QStringLiteral("hh:mm:ss dd/mm/yyyy");
+    const QString rows = QStringLiteral("02:24:16 5/11/2026,96,59\n02:24:17 05/11/2026,95,60\n2:24:18 5/11/2026,94,61\n");
+    const Result results[] = {
+        parse(rows, 300, form),
+        parse(QStringLiteral("DateTime,SpO2,Pulse\n") + rows, 300, form),
+        parse(form + QStringLiteral(",SpO2,Pulse\n") + rows),
+    };
+    for (const Result &r : results) {
+        QVERIFY2(r.ok(), qPrintable(r.error));
+        QCOMPARE(r.badRows, 0);
+        QCOMPARE(r.recordings.size(), 1);
+        QCOMPARE(r.recordings.first().samples.size(), 3);
+        QCOMPARE(r.recordings.first().start(), local(2026, 11, 5, 2, 24, 16));
+        QCOMPARE(r.recordings.first().end(), local(2026, 11, 5, 2, 24, 18));
+    }
+    // the day is optional-zero in the other forms as well
+    for (const QString &f : { QStringLiteral("dd/mm/yyyy hh:mm:ss"), QStringLiteral("dd.mm.yyyy hh:mm:ss") }) {
+        const QString sep = f.mid(2, 1);
+        for (const QString &day : { QStringLiteral("5"), QStringLiteral("05") }) {
+            const QString row = day + sep + QStringLiteral("11") + sep + QStringLiteral("2026 02:24:16,96,59\n");
+            QCOMPARE(parse(row, 300, f).recordings.value(0).start(), local(2026, 11, 5, 2, 24, 16));
+            QCOMPARE(parse(f + QStringLiteral(",SpO2,Pulse\n") + row).recordings.value(0).start(), local(2026, 11, 5, 2, 24, 16));
+        }
+    }
+    // AM/PM, no seconds, and month first when the header says so
+    const Result us = parse(QStringLiteral("hh:mm mm/dd/yyyy,SpO2,Pulse\n11:58 PM 11/5/2026,96,59\n"));
+    QVERIFY2(us.ok(), qPrintable(us.error));
+    QCOMPARE(us.recordings.first().start(), local(2026, 11, 5, 23, 58, 0));
+    // without the form, still not guessed
+    QVERIFY(!parse(QStringLiteral("DateTime,SpO2,Pulse\n") + rows).ok());
+}
+
+// ViHealth puts the time first (from !190): a month's name is read as it is; with numbers only,
+// the message says which formats to choose from.
+void CsvOximetryTests::testViHealthDates()
+{
+    const Result named = parse(QStringLiteral(
+        "Time,Oxygen Level,Pulse Rate,Motion,O2 Reminder,PR Reminder\n"
+        "22:01:25 Nov 05 2026,98,63,0,0,0\n"
+        "22:01:26 Nov 5 2026,97,62,4,0,0\n"));
+    QVERIFY2(named.ok(), qPrintable(named.error));
+    QCOMPARE(named.badRows, 0);
+    const Recording &rec = named.recordings.first();
+    QCOMPARE(rec.start(), local(2026, 11, 5, 22, 1, 25));
+    QCOMPARE(rec.end(), local(2026, 11, 5, 22, 1, 26));
+    QCOMPARE(rec.samples[1].spo2, 97);
+    QCOMPARE(rec.samples[1].pulse, 62);
+    QCOMPARE(rec.samples[1].motion, 4.0);
+
+    const QString numeric = QStringLiteral("Time,Oxygen Level,Pulse Rate,Motion\r\n22:01:25 05/11/2026,98,63,0\r\n");
+    const Result automatic = parse(numeric);
+    QVERIFY(!automatic.ok());
+    QVERIFY2(automatic.error.contains(QStringLiteral("hh:mm:ss dd/mm/yyyy")), qPrintable(automatic.error));
+    QVERIFY2(automatic.error.contains(QStringLiteral("hh:mm:ss mm/dd/yyyy")), qPrintable(automatic.error));
+    QCOMPARE(parse(numeric, 300, QStringLiteral("hh:mm:ss dd/mm/yyyy")).recordings.value(0).start(), local(2026, 11, 5, 22, 1, 25));
+    QCOMPARE(parse(numeric, 300, QStringLiteral("hh:mm:ss mm/dd/yyyy")).recordings.value(0).start(), local(2026, 5, 11, 22, 1, 25));
+}
+
+void CsvOximetryTests::testMotion()
+{
+    for (const QString &name : { QStringLiteral("Motion"), QStringLiteral("Movement"), QStringLiteral("MOVEMENT") }) {
+        const Result r = parse(QStringLiteral("Time,%1,SpO2,Pulse\n").arg(name) + QStringLiteral(
+            "2026-11-02 02:24:12,0,97,58\n"
+            "2026-11-02 02:24:13,14,,\n"
+            "2026-11-02 02:24:14,,96,59\n"
+            "2026-11-02 02:24:15,--,96,59\n"));
+        QVERIFY2(r.ok(), qPrintable(r.error));
+        const auto &s = r.recordings.first().samples;
+        QCOMPARE(s.size(), 4);
+        QCOMPARE(s[0].motion, 0.0);     // no movement is a reading
+        QCOMPARE(s[1].motion, 14.0);
+        QVERIFY(s[2].motion < 0);       // nothing recorded
+        QVERIFY(s[3].motion < 0);
+        QCOMPARE(s[0].spo2, 97);
+        QCOMPARE(s[0].pulse, 58);
+    }
+    // optional: no such column, no movement, and a fourth column without a header isn't taken for it
+    QVERIFY(parse(QStringLiteral("DateTime,SpO2,Pulse\n2026-11-02 02:24:12,97,58\n")).recordings.first().samples[0].motion < 0);
+    QVERIFY(parse(QStringLiteral("2026-11-02 02:24:12,97,58,7\n")).recordings.first().samples[0].motion < 0);
+}
+
+void CsvOximetryTests::testMotionInSession()
+{
+    Machine mach(nullptr, 3);
+    auto session = [&mach](const QString &rows) {
+        const Result r = parse(QStringLiteral("DateTime,SpO2,Pulse,Motion\n") + rows);
+        return std::unique_ptr<Session>(r.ok() ? CsvOximetry::buildSession(&mach, r.recordings.first()) : nullptr);
+    };
+    const auto s = session(QStringLiteral(
+        "2026-11-02 02:24:10,97,58,0\n"
+        "2026-11-02 02:24:11,97,58,0\n"
+        "2026-11-02 02:24:12,97,58,5\n"
+        "2026-11-02 02:24:13,97,58,\n"
+        "2026-11-02 02:24:14,97,58,0\n"
+        "2026-11-02 02:24:15,97,58,2\n"));
+    QVERIFY(s != nullptr);
+    const auto &lists = s->eventlist[POS_Movement];
+    QCOMPARE(lists.size(), 2);                    // an empty field is a gap; 0 is not
+    QCOMPARE(lists[0]->data(0), EventDataType(0));
+    QCOMPARE(lists[0]->first(), s->first());
+    QCOMPARE(lists[1]->data(0), EventDataType(0));
+    QCOMPARE(s->Min(POS_Movement), EventDataType(0));
+    QCOMPARE(s->Max(POS_Movement), EventDataType(5));
+    QCOMPARE(s->eventlist[OXI_SPO2].size(), 1);
+
+    // decimals and large amounts keep their size
+    const auto f = session(QStringLiteral("2026-11-02 02:24:10,97,58,0\n2026-11-02 02:24:11,97,58,0.35\n"));
+    QVERIFY(qAbs(f->Max(POS_Movement) - 0.35) < 0.0005);
+    const auto big = session(QStringLiteral("2026-11-02 02:24:10,97,58,0\n2026-11-02 02:24:11,97,58,60000\n"));
+    QCOMPARE(big->Max(POS_Movement), EventDataType(60000));
+
+    // no movement column, or an empty one: no movement graph
+    QVERIFY(!session(QStringLiteral("2026-11-02 02:24:10,97,58,\n"))->eventlist.contains(POS_Movement));
+}
+
+void CsvOximetryTests::testComments()
+{
+    // before the header (with other separators and a byte-order mark), among the rows, and indented
+    const Result r = parse(QStringLiteral(
+        "\uFEFF# Exported by; some; program\n"
+        "\n"
+        "#2026-11-01 02:00:00,90,50\n"
+        "DateTime,SpO2,Pulse\n"
+        "2026-11-02 02:24:12,97,58\n"
+        "# 2026-11-02 02:24:13,80,40\n"
+        "  # note\n"
+        "2026-11-02 02:24:14,96,59\n"
+        "#\n"));
+    QVERIFY2(r.ok(), qPrintable(r.error));
+    QCOMPARE(r.rows, 2);
+    QCOMPARE(r.badRows, 0);
+    QCOMPARE(r.recordings.first().samples.size(), 2);
+    QCOMPARE(r.recordings.first().start(), local(2026, 11, 2, 2, 24, 12));
+
+    // without a header; line numbers count the comments
+    const Result bad = parse(QStringLiteral("# a\n2026-11-02 02:24:12,97,58\n2026-11-02 02:24:13,97,58\nfoo,97,58\n"));
+    QVERIFY(bad.ok());
+    QVERIFY2(bad.problems.value(0).contains(QStringLiteral("line 4")), qPrintable(bad.problems.value(0)));
+
+    QVERIFY(!parse(QStringLiteral("# only\n# comments\n")).ok());
 }

@@ -16,6 +16,8 @@ class CsvOximetryTests : public QObject
     Q_OBJECT
 
   private slots:
+    void initTestCase();
+    void cleanupTestCase();
     void testPlainRows();
     void testHeaderInAnyOrder();
     void testSeparateDateAndTimeColumns();
@@ -33,6 +35,11 @@ class CsvOximetryTests : public QObject
     void testTimesWithoutSecondsReported();
     void testUnusableFiles();
     void testContecDetails();
+    void testTimeBeforeDate();
+    void testViHealthDates();
+    void testMotion();
+    void testMotionInSession();
+    void testComments();
 };
 
 DECLARE_TEST(CsvOximetryTests)

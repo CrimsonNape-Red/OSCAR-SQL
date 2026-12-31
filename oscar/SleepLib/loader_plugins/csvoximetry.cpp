@@ -7,6 +7,7 @@
  * for more details. */
 
 #include <algorithm>
+#include <cmath>
 
 #include <QCoreApplication>
 #include <QFile>
@@ -83,11 +84,12 @@ static QStringList splitFields(const QString &line, QChar sep)
 }
 
 //! Other layouts seen in exports, read with English month names: O2 Insight Pro writes
-//! "10:59:17PM Jul 15, 2026".
+//! "10:59:17PM Jul 15, 2026", ViHealth "22:01:25 Nov 15 2026".
 static QDateTime parseOtherDateTime(const QString &text)
 {
     static const char *const FORMATS[] = {
         "hh:mm:ssAP MMM d, yyyy", "hh:mm:ss AP MMM d, yyyy", "hh:mm:ssAP MMM d yyyy",
+        "HH:mm:ss MMM d yyyy", "HH:mm:ss MMM d, yyyy",
         "MMM d, yyyy hh:mm:ssAP", "MMM d, yyyy hh:mm:ss AP", "MMM d, yyyy HH:mm:ss",
     };
     const QString t = text.simplified();
@@ -155,15 +157,23 @@ static QString dateOrderIn(const QString &header)
     return o;
 }
 
-//! A date in the order the header named, then the time: "12/11/2026 0:34:16", "11.12.2026 00:34",
-//! "12/11/26 12:34:16 AM". Local time.
+//! A date in the order the header named, and the time after or before it: "12/11/2026 0:34:16",
+//! "11.12.2026 00:34", "12/11/26 12:34:16 AM", "0:34:16 12/11/2026". Local time.
 static QDateTime parseOrderedDateTime(const QString &text, const QString &order)
 {
     static const QRegularExpression re(QStringLiteral(
         "^(\\d{1,4})\\s*[/.\\-]\\s*(\\d{1,4})\\s*[/.\\-]\\s*(\\d{1,4})[T ,]+(\\d{1,2}):(\\d{2})"
         "(?::(\\d{2})(?:[.,](\\d{1,3})\\d*)?)?\\s*(a\\.?m\\.?|p\\.?m\\.?)?$"),
         QRegularExpression::CaseInsensitiveOption);
-    const QRegularExpressionMatch m = re.match(text.simplified());
+    static const QRegularExpression timeFirst(QStringLiteral(
+        "^(\\d{1,2}:[\\d:.,]*\\d\\s*(?:[ap]\\.?m\\.?)?)[ ,]+(\\d{1,4}\\s*[/.\\-].*)$"),
+        QRegularExpression::CaseInsensitiveOption);
+    QString t = text.simplified();
+    const QRegularExpressionMatch swapped = timeFirst.match(t);
+    if (swapped.hasMatch()) {
+        t = swapped.captured(2) + QLatin1Char(' ') + swapped.captured(1);
+    }
+    const QRegularExpressionMatch m = re.match(t);
     if (!m.hasMatch() || order.size() != 3) {
         return QDateTime();
     }
@@ -460,6 +470,20 @@ static int reading(const QString &field, int low, int high)
     return int(v + 0.5);
 }
 
+//! An amount of movement, 0 or more in the oximeter's own unit; -1 for none (empty or not a number).
+static double motionReading(const QString &field)
+{
+    bool ok = false;
+    const double v = QString(field).replace(QLatin1Char(','), QLatin1Char('.')).toDouble(&ok);
+    return ok && std::isfinite(v) && v >= 0 ? v : -1;
+}
+
+//! Whether a line is a comment: it begins with #.
+static bool isComment(const QString &line)
+{
+    return line.trimmed().startsWith(QLatin1Char('#'));
+}
+
 //! Whether lines, from the first with content, are the details Contec's software saves beside a
 //! recording: "name=", "sex=" ... "startTime=2018-12-03 23:26:10", "length=31354".
 static bool isContecDetails(const QStringList &lines, int first)
@@ -485,17 +509,20 @@ Result parse(const QString &text, int gapSeconds, const QString &dateFormat)
     }
     QStringList lines = text.split(QRegularExpression(QStringLiteral("\\r\\n|\\n|\\r")));
 
-    // The first line with content decides the separator and whether there is a header.
+    if (lines[0].startsWith(QChar(0xFEFF))) {
+        lines[0].remove(0, 1);
+    }
+
+    // The first line with content, comments aside, decides the separator and whether there is a header.
     int first = 0;
-    while (first < lines.size() && lines[first].trimmed().isEmpty()) {
+    bool comments = false;
+    while (first < lines.size() && (lines[first].trimmed().isEmpty() || isComment(lines[first]))) {
+        comments = comments || isComment(lines[first]);
         first++;
     }
     if (first >= lines.size()) {
-        result.error = tr("The file is empty.");
+        result.error = comments ? tr("The file has no readings.") : tr("The file is empty.");
         return result;
-    }
-    if (lines[first].startsWith(QChar(0xFEFF))) {
-        lines[first].remove(0, 1);
     }
     if (isContecDetails(lines, first)) {
         result.contecDetails = true;
@@ -503,7 +530,7 @@ Result parse(const QString &text, int gapSeconds, const QString &dateFormat)
         return result;
     }
     const QChar sep = separatorOf(lines[first]);
-    int colDate = -1, colTime = -1, colDateTime = 0, colSpo2 = 1, colPulse = 2;
+    int colDate = -1, colTime = -1, colDateTime = 0, colSpo2 = 1, colPulse = 2, colMotion = -1;
     QString dateOrder;   // "mdy", "dmy" ...: set when the header names the form of its dates
     const QStringList head = splitFields(lines[first], sep);
     // A first line whose other fields are numbers is a row of readings even when its date and
@@ -535,6 +562,12 @@ Result parse(const QString &text, int gapSeconds, const QString &dateFormat)
             }
             if (colTime < 0 && timeForm.match(h).hasMatch()) {
                 colTime = i;
+                continue;
+            }
+            if (h.startsWith(QLatin1String("motion")) || h.startsWith(QLatin1String("movement"))) {
+                if (colMotion < 0) {
+                    colMotion = i;
+                }
                 continue;
             }
             if (colSpo2 < 0 && (h.contains(QLatin1String("spo2")) || h.contains(QLatin1String("sat"))
@@ -573,7 +606,7 @@ Result parse(const QString &text, int gapSeconds, const QString &dateFormat)
     QString firstBadWhen;     // the first date and time that was not understood, and its line
     int firstBadLine = 0;
     for (int n = first; n < lines.size(); n++) {
-        if (lines[n].trimmed().isEmpty()) {
+        if (lines[n].trimmed().isEmpty() || isComment(lines[n])) {
             continue;
         }
         result.rows++;
@@ -606,16 +639,26 @@ Result parse(const QString &text, int gapSeconds, const QString &dateFormat)
         }
         s.spo2 = reading(field(colSpo2), 50, 100);
         s.pulse = reading(field(colPulse), 20, 250);   // 255 is a common "no reading"
+        s.motion = motionReading(field(colMotion));
         samples.append(s);
     }
 
     // A row is only refused for its date and time, so say which one and what is read.
-    const QString wanted = format.isEmpty()
-        ? tr("line %1 has \"%2\". OSCAR reads 2026-11-02 02:24:16 (year-month-day). For another form, set the "
-             "date and time format in the Oximetry Wizard, for example mm/dd/yyyy hh:mm:ss or "
-             "dd/mm/yyyy hh:mm:ss").arg(firstBadLine).arg(firstBadWhen)
-        : tr("line %1 has \"%2\", which does not fit the date and time format \"%3\"")
-              .arg(QString::number(firstBadLine), firstBadWhen, format.pattern());
+    static const QRegularExpression timeFirst(QStringLiteral(
+        "^\\s*\\d{1,2}:\\d{2}(?::\\d{2})?\\s+\\d{1,2}/\\d{1,2}/\\d{4}\\s*$"));
+    QString wanted;
+    if (!format.isEmpty()) {
+        wanted = tr("line %1 has \"%2\", which does not fit the date and time format \"%3\"")
+                     .arg(QString::number(firstBadLine), firstBadWhen, format.pattern());
+    } else if (timeFirst.match(firstBadWhen).hasMatch()) {
+        wanted = tr("line %1 has \"%2\". In the Oximetry Wizard, choose the date and time format hh:mm:ss dd/mm/yyyy "
+                    "if the day comes first, or type hh:mm:ss mm/dd/yyyy if the month comes first")
+                     .arg(QString::number(firstBadLine), firstBadWhen);
+    } else {
+        wanted = tr("line %1 has \"%2\". OSCAR reads 2026-11-02 02:24:16 (year-month-day). For another form, set the "
+                    "date and time format in the Oximetry Wizard, for example mm/dd/yyyy hh:mm:ss or "
+                    "dd/mm/yyyy hh:mm:ss").arg(QString::number(firstBadLine), firstBadWhen);
+    }
     if (samples.isEmpty()) {
         result.error = result.rows == 0 ? tr("The file has no readings.")
                                         : tr("None of the rows could be read: %1.").arg(wanted);
@@ -709,28 +752,30 @@ Machine *machine(const QString &rawName)
     return p_profile->CreateMachine(info, id);
 }
 
-//! Adds a channel's readings as events at their own times, ending a section at a gap.
-static void addChannel(Session *session, ChannelID code, const QVector<Sample> &samples,
-                       int Sample::*value)
+//! Adds a channel's readings as events at their own times, ending a section at a gap. value gives a
+//! sample's reading, already divided by gain, or a number below 0 for none.
+template <typename Value>
+static void addChannel(Session *session, ChannelID code, const QVector<Sample> &samples, Value value,
+                       EventDataType gain = 1.0)
 {
     EventList *el = nullptr;
-    int last = 0;
+    int last = -1;
     qint64 lastTime = 0;
     for (const Sample &s : samples) {
         const qint64 t = s.time.toMSecsSinceEpoch();
-        const int v = s.*value;
-        if (v > 0) {
+        const int v = value(s);
+        if (v >= 0) {
             if (!el) {
-                el = session->AddEventList(code, EVL_Event);
+                el = session->AddEventList(code, EVL_Event, gain);
             }
             if (v != last) {
-                if (last > 0) {
+                if (last >= 0) {
                     el->AddEvent(t, last);
                 }
                 el->AddEvent(t, v);
             }
             lastTime = t;
-        } else if (last > 0) {
+        } else if (last >= 0) {
             el->AddEvent(t, last);   // end the section where the readings stop
             session->setLast(code, t);
             // The next reading starts a new list, so the dropout stays a gap rather than
@@ -739,10 +784,33 @@ static void addChannel(Session *session, ChannelID code, const QVector<Sample> &
         }
         last = v;
     }
-    if (el && last > 0) {
+    if (el && last >= 0) {
         el->AddEvent(lastTime, last);
         session->setLast(code, lastTime);
     }
+}
+
+//! Adds the movement, if the file has it. Events hold whole numbers up to 32767: amounts with
+//! decimals (0.35) or larger ones are stored in steps that fit.
+static bool addMotion(Session *session, const QVector<Sample> &samples)
+{
+    double most = -1;
+    bool whole = true;
+    for (const Sample &s : samples) {
+        most = std::max(most, s.motion);
+        whole = whole && s.motion == std::floor(s.motion);
+    }
+    if (most < 0) {
+        return false;
+    }
+    double gain = whole ? 1.0 : 0.001;
+    while (most / gain > 32767) {
+        gain *= 10;
+    }
+    addChannel(session, POS_Movement, samples,
+               [gain](const Sample &s) { return s.motion < 0 ? -1 : int(std::lround(s.motion / gain)); },
+               EventDataType(gain));
+    return true;
 }
 
 Session *buildSession(Machine *mach, const Recording &rec)
@@ -754,8 +822,9 @@ Session *buildSession(Machine *mach, const Recording &rec)
     auto *session = new Session(mach, sid);
     session->really_set_first(rec.start().toMSecsSinceEpoch());
 
-    addChannel(session, OXI_SPO2, rec.samples, &Sample::spo2);
-    addChannel(session, OXI_Pulse, rec.samples, &Sample::pulse);
+    addChannel(session, OXI_SPO2, rec.samples, [](const Sample &s) { return s.spo2 > 0 ? s.spo2 : -1; });
+    addChannel(session, OXI_Pulse, rec.samples, [](const Sample &s) { return s.pulse > 0 ? s.pulse : -1; });
+    const bool motion = addMotion(session, rec.samples);
 
     calcSPO2Drop(session);
     calcPulseChange(session);
@@ -773,6 +842,15 @@ Session *buildSession(Machine *mach, const Recording &rec)
         session->Max(code);
         session->avg(code);
         session->wavg(code);
+    }
+    if (motion) {
+        session->first(POS_Movement);
+        session->last(POS_Movement);
+        session->count(POS_Movement);
+        session->Min(POS_Movement);
+        session->Max(POS_Movement);
+        session->avg(POS_Movement);
+        session->wavg(POS_Movement);
     }
     session->really_set_last(rec.end().toMSecsSinceEpoch());
     session->SetChanged(true);

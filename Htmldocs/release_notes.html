@@ -19,6 +19,9 @@
     <ul style="margin-top:0">
       <li>[new] BMC G3X: E6 B20A Plus supported</li>
       <li>[fix] Oximetry Wizard: Time/Date format options and error checking for CSV import</li>
+      <li>[new] Oximetry Wizard: CSV import offers the date and time format hh:mm:ss dd/mm/yyyy; days below 10 can have one digit or two; dates such as 22:01:25 Nov 15 2026 (ViHealth) are read automatically</li>
+      <li>[new] Oximetry Wizard: CSV import reads an optional Motion or Movement column and shows it on the Movement graph</li>
+      <li>[new] Oximetry Wizard: CSV import skips lines that begin with #, as comments</li>
       <li>[fix] Oximetry Wizard: shows which connections can be used, says when the computer's Bluetooth is too old, and asks for the cable before going on</li>
       <li>[fix] Purge Oximetry Data, Current Days: disabled sessions are now purged too, so the recording can be imported again</li>
       <li>[fix] Oximetry Wizard: several Contec, EMAY or ChoiceMMed data files can be chosen and imported at once</li>

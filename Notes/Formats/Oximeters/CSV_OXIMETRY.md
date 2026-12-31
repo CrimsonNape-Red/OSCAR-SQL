@@ -28,7 +28,13 @@ DateTime,SpO2,Pulse
     named with "date" or "time" (`Timestamp`), or two columns, `Date` and `Time`;
   - SpO2: "spo2", "sat", "oxygen" or "o2";
   - pulse: "pulse", "heart", "bpm", or `PR` / `HR`.
-  Other columns are ignored.
+  - movement (optional): a name that begins with "Motion" or "Movement".
+  Other columns are ignored. Without a header there is no movement.
+- **Movement:** 0 is no movement; an empty field, text or a negative number is no reading. Any
+  other amount is kept in the oximeter's own unit, decimals included (to 0.001), and shown on
+  the Movement graph (`POS_Movement`), as for Viatom oximeters.
+- **Comments:** a line that begins with `#` is left out, before the header as well. So a header
+  can't begin with `#`.
 - **Separators:** comma, semicolon or tab, whichever the first line has most of. Fields
   in double quotes are fine; a decimal comma is fine for values.
 - **Missing readings:** an empty field, `0`, text such as `--`, or a value out of range
@@ -40,6 +46,10 @@ DateTime,SpO2,Pulse
 - A byte-order mark and Windows line endings are fine.
 
 ## Known exports
+
+**ViHealth** (from !190; no file seen by us): dates such as `22:01:25 Nov 05 2026` import as
+they are, movement included. For `22:01:25 05/11/2026`, choose `hh:mm:ss dd/mm/yyyy` in **Date
+and time format** if the day comes first, or type `hh:mm:ss mm/dd/yyyy` if the month does.
 
 **Wellue O2 Insight Pro**, *Export as CSV* (checked on 2026-11-02 with a SleepU recording,
 `SleepU_20260715225917.csv`, exported on Windows 10): imports as it is.
@@ -55,7 +65,7 @@ Time,SpO2(%),Pulse Rate(bpm),Motion,SpO2 Reminder,PR Reminder,
   (`hh:mm:ssAP MMM d, yyyy`); the reader handles quoted fields and this layout.
 - One row per 4 seconds for the SleepU; a trailing comma on every line.
 - No reading: SpO2 255, pulse 65535 (both out of range, so ignored).
-- Motion and the two reminder columns are ignored.
+- Motion is read as movement; the two reminder columns are ignored.
 - The 9.3-hour recording above imported as one session; its averages (SpO2 96.6%,
   pulse 65.8, minimum SpO2 92) agree with the file.
 
@@ -89,7 +99,8 @@ Dates such as `12/11/2026` are not read by themselves: which of the two numbers 
 month can't be told from the file, and a wrong guess would put the night on another
 date. They are read when the header names the form in place of the date column's name:
 `mm/dd/yyyy hh:mm:ss` or `dd/mm/yyyy hh:mm:ss` (any order of d, m and y; `/`, `.` or `-`
-between; letters in either case; seconds optional in the rows; AM/PM and two-digit
+between; the time can also come first, `hh:mm:ss dd/mm/yyyy`; letters in either case; no leading
+zeros needed; seconds optional in the rows; AM/PM and two-digit
 years read; or two columns, `dd/mm/yyyy` and `hh:mm:ss`). Under such a header the usual
 `yyyy-MM-dd` form is still read. Such dates, and times without seconds, are what a
 spreadsheet writes when it saves a CSV file again.
