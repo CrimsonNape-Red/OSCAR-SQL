@@ -844,6 +844,10 @@ Session *buildSession(Machine *mach, const Recording &rec)
         session->wavg(code);
     }
     if (motion) {
+        // Session::Min() leaves out a list of all zeros, but a stretch without movement counts.
+        for (EventList *list : session->eventlist.value(POS_Movement)) {
+            session->updateMin(POS_Movement, list->Min());
+        }
         session->first(POS_Movement);
         session->last(POS_Movement);
         session->count(POS_Movement);

@@ -506,6 +506,19 @@ void CsvOximetryTests::testMotionInSession()
     QCOMPARE(s->Max(POS_Movement), EventDataType(5));
     QCOMPARE(s->eventlist[OXI_SPO2].size(), 1);
 
+    // a stretch of nothing but zeros counts for the minimum, before or after a gap
+    const QString still = QStringLiteral("2026-11-02 02:24:%1,97,58,0\n");
+    const QString moving = QStringLiteral("2026-11-02 02:24:%1,97,58,5\n2026-11-02 02:24:%2,97,58,9\n");
+    const QString gap = QStringLiteral("2026-11-02 02:24:20,97,58,\n");
+    for (const QString &rows : { still.arg(10) + gap + moving.arg(30).arg(31), moving.arg(10).arg(11) + gap + still.arg(30) }) {
+        const auto z = session(rows);
+        QCOMPARE(z->eventlist[POS_Movement].size(), 2);
+        QCOMPARE(z->Min(POS_Movement), EventDataType(0));
+        QCOMPARE(z->Max(POS_Movement), EventDataType(9));
+    }
+    QCOMPARE(session(moving.arg(10).arg(11))->Min(POS_Movement), EventDataType(5));
+    QCOMPARE(session(still.arg(10))->Max(POS_Movement), EventDataType(0));
+
     // decimals and large amounts keep their size
     const auto f = session(QStringLiteral("2026-11-02 02:24:10,97,58,0\n2026-11-02 02:24:11,97,58,0.35\n"));
     QVERIFY(qAbs(f->Max(POS_Movement) - 0.35) < 0.0005);
