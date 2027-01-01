@@ -13,12 +13,15 @@
 
 #include "profileimportruntests.h"
 
+#include <QDataStream>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QSqlQuery>
 
 #include "SleepLib/appsettings.h"
 #include "SleepLib/common.h"
+#include "SleepLib/machine_common.h"
 #include "SleepLib/preferences.h"
 #include "SleepLib/profiles.h"
 #include "SleepLib/schema.h"
@@ -43,6 +46,57 @@ bool touch(const QString & path)
 bool sessionFolder(const QString & profile, const QString & name)
 {
     return touch(profile + "/" + name + "/Summaries/5f000000.000");
+}
+
+/*! \brief Add a journal device with id 0x2222 to the machines.xml of the profile folder \a profile */
+bool addJournalDevice(const QString & profile)
+{
+    QFile file(profile + "/machines.xml");
+    if (!file.open(QIODevice::ReadOnly)) return false;
+    QByteArray xml = file.readAll();
+    file.close();
+    xml.replace("</machines>", "<machine id=\"8738\" type=\"4\" class=\"Journal\"><properties/>"
+                "<brand>Journal</brand><model/><serial>00002222</serial></machine></machines>");
+    return file.open(QIODevice::WriteOnly) && file.write(xml) == xml.size();
+}
+
+/*! \brief Write a journal entry with one bookmark, as OSCAR 1.7.1 stores it
+    \param folder the journal's folder
+    \param id     session id: the start of the entry in seconds
+    \param name   the bookmark's name */
+bool journalEntry(const QString & folder, quint32 id, const QString & name)
+{
+    const QString path = folder + "/Summaries/" + QString("%1.000").arg(id, 8, 16, QLatin1Char('0'));
+    if (!touch(path)) return false;
+    QFile file(path);
+    if (!file.open(QIODevice::WriteOnly)) return false;
+    QDataStream out(&file);
+    out.setVersion(QDataStream::Qt_4_6);
+    out.setByteOrder(QDataStream::LittleEndian);
+    const qint64 start = qint64(id) * 1000;
+    QHash<ChannelID, QVariant> settings;
+    settings[Bookmark_Start] = QVariantList{ QVariant(start) };
+    settings[Bookmark_End] = QVariantList{ QVariant(start + 60000) };
+    settings[Bookmark_Notes] = QStringList(name);
+    out << magic << quint16(18) << filetype_summary << quint32(0x2222) << id
+        << start << qint64(start + 3600000) << settings;
+    // The rest holds nothing in a journal: 20 channel tables and lists, two flags, the slices
+    for (int i = 0; i < 20; ++i) out << quint32(0);
+    out << false << false << quint32(0);
+    return out.status() == QDataStream::Ok;
+}
+
+/*! \brief The bookmark names of \a profile in the database, one JSON list for each entry */
+QStringList importedBookmarks(const QString & profile)
+{
+    QStringList names;
+    QSqlQuery query(DatabaseManager::instance().database());
+    query.prepare("SELECT json_value FROM session_settings WHERE profile_id = ? AND channel_id = ? ORDER BY id");
+    query.addBindValue(ProfileRepository().findByUsername(profile).id);
+    query.addBindValue(Bookmark_Notes);
+    if (!query.exec()) return QStringList("query failed");
+    while (query.next()) names << query.value(0).toString();
+    return names;
 }
 
 } // namespace
@@ -193,6 +247,33 @@ void ProfileImportRunTests::testWaitingProfiles()
 
     ProfileImporter::forgetWaiting();
     QVERIFY(ProfileImporter::unfinishedImports().isEmpty());
+}
+
+// GitLab #516: a second journal folder, which OSCAR 1.7.1 doesn't read, comes first by name.
+void ProfileImportRunTests::testJournalFolderOfTheJournalDevice()
+{
+    const QString source = makeSource("TwoJournals");
+    QVERIFY(!source.isEmpty());
+    QVERIFY(addJournalDevice(source));
+    QVERIFY(journalEntry(source + "/Journal_00001111", 0x5f000000, "stale"));
+    QVERIFY(journalEntry(source + "/Journal_00002222", 0x5f100000, "current"));
+
+    ProfileImporter importer;
+    QVERIFY2(importer.importProfile(source, "TwoJournals"), qPrintable(importer.lastError()));
+    QCOMPARE(importedBookmarks("TwoJournals"), QStringList("[\"current\"]"));
+}
+
+// The only journal folder is read whatever its name is, as before #516.
+void ProfileImportRunTests::testJournalFolderNamedAnotherWay()
+{
+    const QString source = makeSource("OtherJournal");
+    QVERIFY(!source.isEmpty());
+    QVERIFY(addJournalDevice(source));
+    QVERIFY(journalEntry(source + "/Journal_00001111", 0x5f000000, "only"));
+
+    ProfileImporter importer;
+    QVERIFY2(importer.importProfile(source, "OtherJournal"), qPrintable(importer.lastError()));
+    QCOMPARE(importedBookmarks("OtherJournal"), QStringList("[\"only\"]"));
 }
 
 void ProfileImportRunTests::cleanupTestCase()

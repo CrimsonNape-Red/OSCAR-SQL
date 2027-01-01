@@ -2658,8 +2658,10 @@ void Daily::set_JournalWeightValue(QDate& date, double kg) {
 }
 
 void Daily::set_JournalNotesHtml(QDate& date, QString html) {
-    QString newHtmlPlaintText = convertHtmlToPlainText(html); // have a look as plaintext to see if really empty.
-    bool newHtmlHasContent = !ui->JournalNotes->document()->isEmpty() ;
+    // Judge the note given, not the notes box: Import Journal sets notes of other days (#518).
+    QTextDocument newNote;
+    newNote.setHtml(html);
+    const bool newHtmlHasContent = !newNote.isEmpty();
     Session* journal = GetJournalSession(date,false);
     QString prevHtml;
     if (journal) {

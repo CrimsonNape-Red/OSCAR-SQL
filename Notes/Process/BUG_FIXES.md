@@ -4,6 +4,40 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2027-01-01 - Journal entries and bookmarks lost in import (#515: #516, #517, #518)
+
+**Files:** `oscar/profileimporter.cpp`, `.h` (`findJournalFolder()`); `oscar/SleepLib/journal.cpp`,
+`.h` (`RestoreBookmarks()`); `oscar/daily.cpp`, `.h` (`set_JournalNotesHtml()`);
+`oscar/tests/journaltests.*` (new), `profileimportruntests.*`.
+
+**Symptom:** A user reported bookmarks missing after upgrading to 2.2.0 (#515). It is not known yet
+whether any of these bugs is what they met.
+
+**Root causes:**
+1. (#516) A 1.x profile folder can hold more than one `Journal_*` folder. The importer read the first
+   by name, not the one of the journal device in `machines.xml`, which is the only one 1.7.1 reads.
+   All notes, weights, feelings and bookmarks in the right folder were left out without a message.
+2. (#517) Import Journal did not count a bookmark change as a change to the day, so a day with only
+   bookmarks to restore was never stored. The bookmarks were gone at the next start. #307 fixed the
+   storing but not this. 1.7.1 has the same omission.
+3. (#518) `Daily::set_JournalNotesHtml()` decided whether a note is empty from the notes box, also
+   when Import Journal gave it a note for another day. With no note on the day shown, imported notes
+   were dropped and differing notes already there were erased. For the day shown itself, the box got
+   only the imported part of a joined note, and leaving the day saved that. 1.7.1 has the same code.
+
+**Fix:** The importer takes the folder of the journal device, and the first by name only if none
+belongs to it. Extra folders are named in the log. The bookmark part of `RestoreDay()` is now
+`RestoreBookmarks()`, which stores the day itself. `set_JournalNotesHtml()` looks at the note it is
+given and is static, so it can't use the notes box; the box gets the whole joined note.
+
+**Non-obvious:**
+- Databases imported by test versions before #127 was fixed (2026-05-06) can hold bookmark lists as
+  `data_type` "numeric", value 0. They show as no bookmarks. Import Journal fills them in again.
+  Notes damaged the same way read as "0", and Import Journal joins the imported note to that "0".
+- The v19 to v20 schema upgrade doesn't touch `session_settings`.
+
+---
+
 ## 2026-12-30 - CSV Export Wizard and Restore Profile: buttons off the screen on laptops (#513)
 
 **Files:** `oscar/screenfit.cpp`, `.h` (new); `oscar/exports/report_exporter.cpp`;

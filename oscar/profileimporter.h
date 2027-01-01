@@ -221,6 +221,18 @@ private:
     // Phase 3: Migrate metadata
     bool migrateMetadata(Profile* profile, const QString& oldPath);
     bool migrateJournalFromSource(Profile* profile, const QString& sourcePath);
+
+    /*!
+     * \brief Find the folder that holds the journal of a file-based profile
+     * \param journal    the profile's journal device
+     * \param sourcePath the file-based profile's folder
+     * \return name of the folder, or an empty string if the profile has none
+     *
+     * A profile can hold more than one Journal_ folder. OSCAR 1.7.1 reads only the one of the
+     * journal device in machines.xml, so that one is taken (GitLab #516). If none of them
+     * belongs to the device, the first by name is.
+     */
+    static QString findJournalFolder(Machine* journal, const QString& sourcePath);
     
     // Phase 4: Calculate summaries
     bool calculateSummaries(Profile* profile);

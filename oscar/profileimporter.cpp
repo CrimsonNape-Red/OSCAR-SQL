@@ -738,6 +738,30 @@ bool ProfileImporter::migrateMetadata(Profile* profile, const QString& oldPath)
     return true;
 }
 
+QString ProfileImporter::findJournalFolder(Machine* journal, const QString& sourcePath)
+{
+    const QStringList folders = QDir(sourcePath).entryList(QStringList("Journal_*"),
+                                                           QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name);
+    if (folders.isEmpty())
+        return QString();
+
+    QString found;
+    for (const QString& folder : folders) {
+        if (matchMachineFolder({ journal }, folder)) {
+            found = folder;
+            break;
+        }
+    }
+    if (found.isEmpty()) {
+        found = folders.first();
+        qWarning() << "ProfileImporter: no journal folder is named after the journal device; reading" << found;
+    }
+    if (folders.size() > 1) {
+        qWarning() << "ProfileImporter:" << folders.size() << "journal folders; reading only" << found;
+    }
+    return found;
+}
+
 bool ProfileImporter::migrateJournalFromSource(Profile* profile, const QString& sourcePath)
 {
     
@@ -757,17 +781,7 @@ bool ProfileImporter::migrateJournalFromSource(Profile* profile, const QString& 
     
     
     // Find journal folder in source directory
-    QDir sourceDir(sourcePath);
-    QStringList entries = sourceDir.entryList(QDir::Dirs | QDir::NoDotAndDotDot);
-    
-    QString journalFolderName;
-    for (const QString& entry : entries) {
-        if (entry.startsWith("Journal_")) {
-            journalFolderName = entry;
-            break;
-        }
-    }
-    
+    const QString journalFolderName = findJournalFolder(journalMachine, sourcePath);
     if (journalFolderName.isEmpty()) {
         qDebug() << "ProfileImporter::migrateJournalFromSource() - No journal folder in source";
         return true;  // Not an error - no journal to migrate

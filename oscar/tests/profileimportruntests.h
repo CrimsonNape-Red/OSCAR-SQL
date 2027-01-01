@@ -28,6 +28,8 @@ private slots:
     void testCutOffImportIsRecorded();
     void testDeletedProfileIsNotUnfinished();
     void testWaitingProfiles();
+    void testJournalFolderOfTheJournalDevice();
+    void testJournalFolderNamedAnotherWay();
     void cleanupTestCase();
 
 private:

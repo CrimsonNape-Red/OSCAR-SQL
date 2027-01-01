@@ -243,6 +243,105 @@ void Journal::getJournal(Daily*& daily,QDate& date,Session* & journal) {
 }
 
 
+/*! \brief Write a journal session that an import changed to the database
+    \param journal the session
+    \param date    its day, for the log */
+static void storeRestoredSession(Session *journal, QDate date)
+{
+    journal->SetChanged(true);
+    journal->settings[LastUpdated] = QDateTime::currentDateTime();
+    // Persist now, as Daily::Unload() does: clearing the changed flag below means
+    // nothing else will save this session (GitLab #307).
+    if (!journal->StoreToDatabase()) {
+        qWarning() << "Import Journal: could not store journal session for" << date;
+    }
+    journal->SetChanged(false);
+}
+
+bool Journal::RestoreBookmarks(const QDomElement &dayElement, QDate date)
+{
+    QDomNodeList bookmarks = dayElement.elementsByTagName("bookmarks").at(0).toElement().elementsByTagName("bookmark");
+    if (bookmarks.isEmpty()) return false;
+    DEBUGFC Q(bookmarks.size());
+    Session *journal = GetOrCreateJournalSession(date);
+    if (journal == nullptr) { qWarning() << "RestoreBookmarks: no journal session for" << date; return false; }
+    // get list of bookmarks for journal. These will not be removed.
+    QVariantList start;
+    QVariantList end;
+    QStringList notes;
+    if (journal->settings.contains(Bookmark_Start)) {
+        //DEBUGFC;
+        start=journal->settings[Bookmark_Start].toList();
+        end=journal->settings[Bookmark_End].toList();
+        notes=journal->settings[Bookmark_Notes].toStringList();
+    }
+    // check if arcived bookmark is current list
+    bool bmChanged = false;
+    for (int idx=0 ; idx < bookmarks.size() ; idx++) {
+        // get archived bookmark
+        QDomElement bookmark = bookmarks.at(idx).toElement();
+        qint64 archiveStart = bookmark.attribute("start").toLongLong();
+        qint64 archiveEnd   = bookmark.attribute("end").toLongLong();
+        QString archiveNote = bookmark.attribute("notes");
+        // check if bookmark already exists.
+
+        bool duplicate = false;
+        bool bNoteChanged = false;
+        for (int idy=0 ; idy < start.size() ; idy++) {
+            qint64 bmStart = start.at(idy).toLongLong();
+            qint64 bmEnd   = end.at(idy).toLongLong();
+            if ( (bmStart == archiveStart) && (bmEnd == archiveEnd) ) {
+                duplicate = true;
+                // have same bookmark - new check if notes need merging
+                QString aNote = archiveNote.simplified();
+                QString bmNote = notes.at(idy);
+                QString bNote = bmNote.simplified();
+                DEBUGFC  Q(aNote) Q(bNote) Q(bNote.contains(aNote)) Q(aNote.contains(bNote));
+                if (bNote.contains(aNote) ) {
+                    // no action needed.
+                    break;
+                } else {
+                    // updated existing bookmark label
+                    // if an append is needed.
+                    if (aNote.contains(bNote)) {
+                        // use archived note
+                    } else {
+                        // prepend  archive note to bmNote
+                        archiveNote.append(" :: ").append(bmNote);
+                    }
+                    // use archiveNote.
+                    notes[idy]= archiveNote;
+                    bmChanged = true;
+                    bNoteChanged = true;
+                }
+            }
+        }
+        if (!duplicate) {
+            DEBUGFC Q(date) Q(idx) Q(archiveNote);
+            // here if need to add archive bookmark.
+            // add archive bookmark to currrent list
+            start.push_back(archiveStart);
+            end.push_back(archiveEnd);
+            notes.push_back(archiveNote);
+            bmChanged = true;
+        } else if (bNoteChanged) {
+            DEBUGFC Q(date) Q(idx) Q(archiveNote);
+        }
+    }
+    if (!bmChanged) {
+        DEBUGFC O("bookmark ignored") ;
+        return false;
+    }
+    journal->settings[Bookmark_Start]=start;
+    journal->settings[Bookmark_End]=end;
+    journal->settings[Bookmark_Notes]=notes;
+    // Stored here, not left to RestoreDay(), which did not count bookmarks as a change to
+    // the day: a day with nothing else to restore was never stored (GitLab #517).
+    storeRestoredSession(journal, date);
+    return true;
+}
+
+
 bool Journal::RestoreDay (QDomElement& dayElement,QDate& date,QString& filename) {
     Daily* daily = mainwin->getDaily();
     if (!daily) return false;
@@ -317,91 +416,22 @@ bool Journal::RestoreDay (QDomElement& dayElement,QDate& date,QString& filename)
                 currNoteHtml.prepend(noteText.text());
             }
             daily->set_JournalNotesHtml(date,currNoteHtml);
-            if (date == daily->getDate()) daily->set_NotesUI(noteText.text());
+            // The whole note, as leaving the day saves what the notes box holds
+            if (date == daily->getDate()) daily->set_NotesUI(currNoteHtml);
             DEBUGFC O(date) Q((void*)journal) O( )Daily::convertHtmlToPlainText(currNoteHtml);
             changed = true;
         }
     }
 
-    QDomNodeList bookmarks = dayElement.elementsByTagName("bookmarks").at(0).toElement().elementsByTagName("bookmark");
-    if (bookmarks.size()>0) {
-        DEBUGFC Q(bookmarks.size());
+    // RestoreBookmarks() works on the same journal session and stores it itself.
+    if (RestoreBookmarks(dayElement, date)) {
         getJournal(daily,date,journal);
-        if (journal == nullptr) { qWarning() << "RestoreDay: no journal session for" << date; return changed; }
-        // get list of bookmarks for journal. These will not be removed.
-        QVariantList start;
-        QVariantList end;
-        QStringList notes;
-        if (journal->settings.contains(Bookmark_Start)) {
-            //DEBUGFC;
-            start=journal->settings[Bookmark_Start].toList();
-            end=journal->settings[Bookmark_End].toList();
-            notes=journal->settings[Bookmark_Notes].toStringList();
+        if (journal && date == daily->getDate()) {
+            QVariantList start = journal->settings[Bookmark_Start].toList();
+            QVariantList end = journal->settings[Bookmark_End].toList();
+            QStringList notes = journal->settings[Bookmark_Notes].toStringList();
+            daily->set_BookmarksUI(start,end,notes,0);
         }
-        // check if arcived bookmark is current list
-        bool bmChanged = false;
-        for (int idx=0 ; idx < bookmarks.size() ; idx++) {
-            // get archived bookmark
-            QDomElement bookmark = bookmarks.at(idx).toElement();
-            qint64 archiveStart = bookmark.attribute("start").toLongLong();
-            qint64 archiveEnd   = bookmark.attribute("end").toLongLong();
-            QString archiveNote = bookmark.attribute("notes");
-            // check if bookmark already exists.
-
-            bool duplicate = false;
-            bool bNoteChanged = false;
-            for (int idy=0 ; idy < start.size() ; idy++) {
-                qint64 bmStart = start.at(idy).toLongLong();
-                qint64 bmEnd   = end.at(idy).toLongLong();
-                if ( (bmStart == archiveStart) && (bmEnd == archiveEnd) ) {
-                    duplicate = true;
-                    // have same bookmark - new check if notes need merging
-                    QString aNote = archiveNote.simplified();
-                    QString bmNote = notes.at(idy);
-                    QString bNote = bmNote.simplified();
-                    DEBUGFC  Q(aNote) Q(bNote) Q(bNote.contains(aNote)) Q(aNote.contains(bNote));
-                    if (bNote.contains(aNote) ) {
-                        // no action needed.
-                        break;
-                    } else {
-                        // updated existing bookmark label
-                        // if an append is needed.
-                        if (aNote.contains(bNote)) {
-                            // use archived note
-                        } else {
-                            // prepend  archive note to bmNote
-                            archiveNote.append(" :: ").append(bmNote);
-                        }
-                        // use archiveNote.
-                        notes[idy]= archiveNote;
-                        bmChanged = true;
-                        bNoteChanged = true;
-                    }
-                }
-            }
-            if (!duplicate) {
-                DEBUGFC Q(date) Q(idx) Q(archiveNote);
-                // here if need to add archive bookmark.
-                // add archive bookmark to currrent list
-                start.push_back(archiveStart);
-                end.push_back(archiveEnd);
-                notes.push_back(archiveNote);
-                bmChanged = true;
-            } else if (bNoteChanged) {
-                DEBUGFC Q(date) Q(idx) Q(archiveNote);
-            }
-        }
-       if (bmChanged) {
-            getJournal(daily,date,journal);
-        if (journal == nullptr) { qWarning() << "RestoreDay: no journal session for" << date; return changed; }
-            journal->settings[Bookmark_Start]=start;
-            journal->settings[Bookmark_End]=end;
-            journal->settings[Bookmark_Notes]=notes;
-            if (date == daily->getDate()) daily->set_BookmarksUI(start,end,notes,0);
-        } else {
-            DEBUGFC O("bookmark ignored") ;
-        }
-
     }
 
     if (!journal) {
@@ -411,14 +441,7 @@ bool Journal::RestoreDay (QDomElement& dayElement,QDate& date,QString& filename)
         return true;
     }
     if (changed) {
-        journal->SetChanged(true);
-        journal->settings[LastUpdated] = QDateTime::currentDateTime();
-        // Persist now, as Daily::Unload() does: clearing the changed flag below means
-        // nothing else will save this session (GitLab #307).
-        if (!journal->StoreToDatabase()) {
-            qWarning() << "RestoreDay: could not store journal session for" << date;
-        }
-        journal->SetChanged(false);
+        storeRestoredSession(journal, date);
     }
     DEBUGFC O(date) O("\n\n");
     return true;

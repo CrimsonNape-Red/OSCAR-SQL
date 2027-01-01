@@ -26,6 +26,17 @@ public:
     enum { JRNL_Zombie = 1 , JRNL_Weight = 2 , JRNL_Notes = 4 , JRNL_Bookmarks = 8 };
     static bool BackupJournal(QString filename);
     static bool RestoreJournal(QString filename);
+
+    /**
+     * @brief Add the bookmarks of one day of an exported journal to the open profile
+     * @param dayElement The day's element in the exported file
+     * @param date The day
+     * @return true if the day's bookmarks changed
+     *
+     * Bookmarks the day already has are kept. One with the same start and end is not added
+     * again, but its name is merged with the exported one. A change is stored in the database.
+     */
+    static bool RestoreBookmarks(const QDomElement &dayElement, QDate date);
     
     /**
      * @brief Migrates all journal .000 files to database for a profile

@@ -60,6 +60,7 @@ class Daily : public QWidget
 friend class Journal;
 #ifdef UNITTEST_MODE
 friend class EventsTreeTests;
+friend class JournalTests;
 #endif
 public:
     /*! \fn Daily()
@@ -142,7 +143,7 @@ public:
         \param QDate date
         \returns Session * containing valid Journal Session object or nullptr if none found.
     */
-    Session * GetJournalSession(QDate date, bool create=true);
+    static Session * GetJournalSession(QDate date, bool create=true);
 
     QString GetDetailsText();
     /*! \fn eventBreakdownPie()
@@ -392,7 +393,10 @@ private:
     double  calculateBMI(double weight_kg, double height_cm);
     void set_JournalZombie(QDate&, int);
     void set_JournalWeightValue(QDate&, double kgs);
-    void set_JournalNotesHtml(QDate&, QString html);
+    /*! \brief Put a note in a day's journal entry, or take the day's note away if html holds no text.
+     *  Works on the day's data only, not on the notes box: html can be for any day (#518).
+     *  The entry is marked as changed, not stored. */
+    static void set_JournalNotesHtml(QDate&, QString html);
 
     /*! \fn CreateJournalSession()
         \brief Create a new journal session for this date, if one doesn't exist.
@@ -400,7 +404,7 @@ private:
 
         Creates a new journal device record if necessary.
         */
-    Session * CreateJournalSession(QDate date);
+    static Session * CreateJournalSession(QDate date);
 
     /*! \fn deleteJournalSession(Session *journal, QDate date)
         \brief Removes an empty journal session from both memory and database.

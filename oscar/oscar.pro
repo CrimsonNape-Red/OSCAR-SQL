@@ -1112,6 +1112,7 @@ test {
         tests/preferencessearchtests.cpp \
         tests/preferencesdialogtests.cpp \
         tests/screenfittests.cpp \
+        tests/journaltests.cpp \
         tests/overviewbarstests.cpp \
         tests/settingschangelinestests.cpp \
         tests/graphcardtests.cpp \
@@ -1211,6 +1212,7 @@ test {
         tests/preferencessearchtests.h \
         tests/preferencesdialogtests.h \
         tests/screenfittests.h \
+        tests/journaltests.h \
         tests/overviewbarstests.h \
         tests/settingschangelinestests.h \
         tests/graphcardtests.h \
