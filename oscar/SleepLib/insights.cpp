@@ -97,6 +97,35 @@ bool valueAt(Session *sess, ChannelID code, qint64 t, EventDataType &value)
 
 } // namespace
 
+EventTypes eventTypes(Day *day)
+{
+    EventTypes t;
+    t.obstructive = day->count(CPAP_Obstructive);
+    t.hypopnea = day->count(CPAP_Hypopnea) + day->count(CPAP_ObstructiveHypopnea)
+                 + day->count(CPAP_CentralHypopnea);
+    t.clearAirway = day->count(CPAP_ClearAirway);
+    return t;
+}
+
+EventTypes typeRates(const QVector<SettingsNight> &nights)
+{
+    EventTypes r;
+    double hours = 0;
+    for (const SettingsNight &n : nights) {
+        r.obstructive += n.types.obstructive;
+        r.hypopnea += n.types.hypopnea;
+        r.clearAirway += n.types.clearAirway;
+        r.other += n.count.events - n.types.obstructive - n.types.hypopnea - n.types.clearAirway;
+        hours += n.count.hours;
+    }
+    if (hours <= 0) { return EventTypes(); }
+    r.obstructive /= hours;
+    r.hypopnea /= hours;
+    r.clearAirway /= hours;
+    r.other /= hours;
+    return r;
+}
+
 TimeAtMax timeAtMaxPressure(const QList<Day *> &days)
 {
     PERF_TIMER_SCOPE("Insights::timeAtMaxPressure()");

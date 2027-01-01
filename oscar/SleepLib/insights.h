@@ -65,12 +65,24 @@ RxComparison compareRxPeriods(const QVector<NightCount> &before,
                               const QVector<NightCount> &after,
                               int minNights = kRxMinNights);
 
+//! \brief Events by type: counts for one night, or events per hour for a period.
+struct EventTypes {
+    double obstructive = 0;     //!< obstructive apneas
+    double hypopnea = 0;        //!< H, and the OH and CH that some devices report instead
+    double clearAirway = 0;
+    double other = 0;           //!< the rest of AHI (and RERAs with RDI); set by typeRates()
+};
+
+//! \brief One night's counts of the named types; other is left at 0.
+EventTypes eventTypes(Day *day);
+
 //! \brief One CPAP night with the settings and device it was used on.
 struct SettingsNight {
     QDate date;
     QStringList settings;       //!< mode, pressure and relief
     QString device;             //!< nights with the same text are on one device
     NightCount count;
+    EventTypes types;
 };
 
 //! \brief The latest settings change on the device of the newest night.
@@ -90,6 +102,10 @@ struct LatestChange {
 //! "before" is the last run on the earlier settings, and a run of the same settings on both
 //! sides of a skipped one counts as one run.
 LatestChange latestSettingsChange(const QVector<SettingsNight> &nights, int maxNights);
+
+//! \brief Events per hour by type over \a nights, pooled as the AHI is (events / hours).
+//! "other" is what is left of each night's total, so the four add up to that AHI.
+EventTypes typeRates(const QVector<SettingsNight> &nights);
 
 //! \brief The two-sided 95 % point of Student's t with \a df degrees of freedom (df >= 2).
 //! A series around the normal value; within 0.01 of the tables from df = 4 up. It is

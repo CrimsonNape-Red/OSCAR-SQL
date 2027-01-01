@@ -237,15 +237,21 @@ are suggestions; the data-driven test in §8.1 replaces most of them.
   - "After" is the first up-to-90 nights from the change, and the card says when that stops
     before the newest night.
   - No comparison when either side has fewer nights than the minimum-days pref in §6.
+  - A line under the AHI result gives each event type's rate before and after, pooled over
+    the same nights and hours: obstructive apneas, hypopneas (H, OH and CH), clear airway,
+    and "Other" (unclassified apneas, and RERAs with RDI) when it isn't 0.00. It is shown
+    only with a comparison. Numbers only: a verdict per type would give a false "lower" or
+    "higher" too often (9-16 % of simulated changes that did nothing), so the one AHI verdict
+    stays.
 - **Gate:** CPAP days with event data.
 - **Surface:** Insights page, "Since the latest settings change": what changed, a bar chart
   of each night's AHI on both sides of the change with each side's AHI as a line (hovering a
-  bar shows its date and AHI; clicking it opens that night in Daily), the label, the difference and its interval, and a link to Statistics for earlier changes.
+  bar shows its date and AHI; clicking it opens that night in Daily), the label, the difference and its interval, the rates by event type, and a link to Statistics for earlier changes.
 - **Accept:** synthetic data with identical distributions → label is "within variation".
   Halving the rate across 30 + 30 nights → "lower". A period of 3 nights → no comparison.
   5 + 5 short nights at the same rate → "unclear".
 - **Test:** `InsightsTests::testRxComparisonNoise`, `testRxComparisonRealDrop`,
-  `testRxComparisonTooFewNights`, `testLatestSettingsChange`.
+  `testRxComparisonTooFewNights`, `testLatestSettingsChange`, `testEventTypes`.
 
 #### F2. APAP pressure-range hints — [x]
 - **Value:** shows when the maximum is too low (time pinned at max) or the minimum is too low

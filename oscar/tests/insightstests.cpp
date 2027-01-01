@@ -655,6 +655,43 @@ void InsightsTests::testLatestSettingsChange()
     QVERIFY(!Insights::latestSettingsChange({}, 90).changed);
 }
 
+// Each named type is counted, OH and CH as hypopneas, and what is left of the total is "other"
+void InsightsTests::testEventTypes()
+{
+    Scenario sc;
+    Machine *mach = new Machine(nullptr, 1);
+    MachineInfo info;
+    info.type = MT_CPAP;
+    mach->setInfo(info);
+    sc.devices.insert("A", mach);
+    sc.profile = new Profile(sc.profileDir.path(), false);
+    p_profile = sc.profile;
+
+    const QByteArray js = R"({"device": "A", "start": "2026-01-01T23:00:00", "hours": 2,
+        "events": {"Obstructive": [[10, 10], [100, 10]], "Hypopnea": [[200, 10]],
+                   "ObstructiveHypopnea": [[300, 10]], "CentralHypopnea": [[400, 10]],
+                   "ClearAirway": [[500, 10]], "Apnea": [[600, 10], [700, 10]]}})";
+    addSession(sc, QDate(2026, 1, 1), QJsonDocument::fromJson(js).object(), 1);
+    Day *day = sc.days.value(QDate(2026, 1, 1));
+    QVERIFY(day);
+
+    const Insights::EventTypes t = Insights::eventTypes(day);
+    QCOMPARE(t.obstructive, 2.0);
+    QCOMPARE(t.hypopnea, 3.0);
+    QCOMPARE(t.clearAirway, 1.0);
+
+    // Pooled over a 2 h and a 6 h night; the two unclassified apneas are "other"
+    const double total = day->count(AllAhiChannels);
+    const Insights::SettingsNight first{QDate(2026, 1, 1), {}, "A", {total, 2}, t};
+    const Insights::SettingsNight second{QDate(2026, 1, 2), {}, "A", {total, 6}, t};
+    const Insights::EventTypes r = Insights::typeRates({first, second});
+    QCOMPARE(r.obstructive, 0.5);
+    QCOMPARE(r.hypopnea, 0.75);
+    QCOMPARE(r.clearAirway, 0.25);
+    QCOMPARE(r.other, 0.5);
+    QCOMPARE(r.obstructive + r.hypopnea + r.clearAirway + r.other, 2 * total / 8);
+}
+
 // Opens a temporary copy of testdata/insights/real/ (see Tools/insights_testdata/README.md)
 // and compares one YAML file per night with testdata/insights/output/. A missing file is
 // written instead: review those nights against the Daily view before trusting them. Delete

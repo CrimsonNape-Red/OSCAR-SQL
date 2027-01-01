@@ -139,7 +139,8 @@ QVector<Insights::SettingsNight> settingsNights(QMap<QString, Machine *> *device
             if (h <= 0) continue;
             double e = day->count(AllAhiChannels);
             if (rdi) e += day->count(CPAP_RERA);
-            out.append({it.key(), {rx.mode, rx.pressure, rx.relief}, dev, {e, h}});
+            out.append({it.key(), {rx.mode, rx.pressure, rx.relief}, dev, {e, h},
+                        Insights::eventTypes(day)});
         }
     }
     std::sort(out.begin(), out.end(), [](const Insights::SettingsNight &a,
@@ -341,6 +342,23 @@ void addLegend(QHBoxLayout *row, Role colour, const QString &text, QWidget *pare
     row->addSpacing(10);
 }
 
+//! \brief Each event type's rate before and after; "Other" only when it shows as more than 0
+QString typesText(const Insights::EventTypes &was, const Insights::EventTypes &is)
+{
+    auto item = [](const QString &name, double from, double to) {
+        //: An event type and its events per hour before and after, e.g. "Hypopnea 1.00 → 2.00"
+        return InsightsPage::tr("%1 %2 → %3").arg(name, num(from, 2), num(to, 2));
+    };
+    QStringList items = { item(InsightsPage::tr("Obstructive"), was.obstructive, is.obstructive),
+                          item(InsightsPage::tr("Hypopnea"), was.hypopnea, is.hypopnea),
+                          item(InsightsPage::tr("Clear airway"), was.clearAirway, is.clearAirway) };
+    if (num(was.other, 2) != num(0, 2) || num(is.other, 2) != num(0, 2)) {
+        items << item(InsightsPage::tr("Other"), was.other, is.other);
+    }
+    //: %1 is a list of event types with their rates
+    return InsightsPage::tr("%1 per hour").arg(items.join(", "));
+}
+
 /*! \brief The latest settings change: each night's AHI on both sides of it, and whether the
            difference between the two periods is more than their night-to-night variation.
 
@@ -474,6 +492,11 @@ QWidget *lastChangeCard(const QVector<Insights::SettingsNight> &all,
                                        "normal variation."));
         texts->addWidget(d);
     }
+    const QString types = cmp.valid
+        ? typesText(Insights::typeRates(lc.before), Insights::typeRates(lc.after)) : QString();
+    if (cmp.valid) {
+        texts->addWidget(body(types, c));
+    }
     result->addLayout(texts, 1);
     col->addLayout(result);
     // After the first kRangeDays nights the newest ones are left out; say which nights are used
@@ -484,7 +507,7 @@ QWidget *lastChangeCard(const QVector<Insights::SettingsNight> &all,
                             c, Role::Ink2));
     }
     chart->setAccessibleName(InsightsPage::tr("%1 of each night before and after the change").arg(ahiText));
-    chart->setAccessibleDescription(text + " " + detail);
+    chart->setAccessibleDescription(text + " " + detail + " " + types);
 
     QString noteText = InsightsPage::tr("Up to %1 nights on each side of the change.").arg(kRangeDays);
     if (lc.otherDevices) {
