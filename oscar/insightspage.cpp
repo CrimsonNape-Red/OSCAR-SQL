@@ -342,21 +342,38 @@ void addLegend(QHBoxLayout *row, Role colour, const QString &text, QWidget *pare
     row->addSpacing(10);
 }
 
-//! \brief Each event type's rate before and after; "Other" only when it shows as more than 0
-QString typesText(const Insights::EventTypes &was, const Insights::EventTypes &is)
+/*! \brief Each event type's rate before and after; "Other" only when it shows as more than 0.
+           Returns nullptr when there is no type to show. */
+QLabel *typesLine(const Insights::EventTypes &was, const Insights::EventTypes &is, Machine *device,
+                  QWidget *parent)
 {
-    auto item = [](const QString &name, double from, double to) {
+    QStringList items;
+    auto add = [&](const QString &name, double from, double to, const QList<ChannelID> &channels) {
+        // Left out if the device never reports it: 0.00 would say that there were none
+        bool reported = from > 0 || to > 0;
+        for (ChannelID id : channels) reported = reported || (device && device->hasReportedEvents(id));
+        if (!reported) return;
         //: An event type and its events per hour before and after, e.g. "Hypopnea 1.00 → 2.00"
-        return InsightsPage::tr("%1 %2 → %3").arg(name, num(from, 2), num(to, 2));
+        items << InsightsPage::tr("%1 %2 → %3").arg(name, num(from, 2), num(to, 2));
     };
-    QStringList items = { item(InsightsPage::tr("Obstructive"), was.obstructive, is.obstructive),
-                          item(InsightsPage::tr("Hypopnea"), was.hypopnea, is.hypopnea),
-                          item(InsightsPage::tr("Clear airway"), was.clearAirway, is.clearAirway) };
-    if (num(was.other, 2) != num(0, 2) || num(is.other, 2) != num(0, 2)) {
-        items << item(InsightsPage::tr("Other"), was.other, is.other);
-    }
+    add(InsightsPage::tr("Obstructive"), was.obstructive, is.obstructive, { CPAP_Obstructive });
+    add(InsightsPage::tr("Hypopnea"), was.hypopnea, is.hypopnea,
+        { CPAP_Hypopnea, CPAP_ObstructiveHypopnea, CPAP_CentralHypopnea });
+    add(InsightsPage::tr("Clear airway"), was.clearAirway, is.clearAirway, { CPAP_ClearAirway });
+    const bool other = num(was.other, 2) != num(0, 2) || num(is.other, 2) != num(0, 2);
+    if (other) add(InsightsPage::tr("Other"), was.other, is.other, {});
+    if (items.isEmpty()) return nullptr;
+
     //: %1 is a list of event types with their rates
-    return InsightsPage::tr("%1 per hour").arg(items.join(", "));
+    QLabel *line = body(InsightsPage::tr("%1 per hour").arg(items.join(", ")), parent);
+    if (other) {
+        line->setToolTip(p_profile->general->calculateRDI()
+            ? InsightsPage::tr("Other: apneas that the device did not classify as obstructive or "
+                               "clear airway, and RERAs.")
+            : InsightsPage::tr("Other: apneas that the device did not classify as obstructive or "
+                               "clear airway."));
+    }
+    return line;
 }
 
 /*! \brief The latest settings change: each night's AHI on both sides of it, and whether the
@@ -492,11 +509,10 @@ QWidget *lastChangeCard(const QVector<Insights::SettingsNight> &all,
                                        "normal variation."));
         texts->addWidget(d);
     }
-    const QString types = cmp.valid
-        ? typesText(Insights::typeRates(lc.before), Insights::typeRates(lc.after)) : QString();
-    if (cmp.valid) {
-        texts->addWidget(body(types, c));
-    }
+    QLabel *types = cmp.valid
+        ? typesLine(Insights::typeRates(lc.before), Insights::typeRates(lc.after),
+                    devices.value(all.last().device), c) : nullptr;
+    if (types) texts->addWidget(types);
     result->addLayout(texts, 1);
     col->addLayout(result);
     // After the first kRangeDays nights the newest ones are left out; say which nights are used
@@ -507,7 +523,7 @@ QWidget *lastChangeCard(const QVector<Insights::SettingsNight> &all,
                             c, Role::Ink2));
     }
     chart->setAccessibleName(InsightsPage::tr("%1 of each night before and after the change").arg(ahiText));
-    chart->setAccessibleDescription(text + " " + detail + " " + types);
+    chart->setAccessibleDescription(text + " " + detail + (types ? " " + types->text() : QString()));
 
     QString noteText = InsightsPage::tr("Up to %1 nights on each side of the change.").arg(kRangeDays);
     if (lc.otherDevices) {

@@ -239,10 +239,11 @@ are suggestions; the data-driven test in §8.1 replaces most of them.
   - No comparison when either side has fewer nights than the minimum-days pref in §6.
   - A line under the AHI result gives each event type's rate before and after, pooled over
     the same nights and hours: obstructive apneas, hypopneas (H, OH and CH), clear airway,
-    and "Other" (unclassified apneas, and RERAs with RDI) when it isn't 0.00. It is shown
-    only with a comparison. Numbers only: a verdict per type would give a false "lower" or
-    "higher" too often (9-16 % of simulated changes that did nothing), so the one AHI verdict
-    stays.
+    and "Other" (unclassified apneas, and RERAs with RDI) when it isn't 0.00; a tooltip says
+    what "Other" is. A type that the device has never reported is left out, since 0.00 would
+    say that there were none. The line is shown only with a comparison. Numbers only: a
+    verdict per type would give a false "lower" or "higher" too often (9-16 % of simulated
+    changes that did nothing), so the one AHI verdict stays.
 - **Gate:** CPAP days with event data.
 - **Surface:** Insights page, "Since the latest settings change": what changed, a bar chart
   of each night's AHI on both sides of the change with each side's AHI as a line (hovering a
